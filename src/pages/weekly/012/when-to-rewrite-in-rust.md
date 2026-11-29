@@ -2,7 +2,7 @@
 title: "从 Python 到 Rust：什么时候值得重写？"
 description: "Anthropic 的 API 迁移与 fast-anything 的局部优化提供了两种选择。怎样知道重写值得，又怎样知道重写没有把程序改坏？"
 group: 见π
-order: 8
+order: 9
 issue: 12
 readTime: 7 分钟阅读
 tags:

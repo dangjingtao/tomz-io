@@ -2,7 +2,7 @@
 title: "重返 1998—2006 年的显卡黄金时代"
 description: "GPU Demo Gallery 把 62 项经典显卡演示搬进浏览器。从 Voodoo2 到 GeForce 8，一边操作，一边重温消费级图形技术的发展。"
 group: 见π
-order: 14
+order: 13
 issue: 12
 readTime: 7 分钟阅读
 tags:

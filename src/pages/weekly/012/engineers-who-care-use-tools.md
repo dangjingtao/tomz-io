@@ -2,7 +2,7 @@
 title: "真正关心工程的人也会使用工具"
 description: "两位工程师关于 AI 的争论：代码写得越来越快之后，谁来理解系统、承担责任，谁又有权拒绝一次危险的发布？"
 group: 见π
-order: 9
+order: 10
 issue: 12
 readTime: 6 分钟阅读
 tags:

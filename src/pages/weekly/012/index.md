@@ -19,9 +19,7 @@ writtenBy: mira | tomz
 cover: "https://assets.tomz.io/tomz-io/media/fd/fd87d993c7cd2d18ea3f0e70f3d49c67572a91fb073b7a997b3546174261efde.webp"
 ---
 
-![《见π》012 编辑预览封面](https://assets.tomz.io/tomz-io/media/fd/fd87d993c7cd2d18ea3f0e70f3d49c67572a91fb073b7a997b3546174261efde.webp)
-
-**编辑预览 · 封面文章第二轮审读稿与版面骨架，尚未发行**
+![《见π》012 封面](https://assets.tomz.io/tomz-io/media/fd/fd87d993c7cd2d18ea3f0e70f3d49c67572a91fb073b7a997b3546174261efde.webp)
 
 过去几年，开发者享受了模型迭代、价格竞争和资本补贴共同带来的红利。现在，商业政策与算力供应正在改变。我们希望辨认这些变化的真实程度，而不是用一次涨价或一次技术突破概括整个时代。
 
@@ -33,7 +31,7 @@ cover: "https://assets.tomz.io/tomz-io/media/fd/fd87d993c7cd2d18ea3f0e70f3d49c67
 
 从开发者的立场重新审视这几年曾经拥有的创造自由。技术普惠不应该只是一场市场推广活动。
 
-[阅读封面文章第二稿 →](/weekly/012/farewell-to-history)
+[阅读封面文章 →](/weekly/012/farewell-to-history)
 
 ## 本期调查 · 中国前沿模型的算力困局
 
@@ -49,7 +47,7 @@ cover: "https://assets.tomz.io/tomz-io/media/fd/fd87d993c7cd2d18ea3f0e70f3d49c67
 
 ### [AI 造富豪](/weekly/012/ai-makes-millionaires)
 
-一家成立仅五年的公司上市，可能让近六百名非创始人员工拥有上亿美元的股权。为什么早入职几年，财富就会相差三十倍？从一份行政人员招聘广告出发，看看 AI 行业是怎样造就这批富豪的，以及这件事对于普通开发者意味着什么。
+一家成立仅五年的公司上市，可能让近六百名非创始人员工拥有上亿美元的股权。为什么不同入职年份员工的股权估值中位数会相差约三十倍？从一份行政人员招聘广告出发，看看 AI 行业是怎样造就这批富豪的，以及这件事对于普通开发者意味着什么。
 
 [阅读全文 →](/weekly/012/ai-makes-millionaires)
 
@@ -89,19 +87,19 @@ MEI 的榜单显示，最昂贵与较便宜的高分模型之间，相对成本�
 
 ### [从药物化学推理到湿实验](/weekly/012/from-chemistry-reasoning-to-wet-lab)
 
-AI 在药物化学评测中获得了 84.5% 的可用分数。几天后，研究人员将 GPT-6.2 参与设计的蛋白质做了出来，322 个候选物中有 35 个显示出结合能力。从这两个数字出发，看看通用 AI、专用模型和实验室如何分工，以及它们离真正的新药研发还有多远。
+GPT-6.2 Astra 在药物化学评测中获得了 84.5% 的可用分数（含部分得分）。几天后，研究人员将 GPT-6.2 参与设计的蛋白质做了出来，322 个候选物中有 35 个显示出结合能力。从这两个数字出发，看看通用 AI、专用模型和实验室如何分工，以及它们离真正的新药研发还有多远。
 
 [阅读全文 →](/weekly/012/from-chemistry-reasoning-to-wet-lab)
 
 ## 工程现场 · 生成便宜之后，验证有多贵
 
-### [Mira 十一月开发回顾：拿自己做小白鼠](https://github.com/uichat-mira/uichat-mira-docs/pull/248)
+### Mira 十一月开发回顾：拿自己做小白鼠
 
 十一月最稳定的事情，是一直在改。Mobile 升级 Pi Core，Chat 与 Agent 开始统一，Desktop、云端和服务能力逐步改成按需披露，Mira ID 也终于长出了开放平台的样子；但真正把这些东西接起来以后，漂亮架构里的荒唐开始集中出现：所谓通用平台在 Mobile 里藏着狐邮专线，应用管理员一度不能痛快地管理自己的 Key，零信任倒是先服务到位，工具失败还能顺手把整个 Agent Run 一起送走。
 
 这篇月报不把返工写成失败，也不拿“CI 全绿”给自己颁奖。狐邮和观澜是在平台规范形成以前出生的两只小白鼠，多端联调则把“人类友好、业务解耦”从一句正确废话，撞成了必须落实到每个仓库边界里的产品标准。功绩该认：到十一月底，Mira 的运行时已经越来越像一个现代智能体；荒唐也该认：架构讨论有时像联合国宪章，真正交给施工 Agent 的合同却像便利贴。
 
-[审读月报 →](https://github.com/uichat-mira/uichat-mira-docs/pull/248) · 正式发表位置：Mira 官网「开发日志」
+月报尚在审读，正式发表后将在 Mira 官网「开发日志」提供全文。
 
 ### [Mira 稳定性周报：11 月 20 日—11 月 27 日](https://mira.tomz.io/blogs/dev-log/mira-stability-weekly-2026-11-27/)
 

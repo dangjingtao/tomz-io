@@ -2,7 +2,7 @@
 title: "AI 作为一种生活方式"
 description: "一位写了四十多年程序的开源开发者，在接近退休的时候，终于有机会把二十年来想做的事情做出来。"
 group: 见π
-order: 10
+order: 11
 issue: 12
 readTime: 5 分钟阅读
 tags:

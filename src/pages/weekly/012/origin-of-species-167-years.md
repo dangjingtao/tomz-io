@@ -2,7 +2,7 @@
 title: "《物种起源》出版 167 周年"
 description: "1859 年 11 月 24 日，达尔文收到初版售罄的消息。从几封留存至今的信出发，看看自然选择理论怎样进入公共知识。"
 group: 见π
-order: 12
+order: 14
 issue: 12
 readTime: 6 分钟阅读
 tags:

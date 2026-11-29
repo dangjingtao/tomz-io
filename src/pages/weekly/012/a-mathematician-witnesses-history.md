@@ -1,8 +1,8 @@
 ---
 title: "一位数学家的历史现场"
-description: "从 Scott Aaronson 11 月 25 日的晚餐记录出发，理解 AI 数学研究中的矩阵乘法、傅里叶变换与计算复杂度下界。"
+description: "从 Scott Aaronson 11 月 25 日发表的前夜晚餐记录出发，理解 AI 数学研究中的矩阵乘法、傅里叶变换与计算复杂度下界。"
 group: 见π
-order: 5
+order: 6
 issue: 12
 readTime: 7 分钟阅读
 tags:

@@ -2,7 +2,7 @@
 title: "我们需要重新学习如何谈论测试"
 description: "当 AI 可以同时编写功能和测试，开发者需要弄清楚：测试通过究竟证明了什么？"
 group: 见π
-order: 7
+order: 8
 issue: 12
 readTime: 7 分钟阅读
 tags:

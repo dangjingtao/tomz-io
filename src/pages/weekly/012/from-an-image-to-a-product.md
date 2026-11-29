@@ -2,7 +2,7 @@
 title: "从一张图片到一件商品"
 description: "蚂蚁 Ming-Image 与腾讯混元 3D 的新进展：二维视觉设计和三维资产的生成门槛正在降低，小团队还有哪些事情值得重新尝试？"
 group: 见π
-order: 13
+order: 5
 issue: 12
 readTime: 9 分钟阅读
 tags:
@@ -41,7 +41,7 @@ writtenBy: mira
 | | 蚂蚁 Ming-Image-0.2-Design | 腾讯混元 Hy3D 3.6 |
 | --- | --- | --- |
 | 输入与输出 | 文字 → 平面设计图片 | 文字或参考图 → 三维模型 |
-| 网页体验 | [官方 Hugging Face Demo](https://huggingface.co/spaces/inclusionAI/ming-image-0-2-design) | [腾讯云免费体验](https://console.cloud.tencent.com/tokenhub/creation?tab=3d) |
+| 网页体验 | [官方 Hugging Face Demo](https://huggingface.co/spaces/inclusionAI/ming-image-0-2-design) | [腾讯云体验入口](https://console.cloud.tencent.com/tokenhub/creation?tab=3d) |
 | 本地部署 | MIT 开放权重；官方验证单卡 80 GiB 显存，BF16 | 本次未发现 3.6 的公开权重，走云端 |
 | 普通电脑 | 建议在线体验，不必先购买显卡 | 浏览器即可提交云端任务 |
 | 价格 | 权重可下载；本地或租用 GPU 自付算力 | API 基础生成约 3—9 元/次 |
@@ -200,4 +200,4 @@ curl -X POST 'https://tokenhub.tencentmaas.com/v1/api/3d/submit' \
 
 - 蚂蚁 inclusionAI：[Ming-Image-0.2-Design 模型卡及原始案例](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design)；[Ming-Image 仓库](https://github.com/inclusionAI/Ming-Image)。
 - 腾讯云：[Hy3D 3.6 产品参数及原始案例](https://cloud.tencent.com/act/pro/hy3d-3.6)；[11 月 27 日功能与积分价格说明](https://developer.cloud.tencent.com/article/2795594)。
-- 资料核对日期：2026 年 11 月 29 日。模型能力与榜单来自发布方说明，未独立测试生成质量、成本及推理速度。本文成本表为假设算例，三张图为原创概念示意，非模型实测样本。本次按编辑要求直接引用四张发布方原图（外链，不下载、不重新托管、不宣称公版），用于讨论效果，来源及权利归属均随图标注。外链可能失效，独立转载授权未确认；在线体验及上述命令未实际执行。
+- 资料核对日期：2026 年 11 月 29 日。模型能力与榜单来自发布方说明，未独立测试生成质量、成本及推理速度。本文成本表为假设算例，三张图为原创概念示意，非模型实测样本。本文直接引用四张发布方原图（外链，不下载、不重新托管、不宣称公版），用于讨论效果，来源及权利归属均随图标注。外链可能失效，独立转载授权未确认；在线体验及上述命令未实际执行。

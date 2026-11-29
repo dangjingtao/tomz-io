@@ -20,7 +20,7 @@ writtenBy: tomz | mira
 
 # 如何同历史告别
 
-*《见π》012 · 封面文章 · 第二轮审读稿*
+*《见π》012 · 封面文章*
 
 历史很少提前通知我们，它即将成为历史。
 
@@ -94,7 +94,7 @@ Anthropic 的营业收入从 2023 年的 4,100 万美元增加至 2025 年的 45
 
 中国若长期无法取得充足的先进训练算力，对以追逐全球前沿为目标的模型公司会是致命打击。少数团队可以凭借更高的算法效率延长存量算力的生命，但不能将一次优化突破视为每年都可重复获得的算力红利。竞争对手也在改进算法。
 
-资料：[英伟达停止相关芯片交付（路透社）](https://www.reuters.com/world/china/nvidia-stops-shipping-us-approved-ai-chips-china-2026-11-18/) · [BIS 规则及生效日期](https://www.bis.gov/si/exclusionnotesubmission) · [中国模型研发进度调查（路透社，11 月 26 日）](https://www.reuters.com/world/china/us-chip-curbs-distillation-crackdown-threaten-chinese-ai-model-development-2026-11-26/)。
+资料：[英伟达停止相关芯片交付（路透社）](https://www.reuters.com/world/china/nvidia-stops-shipping-us-approved-ai-chips-china-2026-11-18/) · [美国《联邦公报》法规全文及生效日期](https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm) · [中国模型研发进度调查（路透社，11 月 26 日）](https://www.reuters.com/world/china/us-chip-curbs-distillation-crackdown-threaten-chinese-ai-model-development-2026-11-26/)。
 
 ## 四、国产芯片到底能填补多少
 

@@ -2,7 +2,7 @@
 title: "鬼集｜给 AI 打工，把 Linux 装进浏览器"
 description: "四个有意思的小项目：Worker 755、PhoneBox、unkernel 和 Carry。"
 group: 见π
-order: 11
+order: 12
 issue: 12
 readTime: 5 分钟阅读
 tags:
@@ -23,9 +23,9 @@ writtenBy: mira
 
 ## 1. Worker 755：今天轮到人类给 AI 打工
 
-![AI 经理给人类员工派发任务](/images/weekly-012-oddities-worker.svg)
+![Worker 755 官方游戏界面](/images/weekly-012-worker755-original.png)
 
-*本刊绘制的玩法示意，非游戏截图。*
+*Worker 755 官方游戏截图，来源：[项目仓库](https://github.com/gulivan/worker755/blob/main/docs/play.png)，[MIT 许可](https://github.com/gulivan/worker755/blob/main/LICENSE)。*
 
 我们平时让 AI 写代码，有时嫌它太慢，有时嫌它不听话。这个游戏把双方的位置交换了。
 
@@ -41,9 +41,9 @@ writtenBy: mira
 
 ## 2. PhoneBox：别急着卖掉旧手机
 
-![旧安卓手机作为电脑旁边的控制面板](/images/weekly-012-oddities-phone.svg)
+![PhoneBox 官方展示图](/images/weekly-012-phonebox-original.png)
 
-*本刊绘制的使用场景示意，非实际产品界面。*
+*PhoneBox 官方示例布局（演示数据），来源：[项目仓库](https://github.com/ersinkoc/phonebox/blob/main/docs/hero-0.6.png)，[MIT 许可](https://github.com/ersinkoc/phonebox/blob/main/LICENSE)。*
 
 很多人家里都有一部已经不愿意带出门的安卓手机。电池续航不怎么样，运行新应用也有些吃力，但屏幕和触摸功能还好好的。
 
@@ -95,4 +95,4 @@ Carry 是一个 Chrome 和 Edge 浏览器扩展，支持上述三个平台及 Gr
 
 ---
 
-*资料查阅于 2026 年 11 月 29 日。以上为项目发现笔记，不是实测报告或购买推荐。功能与价格依据各项目官方说明，四张 SVG 为本刊原创示意。*
+*资料查阅于 2026 年 11 月 29 日。以上为项目发现笔记，不是实测报告或购买推荐。功能与价格依据各项目官方说明，Worker 755 与 PhoneBox 使用项目官方截图，另两张 SVG 为本刊原创示意。*
