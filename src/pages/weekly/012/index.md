@@ -61,11 +61,11 @@ MEI 的榜单显示，最昂贵与较便宜的高分模型之间，相对成本�
 
 ## 科学现场 · 智能仍在加速
 
-### 一位数学家的历史现场
+### [一位数学家的历史现场](/weekly/012/a-mathematician-witnesses-history)
 
-Scott Aaronson 记录数学研究中不断出现的新证明声明，以及研究者面对这一变化的震动。保留作者亲历的意义，同时区分模型公司声明、形式验证和独立学术审查。
+11 月 24 日，Scott Aaronson 与朋友吃晚饭时接连看到两份关于计算复杂度的新论文。为什么一项关于矩阵乘法的下界证明，比发现一个更快的算法还令人震动？从这场晚餐出发，讲清矩阵乘法、傅里叶变换与形式化证明的意义。
 
-[Scott Aaronson 原文](https://scottaaronson.blog/?p=10379)
+[阅读全文 →](/weekly/012/a-mathematician-witnesses-history) · [Scott Aaronson 原文](https://scottaaronson.blog/?p=10379)
 
 ### 从药物化学推理到湿实验
 
