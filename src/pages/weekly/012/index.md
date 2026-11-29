@@ -21,19 +21,19 @@ cover: "/images/weekly-012-editorial-cover.svg"
 
 ![《见π》012 编辑预览封面](/images/weekly-012-editorial-cover.svg)
 
-**编辑预览 · 选材与版面骨架，尚未发行**
+**编辑预览 · 封面文章第一稿与版面骨架，尚未发行**
 
 过去几年，开发者享受了模型迭代、价格竞争和资本补贴共同带来的红利。现在，商业政策与算力供应正在改变。我们希望辨认这些变化的真实程度，而不是用一次涨价或一次技术突破概括整个时代。
 
 ## 封面故事 · 如何同历史告别
 
-### 如何同历史告别（待成稿）
+### [如何同历史告别](/weekly/012/farewell-to-history)
 
-从主流 AI 厂商的计费变化切入，追问低成本、高额度、可预期的开发者使用条件是否正在退场。比较订阅承诺、实际可用额度、模型访问权、API 单价和任务完成成本；同时观察中国厂商能否持续提供具有竞争力的替代模型。
+主流 AI 厂商从争夺用户走向收益兑现，中国前沿模型研发又面临先进算力供应约束。两条道路正在收紧，而智能仍然在加速进步。
 
-**核心判断待论证：** 资本从获客走向收益兑现，以及先进算力的获取障碍，可能同时改变普通开发者能够接触的智能水平。不能将商业化直接等同于所有模型涨价，也不能将新增供应受限写成中国已经没有任何英伟达 GPU。
+从开发者的立场重新审视这几年曾经拥有的创造自由。技术普惠不应该只是一场市场推广活动。
 
-研究入口：[GitHub Copilot 代码审查计费政策](https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/) · [OpenAI Codex 计费说明](https://learn.chatgpt.com/docs/pricing?codex-pricing-plans=individual) · [Google Cloud 更新](https://cloud.google.com/blog/topics/inside-google-cloud/whats-new-google-cloud)。
+[阅读封面文章第一稿 →](/weekly/012/farewell-to-history)
 
 ## 本期调查 · 中国前沿模型的算力困局
 
