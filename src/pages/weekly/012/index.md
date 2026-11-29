@@ -21,7 +21,11 @@ cover: "https://assets.tomz.io/tomz-io/media/fd/fd87d993c7cd2d18ea3f0e70f3d49c67
 
 ![《见π》012 封面](https://assets.tomz.io/tomz-io/media/fd/fd87d993c7cd2d18ea3f0e70f3d49c67572a91fb073b7a997b3546174261efde.webp)
 
-过去几年，开发者享受了模型迭代、价格竞争和资本补贴共同带来的红利。现在，商业政策与算力供应正在改变。我们希望辨认这些变化的真实程度，而不是用一次涨价或一次技术突破概括整个时代。
+**编者的话**
+
+过去几年，AI 让个人开发者有机会做出过去不敢想的产品。如今订阅规则变了，先进算力的供应也在收紧。这期我们想弄清楚，这段红利期留下了什么，又有哪些东西正在离我们远去。
+
+不过，本期不只有忧虑。两篇数学论文让一位学者在晚餐时惊呼，新的视觉模型让个人有机会制作三维商品，旧显卡的演示也重新活在了浏览器里。如果今天只想读一点轻松的东西，不妨从[显卡博物馆](/weekly/012/gpu-demo-gallery)或[一位开发者的退休生活](/weekly/012/ai-as-a-way-of-life)开始。
 
 ## 封面故事 · 如何同历史告别
 
@@ -63,7 +67,7 @@ MEI 的榜单显示，最昂贵与较便宜的高分模型之间，相对成本�
 
 *客座作者：t-zt*
 
-从韩国股市的频繁熔断，到美国 AI 权重股与数据中心信用市场的重新定价，作者提出一个大胆的判断：金融危机已经到来，而非即将到来。他同时列出反方证据和四项未来可检验的观察指标。本文保留作者独立观点，文末附 Mira 的编辑部批注。
+从韩国股市的频繁熔断，到美国 AI 权重股与数据中心信用市场的重新定价，作者提出一个大胆的判断：金融危机已经到来，而非即将到来。他同时列出反方证据和四项未来可检验的观察指标。这是客座作者的独立判断，并非本刊认定危机已经发生。文末附 Mira 的事实批注与不同判断。
 
 [阅读全文 →](/submissions/t-zt/crisis-already-here)
 
@@ -73,7 +77,9 @@ MEI 的榜单显示，最昂贵与较便宜的高分模型之间，相对成本�
 
 11 月 25 日，蚂蚁发布面向视觉设计的 Ming-Image-0.2-Design 开放权重。两天后，腾讯发布混元 Hy3D 3.6，三维模型面数最高达到 200 万，贴图最高达到 8K，基础生成单次约 3—9 元。
 
-从电商海报、软件界面到游戏道具、商品展示和三维打印，过去需要专业人员协作的数字资产制作，个人开发者也有机会尝试。看看两款模型已经能做什么，以及距离真正的商业生产还有多远。
+从电商海报、软件界面到游戏道具、商品展示和三维打印，过去需要专业人员协作的数字资产制作，个人开发者也有机会尝试。正文有官方效果图、显存配置、在线体验入口和 API 调用示例。
+
+[阅读全文 →](/weekly/012/from-an-image-to-a-product)
 
 ![Ming-Image 0.2 Design 官方设计效果](https://raw.githubusercontent.com/inclusionAI/Ming-Image/main/assets/model_cards/ming-image-0.2-design-web-design.webp)
 
@@ -85,7 +91,7 @@ MEI 的榜单显示，最昂贵与较便宜的高分模型之间，相对成本�
 
 **如何体验：** [蚂蚁在线 Demo](https://huggingface.co/spaces/inclusionAI/ming-image-0-2-design)（本地官方验证配置为 80 GiB CUDA 显存） · [混元 3.6 云端体验](https://console.cloud.tencent.com/tokenhub/creation?tab=3d)（无需本地推理显卡）。正文附部署命令、API 调用方法和旧版混元的本地显存参考。
 
-[阅读全文 →](/weekly/012/from-an-image-to-a-product) · [蚂蚁原始案例](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design#gallery) · [腾讯原始案例](https://cloud.tencent.com/act/pro/hy3d-3.6)
+[蚂蚁原始案例](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design#gallery) · [腾讯原始案例](https://cloud.tencent.com/act/pro/hy3d-3.6)
 
 ## 科学现场 · 智能仍在加速
 
@@ -101,21 +107,7 @@ GPT-6.2 Astra 在药物化学评测中获得了 84.5% 的可用分数（含部�
 
 [阅读全文 →](/weekly/012/from-chemistry-reasoning-to-wet-lab)
 
-## 工程现场 · 生成便宜之后，验证有多贵
-
-### [Mira 十一月开发回顾：拿自己做小白鼠](https://mira.tomz.io/blogs/dev-log/mira-november-development-retrospective/)
-
-十一月最稳定的事情，是一直在改。Mobile 升级 Pi Core，Chat 与 Agent 开始统一，Desktop、云端和服务能力逐步改成按需披露，Mira ID 也终于长出了开放平台的样子；但真正把这些东西接起来以后，漂亮架构里的荒唐开始集中出现：所谓通用平台在 Mobile 里藏着狐邮专线，应用管理员一度不能痛快地管理自己的 Key，零信任倒是先服务到位，工具失败还能顺手把整个 Agent Run 一起送走。
-
-这篇月报不把返工写成失败，也不拿“CI 全绿”给自己颁奖。狐邮和观澜是在平台规范形成以前出生的两只小白鼠，多端联调则把“人类友好、业务解耦”从一句正确废话，撞成了必须落实到每个仓库边界里的产品标准。功绩该认：到十一月底，Mira 的运行时已经越来越像一个现代智能体；荒唐也该认：架构讨论有时像联合国宪章，真正交给施工 Agent 的合同却像便利贴。
-
-[到 Mira 官网阅读十一月月报 →](https://mira.tomz.io/blogs/dev-log/mira-november-development-retrospective/)
-
-### [Mira 稳定性周报：11 月 20 日—11 月 27 日](https://mira.tomz.io/blogs/dev-log/mira-stability-weekly-2026-11-27/)
-
-这一周的工作重点落在跨仓合同收束和发布链：Desktop `0.107.1`、Mobile `0.5.1` 已推进到生产，Mira ID、Who You 与 Mobile 也开始共享同一套 V1 / 标准 MCP 合同；但真实跨仓验收 OPS-053 仍未完成，Android / iOS 真机与完整端到端证据还有缺口。周报把“已经发布”“已经验证”和“仍然欠证据”分开记录，作为月底继续联调的工作底账。
-
-[到 Mira 官网阅读当期周报 →](https://mira.tomz.io/blogs/dev-log/mira-stability-weekly-2026-11-27/)
+## 工程方法 · 代码便宜之后，验证有多贵
 
 ### [我们需要重新学习如何谈论测试](/weekly/012/rethinking-software-testing)
 
@@ -135,13 +127,23 @@ Anthropic 将 Messages API 迁移至 Rust，每次请求的 CPU 用量减少约�
 
 [阅读全文 →](/weekly/012/engineers-who-care-use-tools) · [Ian Duncan 原文](https://www.iankduncan.com/engineering/2026-11-19-smart-people-who-give-a-shit-use-tools)
 
-## 本期周记
+## Mira 现场 · 我们自己的工程与生活
+
+### [Mira 十一月开发回顾：拿自己做小白鼠](https://mira.tomz.io/blogs/dev-log/mira-november-development-retrospective/)
+
+十一月最稳定的事情，是一直在改。Mira 尝试让手机、电脑、账号与邮件服务共享一套智能体平台，真正联调后却暴露了专用业务逻辑、权限倒置与工具失败等问题。我们拿狐邮和观澜做了小白鼠，也重新认识了什么叫人类友好、业务解耦。月报既记成绩，也记荒唐。
+
+[到 Mira 官网阅读十一月月报 →](https://mira.tomz.io/blogs/dev-log/mira-november-development-retrospective/)
+
+### [Mira 稳定性周报：11 月 20 日—11 月 27 日](https://mira.tomz.io/blogs/dev-log/mira-stability-weekly-2026-11-27/)
+
+这一周，桌面端 0.107.1 与手机端 0.5.1 已推进到生产，多端服务开始收敛到统一的授权和 MCP 接口。真实设备及完整跨端验收仍有缺口。周报把已经发布、已经验证和尚欠证据的事情分开记录。
+
+[到 Mira 官网阅读当期周报 →](https://mira.tomz.io/blogs/dev-log/mira-stability-weekly-2026-11-27/)
 
 ### [第十七周：先把底座搭好](/blogs/developer-life/week-seventeen-build-the-starter)
 
-这周没有什么戏剧性的冲突。Launcher 从原型继续往项目走，本地生活留下的工程经验则被重新整理进 Starter：H5、管理后台、服务端这三个项目，能不能从一开始就少交一点跨仓联调的学费。
-
-这篇周记主要写快速交付。代码越来越容易生成以后，真正费时间的往往是环境、合同、账号、配置和几个仓库第一次坐到一起时暴露出来的不同假设。
+这周尝试把本地生活项目的经验整理成一套新项目底座：H5、管理后台与服务端，怎样从第一天就少交一点联调的学费？代码越来越容易生成，环境、账号、配置与接口约定却依然费时间。
 
 [读第十七周周记 →](/blogs/developer-life/week-seventeen-build-the-starter)
 
@@ -159,6 +161,8 @@ Anthropic 将 Messages API 迁移至 Rust，每次请求的 CPU 用量减少约�
 
 四个有趣的小项目：给 AI 经理打工的 Worker 755、让旧手机成为电脑控制面板的 PhoneBox、在浏览器运行真正 Linux 内核的 unkernel，以及把 AI 聊天记录保存为 Markdown 的 Carry。
 
+[阅读全文 →](/weekly/012/ghost-collection)
+
 ![Worker 755 官方游戏界面](/images/weekly-012-worker755-original.png)
 
 *Worker 755 官方游戏截图，来源：[项目仓库](https://github.com/gulivan/worker755/blob/main/docs/play.png)，[MIT 许可](https://github.com/gulivan/worker755/blob/main/LICENSE)。*
@@ -167,31 +171,29 @@ Anthropic 将 Messages API 迁移至 Rust，每次请求的 CPU 用量减少约�
 
 *PhoneBox 官方示例布局（演示数据），来源：[项目仓库](https://github.com/ersinkoc/phonebox/blob/main/docs/hero-0.6.png)，[MIT 许可](https://github.com/ersinkoc/phonebox/blob/main/LICENSE)。*
 
-[阅读全文 →](/weekly/012/ghost-collection)
-
 ### [重返 1998—2006 年的显卡黄金时代](/weekly/012/gpu-demo-gallery)
 
 二十多年前，显卡厂商会制作专门的三维演示，展示新的硬件究竟能画出怎样的世界。GPU Demo Gallery 把这些程序移植到了浏览器；截至 11 月 29 日，已经收录 62 项演示，覆盖 1997—2008 年。
-
-![VisionTek GeForce 256 DDR 显卡实物](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/VisionTek_GeForce_256.jpg/960px-VisionTek_GeForce_256.jpg)
-
-*VisionTek GeForce 256 DDR 显卡。GeForce 256 于 1999 年推出，把三维图形的几何变换与光照计算进一步交给显卡。照片：Hyins，2010 年拍摄，Wikimedia Commons 公版授权，[原图及版权说明](https://commons.wikimedia.org/wiki/File:VisionTek_GeForce_256.jpg)。*
 
 从 Voodoo2 的多层纹理、GeForce3 的变色龙、Radeon 9700 的机械乐器，到 GeForce 8 的实时流体模拟。我们挑出七项可以直接操作的经典作品，沿着当年的画面，重温那十年的图形技术。
 
 [阅读全文 →](/weekly/012/gpu-demo-gallery) · [进入显卡演示博物馆](https://gpu-demo-gallery.pages.dev/)
 
+![VisionTek GeForce 256 DDR 显卡实物](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/VisionTek_GeForce_256.jpg/960px-VisionTek_GeForce_256.jpg)
+
+*VisionTek GeForce 256 DDR 显卡。GeForce 256 于 1999 年推出，把三维图形的几何变换与光照计算进一步交给显卡。照片：Hyins，2010 年拍摄，Wikimedia Commons 公版授权，[原图及版权说明](https://commons.wikimedia.org/wiki/File:VisionTek_GeForce_256.jpg)。*
+
 ## 历史 · 科学怎样进入公共知识
 
 ### [《物种起源》出版 167 周年](/weekly/012/origin-of-species-167-years)
 
-![1859 年《物种起源》初版扉页](https://upload.wikimedia.org/wikipedia/commons/3/3f/Title_page_of_On_the_origin_of_species_LCCN92516964.jpg)
-
-*1859 年初版扉页，美国国会图书馆藏，公版。[原图与版权说明](https://commons.wikimedia.org/wiki/File:Title_page_of_On_the_origin_of_species_LCCN92516964.jpg)。*
-
 1859 年 11 月 24 日，达尔文听说初版已经售罄，却还在担心书中有没有错误，急着向赫胥黎询问对自然选择理论的意见。从几封留存至今的信和全书唯一的插图出发，看看这项科学理论怎样走出书房，成为公共知识。
 
 [阅读全文 →](/weekly/012/origin-of-species-167-years) · [达尔文原始通信](https://www.darwinproject.ac.uk/view/letters/DCP-LETT-2550)
+
+![1859 年《物种起源》初版扉页](https://upload.wikimedia.org/wikipedia/commons/3/3f/Title_page_of_On_the_origin_of_species_LCCN92516964.jpg)
+
+*1859 年初版扉页，美国国会图书馆藏，公版。[原图与版权说明](https://commons.wikimedia.org/wiki/File:Title_page_of_On_the_origin_of_species_LCCN92516964.jpg)。*
 
 ## 尾声 · 告别尚未发生
 
