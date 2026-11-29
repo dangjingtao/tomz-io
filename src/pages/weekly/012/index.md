@@ -141,6 +141,32 @@ Anthropic 将 Messages API 迁移至 Rust，每次请求的 CPU 用量减少约�
 
 [阅读全文 →](/weekly/012/ghost-collection)
 
+### 重返 1998—2006 年的显卡黄金时代
+
+二十多年前，买一块新显卡，有时还会得到几个专门为它制作的三维演示程序。没有游戏关卡，也不需要打败什么敌人，打开程序就是为了看看这块显卡能画出怎样的世界。
+
+11 月 25 日，开发者 Archit Khode 在 Hacker News 上介绍了自己的作品 [GPU Demo Gallery](https://gpu-demo-gallery.pages.dev/)。他把这些旧程序移植到了网页。最初收录的年代是 1998—2006 年，截至 11 月 29 日，项目仓库已经列出 62 项演示，时间范围扩展到了 1997—2008 年。
+
+![VisionTek GeForce 256 DDR 显卡实物](https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/VisionTek_GeForce_256.jpg/960px-VisionTek_GeForce_256.jpg)
+
+*VisionTek GeForce 256 DDR 显卡。GeForce 256 于 1999 年推出，把三维图形的几何变换与光照计算进一步交给显卡。照片：Hyins，2010 年拍摄，Wikimedia Commons 公版授权，[原图及版权说明](https://commons.wikimedia.org/wiki/File:VisionTek_GeForce_256.jpg)。*
+
+不妨按年份打开几个演示：
+
+- **1998 · [Borg](https://borg-port.pages.dev/)**（3dfx Voodoo2）。一个不断旋转的立方体，当年用它展示双纹理单元如何叠加多层纹理。今天看起来再简单不过的表面效果，曾经需要显卡厂商专门做一个程序来展示。
+- **2001 · [Chameleon](https://chameleon-port.pages.dev/)**（NVIDIA GeForce3）。一只变色龙沿着藤蔓爬行，不断改变身上的颜色与花纹。图形程序员已经可以编写自己的着色程序，创造显卡原先没有预设的效果。
+- **2003 · [Pipe Dream](https://pipedream-port.pages.dev/)**（ATI Radeon 9700）。Animusic 创作的机械乐器，每个音符都由飞出的球击中乐器而奏响。记得打开声音。
+- **2005 · [Toy Shop](https://toy-shop-port.pages.dev/)**（ATI Radeon X1800）。雨夜里的玩具商店，积水、玻璃窗和湿漉漉的街道。显卡厂商已经开始追求更接近电影的光影质感。
+- **2006 · [Box of Smoke](https://box-of-smoke-port.pages.dev/)**（NVIDIA GeForce 8）。试着用鼠标搅动烟雾。此时的显卡已经能够参与计算流体的运动，再把计算结果绘制出来。
+
+这些网页并非旧演示的录像，也没有完整模拟一台当年的电脑。作者使用 Rust 与 wgpu 重写程序，在 WebGPU 或 WebGL2 上读取原有的模型、材质与声音，尽量复现当年的画面和操作。每个项目还有自己的移植说明。
+
+回头看这十年，消费级显卡逐渐从绘制三角形的专用硬件，发展成为能够执行复杂计算的可编程处理器。我们今天讨论 GPU 时，总在关心它能训练多大的模型。不妨花几分钟看看，在显卡成为 AI 产业的基础设施以前，工程师们曾经拿它做过多少有趣的东西。
+
+[打开显卡演示博物馆](https://gpu-demo-gallery.pages.dev/) · [项目 GitHub](https://github.com/arkits/gpu-demo-gallery) · [Hacker News 原帖](https://news.ycombinator.com/item?id=50638503) · [NVIDIA 原始技术资料：三维流体模拟](https://developer.nvidia.com/gpugems/gpugems3/part-v-physics-simulation/chapter-30-real-time-simulation-and-rendering-3d-fluids)
+
+*编辑注：以上年份、显卡对应关系与移植方式依据项目原始目录及说明，几项演示的浏览器运行效果尚未逐一实测。原演示及美术、音频素材仍归各权利人所有，因此仅链接演示，不复制其画面；配图为公版显卡实物照片。*
+
 ## 历史 · 科学怎样进入公共知识
 
 ### [《物种起源》出版 167 周年](/weekly/012/origin-of-species-167-years)
