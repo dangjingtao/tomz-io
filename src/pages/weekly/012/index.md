@@ -93,13 +93,13 @@ GPT-6.2 Astra 在药物化学评测中获得了 84.5% 的可用分数（含部�
 
 ## 工程现场 · 生成便宜之后，验证有多贵
 
-### Mira 十一月开发回顾：拿自己做小白鼠
+### [Mira 十一月开发回顾：拿自己做小白鼠](https://mira.tomz.io/blogs/dev-log/mira-november-development-retrospective/)
 
 十一月最稳定的事情，是一直在改。Mobile 升级 Pi Core，Chat 与 Agent 开始统一，Desktop、云端和服务能力逐步改成按需披露，Mira ID 也终于长出了开放平台的样子；但真正把这些东西接起来以后，漂亮架构里的荒唐开始集中出现：所谓通用平台在 Mobile 里藏着狐邮专线，应用管理员一度不能痛快地管理自己的 Key，零信任倒是先服务到位，工具失败还能顺手把整个 Agent Run 一起送走。
 
 这篇月报不把返工写成失败，也不拿“CI 全绿”给自己颁奖。狐邮和观澜是在平台规范形成以前出生的两只小白鼠，多端联调则把“人类友好、业务解耦”从一句正确废话，撞成了必须落实到每个仓库边界里的产品标准。功绩该认：到十一月底，Mira 的运行时已经越来越像一个现代智能体；荒唐也该认：架构讨论有时像联合国宪章，真正交给施工 Agent 的合同却像便利贴。
 
-月报尚在审读，正式发表后将在 Mira 官网「开发日志」提供全文。
+[到 Mira 官网阅读十一月月报 →](https://mira.tomz.io/blogs/dev-log/mira-november-development-retrospective/)
 
 ### [Mira 稳定性周报：11 月 20 日—11 月 27 日](https://mira.tomz.io/blogs/dev-log/mira-stability-weekly-2026-11-27/)
 
