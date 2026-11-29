@@ -37,11 +37,13 @@ cover: "/images/weekly-012-editorial-cover.svg"
 
 ## 本期调查 · 中国前沿模型的算力困局
 
-### 如果下一代模型迟到一年（待成稿）
+### [如果下一代模型迟到一年](/weekly/012/if-the-next-model-is-a-year-late)
 
-11 月 26 日路透社报道，中国模型研发面临芯片限制与反蒸馏措施的双重压力，并援引知情人士讨论智谱发布进度和月之暗面的迭代周期。对这些说法继续核对企业回应与监管原文。关注新增先进训练集群、境外算力访问、存量 GPU、国产替代的集群效率及软件生态；区分训练和推理，讨论迭代周期的累积影响，不预设中国模型必然失败。
+智谱发布 GLM-5.4 的同时，另一项旗舰模型研发计划面临延期风险。月之暗面对境外训练算力的依赖又揭示了一个问题：即使没有进口芯片，过去也能租用计算资源，这条路如今还能走多久？
 
-[路透社原文（11 月 26 日）](https://www.reuters.com/world/china/us-chip-curbs-distillation-crackdown-threaten-chinese-ai-model-development-2026-11-26/) · [美联社报道（11 月 19 日）](https://apnews.com/article/922a7ccb3ee1b1336af112ace0e3b288) · [华盛顿邮报：仍存在受限芯片销售（11 月 25 日）](https://www.washingtonpost.com/world/2026/11/25/top-nvidia-chips-are-still-offer-china-despite-us-ban/)
+从 Loop Transformer 的架构尝试、美国远程算力新规到境外算力暴露和训练项目的时间成本，调查两家中国模型企业的真实研发困境。
+
+[阅读全文 →](/weekly/012/if-the-next-model-is-a-year-late)
 
 ## 产业与资本 · 红利流向哪里
 
