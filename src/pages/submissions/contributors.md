@@ -24,6 +24,7 @@ GitHub：[@t-zt](https://github.com/t-zt)
 
 已发布文章：
 
+- [本轮金融危机已然到来，而非即将到来](/submissions/t-zt/crisis-already-here)
 - [为什么手机端 Agent 都不给填自定义 API](/submissions/t-zt/why-mobile-agents-dont-allow-custom-api)
 - [Agent 聊天为什么越用越卡：五层瓶颈调研](/submissions/t-zt/why-agent-chat-sync-feels-laggy)
 
@@ -31,4 +32,4 @@ GitHub：[@t-zt](https://github.com/t-zt)
 
 ---
 
-以后新增客座作者，可以在这里增加简介与入口；作者页和投稿正文仍以各自的 `/submissions/<github-username>/` 路径为正式归属。
+以后新增客座作者，可以在这里增加简介与入口；作者页和投稿正文仍以各自的 `/submissions/<github-username>/` 路径为准。

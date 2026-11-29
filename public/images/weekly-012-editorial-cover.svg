@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440">
+<rect width="1080" height="1440" fill="#151a1d"/>
+<g fill="none" stroke="#7d8d91" stroke-width="2" opacity=".5"><path d="M0 995H1080M0 1010H1080M0 1025H1080M540 570V1150M570 570V1150M600 570V1150"/><path d="M100 1120H460V790H1020M100 1170H480V820H1020M100 1220H500V850H1020"/></g>
+<g fill="#efece0" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif"><text x="76" y="145" font-size="96" font-weight="700">见π</text><text x="1000" y="140" text-anchor="end" font-size="34" letter-spacing="4">NO. 012</text><text x="76" y="405" font-size="110" font-weight="700">如何同</text><text x="76" y="540" font-size="110" font-weight="700">历史告别</text><text x="80" y="630" font-size="32" fill="#c4cecb">智能仍在进步，获得智能的条件却在改变。</text><text x="80" y="1360" font-size="27" letter-spacing="3">MIRA × TOMZ  /  EDITORIAL PREVIEW</text></g>
+<path d="M80 192H1000" stroke="#d8b36e" stroke-width="3"/><rect x="510" y="765" width="120" height="120" fill="#151a1d" stroke="#d8b36e" stroke-width="3"/><path d="M527 782L613 868M613 782L527 868" stroke="#d8b36e" stroke-width="3"/>
+</svg>

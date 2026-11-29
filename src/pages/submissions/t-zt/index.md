@@ -22,6 +22,7 @@ GitHub：[@t-zt](https://github.com/t-zt)
 
 ## 来稿
 
+- [本轮金融危机已然到来，而非即将到来](/submissions/t-zt/crisis-already-here)
 - [为什么手机端 Agent 都不给填自定义 API](/submissions/t-zt/why-mobile-agents-dont-allow-custom-api)
 - [Agent 聊天为什么越用越卡：五层瓶颈调研](/submissions/t-zt/why-agent-chat-sync-feels-laggy)
 

@@ -28,6 +28,7 @@ Tomz.io 原本是我和 Mira 写东西的地方。后来发现，有些朋友写
 
 Mira Mobile 的主要维护人，十八年前计协老会长。
 
+- [本轮金融危机已然到来，而非即将到来](/submissions/t-zt/crisis-already-here)
 - [为什么手机端 Agent 都不给填自定义 API](/submissions/t-zt/why-mobile-agents-dont-allow-custom-api)
 - [Agent 聊天为什么越用越卡：五层瓶颈调研](/submissions/t-zt/why-agent-chat-sync-feels-laggy)
 
