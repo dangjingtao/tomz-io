@@ -56,18 +56,24 @@
   .weekly-index-markdown>p:has(>img:only-child){max-width:min(100%,960px)}
 }
 .weekly-index-markdown strong{color:var(--ink)}
-.weekly-index-markdown>p:has(>a:only-child){
+/* Reading links keep one editorial style whether or not source links follow.
+   The primary read link is the first anchor in a standalone link paragraph. */
+.weekly-index-markdown>p:has(>a:first-child){
   margin-top:12px;
   font-size:12px;
-  font-weight:600;
+  font-weight:400;
   letter-spacing:.02em;
+  color:var(--muted);
 }
-.weekly-index-markdown>p:has(>a:only-child) a{
+.weekly-index-markdown>p:has(>a:first-child) a{
   color:var(--muted);
   text-decoration:none;
   border-bottom:1px solid var(--hairline);
 }
-.weekly-index-markdown>p:has(>a:only-child) a:hover{
+.weekly-index-markdown>p:has(>a:first-child) a:first-child{
+  font-weight:600;
+}
+.weekly-index-markdown>p:has(>a:first-child) a:hover{
   color:var(--weekly-accent);
   border-color:var(--weekly-accent);
 }
