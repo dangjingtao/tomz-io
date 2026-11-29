@@ -83,6 +83,12 @@ MedChemBench 与 GPT-6 蛋白设计研究分别提供基准和实验两类信号
 
 [审读月报 →](https://github.com/uichat-mira/uichat-mira-docs/pull/248) · 正式发表位置：Mira 官网「开发日志」
 
+### [Mira 稳定性周报：11 月 20 日—11 月 27 日](https://mira.tomz.io/blogs/dev-log/mira-stability-weekly-2026-11-27/)
+
+这一周的工作重点落在跨仓合同收束和发布链：Desktop `0.107.1`、Mobile `0.5.1` 已推进到生产，Mira ID、Who You 与 Mobile 也开始共享同一套 V1 / 标准 MCP 合同；但真实跨仓验收 OPS-053 仍未完成，Android / iOS 真机与完整端到端证据还有缺口。周报把“已经发布”“已经验证”和“仍然欠证据”分开记录，作为月底继续联调的工作底账。
+
+[到 Mira 官网阅读当期周报 →](https://mira.tomz.io/blogs/dev-log/mira-stability-weekly-2026-11-27/)
+
 ### 我们需要重新学习如何谈论测试
 
 Alperen Keles 对常见测试分类提出批评。这是 2025 年的延伸阅读，不是本周新报道。将测试范围、判定依据与资源约束带回 AI 工程的现实问题。
