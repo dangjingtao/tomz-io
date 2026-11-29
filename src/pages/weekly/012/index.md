@@ -89,11 +89,11 @@ AI 在药物化学评测中获得了 84.5% 的可用分数。几天后，研究�
 
 [到 Mira 官网阅读当期周报 →](https://mira.tomz.io/blogs/dev-log/mira-stability-weekly-2026-11-27/)
 
-### 我们需要重新学习如何谈论测试
+### [我们需要重新学习如何谈论测试](/weekly/012/rethinking-software-testing)
 
-Alperen Keles 对常见测试分类提出批评。这是 2025 年的延伸阅读，不是本周新报道。将测试范围、判定依据与资源约束带回 AI 工程的现实问题。
+AI 写完代码，测试全部通过，为什么用户还是不能使用这项功能？从一篇 2025 年的测试方法文章出发，借助邮件授权、重复支付通知和代码迁移的例子，重新认识测试究竟能证明什么。
 
-[原文：A Better Vocabulary for Testing](https://alperenkeles.com/posts/vocab-for-testing/)
+[阅读全文 →](/weekly/012/rethinking-software-testing) · [Alperen Keles 原文](https://alperenkeles.com/posts/vocab-for-testing/)
 
 ### 从 Python 到 Rust：什么时候值得重写？
 
