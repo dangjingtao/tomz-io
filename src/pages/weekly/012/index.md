@@ -67,11 +67,11 @@ MEI 的榜单显示，最昂贵与较便宜的高分模型之间，相对成本�
 
 [阅读全文 →](/weekly/012/a-mathematician-witnesses-history) · [Scott Aaronson 原文](https://scottaaronson.blog/?p=10379)
 
-### 从药物化学推理到湿实验
+### [从药物化学推理到湿实验](/weekly/012/from-chemistry-reasoning-to-wet-lab)
 
-MedChemBench 与 GPT-6 蛋白设计研究分别提供基准和实验两类信号。合为一组科学短报；强调通用模型、专用模型与实验验证的分工，不将有限成果等同于临床有效性。
+AI 在药物化学评测中获得了 84.5% 的可用分数。几天后，研究人员将 GPT-6.2 参与设计的蛋白质做了出来，322 个候选物中有 35 个显示出结合能力。从这两个数字出发，看看通用 AI、专用模型和实验室如何分工，以及它们离真正的新药研发还有多远。
 
-[MedChemBench](https://openai.com/index/introducing-medchembench/) · [蛋白设计研究](https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/)
+[阅读全文 →](/weekly/012/from-chemistry-reasoning-to-wet-lab)
 
 ## 工程现场 · 生成便宜之后，验证有多贵
 
