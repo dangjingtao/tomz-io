@@ -28,6 +28,10 @@ writtenBy: tomz | mira
 
 这样的日子能够持续多久？今年下半年，几家主要厂商修改了使用规则。另一头，中国的模型企业也遇到了麻烦。
 
+![旧工业遗址与大型数据中心在晚霞中相望的编辑概念画面](https://assets.tomz.io/tomz-io/media/ab/abf768c49024179902e01a2fd2c1ca9710388cc14423d312ec2c8bce527a3f2d.webp)
+
+*编辑概念图：旧工业遗址与新的数据中心相望，象征算力基础设施的时代更替。AI 生成，非真实地点。*
+
 ## 一、资本不再请客
 
 6 月 1 日，GitHub Copilot 开始按 AI Credits 计费，代码审查同时消耗 Actions 分钟数。10 月，Cursor 的新订阅计划将 Grok、Composer 等自有体系模型纳入订阅额度，第三方模型用量则另外购买。OpenAI 的帮助中心也宣布，从 12 月起，Plus、Pro 和 Business 的 ChatGPT 与 Codex 将共享用量额度。
