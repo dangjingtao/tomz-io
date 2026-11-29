@@ -21,7 +21,7 @@ cover: "/images/weekly-012-editorial-cover.svg"
 
 ![《见π》012 编辑预览封面](/images/weekly-012-editorial-cover.svg)
 
-**编辑预览 · 封面文章第一稿与版面骨架，尚未发行**
+**编辑预览 · 封面文章第二轮审读稿与版面骨架，尚未发行**
 
 过去几年，开发者享受了模型迭代、价格竞争和资本补贴共同带来的红利。现在，商业政策与算力供应正在改变。我们希望辨认这些变化的真实程度，而不是用一次涨价或一次技术突破概括整个时代。
 
@@ -33,7 +33,7 @@ cover: "/images/weekly-012-editorial-cover.svg"
 
 从开发者的立场重新审视这几年曾经拥有的创造自由。技术普惠不应该只是一场市场推广活动。
 
-[阅读封面文章第一稿 →](/weekly/012/farewell-to-history)
+[阅读封面文章第二稿 →](/weekly/012/farewell-to-history)
 
 ## 本期调查 · 中国前沿模型的算力困局
 
