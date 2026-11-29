@@ -20,6 +20,13 @@ describe("Weekly publication layout contract", () => {
     expect(indexCss).toMatch(/\.weekly-reading-grid\s*\{[^}]*max-width:100%/);
   });
 
+  it("uses the same reading-link style with and without adjacent source links", () => {
+    // In issue indexes, [阅读全文] and [阅读全文] · [原文] must share one treatment.
+    expect(indexCss).toMatch(/\.weekly-index-markdown>p:has\(>a:first-child\)\{/);
+    expect(indexCss).toMatch(/\.weekly-index-markdown>p:has\(>a:first-child\) a:first-child\{/);
+    expect(indexCss).not.toMatch(/\.weekly-index-markdown>p:has\(>a:only-child\)/);
+  });
+
   it("keeps the article and desktop TOC columns within the magazine frame", () => {
     expect(weeklyCss).toMatch(/\.weekly-issue-layout\s*\{[^}]*grid-template-columns:minmax\(0,800px\) minmax\(220px,260px\);\s*justify-content:space-between;gap:clamp\(36px,5vw,72px\)/);
     expect(weeklyCss).toMatch(/\.weekly-aside\s*\{[^}]*position:sticky;top:88px/);
