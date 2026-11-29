@@ -59,6 +59,16 @@ MEI 的榜单显示，最昂贵与较便宜的高分模型之间，相对成本�
 
 [阅读全文 →](/weekly/012/which-ai-model-is-worth-paying-for) · [MEI 原始榜单](https://git-aarvin.github.io/mei/)
 
+## 产品与创新 · 创造的门槛正在降低
+
+### [从一张图片到一件商品](/weekly/012/from-an-image-to-a-product)
+
+11 月 25 日，蚂蚁发布面向视觉设计的 Ming-Image-0.2-Design 开放权重。两天后，腾讯发布混元 Hy3D 3.6，三维模型面数最高达到 200 万，贴图最高达到 8K，基础生成单次约 3—9 元。
+
+从电商海报、软件界面到游戏道具、商品展示和三维打印，过去需要专业人员协作的数字资产制作，个人开发者也有机会尝试。看看两款模型已经能做什么，以及距离真正的商业生产还有多远。
+
+[阅读全文 →](/weekly/012/from-an-image-to-a-product) · [蚂蚁原始案例](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design#gallery) · [腾讯原始案例](https://cloud.tencent.com/act/pro/hy3d-3.6)
+
 ## 科学现场 · 智能仍在加速
 
 ### [一位数学家的历史现场](/weekly/012/a-mathematician-witnesses-history)
