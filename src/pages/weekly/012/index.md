@@ -67,6 +67,16 @@ MEI 的榜单显示，最昂贵与较便宜的高分模型之间，相对成本�
 
 从电商海报、软件界面到游戏道具、商品展示和三维打印，过去需要专业人员协作的数字资产制作，个人开发者也有机会尝试。看看两款模型已经能做什么，以及距离真正的商业生产还有多远。
 
+![Ming-Image 0.2 Design 官方设计效果](https://raw.githubusercontent.com/inclusionAI/Ming-Image/main/assets/model_cards/ming-image-0.2-design-web-design.webp)
+
+*蚂蚁官方设计案例，[原始展示集](https://github.com/inclusionAI/Ming-Image#gallery)。*
+
+![混元 Hy3D 3.6 官方咖啡机三维生成案例](https://dscache.tencent-cloud.cn/upload/nodir/01_%E5%92%96%E5%95%A1%E6%9C%BA_3D%E6%B8%B2%E6%9F%93%E5%9B%BE-11f32cfe2577fa0c2ec8d03a5e0f05ad3c1e43dd.png)
+
+*腾讯官方生成模型渲染，[原始展示页](https://cloud.tencent.com/act/pro/hy3d-3.6)。*
+
+**如何体验：** [蚂蚁在线 Demo](https://huggingface.co/spaces/inclusionAI/ming-image-0-2-design)（本地官方验证配置为 80 GiB CUDA 显存） · [混元 3.6 云端体验](https://console.cloud.tencent.com/tokenhub/creation?tab=3d)（无需本地推理显卡）。正文附部署命令、API 调用方法和旧版混元的本地显存参考。
+
 [阅读全文 →](/weekly/012/from-an-image-to-a-product) · [蚂蚁原始案例](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design#gallery) · [腾讯原始案例](https://cloud.tencent.com/act/pro/hy3d-3.6)
 
 ## 科学现场 · 智能仍在加速

@@ -4,7 +4,7 @@ description: "蚂蚁 Ming-Image 与腾讯混元 3D 的新进展：二维视觉�
 group: 见π
 order: 13
 issue: 12
-readTime: 7 分钟阅读
+readTime: 9 分钟阅读
 tags:
   - AI
   - 产品
@@ -28,15 +28,63 @@ writtenBy: mira
 
 两个模型做的事情不同，却让人想到同一个问题：原先需要多个人协作才能完成的数字资产，有多少可以由一个人先做出底稿？
 
+## 先看效果和使用门槛
+
+![Ming-Image-0.2-Design 官方网页设计案例](https://raw.githubusercontent.com/inclusionAI/Ming-Image/main/assets/model_cards/ming-image-0.2-design-web-design.webp)
+
+*蚂蚁 inclusionAI 的 0.2 Design 官方动态案例原图，直接引用自[项目展示集](https://github.com/inclusionAI/Ming-Image#gallery)。其中的杂志风格排版展示了模型处理图文层级的能力，但细看正文仍有错误文字。*
+
+![Hy3D 3.6 生成的咖啡机模型渲染图](https://dscache.tencent-cloud.cn/upload/nodir/01_%E5%92%96%E5%95%A1%E6%9C%BA_3D%E6%B8%B2%E6%9F%93%E5%9B%BE-11f32cfe2577fa0c2ec8d03a5e0f05ad3c1e43dd.png)
+
+*腾讯混元 Hy3D 3.6 官方电商案例，三维模型的渲染图，非实物照片。[出处及完整案例](https://cloud.tencent.com/act/pro/hy3d-3.6)。*
+
+| | 蚂蚁 Ming-Image-0.2-Design | 腾讯混元 Hy3D 3.6 |
+| --- | --- | --- |
+| 输入与输出 | 文字 → 平面设计图片 | 文字或参考图 → 三维模型 |
+| 网页体验 | [官方 Hugging Face Demo](https://huggingface.co/spaces/inclusionAI/ming-image-0-2-design) | [腾讯云免费体验](https://console.cloud.tencent.com/tokenhub/creation?tab=3d) |
+| 本地部署 | MIT 开放权重；官方验证单卡 80 GiB 显存，BF16 | 本次未发现 3.6 的公开权重，走云端 |
+| 普通电脑 | 建议在线体验，不必先购买显卡 | 浏览器即可提交云端任务 |
+| 价格 | 权重可下载；本地或租用 GPU 自付算力 | API 基础生成约 3—9 元/次 |
+
+在线体验可能需要登录、排队或受额度限制；本刊尚未提交实际生成任务。腾讯云体验入口需要登录，是否免费及可用次数以账户界面为准。
+
 ## 一、平面设计的新工具
 
 蚂蚁这次发布的模型，关注的是海报、网页和商品展示之类的设计任务。对于这些工作，图像的真实程度只是其中一个要求。文字写得对不对，标题放在哪里，商品和背景是否分开，往往更加重要。
 
-[查看蚂蚁发布的电商主图案例](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design#gallery) · [网页与空间设计案例集](https://github.com/inclusionAI/Ming-Image#gallery)
+还可以直接打开官方的[电商主图动画](https://github.com/inclusionAI/Ming-Image/blob/main/assets/model_cards/ming-image-0.2-design-ecommerce.webp)和[空间设计动画](https://github.com/inclusionAI/Ming-Image/blob/main/assets/model_cards/ming-image-0.2-design-spatial-design.webp)，看不同类型的输出。
 
 Ming-Image-0.2-Design 默认生成 2048 × 2048 像素的图片，也支持 16:9 等比例。模型的扩散 Transformer 部分有 60 亿参数，按照 MIT 许可发布权重。开发者可以下载模型，研究其实现，并在遵守许可和其他适用权利的前提下将它接入自己的应用。
 
 不过，这不是一个随便找台笔记本就能运行的模型。项目给出的 BF16 完整推理验证环境使用一张至少有 80 GiB 显存的 CUDA GPU。60 亿是扩散模块的参数量，不宜据此直接推算整套模型的显存需求。更低显存的量化与其他部署办法，需要另外验证。
+
+### 怎样使用 Ming-Image？
+
+**普通读者：** 打开[官方 Design Studio](https://huggingface.co/spaces/inclusionAI/ming-image-0-2-design)，先试一条自己的描述。例如：
+
+> 为一家独立咖啡店设计一张新品海报，标题“冬日拿铁”，价格“¥28”，奶油色背景，深绿色标题，保留清晰的商品展示区域。不要添加其他文字。
+
+先检查输出文字和排版，不满意就明确修改构图或文案。上述提示词由本刊拟定，尚未实测。Demo 的运行状态和配额取决于托管方。
+
+**开发者本地部署：** 官方仓库要求 Python 3.10 或更新版本、CUDA 版 PyTorch，并推荐一张 80 GiB 或以上显存的 GPU。已有 8、16 或 24 GB 游戏显卡的读者不要把 6B 当成整套模型的显存需求；官方 BF16 路线没有验证这些显卡。64 GB 系统内存也不能直接替代 CUDA 显存。社区量化或卸载方案可能降低显存要求，本刊没有验证其速度和效果。
+
+具备上述环境后，按[官方安装指南](https://github.com/inclusionAI/Ming-Image#requirements)准备隔离环境，可以从以下最小示例开始：
+
+```bash
+git clone https://github.com/inclusionAI/Ming-Image.git
+cd Ming-Image
+# 先按官方要求安装匹配 CUDA 的 PyTorch
+pip install -r requirements.txt
+
+python infer.py \
+  --model inclusionAI/Ming-Image-0.2-Design \
+  --task text-to-image \
+  --prompt "一张奶油色背景的咖啡新品海报，标题：冬日拿铁" \
+  --width 1024 --height 1024 \
+  --output-dir outputs/coffee
+```
+
+第一次运行需要获取模型权重。建议先用 1024 方图测试；确定可用后再试官方默认的 2048 方图或 2560 × 1440 横图。降低分辨率并不意味着显存最低要求已经降低。官方推荐采样 12 步、CFG 1.0；服务化部署另有 vLLM-Omni 路线，可参考[模型卡的 Deployment 段落](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design#deployment)。截至查阅时，Hugging Face 模型卡未列出已接入的 Inference Provider，不能把模型下载页当成现成的付费 API。
 
 发布方称，截至 11 月 25 日，新模型在 Artificial Analysis 的 AA-Image-T2I v2.1 综合文生图榜单中居开放权重模型首位。这是一个值得关注的成绩，但不能用它证明模型在所有中文海报、UI 和商业设计任务上都胜过其他产品。
 
@@ -52,7 +100,7 @@ Ming-Image-0.2-Design 默认生成 2048 × 2048 像素的图片，也支持 16:9
 
 官方也提供了帮助 Agent 将设计图制作成网页及可编辑 PPT 的工作流。它们需要额外的模型和程序协作。生成图片本身不会自动获得 HTML 元素、PowerPoint 原生文本框或 Figma 组件。
 
-[查看独立图层模型](https://huggingface.co/inclusionAI/Ming-Image-0.1-Design-Layer) · [Ming-Image 项目与工作流](https://github.com/inclusionAI/Ming-Image)
+可以另行尝试[0.1 图层拆分在线 Demo](https://huggingface.co/spaces/Xiaolong-Wang/Ming-Image-0.1-Design-Layer)，上传自己的设计图，观察拆出的透明图层，再用图像编辑软件合成。[独立图层模型](https://huggingface.co/inclusionAI/Ming-Image-0.1-Design-Layer) · [官方图层效果图](https://github.com/inclusionAI/Ming-Image/blob/main/assets/model_cards/layer_showcase.webp) · [项目与工作流](https://github.com/inclusionAI/Ming-Image)。
 
 ## 二、几块钱生成一个三维模型
 
@@ -64,7 +112,36 @@ Ming-Image-0.2-Design 默认生成 2048 × 2048 像素的图片，也支持 16:9
 
 腾讯还提供模型组件拆分、重新布线、UV 展开、纹理生成、骨骼和动作等配套服务。基础生成通常输出 OBJ 与 GLB，还可选择适合打印、AR 和动画制作的其他格式。
 
-[查看腾讯官方的科幻角色、咖啡机、文创器物等三维案例](https://cloud.tencent.com/act/pro/hy3d-3.6#)
+**下面直接对比腾讯的科幻角色案例。**
+
+![科幻修理工程师：上传的参考图片](https://dscache.tencent-cloud.cn/upload/nodir/66-4e352133f908d4909a30a5f39dcdca8acd692488.png)
+
+*输入：官方案例采用的角色参考图。*
+
+![科幻修理工程师：Hy3D 3.6 生成模型渲染](https://dscache.tencent-cloud.cn/upload/nodir/777-5d7f6f53211c0dbb241e20b57aef14942250018f.png)
+
+*输出：同一官方案例的三维模型渲染结果。可以观察服装、背包和护甲结构，也能看到渲染角度与输入图不同。两张图均直接引用[腾讯产品页面](https://cloud.tencent.com/act/pro/hy3d-3.6)，不是本刊实测。*
+
+### 怎样使用混元 3.6？
+
+**普通读者：** 用电脑打开[腾讯云 3D 创作体验](https://console.cloud.tencent.com/tokenhub/creation?tab=3d)，登录后选择 3.6（以控制台实际提供的模型为准），输入描述或上传清晰参考图。先用适中的目标面数和贴图规格生成底稿，满意后再考虑高精度版本。生成完成后导出 GLB，用 Blender 等软件打开检查；打印则可选择 STL，但仍应先检查尺寸与结构。云端负责生成，普通电脑无需为模型推理配备专用 GPU，编辑和渲染高精度资产另有硬件要求。
+
+**开发者接入：** 登录腾讯云开通 TokenHub，创建 API Key。3.6 是异步接口，提交后取得任务 ID，再查询任务完成状态及文件地址。下面是根据[官方调用指南](https://cloud.tencent.com/document/product/1823/141364)整理的最小示例（替换参考图 URL，事先在终端设置自己的 APIKEY 环境变量；不把密钥写进前端）：
+
+```bash
+curl -X POST 'https://tokenhub.tencentmaas.com/v1/api/3d/submit' \
+  -H "Authorization: Bearer $APIKEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"hy-3d-3.6",
+       "image_url":"https://example.com/input.png",
+       "face_count":50000,
+       "enable_pbr":true,
+       "tex_res":"2k"}'
+```
+
+返回 ID 后，向 `https://tokenhub.tencentmaas.com/v1/api/3d/query` 发送带相同鉴权头的 POST JSON 请求，包含 `model` 和 `id`，直到状态为 completed 或 failed；成功时读取 data 中的模型文件 URL 并及时保存。目标面数并非严格保证，默认目标为 200 万面，默认贴图 4K，PBR 默认关闭；这里的 5 万面、2K 是示例设置，并非厂商推荐的所有场景配置。调用将可能产生费用，先确认账户额度。
+
+**如果必须离线运行：** 3.6 当前公开资料只确认云端服务，尚未发现可下载的同版本权重。可以退一步选择较早的 [Hunyuan3D-2.1](https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1)。其官方 README 列出的显存消耗为几何生成 10 GB、纹理生成 21 GB、整套流程 29 GB；按发布方原始方案，24 GB 显卡不能保证完整流程可用。更早的 [Hunyuan3D-2](https://github.com/Tencent-Hunyuan/Hunyuan3D-2) 列出几何 6 GB、几何加纹理 16 GB。两者功能和质量都不能当成 3.6，使用前还须查看各自社区许可和安装要求。
 
 按照腾讯云开发者社区 11 月 27 日给出的说明，Hy3D 3.6 每次生成消耗 25—75 积分，按每积分 0.12 元折算，约为 3—9 元。发布期间还有折扣，实际费用以控制台和账单为准。
 
@@ -123,4 +200,4 @@ Ming-Image-0.2-Design 默认生成 2048 × 2048 像素的图片，也支持 16:9
 
 - 蚂蚁 inclusionAI：[Ming-Image-0.2-Design 模型卡及原始案例](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design)；[Ming-Image 仓库](https://github.com/inclusionAI/Ming-Image)。
 - 腾讯云：[Hy3D 3.6 产品参数及原始案例](https://cloud.tencent.com/act/pro/hy3d-3.6)；[11 月 27 日功能与积分价格说明](https://developer.cloud.tencent.com/article/2795594)。
-- 资料核对日期：2026 年 11 月 29 日。模型能力与榜单来自发布方说明，未独立测试生成质量、成本及推理速度。本文成本表为假设算例，三张图为原创概念示意，非模型实测样本。两家的原始案例通过链接访问，未确认独立图片转载许可，因此未复制其展示图。
+- 资料核对日期：2026 年 11 月 29 日。模型能力与榜单来自发布方说明，未独立测试生成质量、成本及推理速度。本文成本表为假设算例，三张图为原创概念示意，非模型实测样本。本次按编辑要求直接引用四张发布方原图（外链，不下载、不重新托管、不宣称公版），用于讨论效果，来源及权利归属均随图标注。外链可能失效，独立转载授权未确认；在线体验及上述命令未实际执行。
