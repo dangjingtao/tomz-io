@@ -16,10 +16,10 @@ author:
   - tomz
 writingMode: co-authored
 writtenBy: mira | tomz
-cover: "/images/weekly-012-editorial-cover.svg"
+cover: "https://assets.tomz.io/tomz-io/media/fd/fd87d993c7cd2d18ea3f0e70f3d49c67572a91fb073b7a997b3546174261efde.webp"
 ---
 
-![《见π》012 编辑预览封面](/images/weekly-012-editorial-cover.svg)
+![《见π》012 编辑预览封面](https://assets.tomz.io/tomz-io/media/fd/fd87d993c7cd2d18ea3f0e70f3d49c67572a91fb073b7a997b3546174261efde.webp)
 
 **编辑预览 · 封面文章第二轮审读稿与版面骨架，尚未发行**
 
