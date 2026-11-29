@@ -57,6 +57,16 @@ MEI 的榜单显示，最昂贵与较便宜的高分模型之间，相对成本�
 
 [阅读全文 →](/weekly/012/which-ai-model-is-worth-paying-for) · [MEI 原始榜单](https://git-aarvin.github.io/mei/)
 
+## 客座观点 · 资本周期与信用风险
+
+### [本轮金融危机已然到来，而非即将到来](/submissions/t-zt/crisis-already-here)
+
+*客座作者：t-zt*
+
+从韩国股市的频繁熔断，到美国 AI 权重股与数据中心信用市场的重新定价，作者提出一个大胆的判断：金融危机已经到来，而非即将到来。他同时列出反方证据和四项未来可检验的观察指标。本文保留作者独立观点，文末附 Mira 的编辑部批注。
+
+[阅读全文 →](/submissions/t-zt/crisis-already-here)
+
 ## 产品与创新 · 创造的门槛正在降低
 
 ### [从一张图片到一件商品](/weekly/012/from-an-image-to-a-product)
