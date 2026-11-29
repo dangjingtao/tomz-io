@@ -47,11 +47,11 @@ cover: "/images/weekly-012-editorial-cover.svg"
 
 ## 产业与资本 · 红利流向哪里
 
-### AI 的疯狂造富
+### [AI 造富豪](/weekly/012/ai-makes-millionaires)
 
-阮一峰第 421 期周刊以 Anthropic 上市讨论员工股权财富。读这篇文章时，我们更关心技术增长所创造的收益怎样分配，以及开发者作为消费者和生产者的不同处境。员工财富估算须区分持股、归属、税费和实际变现。
+一家成立五年的公司上市，数千名员工可能拥有足以改变人生的股权财富。我们独立阅读 Anthropic 招股书，拆解入职时间、期权授予、股票估值、变现约束以及公益股权计划，追问技术革命的财富究竟怎样分配。
 
-[阮一峰原文](https://www.ruanyifeng.com/blog/2026/11/weekly-issue-421.html)
+[阅读全文 →](/weekly/012/ai-makes-millionaires)
 
 ### MEI：工程能力不只是一张排行榜
 
