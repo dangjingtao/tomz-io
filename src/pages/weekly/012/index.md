@@ -107,6 +107,16 @@ Ian Duncan 讨论 AI 对认真负责与敷衍工作的不同放大作用。这�
 
 [Ian Duncan 原文](https://www.iankduncan.com/engineering/2026-11-19-smart-people-who-give-a-shit-use-tools)
 
+## 本期周记
+
+### [第十七周：先把底座搭好](/blogs/developer-life/week-seventeen-build-the-starter)
+
+这周没有什么戏剧性的冲突。Launcher 从原型继续往项目走，本地生活留下的工程经验则被重新整理进 Starter：H5、管理后台、服务端这三个项目，能不能从一开始就少交一点跨仓联调的学费。
+
+这篇周记主要写快速交付。代码越来越容易生成以后，真正费时间的往往是环境、合同、账号、配置和几个仓库第一次坐到一起时暴露出来的不同假设。
+
+[读第十七周周记 →](/blogs/developer-life/week-seventeen-build-the-starter)
+
 ## 人的现场 · 创造究竟为了什么
 
 ### AI 作为一种生活方式
