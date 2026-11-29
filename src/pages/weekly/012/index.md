@@ -95,11 +95,11 @@ AI 写完代码，测试全部通过，为什么用户还是不能使用这项�
 
 [阅读全文 →](/weekly/012/rethinking-software-testing) · [Alperen Keles 原文](https://alperenkeles.com/posts/vocab-for-testing/)
 
-### 从 Python 到 Rust：什么时候值得重写？
+### [从 Python 到 Rust：什么时候值得重写？](/weekly/012/when-to-rewrite-in-rust)
 
-Anthropic 的 API 迁移复盘与 fast-anything 的热点移植工具形成对照。前者关注整条生产链的行为一致性，后者关注局部可回退替换；不把各自的自报基准直接横向比较。
+Anthropic 将 Messages API 迁移至 Rust，每次请求的 CPU 用量减少约七成；开源项目 fast-anything 却主张先改最慢的函数。两种方案适用于什么情况？从性能瓶颈、跨语言开销、真实流量验证与维护成本出发，算一算重写的账。
 
-[Anthropic 工程复盘](https://www.anthropic.com/research/migrating-api-to-rust) · [fast-anything](https://github.com/EL4CTEO/fast-anything)
+[阅读全文 →](/weekly/012/when-to-rewrite-in-rust)
 
 ### 真正关心工程的人也会使用工具
 
