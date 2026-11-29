@@ -53,11 +53,11 @@ cover: "/images/weekly-012-editorial-cover.svg"
 
 [阅读全文 →](/weekly/012/ai-makes-millionaires)
 
-### MEI：工程能力不只是一张排行榜
+### [哪个 AI 模型最值得花钱？](/weekly/012/which-ai-model-is-worth-paying-for)
 
-Models Engineering Index 将多项评测综合为工程能力指数，并列出相对成本和 Token 使用量。可用于讨论成本与能力的权衡，但不代替真实项目测量，也不等同于实际订阅额度。
+MEI 的榜单显示，最昂贵与较便宜的高分模型之间，相对成本可以相差十倍。对每天让 AI 写代码的人而言，怎样花钱才能完成更多工作？从评测成绩、Token 消耗和返工费用出发，算一算自己的开发账。
 
-[访问 MEI](https://git-aarvin.github.io/mei/)
+[阅读全文 →](/weekly/012/which-ai-model-is-worth-paying-for) · [MEI 原始榜单](https://git-aarvin.github.io/mei/)
 
 ## 科学现场 · 智能仍在加速
 
