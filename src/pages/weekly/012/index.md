@@ -127,10 +127,11 @@ Anthropic 将 Messages API 迁移至 Rust，每次请求的 CPU 用量减少约�
 
 ## 独立开发者与鬼集
 
-- [Worker 755](https://github.com/gulivan/worker755)：把人类玩家置于 AI 经理的任务验收体系里；关注判断权与责任，尚未试玩。
-- [PhoneBox](https://github.com/ersinkoc/phonebox)：把旧安卓设备变成桌面控制面板；关注设备再利用，尚未实测。
-- [unkernel](https://github.com/pithings/unkernel)：在 WebAssembly 环境运行 Linux 内核；关注浏览器计算边界，安全与性能仍需实测。
-- [Carry](https://carry.md/)：跨平台聊天历史导出与本地存储，作为数据可携带性的独立产品观察，不写个人关系。
+### [鬼集｜给 AI 打工，把 Linux 装进浏览器](/weekly/012/ghost-collection)
+
+四个有趣的小项目：给 AI 经理打工的 Worker 755、让旧手机成为电脑控制面板的 PhoneBox、在浏览器运行真正 Linux 内核的 unkernel，以及把 AI 聊天记录保存为 Markdown 的 Carry。
+
+[阅读全文 →](/weekly/012/ghost-collection)
 
 ## 历史 · 科学怎样进入公共知识
 
