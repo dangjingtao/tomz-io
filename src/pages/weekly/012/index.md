@@ -101,11 +101,11 @@ Anthropic 将 Messages API 迁移至 Rust，每次请求的 CPU 用量减少约�
 
 [阅读全文 →](/weekly/012/when-to-rewrite-in-rust)
 
-### 真正关心工程的人也会使用工具
+### [真正关心工程的人也会使用工具](/weekly/012/engineers-who-care-use-tools)
 
-Ian Duncan 讨论 AI 对认真负责与敷衍工作的不同放大作用。这里关注工程师的判断、责任和组织给予他们的维护空间。
+两位金融软件工程师为 AI 展开了一场争论。代码写得越来越快之后，工程师是否终于有时间把软件做好？从工作时间、功能验收和发布决定权入手，继续上期《不做更高效的家奴》的讨论。
 
-[Ian Duncan 原文](https://www.iankduncan.com/engineering/2026-11-19-smart-people-who-give-a-shit-use-tools)
+[阅读全文 →](/weekly/012/engineers-who-care-use-tools) · [Ian Duncan 原文](https://www.iankduncan.com/engineering/2026-11-19-smart-people-who-give-a-shit-use-tools)
 
 ## 本期周记
 
