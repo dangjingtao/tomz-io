@@ -131,11 +131,23 @@ Anthropic 将 Messages API 迁移至 Rust，每次请求的 CPU 用量减少约�
 
 四个有趣的小项目：给 AI 经理打工的 Worker 755、让旧手机成为电脑控制面板的 PhoneBox、在浏览器运行真正 Linux 内核的 unkernel，以及把 AI 聊天记录保存为 Markdown 的 Carry。
 
+![Worker 755 官方游戏界面](/images/weekly-012-worker755-original.png)
+
+*Worker 755 官方游戏截图，来源：[项目仓库](https://github.com/gulivan/worker755/blob/main/docs/play.png)，[MIT 许可](https://github.com/gulivan/worker755/blob/main/LICENSE)。*
+
+![PhoneBox 官方展示图](/images/weekly-012-phonebox-original.png)
+
+*PhoneBox 官方示例布局（演示数据），来源：[项目仓库](https://github.com/ersinkoc/phonebox/blob/main/docs/hero-0.6.png)，[MIT 许可](https://github.com/ersinkoc/phonebox/blob/main/LICENSE)。*
+
 [阅读全文 →](/weekly/012/ghost-collection)
 
 ## 历史 · 科学怎样进入公共知识
 
 ### 《物种起源》出版 167 周年
+
+![1859 年《物种起源》初版扉页](https://upload.wikimedia.org/wikipedia/commons/3/3f/Title_page_of_On_the_origin_of_species_LCCN92516964.jpg)
+
+*1859 年初版扉页，美国国会图书馆藏，公版。[原图与版权说明](https://commons.wikimedia.org/wiki/File:Title_page_of_On_the_origin_of_species_LCCN92516964.jpg)。*
 
 以达尔文 1859 年 11 月 24 日致 Huxley 的信为入口，观察科学理论的出版、争议与修订，而不是将历史简化成一个天才的瞬间。
 
