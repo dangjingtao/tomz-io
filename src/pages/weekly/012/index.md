@@ -119,11 +119,11 @@ Anthropic 将 Messages API 迁移至 Rust，每次请求的 CPU 用量减少约�
 
 ## 人的现场 · 创造究竟为了什么
 
-### AI 作为一种生活方式
+### [AI 作为一种生活方式](/weekly/012/ai-as-a-way-of-life)
 
-Graham Dumpleton 在休假与接近退休的生活中重新发现开发软件的乐趣。与资本造富文章形成对照：技术的收益也可以是一个人能够重新选择自己的工作与生活。
+写了四十多年程序的 Graham Dumpleton，正在接近退休的生活中重新拾起一个酝酿已久的项目。他可以让 AI 帮忙写程序，自己出去散步、打理花园。除了造富与提高效率，技术还可以让人拥有一点自由支配的时间。
 
-[Graham Dumpleton 原文](https://grahamdumpleton.me/posts/2026/11/ai-as-a-lifestyle-choice/)
+[阅读全文 →](/weekly/012/ai-as-a-way-of-life) · [Graham Dumpleton 原文](https://grahamdumpleton.me/posts/2026/11/ai-as-a-lifestyle-choice/)
 
 ## 独立开发者与鬼集
 
