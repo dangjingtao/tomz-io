@@ -143,15 +143,15 @@ Anthropic 将 Messages API 迁移至 Rust，每次请求的 CPU 用量减少约�
 
 ## 历史 · 科学怎样进入公共知识
 
-### 《物种起源》出版 167 周年
+### [《物种起源》出版 167 周年](/weekly/012/origin-of-species-167-years)
 
 ![1859 年《物种起源》初版扉页](https://upload.wikimedia.org/wikipedia/commons/3/3f/Title_page_of_On_the_origin_of_species_LCCN92516964.jpg)
 
 *1859 年初版扉页，美国国会图书馆藏，公版。[原图与版权说明](https://commons.wikimedia.org/wiki/File:Title_page_of_On_the_origin_of_species_LCCN92516964.jpg)。*
 
-以达尔文 1859 年 11 月 24 日致 Huxley 的信为入口，观察科学理论的出版、争议与修订，而不是将历史简化成一个天才的瞬间。
+1859 年 11 月 24 日，达尔文听说初版已经售罄，却还在担心书中有没有错误，急着向赫胥黎询问对自然选择理论的意见。从几封留存至今的信和全书唯一的插图出发，看看这项科学理论怎样走出书房，成为公共知识。
 
-[达尔文原始通信](https://www.darwinproject.ac.uk/view/letters/DCP-LETT-2550)
+[阅读全文 →](/weekly/012/origin-of-species-167-years) · [达尔文原始通信](https://www.darwinproject.ac.uk/view/letters/DCP-LETT-2550)
 
 ## 尾声 · 告别尚未发生
 
