@@ -75,6 +75,27 @@ async function disposeOpenCode(instance, timeoutMs = 5_000) {
   instance.server?.close?.();
 }
 
+// The homepage AI enriches optional content; a stalled upstream must not block deployment.
+export async function withHomepagePromptDeadline(task, timeoutMs = 45_000) {
+  const controller = new AbortController();
+  let timeoutId;
+  const deadline = new Promise((_, reject) => {
+    timeoutId = setTimeout(() => {
+      controller.abort();
+      reject(new Error(`opencode_prompt_timeout:${timeoutMs}ms`));
+    }, timeoutMs);
+  });
+
+  try {
+    return await Promise.race([
+      Promise.resolve().then(() => task(controller.signal)),
+      deadline,
+    ]);
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
 export async function runHomepageStructuredPrompt({
   title,
   prompt,
@@ -158,7 +179,7 @@ export async function runHomepageStructuredPrompt({
     const sessionId = session?.id;
     if (!sessionId) throw new Error("opencode_session_create_failed");
 
-    const result = await instance.client.session.prompt({
+    const result = await withHomepagePromptDeadline((signal) => instance.client.session.prompt({
       sessionID: sessionId,
       model: {
         providerID: route.provider,
@@ -170,7 +191,7 @@ export async function runHomepageStructuredPrompt({
         schema,
         retryCount,
       },
-    });
+    }, { signal }));
 
     return structuredOutputFrom(result);
   } finally {
