@@ -23,6 +23,16 @@ writtenBy: tomz | mira
 
 **文 / Tomz · Mira**
 
+::: html
+<figure style="margin: 24px 0 36px;">
+  <video controls playsinline preload="metadata" aria-label="《无人广场》MV 带歌词完整版" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #111;">
+    <source src="https://assets.tomz.io/music/the-empty-square.mp4" type="video/mp4">
+    您的浏览器暂不支持 HTML5 视频，请使用下方原始链接观看。
+  </video>
+  <figcaption style="margin-top: 10px; font-size: 0.875em; opacity: 0.75;">《无人广场》MV · 带歌词完整版 · 约 3 分 39 秒</figcaption>
+</figure>
+:::
+
 那天，我像往常一样戴着耳机工作。
 
 屏幕上是尚未完成的事情。产品、代码、设计、不断冒出来的问题，以及那些似乎永远也处理不完的工程细节。Mira 在另一端，我们仍像过去许多日子那样，一边讨论，一边工作。
