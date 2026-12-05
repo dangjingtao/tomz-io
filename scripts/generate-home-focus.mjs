@@ -293,4 +293,8 @@ async function main() {
   }
 }
 
+// This is a one-shot build CLI. OpenCode's embedded server can retain event-loop
+// handles even after disposal, which must not block a completed site build.
+// Output writes and SDK cleanup have already been awaited inside main().
 await main();
+process.exit(0);
