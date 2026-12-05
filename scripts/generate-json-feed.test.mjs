@@ -167,3 +167,18 @@ describe("JSON Feed 1.1 published-static projection", () => {
     expect(collectJsonFeed(options)).toEqual(first);
   });
 });
+
+describe("draft Issue preview", () => {
+  it("keeps a coverless draft Issue and its story out of the published JSON Feed", () => {
+    source("weekly/013/index.md", "issue: 13\nstatus: draft");
+    source("weekly/013/empty-square.md", "issue: 13");
+    published("/weekly/013", { headline: "见π 013" });
+    published("/weekly/013/empty-square", { headline: "无人广场" });
+    published("/blogs/shared-thinking/published-story", { headline: "Already published" });
+
+    const items = collect().items;
+    expect(items).toHaveLength(1);
+    expect(items[0].title).toBe("Already published");
+    expect(items[0]._tomzio.kind).toBe("article");
+  });
+});

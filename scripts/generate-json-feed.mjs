@@ -74,6 +74,7 @@ function sourceRoute(url, homepage) {
 function sourceMetadata(pagesRoot) {
   const byRoute = new Map();
   const issues = new Map();
+  const draftIssues = new Set();
   for (const file of filesUnder(pagesRoot).filter((p) => p.endsWith(".md") && !/\/README\.md$/i.test(p))) {
     const source = relative(pagesRoot, file).split(sep).join("/");
     const doc = parseMiraDoc(source, readFileSync(file, "utf8"));
@@ -89,9 +90,10 @@ function sourceMetadata(pagesRoot) {
     if (isIssueIndex) {
       if (issues.has(issue)) throw new Error("Duplicate source Issue metadata: " + issue);
       issues.set(issue, doc.path.replace(/\/$/, "") || "/");
+      if (meta.status === "draft") draftIssues.add(issue);
     }
   }
-  return { byRoute, issues };
+  return { byRoute, issues, draftIssues };
 }
 
 function bookMembership(catalog, homepage) {
@@ -120,7 +122,7 @@ export function collectJsonFeed({ distRoot, pagesRoot, catalog = collectBookCata
   const homepageHtml = readFileSync(resolve(distRoot, "index.html"), "utf8");
   const homepage = canonical(canonicalFromHtml(homepageHtml));
   if (!homepage.endsWith("/")) throw new Error("Homepage canonical must end in /");
-  const { byRoute, issues } = sourceMetadata(pagesRoot);
+  const { byRoute, issues, draftIssues } = sourceMetadata(pagesRoot);
   const booksByRoute = bookMembership(catalog, homepage);
   const records = new Map();
 
@@ -142,6 +144,8 @@ export function collectJsonFeed({ distRoot, pagesRoot, catalog = collectBookCata
     const description = typeof article.description === "string" ? article.description.trim() : "";
     const route = sourceRoute(url, homepage);
     const source = byRoute.get(route);
+    // An explicitly draft Issue remains browsable in Preview but is not a published feed item.
+    if (source?.issue && draftIssues.has(source.issue)) continue;
     const published = dateParts(article.datePublished, "datePublished");
     const modified = dateParts(article.dateModified, "dateModified");
     const names = authorNames(article.author);
