@@ -36,7 +36,7 @@ Rao 的反击不是一句轻飘飘的「技术总会创造新工作」。他提�
 
 ## 一、把金银换成大脑：重商主义的旧幽灵
 
-Rao 的出发点是一部经济史著作：历史学家 Joyce Appleby 的《[The Relentless Revolution: A History of Capitalism](https://contraptions.venkateshrao.com/p/cognitive-mercantilism)》（《无情的革命：资本主义史》，2010）。
+Rao 的出发点是一部经济史著作：历史学家 Joyce Appleby 的《[The Relentless Revolution: A History of Capitalism](https://contraptions.venkateshrao.com/p/contraptions-book-club)》（《无情的革命：资本主义史》，2010）。
 
 按照他对 Appleby 的理解，资本主义的兴起并非某种永恒商业本能的自然胜利，而是人们逐渐摆脱了一套古老的零和世界观。
 
