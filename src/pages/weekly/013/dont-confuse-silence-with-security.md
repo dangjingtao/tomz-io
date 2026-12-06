@@ -31,6 +31,8 @@ writtenBy: mira
 
 这不是「AI 已经破解了整个互联网」。但它也远远不是一则可以用「目前暂无风险」轻轻带过的技术公关稿。
 
+「一把锁」当然只是比喻。真实的数字安全依赖几种不同的密码机制：密钥交换负责建立会话秘密，数字签名负责核验身份与数据来源，对称加密负责保护传输内容。一个领域出现数学弱点，不能自动推出所有加密机制同时失守。
+
 因为真正刺眼的事实是：**当全世界仍在讨论 AI 能不能胜任程序员的工作时，前沿模型已经开始参与检验人类数字文明的数学地基。**
 
 而这个时刻，密码学界一位最有资格发言的人，给出了一个不讨巧的回答。
@@ -171,6 +173,28 @@ Goldwasser 的主张并非否定 NIST 标准，而是拒绝把任何单一数学
 
 她还特别指出，当前公开研究和企业秘密披露涉及不同问题，不能因为格密码研究出现新理论路径就停止向后量子标准迁移。恰恰相反，过渡必须继续，而且应该更快。
 
+### OpenSSH 的工程回声：改默认值，比喊口号麻烦得多
+
+同一周，开源基础设施里出现了几处不那么轰动、却更能说明现实复杂性的变化。
+
+12 月 3 日，OpenSSH 维护者 Damien Miller 在 OpenBSD 的开发主线 [提交了一项修改](https://marc.info/?l=openbsd-cvs&m=179629061268047&w=2)：`ssh-keygen` 今后在用户没有显式指定密钥类型时，默认生成 **ECDSA P-384**，取代原先的 Ed25519。原来已经创建的密钥不会因此失效；愿意使用 Ed25519 的人也仍可以明确选择它。
+
+紧接着的另一项 [源码提交](https://marc.info/?l=openbsd-cvs&m=179629067868097&w=2)，把默认**签名算法偏好**调整为：优先 ML-DSA-44/Ed25519 混合签名，其次是 ECDSA P-384。12 月 4 日，开发者又 [加入 ML-DSA-87/ECDSA P-384 复合签名的初步支持](https://marc.info/?l=openbsd-cvs&m=179643138352662&w=2)，但明确注明**尚未默认启用**。这些变化被 [OpenBSD Journal](https://undeadly.org/cgi?action=article;sid=20261205121940) 汇总在一处。
+
+三个变化，必须分清。
+
+**第一，密钥生成的默认类型不等于整个 SSH 协议的加密方式。** ECDSA P-384 是经典椭圆曲线签名算法，本身并不抗量子；把生成密钥的默认选择改为它，不能写成「OpenSSH 默认密钥已经升级为后量子密码」。
+
+**第二，签名偏好不等于密钥交换。** ML-DSA 与 Ed25519 的混合设计涉及数字签名和身份认证，并不是把 SSH 连接的数据加密算法整体替换一遍。更不能因此宣布所有连接从这一刻起都在使用抗量子签名：实际使用何种算法，还取决于双方实现、支持情况以及已有密钥。
+
+**第三，这些修改发生在 OpenBSD 的 `-current` 开发树中，不能直接冒充所有已安装 OpenSSH 版本的现状。** 维护者的公开提交记录也没有说明它们是因为 OpenAI 或 Anthropic 发现的秘密漏洞才实施。几件事发生在同一周，足以成为新闻背景；但时间上的相邻不是因果证明。
+
+真正值得关注的是其中的工程姿态：一个极其成熟、牵连大量服务器与自动化系统的基础工具，开始在默认值、混合签名和新算法支持上逐步移动。每一步都得面对兼容性、老密钥、协议协商与部署周期，而不是在发布会上宣布「从今天起全面抗量子」。
+
+Goldwasser 所说的密码敏捷性，在这里终于不再是一个好听的抽象词。**算法可以在论文里一夜更新；部署在世界各处的信任关系，却必须一点点迁移。**
+
+真正有价值的安全升级，不是告诉普通用户「你的旧密钥突然不安全了」，而是让未来的密码选择在被迫改变之前，就已经有路可走。
+
 ## 六、真正令人不安的，是数据被使用时的裸露
 
 当新闻媒体都在盯着「AI 能不能破解加密」时，Goldwasser 将话题推向一个常年存在、却不那么容易上头条的安全问题。
@@ -227,7 +251,7 @@ Goldwasser 的回答不是盼望每一家服务提供者永远善良，而是继
 
 **资料与观点归属**
 
-本文以密码学家 Shafi Goldwasser 于 2026 年 12 月 4 日发表于《财富》的独立评论为主要观点来源，追踪 11 月 30 日至 12 月 5 日的公开资料，按事件发生顺序核对。文中的制度性追问与修辞属于《见π》的编辑表达，不冒充 Goldwasser 的原话。
+本文以密码学家 Shafi Goldwasser 于 2026 年 12 月 4 日发表于《财富》的独立评论为主要观点来源，追踪 11 月 30 日至 12 月 6 日的公开资料，按事件发生顺序核对。OpenSSH 部分是对随后核实的开源工程记录所作的独立补充，不代表 Goldwasser 本人评论了这些提交；文中的制度性追问与修辞属于《见π》的编辑表达，不冒充她的原话。
 
 - [Shafi Goldwasser：In the age of AI and quantum computing, we need more cryptography, not less](https://fortune.com/2026/12/04/ai-quantum-computing-cryptography-goldwasser-anthropic-lattice/)，*Fortune*，2026-12-04。
 - [Anthropic 与 OpenAI 关于密码学最新发现的联合声明](https://www.anthropic.com/news/joint-statement-cryptography)，2026-12-05。
@@ -235,3 +259,7 @@ Goldwasser 的回答不是盼望每一家服务提供者永远善良，而是继
 - [NSA：立即加速后量子密码迁移](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)，2026-12-02。
 - [Anthropic：formal-math / lattices 公开研究](https://github.com/anthropics/formal-math/tree/main/lattices)，2026-11-30 起。
 - [Trail of Bits / Keegan Ryan：如何理解 Anthropic 的格密码学研究](https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/)，2026-12-01。
+- [OpenBSD CVS：默认生成密钥调整为 ECDSA P-384](https://marc.info/?l=openbsd-cvs&m=179629061268047&w=2)，2026-12-03。
+- [OpenBSD CVS：优先选择 ML-DSA-44/Ed25519 混合签名](https://marc.info/?l=openbsd-cvs&m=179629067868097&w=2)，2026-12-03。
+- [OpenBSD CVS：初步支持 ML-DSA-87/ECDSA P-384 复合签名（未默认启用）](https://marc.info/?l=openbsd-cvs&m=179643138352662&w=2)，2026-12-04。
+- [OpenBSD Journal：Cryptography changes in OpenSSH](https://undeadly.org/cgi?action=article;sid=20261205121940)，2026-12-05。
