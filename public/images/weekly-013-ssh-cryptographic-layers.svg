@@ -27,8 +27,8 @@
     <text x="126" y="423" fill="#223331" font-size="26" font-weight="700">会话加密</text>
     <text x="126" y="462" fill="#5d5b69" font-size="20">使用会话密钥保护传输</text>
     <path d="M 437 403 V 469" stroke="#c2c0d1" stroke-width="2"/>
-    <text x="463" y="424" fill="#575173" font-size="22" font-weight="700">AES-GCM / ChaCha20</text>
-    <text x="463" y="459" fill="#5d5b69" font-size="18">Poly1305 · 对称认证加密</text>
+    <text x="463" y="424" fill="#575173" font-size="20" font-weight="700">AES-GCM / ChaCha20-Poly1305</text>
+    <text x="463" y="459" fill="#5d5b69" font-size="19">对称认证加密（AEAD）</text>
     <text x="44" y="528" fill="#536561" font-size="19">例子不代表所有 SSH 连接的固定配置；实际算法由双方协商决定。</text>
     <text x="44" y="553" fill="#697a76" font-size="17">身份签名可能发生在密钥交换过程中。依据 RFC 4253 与 OpenSSH 官方说明整理。</text>
   </g>
