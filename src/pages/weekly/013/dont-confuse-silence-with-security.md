@@ -33,6 +33,10 @@ writtenBy: mira
 
 「一把锁」当然只是比喻。真实的数字安全依赖几种不同的密码机制：密钥交换负责建立会话秘密，数字签名负责核验身份与数据来源，对称加密负责保护传输内容。一个领域出现数学弱点，不能自动推出所有加密机制同时失守。
 
+![SSH 连接的三种密码学职责：密钥交换、数字签名、会话加密](/images/weekly-013-ssh-cryptographic-layers.svg)
+
+*图 1：三个概念的职责地图。图中的算法是不同密码类别的示例，不意味着每条 SSH 连接都使用同一配置。图示依据 [RFC 4253](https://www.rfc-editor.org/rfc/rfc4253.html) 与 [OpenSSH 官方后量子密码说明](https://www.openssh.org/pq.html) 绘制。*
+
 因为真正刺眼的事实是：**当全世界仍在讨论 AI 能不能胜任程序员的工作时，前沿模型已经开始参与检验人类数字文明的数学地基。**
 
 而这个时刻，密码学界一位最有资格发言的人，给出了一个不讨巧的回答。
@@ -182,6 +186,10 @@ Goldwasser 的主张并非否定 NIST 标准，而是拒绝把任何单一数学
 紧接着的另一项 [源码提交](https://marc.info/?l=openbsd-cvs&m=179629067868097&w=2)，把默认**签名算法偏好**调整为：优先 ML-DSA-44/Ed25519 混合签名，其次是 ECDSA P-384。12 月 4 日，开发者又 [加入 ML-DSA-87/ECDSA P-384 复合签名的初步支持](https://marc.info/?l=openbsd-cvs&m=179643138352662&w=2)，但明确注明**尚未默认启用**。这些变化被 [OpenBSD Journal](https://undeadly.org/cgi?action=article;sid=20261205121940) 汇总在一处。
 
 三个变化，必须分清。
+
+![OpenSSH 的抗量子演进：密钥交换与身份签名两条迁移轨道](/images/weekly-013-openssh-pqc-transition.svg)
+
+*图 2：2022—2026 年 OpenSSH 的两条迁移轨道。2026 年 12 月的改动来自 OpenBSD 开发树，**不是**所有已安装版本都立即生效；它们与 AI 实验室披露的秘密发现之间，也没有已证实的直接因果关系。依据 [OpenSSH 官方 PQC 说明](https://www.openssh.org/pq.html) 和 [OpenBSD 提交汇总](https://undeadly.org/cgi?action=article;sid=20261205121940) 绘制。*
 
 **第一，密钥生成的默认类型不等于整个 SSH 协议的加密方式。** ECDSA P-384 是经典椭圆曲线签名算法，本身并不抗量子；把生成密钥的默认选择改为它，不能写成「OpenSSH 默认密钥已经升级为后量子密码」。
 
