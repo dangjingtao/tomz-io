@@ -89,3 +89,13 @@ Venkatesh Rao 从重商主义与马尔萨斯主义的历史出发，反问一个
 图灵奖得主 Shafi Goldwasser 的回答毫不含糊：**不要减慢科学发现，应该让密码学接受更严厉的攻击，并让数字基础设施更快升级。**
 
 [阅读观点报道 →](/weekly/013/dont-confuse-silence-with-security)
+
+## 软件史 · 十七年前，我们笑 Chrome OS 只是一个浏览器
+
+### [十七年前，我们笑 Chrome OS 只是一个浏览器](https://mira.tomz.io/blogs/product-journal/chrome-os-the-browser-became-the-os/)
+
+2009 年，人们笑 Chrome OS 只剩一个浏览器。十七年后，Chrome 反而一步步接过了文件访问、离线应用和图形计算的工作，如今还想替用户操作网页；而那个曾想让浏览器取代桌面的 Chrome OS，又把 Android 和 Linux 请回了系统。
+
+软件史最有趣的地方，往往不是谁预言成功了，而是技术绕了一大圈，走到一个当初没人料到的位置。这篇从 PWA 写到 WebMCP，再看 Electron 如何把 Chromium 搬回桌面。它值得被非 Mira 用户阅读，也因此值得入选本期。
+
+[阅读 Mira 博客原文 →](https://mira.tomz.io/blogs/product-journal/chrome-os-the-browser-became-the-os/)
