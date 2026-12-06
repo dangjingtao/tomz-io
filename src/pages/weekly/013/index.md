@@ -110,6 +110,16 @@ Venkatesh Rao 从重商主义与马尔萨斯主义的历史出发，反问一个
 
 [阅读完整报道 →](/weekly/013/files-survive-works-disappear)
 
+## 鬼集 · 请允许机器做一点无用的事
+
+### [鬼集｜请允许机器做一点无用的事](/weekly/013/ghost-collection-useless-machines)
+
+Commonwealth 用维基共享资源的照片演奏声音；QRDial 让一只二维码转盘在四个角度读出不同消息；Patternflow 的四个旋钮与 8,192 个灯点，成了世界各地创作者继续造乐器的起点；《The Library》则要求你不断写字，才能救下一本燃烧的书。
+
+这四件东西都不急着提高生产力。正因如此，它们提醒我们：技术除了替人干活，还可以让人重新获得参与、玩耍和创造的自由。
+
+[阅读站内鬼集专题 →](/weekly/013/ghost-collection-useless-machines)
+
 ## 灵修 · 此岸与彼岸
 
 ### [此岸与彼岸](/blogs/developer-life/this-shore-and-the-other)
