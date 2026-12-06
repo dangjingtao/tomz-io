@@ -80,3 +80,12 @@ Venkatesh Rao 从重商主义与马尔萨斯主义的历史出发，反问一个
 
 [读第十八周工作周记 →](/blogs/developer-life/week-eighteen-tear-down-and-speak-up)
 
+## 科技与思想 · 别让沉默冒充安全
+
+### [别让沉默冒充安全：AI 开始审问密码学](/weekly/013/dont-confuse-silence-with-security)
+
+12 月 5 日，OpenAI 与 Anthropic 承认，双方尚未发布的 AI 模型分别发现了现役密码体系的数学弱点。发现已经交给政府，方法却不能公开。我们究竟应该害怕 AI 找到漏洞，还是害怕世界继续使用那些没人敢认真检验的锁？
+
+图灵奖得主 Shafi Goldwasser 的回答毫不含糊：**不要减慢科学发现，应该让密码学接受更严厉的攻击，并让数字基础设施更快升级。**
+
+[阅读观点报道 →](/weekly/013/dont-confuse-silence-with-security)
