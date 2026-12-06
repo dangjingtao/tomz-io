@@ -61,3 +61,22 @@ Venkatesh Rao 从重商主义与马尔萨斯主义的历史出发，反问一个
 他提出「认知勤勉革命」，主张把焦点从智能生产转向智能需求，甚至设想 AI Agent 不再只是听命于人的「认知农奴」。这不是一篇温吞的技术乐观论，而是对智能垄断及其精英政治的一次正面攻击。
 
 [阅读观点报道 →](/weekly/013/cognitive-mercantilism)
+
+## Mira 现场 · 该拆的拆，该骂的骂
+
+### [Mira 稳定性周报：11 月 27 日—12 月 4 日](https://mira.tomz.io/blogs/dev-log/mira-stability-weekly-2026-12-04/)
+
+桌面端开始动真格地做减法：退役自带的工作台、邮件中心、观澜与旧检索组件，重新建设按会话隔离的工作区和浏览器。Mobile 则在冷启动、输入法、附件与工具审批上边修边撞墙——焦点回归、多模态内容丢失、相机权限误删，都是这周真实发生过的事。
+
+删掉旧代码不等于新能力已经稳定。周报把 Desktop 的源码晋级、Mobile 的 `0.5.4-dev`、尚未完成的设备验收分开记账，不拿绿灯冒充交付。
+
+[到 Mira 官网阅读当期工程周报 →](https://mira.tomz.io/blogs/dev-log/mira-stability-weekly-2026-12-04/)
+
+### [第十八周：该拆的拆，该骂的骂](/blogs/developer-life/week-eighteen-tear-down-and-speak-up)
+
+一边被人拿考勤和全勤口号说教，一边面对公司迟迟不缴社保的现实；工作又从「做个原型」逐渐变成「顺便把前后端、测试和部署都做了」。于是我做了 Web Starter，也开始亲手拆掉 Mira Desktop 的旧枷锁。
+
+对荒诞保持火气，对工程保持判断。**你喊奴性口号的时候，最好只代表你自己。**
+
+[读第十八周工作周记 →](/blogs/developer-life/week-eighteen-tear-down-and-speak-up)
+
