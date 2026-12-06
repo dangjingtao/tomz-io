@@ -109,3 +109,11 @@ Venkatesh Rao 从重商主义与马尔萨斯主义的历史出发，反问一个
 从一份光盘里的失效链接出发，看看馆员怎样用网页档案格式和可重复运行的修复工具重建作品，也追问一个比存储容量更重要的问题：**当所有功能都无法保留，谁来决定未来还能看见什么？**
 
 [阅读完整报道 →](/weekly/013/files-survive-works-disappear)
+
+## 灵修 · 此岸与彼岸
+
+### [此岸与彼岸](/blogs/developer-life/this-shore-and-the-other)
+
+关于恐惧、求助、信仰与公义的个人灵修札记。哀告也是祷告，忍耐也不意味着顺从不义。在此岸的日子里，学习接受帮助、珍惜生命，并保有追求公义的勇气。
+
+[阅读灵修文章 →](/blogs/developer-life/this-shore-and-the-other)
