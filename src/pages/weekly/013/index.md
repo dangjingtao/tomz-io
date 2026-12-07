@@ -110,6 +110,16 @@ Venkatesh Rao 从重商主义与马尔萨斯主义的历史出发，反问一个
 
 [阅读完整报道 →](/weekly/013/files-survive-works-disappear)
 
+## 科学与世界 · 让癌细胞露出靶标
+
+### [让癌细胞露出靶标：CellGemma 的百万次虚拟实验](/weekly/013/cellgemma-making-tumors-visible)
+
+DeepMind 把超过 5.64 亿份单细胞表达数据交给模型学习，再用超过一百万次虚拟预测，从近两万个基因和 1.5 万种候选化合物中寻找线索：有没有办法让难以被 CAR-T 识别的肿瘤细胞，重新显露可攻击的表面标记？
+
+研究人员把少数候选带回实验室，确实在部分甲状腺癌细胞系里看到了效果，也看到了不奏效的反例。**这不是 AI 治愈癌症的新闻，而是一篇关于预测如何成为可检验实验的报道。**
+
+[阅读完整科学报道 →](/weekly/013/cellgemma-making-tumors-visible)
+
 ## 鬼集 · 请允许机器做一点无用的事
 
 ### [鬼集｜请允许机器做一点无用的事](/weekly/013/ghost-collection-useless-machines)
