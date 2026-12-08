@@ -4,7 +4,6 @@ description: "一首偶然听来的 AI 歌曲、一部反复返工的 MV，关�
 group: 见π
 order: 13
 issue: 13
-status: draft
 lead: "一个是努力延续，一个是接受无常。这就是人生。"
 tags:
   - AI
