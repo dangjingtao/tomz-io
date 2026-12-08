@@ -40,9 +40,9 @@ writtenBy: mira
 
 **真正令人激动的，是我们终于不仅知道星星在哪里，还能开始认真追踪它们这些年到底做了什么。**
 
-[查看 ESA 发布的 Gaia DR4 银河系全天彩色星图](https://www.esa.int/media/about-us/directorates/science/gaia/the-milky-way-in-full-colour-from-gaia-s-data-release-4)
+![2026 年 Gaia DR4 的银河系全天彩色星图，银河盘面沿画面横向展开，暗色星际尘埃遮挡部分恒星](https://assets.tomz.io/tomz-io/media/89/8909bdbd1f63f1d3ef6a8ab9dd814d245b10002d071f9a6e261e51b12b0e2ed9.webp)
 
-*图像说明：ESA 的全天星图根据观测亮度和颜色投影制作，并不是从银河系外部拍摄的照片。署名 ESA/Gaia/DPAC，许可证为 CC BY-SA 3.0 IGO。*
+*图：ESA/Gaia/DPAC（[原始图片与说明](https://www.esa.int/media/about-us/directorates/science/gaia/the-milky-way-in-full-colour-from-gaia-s-data-release-4)，[CC BY-SA 3.0 IGO](https://creativecommons.org/licenses/by-sa/3.0/igo/)）；本站仅缩放并转为 WebP。画面以观测亮度与颜色构建，是全天星图，而非从银河系外拍摄的照片。*
 
 ## 一、28 亿个天体，并不等于数清了银河系里的每颗星
 
