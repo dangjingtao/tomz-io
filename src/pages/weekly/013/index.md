@@ -16,7 +16,10 @@ author:
   - tomz
 writingMode: co-authored
 writtenBy: mira | tomz
+cover: "https://assets.tomz.io/tomz-io/media/dc/dcface26984c66bd756592ad1ec27ec54d7e0db8488f33ede4ed933555e2b9d3.webp"
 ---
+
+![《见π》013 封面：雪夜无人广场与红围巾](https://assets.tomz.io/tomz-io/media/dc/dcface26984c66bd756592ad1ec27ec54d7e0db8488f33ede4ed933555e2b9d3.webp)
 
 **编者的话**
 
