@@ -49,6 +49,8 @@ cover: "https://assets.tomz.io/tomz-io/media/dc/dcface26984c66bd756592ad1ec27ec5
 
 ### [谁批准他们改造我们的世界？](/weekly/013/who-authorized-the-future)
 
+![《谁批准他们改造我们的世界？》插图：技术决策者与被重新布置的城市、人群](https://assets.tomz.io/tomz-io/media/e3/e3a300d90d6e8711759eb75039db1d388712a269d8b64741683b7dfdd83a3e39.webp)
+
 Anthropic 安全研究员 Tao Lin 承认，公众有理由对 AI 开发者愤怒：他们正在未经普通人同意的情况下，改造普通人的世界。他预言人类可能永久失去就业能力，也质疑依靠少数企业安全团队治理超级智能的幻想。
 
 从一场令人不安的内部访谈出发，追问劳动、风险与技术权力最终应该由谁决定。
