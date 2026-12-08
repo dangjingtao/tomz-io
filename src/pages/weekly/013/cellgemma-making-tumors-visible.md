@@ -2,7 +2,7 @@
 title: "让癌细胞露出靶标：CellGemma 的百万次虚拟实验"
 description: "DeepMind 的 CellGemma 在 5.64 亿份单细胞数据上学习细胞反应，用百万次虚拟筛选寻找能够提高肿瘤表面抗原的候选药物。实验室里有了结果，但那还不是癌症治疗的胜利。"
 group: 见π
-order: 7
+order: 6
 issue: 13
 readTime: 10 分钟阅读
 tags:
