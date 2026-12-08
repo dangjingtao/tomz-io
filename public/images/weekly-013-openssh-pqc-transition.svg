@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 655" width="880" height="655" role="img" aria-labelledby="t d">
+  <title id="t">OpenSSH 的两条抗量子迁移轨道</title>
+  <desc id="d">密钥交换：2022 年 OpenSSH 9.0 默认提供抗量子混合交换，2025 年 OpenSSH 10.0 改以 ML-KEM 与 X25519 为首选。签名与新密钥：2026 年 12 月 OpenBSD 开发树将 ssh-keygen 默认改为经典算法 ECDSA P-384，将 ML-DSA-44 与 Ed25519 混合签名置于偏好首位，新增未默认启用的 ML-DSA-87 与 ECDSA P-384 复合签名。</desc>
+  <rect width="880" height="655" rx="16" fill="#f7f5f0"/>
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <text x="44" y="58" fill="#223331" font-size="31" font-weight="700">抗量子迁移，不是一颗总开关</text>
+    <text x="44" y="96" fill="#61706d" font-size="20">OpenSSH 的密钥交换与数字签名，走在两条不同的轨道上</text>
+    <rect x="40" y="121" width="800" height="202" rx="11" fill="#e3ece8"/>
+    <rect x="40" y="121" width="7" height="202" rx="3" fill="#437269"/>
+    <text x="69" y="163" fill="#2d645a" font-size="25" font-weight="700">A · 密钥交换</text>
+    <text x="269" y="162" fill="#4a655f" font-size="19">保护会话秘密，防止“先录下来、以后再解密”</text>
+    <line x1="86" y1="205" x2="775" y2="205" stroke="#9fb8ad" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="119" cy="205" r="9" fill="#437269"/>
+    <circle cx="467" cy="205" r="9" fill="#437269"/>
+    <text x="87" y="254" fill="#284e47" font-size="24" font-weight="700">2022 · OpenSSH 9.0</text>
+    <text x="87" y="291" fill="#50645e" font-size="20">默认提供抗量子混合交换</text>
+    <text x="445" y="254" fill="#284e47" font-size="24" font-weight="700">2025 · OpenSSH 10.0</text>
+    <text x="445" y="291" fill="#50645e" font-size="20">ML-KEM/X25519 成为首选</text>
+    <rect x="40" y="339" width="800" height="245" rx="11" fill="#efe5d8"/>
+    <rect x="40" y="339" width="7" height="245" rx="3" fill="#ad7041"/>
+    <text x="69" y="383" fill="#8a5c35" font-size="25" font-weight="700">B · 身份签名与新密钥</text>
+    <text x="69" y="419" fill="#63584a" font-size="19">2026 年 12 月 · OpenBSD -current 开发树</text>
+    <path d="M 69 436 H 810" stroke="#d4c2aa" stroke-width="2"/>
+    <text x="70" y="466" fill="#8a5c35" font-size="19" font-weight="700">新建密钥默认值</text>
+    <text x="310" y="466" fill="#263735" font-size="20">ECDSA P-384</text>
+    <text x="572" y="466" fill="#895a32" font-size="18">经典签名，非抗量子</text>
+    <text x="70" y="510" fill="#8a5c35" font-size="19" font-weight="700">签名算法首选</text>
+    <text x="310" y="510" fill="#263735" font-size="20">ML-DSA-44 + Ed25519</text>
+    <text x="70" y="552" fill="#8a5c35" font-size="19" font-weight="700">新增复合签名</text>
+    <text x="310" y="552" fill="#263735" font-size="20">ML-DSA-87 + P-384</text>
+    <text x="606" y="552" fill="#895a32" font-size="18">尚未默认启用</text>
+    <text x="44" y="616" fill="#324e49" font-size="20" font-weight="700">密钥生成默认值 ≠ 签名偏好 ≠ 一条连接最终采用的算法</text>
+    <text x="44" y="641" fill="#697a76" font-size="17">据 OpenSSH 官方 PQC 说明及 2026.12.03—04 OpenBSD 提交；不代表所有已安装版本。</text>
+  </g>
+</svg>

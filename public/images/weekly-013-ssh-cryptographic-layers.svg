@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 570" width="880" height="570" role="img" aria-labelledby="t d">
+  <title id="t">SSH 连接中的三种密码学职责</title>
+  <desc id="d">密钥交换协商会话秘密，数字签名核验身份，对称加密保护内容。举例分别为 ML-KEM 与 X25519，ML-DSA 与 Ed25519，以及 AES-GCM 与 ChaCha20-Poly1305。三者不应混为一谈。</desc>
+  <rect width="880" height="570" rx="16" fill="#f7f5f0"/>
+  <g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+    <text x="44" y="59" fill="#223331" font-size="31" font-weight="700">SSH，一次连接的三份密码学工作</text>
+    <text x="44" y="96" fill="#61706d" font-size="20">交换秘密、证明身份、保护内容——彼此关联，却不能互相替代</text>
+    <rect x="40" y="126" width="800" height="112" rx="11" fill="#e3ece8"/>
+    <rect x="40" y="126" width="7" height="112" rx="3" fill="#437269"/>
+    <text x="67" y="173" fill="#437269" font-size="27" font-weight="700">01</text>
+    <text x="126" y="169" fill="#223331" font-size="26" font-weight="700">密钥交换</text>
+    <text x="126" y="208" fill="#516562" font-size="20">建立双方共享的会话秘密</text>
+    <path d="M 437 149 V 215" stroke="#adc1b9" stroke-width="2"/>
+    <text x="463" y="170" fill="#224c47" font-size="24" font-weight="700">ML-KEM-768 + X25519</text>
+    <text x="463" y="207" fill="#516562" font-size="19">抗量子与经典方案混合</text>
+    <rect x="40" y="253" width="800" height="112" rx="11" fill="#efe5d8"/>
+    <rect x="40" y="253" width="7" height="112" rx="3" fill="#ad7041"/>
+    <text x="67" y="300" fill="#a26336" font-size="27" font-weight="700">02</text>
+    <text x="126" y="296" fill="#223331" font-size="26" font-weight="700">数字签名</text>
+    <text x="126" y="335" fill="#63584a" font-size="20">证明服务器或用户的身份</text>
+    <path d="M 437 276 V 342" stroke="#d4bf9f" stroke-width="2"/>
+    <text x="463" y="297" fill="#764b31" font-size="24" font-weight="700">ML-DSA-44 + Ed25519</text>
+    <text x="463" y="334" fill="#63584a" font-size="19">混合签名，不负责加密内容</text>
+    <rect x="40" y="380" width="800" height="112" rx="11" fill="#e7e7ee"/>
+    <rect x="40" y="380" width="7" height="112" rx="3" fill="#6d6886"/>
+    <text x="67" y="427" fill="#666080" font-size="27" font-weight="700">03</text>
+    <text x="126" y="423" fill="#223331" font-size="26" font-weight="700">会话加密</text>
+    <text x="126" y="462" fill="#5d5b69" font-size="20">使用会话密钥保护传输</text>
+    <path d="M 437 403 V 469" stroke="#c2c0d1" stroke-width="2"/>
+    <text x="463" y="424" fill="#575173" font-size="20" font-weight="700">AES-GCM / ChaCha20-Poly1305</text>
+    <text x="463" y="459" fill="#5d5b69" font-size="19">对称认证加密（AEAD）</text>
+    <text x="44" y="528" fill="#536561" font-size="19">例子不代表所有 SSH 连接的固定配置；实际算法由双方协商决定。</text>
+    <text x="44" y="553" fill="#697a76" font-size="17">身份签名可能发生在密钥交换过程中。依据 RFC 4253 与 OpenSSH 官方说明整理。</text>
+  </g>
+</svg>
