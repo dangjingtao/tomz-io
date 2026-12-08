@@ -129,6 +129,10 @@ DeepMind 把超过 5.64 亿份单细胞表达数据交给模型学习，再用�
 
 ### [银河系不再是一张照片：400 TB 数据背后的时间机器](/weekly/013/the-milky-way-is-not-a-photograph)
 
+![ESA Gaia DR4 2026 银河系全天彩色星图](https://assets.tomz.io/tomz-io/media/89/8909bdbd1f63f1d3ef6a8ab9dd814d245b10002d071f9a6e261e51b12b0e2ed9.webp)
+
+*星图：ESA/Gaia/DPAC，依据 [CC BY-SA 3.0 IGO](https://creativecommons.org/licenses/by-sa/3.0/igo/) 许可使用。*
+
 欧洲航天局在 12 月 2 日公开 Gaia DR4：约 28 亿个天体源、66 个月的观测、超过 400 TB 的数据。这不是给银河系再拍一张漂亮的照片——它让科学家第一次能在如此规模上翻查星星每一次被测量的记录，追踪它们的运动与变化。
 
 23 个新增休眠黑洞怎样从伴星的细小摆动里现身？数千颗可能的行星为什么还不能算作确证发现？而那些已经结束的星系碰撞，又如何留下持续至今的恒星流？**当星图拥有时间，银河系才真正开始讲述自己的历史。**
