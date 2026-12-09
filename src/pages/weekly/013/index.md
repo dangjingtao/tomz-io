@@ -58,7 +58,7 @@ Anthropic 安全研究员 Tao Lin 承认，公众有理由对 AI 开发者愤怒
 
 ## 思想与社会 · 认知重商主义
 
-### [认知重商主义：谁说智能过剩会制造无用的人？](/weekly/013/cognitive-mercantilism)
+### [谁在制造「无用的人」？](/weekly/013/cognitive-mercantilism)
 
 Venkatesh Rao 从重商主义与马尔萨斯主义的历史出发，反问一个让技术精英难堪的问题：人类不必种地之后，并没有变成无用的人；为什么 AI 让智能丰裕，就必然制造大量无用的头脑？
 
