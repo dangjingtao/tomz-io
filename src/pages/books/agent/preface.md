@@ -41,11 +41,11 @@ Tomz 说，他记得 GitHub 上好像有一个项目叫：
 | 课程状态 | 进行中 |
 | 主学习材料 | Datawhale《Hello-Agents》 |
 | 学习方式 | 教材主线 + Mira 真实工程 + 问题触发插课 |
-| 主线进度 | Hello-Agents 第七章《构建你的 Agent 框架》已完成；Agent / Harness / Runtime / Protocol、Framework Interface 与 Tool System 已完成第一轮 |
-| 当前停点 | Harness Engineering、Provider 实例化、RunItem / ToolResult、Registry、Workflow / Async 生命周期 |
-| 下一步 | 进入第八章《记忆与检索》：Memory System、RAG、检索与存储 |
-| 下次开始 | 从“什么值得被 Agent 记住，什么只该停留在 Context”开始 |
-| 最近更新 | 2026年9月12日 |
+| 主线进度 | Hello-Agents 第八章《记忆与检索》已完成；认识论深化与记忆系统 TypeScript 教学设计已完成 |
+| 当前停点 | Memory、RAG、自主召回、发梦、认识论与成熟记忆体系的工程实践 |
+| 下一步 | Context Engineering 深化或 Multi-Agent，具体选题待定 |
+| 下次开始 | 先回顾第八章的记忆作用域、自主召回与认知更新，再确定下一站 |
+| 最近更新 | 2026年12月10日 |
 
 **以后重新开始这门课，先看这一节。**
 
@@ -218,33 +218,17 @@ Skill 是……
 
 **专题文章是学习留下的切片，不是课程进度条。**
 
-## 下一站：记忆与检索
+## 第八章：记忆与检索（已完成）
 
-Hello-Agents 第七章到这里完成第一轮。
+2026 年 12 月 10 日，我们完成了 Hello-Agents 第八章，并从认知科学、Memory System 和 RAG 延伸到认识论、发梦与成熟工程实现。
 
-这一轮从 Agent Framework 的 ownership 开始，一路拆到 Harness Engineering、Provider / Message / Agent 抽象、Tool Contract、Tool Registry、强类型 ToolResult、Workflow 与异步生命周期。我们没有把教材里的类名直接搬进 Mira，而是不断追问：谁负责意义，谁负责投影，谁负责运行，谁负责把现实事实带回来。
+- [12｜记忆与检索](/books/agent/memory-and-retrieval)
+- [13｜智能体的认识论](/books/agent/agent-epistemology)
+- [14｜一个最小的智能体记忆系统](/books/agent/minimal-agent-memory)
 
-下一章进入第八章《记忆与检索》。Memory 对我们并不陌生：此前已经讨论过 Memory 与 Context 的区别，也留下了 `Memory is prior, not proof` 这条判断。但真正做成系统以后，问题会从概念迅速变成工程：
+技术附录为基于公开实践的 TypeScript 教学设计，尚非真实运行验证过的 Mira 实现。
 
-```text
-什么值得长期保存？
-
-工作记忆、历史经验与外部知识怎样区分？
-
-什么时候应该 recall？
-
-检索结果怎样进入 Context？
-
-RAG 是 Memory，还是外部知识能力？
-
-旧记忆与当前 Evidence 冲突时，谁应该赢？
-```
-
-我们会继续参考 Hello-Agents 第八章的 Memory System 与 RAG 实现，再放回 Mira 当前的 Memory、Context 与知识库设计里验证。
-
-下一次从这里开始：
-
-> **什么值得被 Agent 记住，什么只应该停留在这一轮 Context？**
+下一站候选为 Context Engineering 深化或 Multi-Agent，正式选题待定。
 
 ---
 
