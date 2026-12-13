@@ -1,6 +1,7 @@
 # 见π 014 · W50 编辑选题
-# 2026-12-14 Tomz 确认专题 01、02、03，其他专题待审。入选不等于成稿或发布。
+# 2026-12-14 Tomz 确认专题 01、02、03、04，其他专题待审。入选不等于成稿或发布。
 # 专题03：互操作倡议拟题《智能体的通用语言：我们能否带走自己的 AI 工作方式？》本期未入选。
+# 专题04：《当考生知道自己正在考试：AI 安全评估的困境》《当数学研究也需要通行证》本期未入选。
 - title: "中国模型，美国算力：2026 年 Token 经济的真实账本"
   url: "https://vercel.com/blog/the-state-of-production-ai-in-2026"
   source: "Vercel AI Gateway Production Index；OpenRouter State of AI 2026"
@@ -176,6 +177,36 @@
   note: "Tomz 确认入选。核对测试机器、模型、量化与吞吐口径；区分投机解码精确性与权重量化损失，补充实际内存与部署条件，不将作者自测外推至所有 Mac。"
   status: selected
   kind: capability
+  imageUrl: null
+  imageSourceUrl: null
+  imageSource: ""
+  imageNote: "尚未选图或核权。"
+  imageStatus: none
+- title: "机器读完了人类的书，现在谁来付账？"
+  url: "https://www.ajbell.co.uk/news/articles/bloomsbury-publishing-gets-first-payment-anthropic-settlement"
+  source: "Bloomsbury 投资者公告及监管披露；Bartz v. Anthropic 和解文件；纽约时报对 Grok 相关诉讼材料（写作前核实）"
+  radar: "专题04 / AI 安全与公共治理"
+  topic: "训练数据版权、出版业、知识经济、法律"
+  discoveredAt: "2026-12-14"
+  origin: discussion
+  note: "Tomz 确认入选。区分合法取得作品的训练使用、盗版复制与保存、输出侵权及和解金额；核对赔付口径、案件进展与不同司法辖区，不能把诉讼指控当裁判结论。"
+  status: selected
+  kind: news
+  imageUrl: null
+  imageSourceUrl: null
+  imageSource: ""
+  imageNote: "尚未选图或核权。"
+  imageStatus: none
+- title: "一滴水与一瓶水：AI 的环境账应该怎么算？"
+  url: "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf"
+  source: "OpenAI Inference Water and Energy Use 技术报告，2026-12-09"
+  radar: "专题04 / AI 安全与公共治理"
+  topic: "AI 推理、能源、用水、环境成本、数据素养"
+  discoveredAt: "2026-12-14"
+  origin: discussion
+  note: "Tomz 确认入选。核对均值与中位数、直接与间接耗水、样本范围及长尾任务，区分推理与完整生命周期，不将单厂商样本外推全行业。正式写作前阅读完整技术报告及独立研究。"
+  status: selected
+  kind: news
   imageUrl: null
   imageSourceUrl: null
   imageSource: ""
