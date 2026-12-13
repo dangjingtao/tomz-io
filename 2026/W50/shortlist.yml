@@ -1,0 +1,62 @@
+# 见π 014 · W50 编辑选题
+# 2026-12-14 Tomz 确认专题 01，其他专题待审。入选不等于成稿或发布。
+- title: "中国模型，美国算力：2026 年 Token 经济的真实账本"
+  url: "https://vercel.com/blog/the-state-of-production-ai-in-2026"
+  source: "Vercel AI Gateway Production Index；OpenRouter State of AI 2026"
+  radar: "专题01 / AI 产业与商业格局"
+  topic: "开放权重模型、推理服务、产业价值分配"
+  discoveredAt: "2026-12-14"
+  origin: discussion
+  note: "Tomz 确认入选。产业深度；比较两平台统计口径，不将样本外推为全球市场份额。区分用量、估算消费与实际营收。补充 OpenRouter/Stripe 报告 https://stripe.com/blog/analyzing-quadrillions-of-tokens-processed-on-openrouter-2026 。"
+  status: selected
+  kind: news
+  imageUrl: null
+  imageSourceUrl: null
+  imageSource: ""
+  imageNote: "尚未选图或核权。"
+  imageStatus: none
+- title: "越便宜，越昂贵：智能体时代的杰文斯悖论"
+  url: "https://stripe.com/blog/analyzing-quadrillions-of-tokens-processed-on-openrouter-2026"
+  source: "OpenRouter State of AI 2026 / Stripe"
+  radar: "专题01 / AI 产业与商业格局"
+  topic: "Token 成本、Agent 消耗、杰文斯悖论"
+  discoveredAt: "2026-12-14"
+  origin: discussion
+  note: "Tomz 确认入选。技术经济学长文；核对付费 Token、混合有效单价与总支出，区分相关性及因果；不与上一篇重复展开产业份额。"
+  status: selected
+  kind: news
+  imageUrl: null
+  imageSourceUrl: null
+  imageSource: ""
+  imageNote: "尚未选图或核权。"
+  imageStatus: none
+- title: "给 AI 一千美元，让它自己创业"
+  url: "https://andonlabs.com/evals/mmm-bench"
+  source: "Andon Labs MMM-Bench"
+  radar: "专题01 / AI 产业与商业格局"
+  topic: "自主经营、Agent、真实创业实验"
+  discoveredAt: "2026-12-14"
+  origin: discussion
+  note: "Tomz 确认入选。独立实验报道；还原任务、资源、经营策略、实际交易与亏损，明确 77 小时实验的局限。"
+  status: selected
+  kind: news
+  imageUrl: null
+  imageSourceUrl: null
+  imageSource: ""
+  imageNote: "尚未选图或核权。"
+  imageStatus: none
+- title: "当搜索引擎的客户不再是人类"
+  url: "https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months/"
+  source: "TechCrunch，2026-12-09；写作前补 Exa 官方融资及产品资料"
+  radar: "专题01 / AI 产业与商业格局"
+  topic: "Exa、机器搜索、创业产品"
+  discoveredAt: "2026-12-14"
+  origin: discussion
+  note: "Tomz 确认入选。创业观察短文；融资不等于收入或市场验证，区分产品能力、客户与估值。"
+  status: selected
+  kind: product
+  imageUrl: null
+  imageSourceUrl: null
+  imageSource: ""
+  imageNote: "尚未选图或核权。"
+  imageStatus: none
