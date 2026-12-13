@@ -1,7 +1,8 @@
 # 见π 014 · W50 编辑选题
-# 2026-12-14 Tomz 确认专题 01、02、03、04、05，其他专题待审。入选不等于成稿或发布。
+# 2026-12-14 Tomz 确认专题 01、02、03、04、05、06，其他专题待审。入选不等于成稿或发布。
 # 专题03：互操作倡议拟题《智能体的通用语言：我们能否带走自己的 AI 工作方式？》本期未入选。
 # 专题04：《当考生知道自己正在考试：AI 安全评估的困境》《当数学研究也需要通行证》本期未入选。
+# 专题06：《他花了五年，只为了让父亲打开一份 PDF》《机器人也需要一场开源革命》本期未入选。
 - title: "中国模型，美国算力：2026 年 Token 经济的真实账本"
   url: "https://vercel.com/blog/the-state-of-production-ai-in-2026"
   source: "Vercel AI Gateway Production Index；OpenRouter State of AI 2026"
@@ -267,6 +268,51 @@
   note: "Tomz 确认入选。与 013 期数字遗产报道衔接但不重复；梳理缩微摄影史、保存条件、读取设备与数字档案的互补性；500 年是符合标准条件下的厂商寿命宣称，2027 年产品计划不等于已经上市。"
   status: selected
   kind: history
+  imageUrl: null
+  imageSourceUrl: null
+  imageSource: ""
+  imageNote: "尚未选图或核权。"
+  imageStatus: none
+- title: "一家企业，究竟需要多少个软件？"
+  url: "https://viktor.com/press/viktor-series-b"
+  source: "Viktor B 轮融资与 Viktor Jobs 官方公告"
+  radar: "专题06 / 全球创新与创业产品"
+  topic: "AI coworker、企业软件、内部工具、持续任务"
+  discoveredAt: "2026-12-14"
+  origin: discussion
+  note: "Tomz 确认入选。以 Viktor 为案例讨论标准化 SaaS 与按需生成、持续维护的内部工具；核对注册团队、年化收入、融资与 Jobs 产品状态，区分公司自报与审计数据，讨论持续维护和权限等限制。"
+  status: selected
+  kind: product
+  imageUrl: null
+  imageSourceUrl: null
+  imageSource: ""
+  imageNote: "尚未选图或核权。"
+  imageStatus: none
+- title: "企业软件的下一个入口，可能不再是自己的首页"
+  url: "https://quickbooks.intuit.com/r/product-update/quickbooks-free-in-claude/"
+  source: "Intuit QuickBooks in Claude 官方发布及插件资料"
+  radar: "专题06 / 全球创新与创业产品"
+  topic: "SaaS、MCP、业务能力、财务操作与审批"
+  discoveredAt: "2026-12-14"
+  origin: discussion
+  note: "Tomz 确认入选。以 QuickBooks 为实际业务能力接入案例，核对试用、回访、对账口径、适用地区及审批边界；讨论专业软件与通用智能体的分工，不将美国产品落地直接外推中国市场。"
+  status: selected
+  kind: product
+  imageUrl: null
+  imageSourceUrl: null
+  imageSource: ""
+  imageNote: "尚未选图或核权。"
+  imageStatus: none
+- title: "从抽卡到创作：AI 终于开始学习如何修改作品"
+  url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+  source: "Google Nano Banana 3；Canva Cora；阿里 HappyWan；Black Forest Labs FLUX 3.1 Video 官方发布资料"
+  radar: "专题06 / 全球创新与创业产品"
+  topic: "AI 创作工具、可编辑产物、图层、参考素材、专业工作流"
+  discoveredAt: "2026-12-14"
+  origin: discussion
+  note: "Tomz 确认入选。合并报道图像与视频从一次性生成走向可控编辑，核对实际可编辑图层、文字、颜色、时间段及参考素材能力、可用渠道与限制；厂商展示不等于实际生产质量。"
+  status: selected
+  kind: product
   imageUrl: null
   imageSourceUrl: null
   imageSource: ""
