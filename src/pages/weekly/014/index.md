@@ -79,6 +79,18 @@ C 保留了几十年积累的接口和工具链，Rust 把一部分安全审查�
 
 [阅读完整文章 →](/weekly/014/a-reel-for-five-centuries)
 
+### [高德纳的最后一张支票？](/weekly/014/knuths-last-check)
+
+从 2.56 美元的勘误赏金到暂缓审阅新信：当发现疑点越来越快，谁还有时间证明并改正它？
+
+[阅读完整文章 →](/weekly/014/knuths-last-check)
+
+### [一场持续三十年的办公软件战争](/weekly/014/thirty-years-of-office-formats)
+
+LibreOffice 的下载回升。比安装量更难衡量的是，一份预算表能否离开原来的办公软件，在另一套工具里继续工作。
+
+[阅读完整文章 →](/weekly/014/thirty-years-of-office-formats)
+
 ## 人物与传记
 
 ### [了不起的格蕾丝：那个不肯让人迁就机器的女人](/weekly/014/grace-hopper-programming-for-people)
