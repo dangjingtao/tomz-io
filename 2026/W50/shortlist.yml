@@ -1,8 +1,9 @@
 # 见π 014 · W50 编辑选题
-# 2026-12-14 Tomz 确认专题 01、02、03、04、05、06，其他专题待审。入选不等于成稿或发布。
+# 2026-12-14 Tomz 确认专题 01、02、03、04、05、06、07，专题08待审。入选不等于成稿或发布。
 # 专题03：互操作倡议拟题《智能体的通用语言：我们能否带走自己的 AI 工作方式？》本期未入选。
 # 专题04：《当考生知道自己正在考试：AI 安全评估的困境》《当数学研究也需要通行证》本期未入选。
 # 专题06：《他花了五年，只为了让父亲打开一份 PDF》《机器人也需要一场开源革命》本期未入选。
+# 专题07：《上帝掷骰子的一百年》《乔姆斯基九十八岁，机器仍在学习说话》《想象一个没有战争的世界》本期未入选。
 - title: "中国模型，美国算力：2026 年 Token 经济的真实账本"
   url: "https://vercel.com/blog/the-state-of-production-ai-in-2026"
   source: "Vercel AI Gateway Production Index；OpenRouter State of AI 2026"
@@ -313,6 +314,21 @@
   note: "Tomz 确认入选。合并报道图像与视频从一次性生成走向可控编辑，核对实际可编辑图层、文字、颜色、时间段及参考素材能力、可用渠道与限制；厂商展示不等于实际生产质量。"
   status: selected
   kind: product
+  imageUrl: null
+  imageSourceUrl: null
+  imageSource: ""
+  imageNote: "尚未选图或核权。"
+  imageStatus: none
+- title: "了不起的格蕾丝：那个不肯让人迁就机器的女人"
+  url: "https://www.britannica.com/biography/Grace-Hopper"
+  source: "Britannica；美国海军及计算机历史博物馆档案；Linda Hall Library（写作时补齐一手史料）"
+  radar: "专题07 / 人物与传记"
+  topic: "Grace Hopper、编译器、COBOL、计算机史、女性先驱"
+  discoveredAt: "2026-12-14"
+  origin: discussion
+  note: "Tomz 确认入选。以诞辰120周年为契机，讲述数学教育、海军经历、Mark I、A-0、FLOW-MATIC 与 COBOL 标准化贡献；核实各项技术的历史语境与团队分工，不将她描述为独自发明 COBOL 或创造 debugging 一词的人；补充原始演讲与档案，避免传奇取代史实。"
+  status: selected
+  kind: history
   imageUrl: null
   imageSourceUrl: null
   imageSource: ""
