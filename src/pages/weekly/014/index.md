@@ -37,6 +37,28 @@ C 保留了几十年积累的接口和工具链，Rust 把一部分安全审查�
 
 [阅读完整文章 →](/weekly/014/morning-on-the-seine)
 
+## AI 产业与商业格局
+
+### [中国模型，美国算力：2026 年 Token 经济的真实账本](/weekly/014/china-models-us-inference)
+
+模型是谁训练的，推理是谁跑的，钱又走哪条渠道？从两家模型网关的账本里，把这三件事分开。
+
+[阅读完整文章 →](/weekly/014/china-models-us-inference)
+
+### [越便宜，越昂贵：智能体时代的杰文斯悖论](/weekly/014/agent-jevons-paradox)
+
+每百万付费 Token 便宜了八成，一周支出却涨到八倍多。比单价更值得追踪的，是每个经得起验收的结果花了多少钱。
+
+[阅读完整文章 →](/weekly/014/agent-jevons-paradox)
+
+## 人物与传记
+
+### [了不起的格蕾丝：那个不肯让人迁就机器的女人](/weekly/014/grace-hopper-programming-for-people)
+
+从一遍遍抄写指令的 UNIVAC，到尝试让业务人员读懂程序的 FLOW-MATIC：霍珀问的是，哪些工作根本不该由人来做？
+
+[阅读完整文章 →](/weekly/014/grace-hopper-programming-for-people)
+
 ## Mira 现场 · 拆比写难
 
 ### [Mira 稳定性周报：12 月 4 日—12 月 11 日](https://mira.tomz.io/blogs/dev-log/mira-stability-weekly-2026-12-11)
