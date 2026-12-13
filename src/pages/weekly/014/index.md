@@ -31,6 +31,8 @@ C 保留了几十年积累的接口和工具链，Rust 把一部分安全审查�
 
 ### [清晨的塞纳河](/weekly/014/morning-on-the-seine)
 
+![《清晨的塞纳河》题图：悲惨世界文学电影海报式插画](https://assets.tomz.io/tomz-io/media/92/92144be37c5047b641c0b9d1b3dbc8ad39f64677c4574a52734916ec31d15579.webp)
+
 十四岁时看电影，十六岁时读完三卷原著。多年以后，在新版《悲惨世界》的银幕上，沿着熟悉的塞纳河，与雨果笔下的人物和十九世纪的法国重逢。
 
 [阅读完整文章 →](/weekly/014/morning-on-the-seine)
