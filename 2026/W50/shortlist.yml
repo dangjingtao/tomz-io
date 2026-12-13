@@ -1,5 +1,6 @@
 # 见π 014 · W50 编辑选题
-# 2026-12-14 Tomz 确认专题 01、02，其他专题待审。入选不等于成稿或发布。
+# 2026-12-14 Tomz 确认专题 01、02、03，其他专题待审。入选不等于成稿或发布。
+# 专题03：互操作倡议拟题《智能体的通用语言：我们能否带走自己的 AI 工作方式？》本期未入选。
 - title: "中国模型，美国算力：2026 年 Token 经济的真实账本"
   url: "https://vercel.com/blog/the-state-of-production-ai-in-2026"
   source: "Vercel AI Gateway Production Index；OpenRouter State of AI 2026"
@@ -115,6 +116,66 @@
   note: "Tomz 确认入选。区分两个月免费访问与六个月随访，核对样本、项目启动、论文产出及统计显著性；说明自报、观察周期及外推限制，不把无显著增长等同于证明无效。"
   status: selected
   kind: news
+  imageUrl: null
+  imageSourceUrl: null
+  imageSource: ""
+  imageNote: "尚未选图或核权。"
+  imageStatus: none
+- title: "当 AI 成为员工，它需要一张什么样的工牌？"
+  url: "https://claude.com/resources/articles/workload-authorization-grant"
+  source: "Anthropic WAG 发布资料；IETF 草案；Formal 官方博客 https://www.formal.ai/blog/least-privilege-for-a-world-of-agents/"
+  radar: "专题03 / 智能体与工程技术"
+  topic: "智能体身份、OAuth、工作负载授权、最小权限"
+  discoveredAt: "2026-12-14"
+  origin: discussion
+  note: "Tomz 确认入选。梳理 OAuth 与非人类身份管理，区分身份、委托授权、令牌与网络层执行；核实 WAG 草案版本及实际 Beta 支持，不将草案写成正式标准。"
+  status: selected
+  kind: news
+  imageUrl: null
+  imageSourceUrl: null
+  imageSource: ""
+  imageNote: "尚未选图或核权。"
+  imageStatus: none
+- title: "不要让模型做程序擅长的事"
+  url: "https://blog.cloudflare.com/new-security-audit-skill/"
+  source: "Cloudflare security-audit-skill 官方发布与开源代码"
+  radar: "专题03 / 智能体与工程技术"
+  topic: "Harness Engineering、安全审计、确定性流程、模型判断"
+  discoveredAt: "2026-12-14"
+  origin: discussion
+  note: "Tomz 确认入选。复核新版 Skill 的实际代码与评测口径，说明程序承担确定性工作、模型承担语义判断；安全审计的结构化工作流不应机械推广到所有通用智能体。"
+  status: selected
+  kind: capability
+  imageUrl: null
+  imageSourceUrl: null
+  imageSource: ""
+  imageNote: "尚未选图或核权。"
+  imageStatus: none
+- title: "给大模型装上一双小模型的手"
+  url: "https://huggingface.co/SteelmanLabs/Dexter-1-0.8B"
+  source: "Dexter-1 模型卡与 HardBench；微软 Sico-GUI https://huggingface.co/microsoft/Sico-GUI-0.8B；OpenBase https://github.com/afterfault/openbase"
+  radar: "专题03 / 智能体与工程技术"
+  topic: "专业小模型、计算机操作、智能体分工"
+  discoveredAt: "2026-12-14"
+  origin: discussion
+  note: "Tomz 确认入选。解释规划与视觉动作执行的分工，补核实际接口、许可证、硬件成本及评测可比性；不把厂商自测当独立结论。可纳入 Grafana 专业模型案例，但须保持主题聚焦。"
+  status: selected
+  kind: capability
+  imageUrl: null
+  imageSourceUrl: null
+  imageSource: ""
+  imageNote: "尚未选图或核权。"
+  imageStatus: none
+- title: "当自己的电脑成为 AI 推理服务器"
+  url: "https://mtplx.com/releases/3.0.0/"
+  source: "MTPLX 3.0.0 官方发布说明与上游代码"
+  radar: "专题03 / 智能体与工程技术"
+  topic: "本地推理、Metal、统一内存、量化、投机解码"
+  discoveredAt: "2026-12-14"
+  origin: discussion
+  note: "Tomz 确认入选。核对测试机器、模型、量化与吞吐口径；区分投机解码精确性与权重量化损失，补充实际内存与部署条件，不将作者自测外推至所有 Mac。"
+  status: selected
+  kind: capability
   imageUrl: null
   imageSourceUrl: null
   imageSource: ""
