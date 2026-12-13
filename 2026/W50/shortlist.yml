@@ -1,9 +1,10 @@
 # 见π 014 · W50 编辑选题
-# 2026-12-14 Tomz 确认专题 01、02、03、04、05、06、07，专题08待审。入选不等于成稿或发布。
+# 2026-12-14 Tomz 确认专题 01—08，全部专题审查完成。入选不等于成稿或发布。
 # 专题03：互操作倡议拟题《智能体的通用语言：我们能否带走自己的 AI 工作方式？》本期未入选。
 # 专题04：《当考生知道自己正在考试：AI 安全评估的困境》《当数学研究也需要通行证》本期未入选。
 # 专题06：《他花了五年，只为了让父亲打开一份 PDF》《机器人也需要一场开源革命》本期未入选。
 # 专题07：《上帝掷骰子的一百年》《乔姆斯基九十八岁，机器仍在学习说话》《想象一个没有战争的世界》本期未入选。
+# 专题08：仅 LoRa 与 wasmdroid 入选，合为一篇鬼集，原标题涉及未入选作品，需重拟。初雪、Birdspeech、Materia-UI、llm.asm 本期未入选。
 - title: "中国模型，美国算力：2026 年 Token 经济的真实账本"
   url: "https://vercel.com/blog/the-state-of-production-ai-in-2026"
   source: "Vercel AI Gateway Production Index；OpenRouter State of AI 2026"
@@ -329,6 +330,21 @@
   note: "Tomz 确认入选。以诞辰120周年为契机，讲述数学教育、海军经历、Mark I、A-0、FLOW-MATIC 与 COBOL 标准化贡献；核实各项技术的历史语境与团队分工，不将她描述为独自发明 COBOL 或创造 debugging 一词的人；补充原始演讲与档案，避免传奇取代史实。"
   status: selected
   kind: history
+  imageUrl: null
+  imageSourceUrl: null
+  imageSource: ""
+  imageNote: "尚未选图或核权。"
+  imageStatus: none
+- title: "鬼集｜从阿尔卑斯山到浏览器里的安卓手机"
+  url: "https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/"
+  source: "Jakob Maier 个人实验记录；wasmdroid 项目 https://wasmdroid.dev/ 与源码、作者提交记录"
+  radar: "专题08 / 鬼集"
+  topic: "LoRa、离网通信、ESP32、WebAssembly、Android、独立创造"
+  discoveredAt: "2026-12-14"
+  origin: discussion
+  note: "Tomz 确认仅两件作品入选：LoRa · 阿尔卑斯山通信实验；wasmdroid · 浏览器里的安卓手机。合为一篇鬼集，标题暂拟，非用户确认标题。核对 LoRa 三公里链路的初步测试与未完成的传感器、长期供电工作；核对 wasmdroid 的 Linux/Wasm 架构、JIT、联网代理与兼容性限制，不写成成熟云手机产品；补核源码、实际体验与配图授权。"
+  status: selected
+  kind: other
   imageUrl: null
   imageSourceUrl: null
   imageSource: ""
