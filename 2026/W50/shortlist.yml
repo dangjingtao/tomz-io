@@ -1,5 +1,5 @@
 # 见π 014 · W50 编辑选题
-# 2026-12-14 Tomz 确认专题 01、02、03、04，其他专题待审。入选不等于成稿或发布。
+# 2026-12-14 Tomz 确认专题 01、02、03、04、05，其他专题待审。入选不等于成稿或发布。
 # 专题03：互操作倡议拟题《智能体的通用语言：我们能否带走自己的 AI 工作方式？》本期未入选。
 # 专题04：《当考生知道自己正在考试：AI 安全评估的困境》《当数学研究也需要通行证》本期未入选。
 - title: "中国模型，美国算力：2026 年 Token 经济的真实账本"
@@ -207,6 +207,66 @@
   note: "Tomz 确认入选。核对均值与中位数、直接与间接耗水、样本范围及长尾任务，区分推理与完整生命周期，不将单厂商样本外推全行业。正式写作前阅读完整技术报告及独立研究。"
   status: selected
   kind: news
+  imageUrl: null
+  imageSourceUrl: null
+  imageSource: ""
+  imageNote: "尚未选图或核权。"
+  imageStatus: none
+- title: "高德纳的最后一张支票？"
+  url: "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end"
+  source: "高德纳个人网站勘误公告 https://www-cs-faculty.stanford.edu/~knuth/ ；斯坦福年度圣诞讲座；LessWrong 听众记录"
+  radar: "专题05 / 软件史与数字文明"
+  topic: "高德纳、计算机科学史、勘误、知识维护"
+  discoveredAt: "2026-12-14"
+  origin: discussion
+  note: "Tomz 确认入选。人物与软件史长文，从算法、TeX、文学编程与《计算机程序设计艺术》讲到 AI 勘误洪水；核实讲座及奖金历史，区分暂缓处理勘误与永久取消奖励；标题保留问号。"
+  status: selected
+  kind: history
+  imageUrl: null
+  imageSourceUrl: null
+  imageSource: ""
+  imageNote: "尚未选图或核权。"
+  imageStatus: none
+- title: "一场持续三十年的办公软件战争"
+  url: "https://www.theregister.com/software/2026/12/08/libreoffice-downloads-and-donations-surge-as-europe-grows-wary-of-us-tech/5315394"
+  source: "The Document Foundation 2026-12-07 官方公告；The Register；StarOffice / OpenOffice.org / LibreOffice 历史资料"
+  radar: "专题05 / 软件史与数字文明"
+  topic: "办公软件史、开放标准、LibreOffice、数字主权"
+  discoveredAt: "2026-12-14"
+  origin: discussion
+  note: "Tomz 确认入选。追溯 StarOffice、OpenOffice.org 与 LibreOffice 的历史、格式标准与生态竞争；核对下载与捐赠统计口径，不把下载等同于活跃用户或将增长全部归因于数字主权。"
+  status: selected
+  kind: history
+  imageUrl: null
+  imageSourceUrl: null
+  imageSource: ""
+  imageNote: "尚未选图或核权。"
+  imageStatus: none
+- title: "答案还在，读者却不来了"
+  url: "https://devplace.net/news/240f1eed918e-wikipedia-pageviews-in-r-statistics-articles-lost-50-of-readers-in-4-years"
+  source: "DataScience+ 2026-12-05 原始分析（写作前补原链）；Wikimedia Pageviews API"
+  radar: "专题05 / 软件史与数字文明"
+  topic: "维基百科、开放知识、访问量、AI 答案"
+  discoveredAt: "2026-12-14"
+  origin: discussion
+  note: "Tomz 确认入选。补核样本条目、时间区间及访问量口径，尽可能复算公开数据；区分长期下降趋势与 AI 出现后的变化，不能把相关性直接写成 AI 截流的因果证据；讨论公共知识可持续性。"
+  status: selected
+  kind: news
+  imageUrl: null
+  imageSourceUrl: null
+  imageSource: ""
+  imageNote: "尚未选图或核权。"
+  imageStatus: none
+- title: "给五百年后的人留一卷胶片"
+  url: "https://www.businesswire.com/news/home/20261208797905/en/Kodak-Revives-Microfilm-for-Long-Term-Records-Preservation"
+  source: "柯达 2026-12-08 官方公告；缩微胶片与长期档案保存标准"
+  radar: "专题05 / 软件史与数字文明"
+  topic: "缩微胶片、柯达、模拟档案、数字遗产"
+  discoveredAt: "2026-12-14"
+  origin: discussion
+  note: "Tomz 确认入选。与 013 期数字遗产报道衔接但不重复；梳理缩微摄影史、保存条件、读取设备与数字档案的互补性；500 年是符合标准条件下的厂商寿命宣称，2027 年产品计划不等于已经上市。"
+  status: selected
+  kind: history
   imageUrl: null
   imageSourceUrl: null
   imageSource: ""
