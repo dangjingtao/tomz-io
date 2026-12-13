@@ -83,6 +83,22 @@ Exa 拿到 5 亿美元融资。检索的下一份账单，可能不按链接算�
 
 [阅读完整文章 →](/weekly/014/the-sky-already-photographed)
 
+## 智能体与工程技术
+
+### [当 AI 成为员工，它需要一张什么样的工牌？](/weekly/014/an-id-badge-for-agents)
+
+让智能体用自己的身份拿到一把短效钥匙；至于它替谁办事、谁能叫停，还得由系统另外回答。
+
+[阅读完整文章 →](/weekly/014/an-id-badge-for-agents)
+
+## AI 安全与公共治理
+
+### [一滴水与一瓶水：AI 的环境账应该怎么算？](/weekly/014/a-drop-and-a-bottle)
+
+同一份报告里的机房用水，中位数与均值差了近五百倍。判断 AI 的环境成本，先决定要算的是哪一笔。
+
+[阅读完整文章 →](/weekly/014/a-drop-and-a-bottle)
+
 ## 软件史与数字文明
 
 ### [给五百年后的人留一卷胶片](/weekly/014/a-reel-for-five-centuries)
