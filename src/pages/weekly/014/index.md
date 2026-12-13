@@ -51,6 +51,12 @@ C 保留了几十年积累的接口和工具链，Rust 把一部分安全审查�
 
 [阅读完整文章 →](/weekly/014/agent-jevons-paradox)
 
+### [给 AI 一千美元，让它自己创业](/weekly/014/ai-startup-in-77-hours)
+
+十五家生意在 77 小时成交十二单，没有一家盈利。为什么最少亏钱的那组，一单都没卖？
+
+[阅读完整文章 →](/weekly/014/ai-startup-in-77-hours)
+
 ## AI 与科学研究
 
 ### [当数学论文开始被编译](/weekly/014/when-math-papers-compile)
@@ -58,6 +64,12 @@ C 保留了几十年积累的接口和工具链，Rust 把一部分安全审查�
 从一条关于集合的定理入手，看看当 Lean 亮起绿灯，究竟有什么被检查过，什么仍留给读者。
 
 [阅读完整文章 →](/weekly/014/when-math-papers-compile)
+
+### [当生产力不再等于生产成果](/weekly/014/when-research-gets-faster)
+
+科研人员拿到两个月免费编程智能体。半年后启动的项目变多，交出的论文却没有测到显著增加。
+
+[阅读完整文章 →](/weekly/014/when-research-gets-faster)
 
 ## 软件史与数字文明
 
