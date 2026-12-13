@@ -1,5 +1,5 @@
 # 见π 014 · W50 编辑选题
-# 2026-12-14 Tomz 确认专题 01，其他专题待审。入选不等于成稿或发布。
+# 2026-12-14 Tomz 确认专题 01、02，其他专题待审。入选不等于成稿或发布。
 - title: "中国模型，美国算力：2026 年 Token 经济的真实账本"
   url: "https://vercel.com/blog/the-state-of-production-ai-in-2026"
   source: "Vercel AI Gateway Production Index；OpenRouter State of AI 2026"
@@ -55,6 +55,66 @@
   note: "Tomz 确认入选。创业观察短文；融资不等于收入或市场验证，区分产品能力、客户与估值。"
   status: selected
   kind: product
+  imageUrl: null
+  imageSourceUrl: null
+  imageSource: ""
+  imageNote: "尚未选图或核权。"
+  imageStatus: none
+- title: "当机器开始证明人类尚未理解的数学"
+  url: "https://github.com/openai/math/blob/main/history.md"
+  source: "OpenAI 数学仓库；Nature；独立 Lean 审计；数学界公开核验"
+  radar: "专题02 / AI 与科学研究"
+  topic: "光滑四维庞加莱猜想、数学发现、证明验证"
+  discoveredAt: "2026-12-14"
+  origin: discussion
+  note: "Tomz 确认入选。数学深度报道；写作前重新核对手稿、形式化验证与同行评议的最新状态，区分三维庞加莱猜想、四维光滑情形及不同层次的证明证据。"
+  status: selected
+  kind: news
+  imageUrl: null
+  imageSourceUrl: null
+  imageSource: ""
+  imageNote: "尚未选图或核权。"
+  imageStatus: none
+- title: "当数学论文开始被编译"
+  url: "https://github.com/google-deepmind/formal-papers"
+  source: "DeepMind Formal Papers；Lean / Mathlib；腾讯 HyProver 与 Nous Proof Finder（补证）"
+  radar: "专题02 / AI 与科学研究"
+  topic: "数学形式化、Lean、AI 辅助证明"
+  discoveredAt: "2026-12-14"
+  origin: discussion
+  note: "Tomz 确认入选。解释形式化的历史与机制，区分内核检查、额外公理、原文语义忠实性与数学新颖性；论文数量仅作日期快照，腾讯与 Nous 案例先核对原始材料。"
+  status: selected
+  kind: news
+  imageUrl: null
+  imageSourceUrl: null
+  imageSource: ""
+  imageNote: "尚未选图或核权。"
+  imageStatus: none
+- title: "宇宙的秘密，藏在我们已经拍过的照片里"
+  url: "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data"
+  source: "研究者 Nolan Koblischke 在 Anthropic 的报道；MIT 团队论文；望远镜观测档案"
+  radar: "专题02 / AI 与科学研究"
+  topic: "开放科学、天文档案、海王星外天体、矮行星候选体"
+  discoveredAt: "2026-12-14"
+  origin: discussion
+  note: "Tomz 确认入选。重点还原档案挖掘与独立交叉验证；核对原始论文及最新天体认定，不把候选体写成正式确认的矮行星或第九行星。"
+  status: selected
+  kind: news
+  imageUrl: null
+  imageSourceUrl: null
+  imageSource: ""
+  imageNote: "尚未选图或核权。"
+  imageStatus: none
+- title: "当生产力不再等于生产成果"
+  url: "https://www.anthropic.com/research/social-science-rct"
+  source: "Anthropic 研究博客及社科研究随机对照试验工作论文"
+  radar: "专题02 / AI 与科学研究"
+  topic: "AI 科研生产力、随机对照试验、研究产出"
+  discoveredAt: "2026-12-14"
+  origin: discussion
+  note: "Tomz 确认入选。区分两个月免费访问与六个月随访，核对样本、项目启动、论文产出及统计显著性；说明自报、观察周期及外推限制，不把无显著增长等同于证明无效。"
+  status: selected
+  kind: news
   imageUrl: null
   imageSourceUrl: null
   imageSource: ""
