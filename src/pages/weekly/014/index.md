@@ -57,6 +57,12 @@ C 保留了几十年积累的接口和工具链，Rust 把一部分安全审查�
 
 [阅读完整文章 →](/weekly/014/ai-startup-in-77-hours)
 
+### [当搜索引擎的客户不再是人类](/weekly/014/when-search-works-for-agents)
+
+Exa 拿到 5 亿美元融资。检索的下一份账单，可能不按链接算，而按每一格能核对的证据算。
+
+[阅读完整文章 →](/weekly/014/when-search-works-for-agents)
+
 ## AI 与科学研究
 
 ### [当数学论文开始被编译](/weekly/014/when-math-papers-compile)
@@ -70,6 +76,12 @@ C 保留了几十年积累的接口和工具链，Rust 把一部分安全审查�
 科研人员拿到两个月免费编程智能体。半年后启动的项目变多，交出的论文却没有测到显著增加。
 
 [阅读完整文章 →](/weekly/014/when-research-gets-faster)
+
+### [宇宙的秘密，藏在我们已经拍过的照片里](/weekly/014/the-sky-already-photographed)
+
+两路搜索从 TESS 旧影像里找出同一颗海王星外天体。还得去另一台望远镜的旧照片里，核对预测的位置。
+
+[阅读完整文章 →](/weekly/014/the-sky-already-photographed)
 
 ## 软件史与数字文明
 
