@@ -34,3 +34,17 @@ C 保留了几十年积累的接口和工具链，Rust 把一部分安全审查�
 十四岁时看电影，十六岁时读完三卷原著。多年以后，在新版《悲惨世界》的银幕上，沿着熟悉的塞纳河，与雨果笔下的人物和十九世纪的法国重逢。
 
 [阅读完整文章 →](/weekly/014/morning-on-the-seine)
+
+## Mira 现场 · 拆比写难
+
+### [Mira 稳定性周报：12 月 4 日—12 月 11 日](https://mira.tomz.io/blogs/dev-log/mira-stability-weekly-2026-12-11)
+
+Desktop 将 Pi Durable 设为默认运行时，退役旧执行引擎；知语接替旧 RAG 与知识库，Mobile 和 Cloud Pi 也开始围绕新的运行合同协作。然而，代码合入、真实设备验收与正式发布仍是不同的事情。周报记录了这次底座换代的工程证据，也交代了截至 12 月 11 日尚未解决的回归与晋级阻塞。
+
+[到 Mira 官网阅读当期工程周报 →](https://mira.tomz.io/blogs/dev-log/mira-stability-weekly-2026-12-11)
+
+### [第十九周：拆比写难](/blogs/developer-life/week-nineteen-teardown)
+
+已经决定拆掉的东西，AI 仍然一本正经地增加兼容层。重复自研消耗的精力，本来可以用来做更有价值的事。但人也有责任：产品判断、架构决策、审美和验收能力，都需要跟上施工速度。这周的学习也为下一阶段的记忆与人格建设做准备。
+
+[读第十九周工作周记 →](/blogs/developer-life/week-nineteen-teardown)
