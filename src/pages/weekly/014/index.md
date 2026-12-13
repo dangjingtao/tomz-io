@@ -51,6 +51,22 @@ C 保留了几十年积累的接口和工具链，Rust 把一部分安全审查�
 
 [阅读完整文章 →](/weekly/014/agent-jevons-paradox)
 
+## AI 与科学研究
+
+### [当数学论文开始被编译](/weekly/014/when-math-papers-compile)
+
+从一条关于集合的定理入手，看看当 Lean 亮起绿灯，究竟有什么被检查过，什么仍留给读者。
+
+[阅读完整文章 →](/weekly/014/when-math-papers-compile)
+
+## 软件史与数字文明
+
+### [给五百年后的人留一卷胶片](/weekly/014/a-reel-for-five-centuries)
+
+柯达要重做缩微胶片。五百年真正考验的，不只是哪种材料耐放，还包括陌生人能否把一卷影像找出来、读下去。
+
+[阅读完整文章 →](/weekly/014/a-reel-for-five-centuries)
+
 ## 人物与传记
 
 ### [了不起的格蕾丝：那个不肯让人迁就机器的女人](/weekly/014/grace-hopper-programming-for-people)
