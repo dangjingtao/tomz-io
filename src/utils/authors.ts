@@ -1,7 +1,7 @@
 import { githubProfileUrl } from '../site.config';
-import { authorProfiles } from '../content/author-profiles';
+import { authorProfiles, resolveAuthorAvatar } from '../content/author-profiles';
 import type { AuthorKey, Doc } from '../content/mira-docs-adapter';
-import { docHref } from './paths';
+import { appBase, docHref } from './paths';
 
 function uniqueAuthors(authors?: AuthorKey[]) {
   return [...new Set((authors || []).filter(Boolean))] as AuthorKey[];
@@ -16,7 +16,10 @@ export function getDocAuthorLabel(doc: Doc) {
   return authors.map((author) => authorProfiles[author].name).join(" × ");
 }
 export function getDocAuthorAvatars(doc: Doc) {
-  return getDocAuthors(doc).map((author) => authorProfiles[author]);
+  return getDocAuthors(doc).map((author) => {
+    const profile = authorProfiles[author];
+    return { ...profile, avatar: resolveAuthorAvatar(profile.avatar, appBase) };
+  });
 }
 export function getDocSignature(doc: Doc) {
   const authors = getDocAuthors(doc);
@@ -39,6 +42,15 @@ export function getDocSignature(doc: Doc) {
       links,
       showKicker: true,
       accentClassName: "is-mira",
+    };
+  }
+  if (authors[0] === "zhiwei") {
+    return {
+      title: authorProfiles.zhiwei.name,
+      body: authorProfiles.zhiwei.bio,
+      links: [{ label: "阅读《见π》 →", href: docHref("/weekly") }],
+      showKicker: true,
+      accentClassName: "",
     };
   }
   if (authors[0] === "simon-willison") {

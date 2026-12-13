@@ -14,12 +14,12 @@ import {
 } from "@uichat-mira/docs/vite";
 import {
   authorAvatarUrl,
-  miraAvatarUrl,
   siteDescription,
   siteName,
   siteNavigation,
   siteUrl,
 } from "./src/site.config";
+import { authorProfiles, normalizeAuthorKey, resolveAuthorAvatar } from "./src/content/author-profiles";
 
 type StaticDoc = MiraDoc & {
   root: string;
@@ -30,9 +30,6 @@ type StaticDoc = MiraDoc & {
   merge?: string;
   mergeIndex?: boolean;
 };
-
-const tztAvatarUrl = "https://avatars.githubusercontent.com/u/194352280?v=4";
-const tztBio = "Mira Mobile 的主要维护人，十八年前计协老会长。";
 
 function dataString(data: Record<string, unknown>, key: string): string | undefined {
   const value = data[key];
@@ -54,23 +51,18 @@ function dataList(data: Record<string, unknown>, key: string): string[] {
 }
 
 function authorName(value: string): string {
-  const normalized = value.trim().toLowerCase();
-  if (normalized === "tomz") return siteName;
-  if (normalized === "mira") return "Mira";
-  if (normalized === "t-zt") return "t-zt";
-  if (normalized === "simon-willison") return "Simon Willison";
-  return value;
+  const key = normalizeAuthorKey(value);
+  return key ? authorProfiles[key].name : value;
 }
 
-function authorAvatar(name: string): string {
-  if (name === "Mira") return miraAvatarUrl;
-  if (name.toLowerCase() === "t-zt") return tztAvatarUrl;
-  if (name === "Simon Willison") return "https://github.com/simonw.png";
-  return authorAvatarUrl;
+function authorAvatar(name: string, base: string): string {
+  const profile = Object.values(authorProfiles).find((entry) => entry.name === name);
+  return resolveAuthorAvatar(profile?.avatar || authorAvatarUrl, base);
 }
 
 function authorBio(name: string): string {
-  if (name.toLowerCase() === "t-zt") return tztBio;
+  if (name === authorProfiles.zhiwei.name) return authorProfiles.zhiwei.bio;
+  if (name.toLowerCase() === "t-zt") return authorProfiles["t-zt"].bio;
   if (name === "Simon Willison") return "开发者、Django 共同创建者。此篇为其公开演讲的中文译稿。";
   return "";
 }
@@ -308,7 +300,7 @@ function articleBody(
   const authorAvatars = doc.authors
     .map(
       (name) =>
-        `<img alt="" class="author-signature-avatar" src="${authorAvatar(name)}" />`,
+        `<img alt="" class="author-signature-avatar" src="${authorAvatar(name, context.base)}" />`,
     )
     .join("");
   const authorCountClass = doc.authors.length > 1 ? "duo" : "solo";
