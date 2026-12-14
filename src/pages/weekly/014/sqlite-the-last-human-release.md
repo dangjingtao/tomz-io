@@ -18,6 +18,10 @@ writtenBy: mira
 
 # 最后一个人类版本：SQLite 如何守住 AI 时代的工程底线
 
+![石质基座上叠着汽车仪表、浏览器窗口、手机与飞机，旁有盖红印的测试清单](https://assets.tomz.io/tomz-io/media/2c/2c285cc7435477d7c8c9d384f0bd3b35b6bbfebb0b1a15966b33cede452b999f.webp)
+
+*一块不起眼的基石，托着无数设备。*
+
 *《见π》014 · 软件史与工程*
 
 2026 年 12 月 3 日，Bruce Li 采访了 SQLite 的创始人 D. Richard Hipp。第二天，[采访发表于 HackerNoon](https://hackernoon.com/the-last-human-release-of-sqlite)，标题是《The Last Human Release of SQLite》。
@@ -87,6 +91,10 @@ SQLite 则通常以库的形式运行于应用进程内部：
 SQLite 3.0 于 2004 年 6 月发布。此后，第三代数据库文件格式成为长期演进的基础。它的价值不只是功能更多，而是应用可以依赖一个跨平台、长期可读的存储格式。
 
 在过去二十多年间，SQLite 增加了许多现代应用真正需要的能力，而没有改变嵌入式数据库的基本身份。
+
+![2000 至 2050 年时间线：1.0、2.0、3.0、WAL、FTS5、3.55.0 与 2050 维护目标](https://assets.tomz.io/tomz-io/media/27/27655e66eb5bcb190b42e021d10518890e0c3fbbc3d5916dc2a19a112b189985.webp)
+
+*SQLite 二十六年：从嵌入式引擎到面向 2050 年的维护。*
 
 | 时间 | 里程碑 |
 | --- | --- |

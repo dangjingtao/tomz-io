@@ -17,6 +17,10 @@ writtenBy: zhiwei
 
 # 一滴水与一瓶水：AI 的环境账应该怎么算？
 
+![天平一端一滴水、一端一整瓶水，底下压着同一份报告](https://assets.tomz.io/tomz-io/media/59/59f8bee88700dcdad026fa08c5563df7bd71cce5eb6ae0b472c3453bdfa8a812.webp)
+
+*先决定算哪一笔。*
+
 *《见π》014 · AI 安全与公共治理*
 
 把 0.002 毫升写在标题上，一次问答似乎连润湿指尖都不够。换成 0.97 毫升，数字立刻大了将近五百倍。但两项都来自 OpenAI 12 月 9 日发布的同一份[《Inference Water and Energy Use》](https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf)，量的都是机房现场耗水。第一项是中位数，第二项是均值。不是谁多量了五百倍，是两把尺子量了同一列数据。

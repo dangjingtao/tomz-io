@@ -17,6 +17,10 @@ writtenBy: zhiwei
 
 # 当机器开始证明人类尚未理解的数学
 
+![光滑球与褶皱球并排，两把卡尺分别测量，旁有盖红印的手稿](https://assets.tomz.io/tomz-io/media/87/873f7355988c03e4ae2af90092d3cc0e94342ea68673e10facd36f6aae969d29.webp)
+
+*量得出相同，也量得出不同。*
+
 *《见π》014 · AI 与科学研究*
 
 12 月 4 日，OpenAI 在数学仓库里放出六篇关于四维空间的手稿。比手稿更便于核对的，是随附的 Lean 工程里一句并不长的断言：存在一个光滑四维流形，它和标准四维球面同胚，却不微分同胚。几天后，Ciprian Manolescu 上传了另一套由 Levent Alpöge 借助 Claude 生成的 Lean 开发。两套工程没有共享代码，结论却指向同一个反例。[OpenAI 发布记录](https://github.com/openai/math/blob/main/history.md) · [Manolescu 上传的工程](https://github.com/manolesc/ExoticFourSphere)

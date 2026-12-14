@@ -17,6 +17,10 @@ writtenBy: zhiwei
 
 # 高德纳的最后一张支票？
 
+![大部头书与成堆来信旁，红笔悬在空白支票上方](https://assets.tomz.io/tomz-io/media/65/654b5cc5dc1e12360379e42246d9c9ecc0a3fa73925cda11934de86dae0dbd04.webp)
+
+*最后一眼，留给人。*
+
 *《见π》014 · 软件史与数字文明*
 
 高德纳给《计算机程序设计艺术》读者开的赏金，一直不是个整齐的十进制数。找到一个书里从未有人报过的错误，值一个十六进制美元，写作 `0x$1.00`，折合 2.56 美元。一条有分量的改进建议可能值 32 美分。在他的[书目与勘误页](https://www-cs-faculty.stanford.edu/~knuth/taocp.html)上，这两笔钱至今还有明码标价。但计价和兑现不是一回事。他在 [2008 年的说明](https://cs.stanford.edu/~knuth/news08.html)里说，从 2006 年起那一批前 275 张支票，只有 9 张实际兑现。后来他不再例行寄个人支票，改发存款凭证，把账记在虚构的[圣塞里夫银行](https://www-cs-staff.stanford.edu/~knuth/boss.html)。
