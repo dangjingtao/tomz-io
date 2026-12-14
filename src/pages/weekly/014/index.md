@@ -109,6 +109,12 @@ MTPLX 的速度表要分着读：第一个字要等多久、默认解码和有�
 
 [阅读完整文章 →](/weekly/014/when-the-program-keeps-score)
 
+### [给大模型装上一双小模型的手](/weekly/014/small-models-at-the-controls)
+
+0.8B 模型接过点击，大模型还在负责规划。榜单分数、实际运行成本与谁应有权点确认，是三个问题。
+
+[阅读完整文章 →](/weekly/014/small-models-at-the-controls)
+
 ## AI 安全与公共治理
 
 ### [一滴水与一瓶水：AI 的环境账应该怎么算？](/weekly/014/a-drop-and-a-bottle)
@@ -116,6 +122,12 @@ MTPLX 的速度表要分着读：第一个字要等多久、默认解码和有�
 同一份报告里的机房用水，中位数与均值差了近五百倍。判断 AI 的环境成本，先决定要算的是哪一笔。
 
 [阅读完整文章 →](/weekly/014/a-drop-and-a-bottle)
+
+### [机器读完了人类的书，现在谁来付账？](/weekly/014/who-pays-for-the-books)
+
+Bloomsbury 收到首笔和解款。训练、买书扫成电子版、下载盗版建库与模型输出，不能记成同一笔账。
+
+[阅读完整文章 →](/weekly/014/who-pays-for-the-books)
 
 ## 软件史与数字文明
 
