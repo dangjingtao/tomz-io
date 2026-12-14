@@ -129,6 +129,10 @@ FLOW-MATIC 使用接近英语的命令，并将数据描述与处理过程分开
 
 她于 1971 年从 UNIVAC 退休，却没有结束军旅职业。1983 年升任准将级的 Commodore，1985 年随着美国海军军衔名称的调整成为 Rear Admiral (lower half)，即一星海军少将级别。她是当时获得将官军衔的少数女性之一。
 
+![1984 年格蕾丝·霍珀身穿美国海军制服的正式肖像](https://assets.tomz.io/tomz-io/media/84/84eebaefcf50f6e80fca95ad45235c09d8b2de8a15b9eb304850c1461e3221b6.webp)
+
+*1984 年 1 月 20 日，格蕾丝·霍珀。James S. Davis 摄，美国海军官方照片（DN-SC-84-05971）。[原始档案及公有领域声明](https://commons.wikimedia.org/wiki/File:Commodore_Grace_M._Hopper,_USN_(covered).jpg)。*
+
 1986 年 8 月 14 日，她在七十九岁时正式退休，已经是当时美国海军年龄最大的现役军官。[海军历史与遗产司令部的生平记录](https://www.history.navy.mil/browse-by-topic/people/namesakes/grace-hopper.html)见证了这段非同寻常的职业经历。
 
 退役仪式在波士顿的 USS Constitution（宪法号）举行。这艘十八世纪下水的帆船至今仍在海军服役。一位曾经为机电计算机编写程序、后来推动数字时代软件标准的将领，选择在一艘帆船上结束自己的军旅生涯。
