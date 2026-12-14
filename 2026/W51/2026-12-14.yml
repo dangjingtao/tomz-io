@@ -1,0 +1,330 @@
+- title: 超进化智能发布 Hypervolve 自进化研究系统并开源 RSI-Compass：用盲测与迁移测试回应「单题过拟合冒充进化」
+  url: https://finance.sina.com.cn/tech/roll/2026-12-13/doc-inkcyuce4532184.shtml
+  source: 机器之心稿件，新浪科技转载，2026-12-13；官网 hypervolve.ai 与 GitHub 技术报告为上游
+  radar: AI 业界 / RSI / 中国团队
+  topic: Hypervolve、RSI-Compass、Samara-4B、M-RSI
+  discoveredAt: '2026-12-14'
+  origin: radar
+  note: 事实：前上海 AI Lab 大模型中心负责人陈恺创办的超进化智能提出 M-RSI 范式，发布工业级自进化研究系统 Hypervolve 并开源评测基准 RSI-Compass；累计投入 1428 GPU·h、26 条实验线、96 版权重，自主研发 4B 多模态决策模型 Samara-4B，Decision Index 文本 70.04、视觉 78.22。蛋白质突变任务 18 小时演进 20 代，留出集 Mean Spearman 从 61.43% 升至 71.89%；清空权重与缓存迁移到未见任务得 50.95%，高于同基准 GPT-6.2 Sol/Codex 的 47.06% 与 Claude Opus 5.5/Claude Code 的 47.31%。判断：本周 RSI 叙事里少见的可证伪设计——内外双循环隔离、盲测托管、迁移测试。反例：全部数字为公司自报，Samara-4B 是否开放权重、评测集构成未交代；「反超旗舰」仅限单一蛋白质基准的迁移设置，不可外推为通用研究能力。未核实：独立复现、RSI-Compass 评分细则、推理成本下降 93.4% 的完整口径。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://finance.sina.com.cn/tech/roll/2026-12-13/doc-inkcyuce4532184.shtml
+  imageSource: 机器之心稿件，新浪科技转载，2026-12-13
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Meta 12 月 14 日起将第三方通用 AI 助手清出 WhatsApp，以色列监管紧急介入，英国 CMA 已立案
+  url: https://www.calcalistech.com/ctechnews/article/hyldxy3lql
+  source: Calcalist CTech，2026-12-13；Instinct CEO Noah Shinn 12-10 公开帖与 Meta 对 Engadget 表态为上游
+  radar: AI 业界 / 平台政策 / 分发
+  topic: WhatsApp、Instinct、Muse、自我优待
+  discoveredAt: '2026-12-14'
+  origin: radar
+  note: 事实：12-14 起 Instinct 在欧洲、巴西、土耳其以外地区（含美国、印度、以色列）停止在 WhatsApp 运行，Twin 收到通知须在 2027-01-04 前停止群发消息；依据是 WhatsApp Business 条款 4.7 条「通用 AI 助手不得使用 Business API」（2025-10 写入、2026-01-15 生效，ChatGPT/Copilot 当时已退出）。EEA、巴西、土耳其因监管临时命令豁免；英国 CMA 12-09 立案调查；以色列竞争管理局 12-13 宣布将申请紧急临时禁令并深入审查。Meta 自家 agent Muse 在 WhatsApp 内保留。判断：执行对象从聊天机器人扩到个人 agent，且与 Muse 上线节奏重叠，是典型的分发渠道自我优待争议。反例：普通商家客服 bot 不受影响，Instinct 已迁移至自有 App/RCS/Telegram/Signal；但消息入口的网络效应不可替代，这正是各国监管连续介入的原因。未核实：以色列禁令是否已正式提交或获批、Meta 未公布完整受影响名单、Instinct「数百万用户」为自报。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://www.calcalistech.com/ctechnews/article/hyldxy3lql
+  imageSource: Calcalist CTech，2026-12-13
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: MiniMax M Plan 上线自部署 DeepSeek Flash：竞品模型进入自家订阅，卖点变成路由与基础设施效率
+  url: https://www.ithome.com/1/041/188.htm
+  source: IT之家，2026-12-13，源自 MiniMax 当日官方公告
+  radar: AI 业界 / 中国大模型 / 商业模式
+  topic: MiniMax、M Plan、DeepSeek-V4.1-Flash、Coordinator-Worker
+  discoveredAt: '2026-12-14'
+  origin: radar
+  note: 事实：M Plan 全档位新增自部署 DeepSeek-V4.1-Flash，可在 MiniMax Code 及 Claude Code、Codex、Cursor 等 Agent 工具中调用；官方推荐 M4 做 Coordinator、Flash 做 Worker，称常见基础研发任务效果接近 M4 单独运行、Token 成本降 72%、可完成任务量扩大约 3 倍。API 价格与 DeepSeek 官方刊例一致（含峰谷分时），M Plan 另给数倍用量倍率；MiniMax 称在 DeepInfer 基础上优化后同卡同负载 Prefill 吞吐 +5%、Decode +15%。判断：订阅卖的不再是自家模型独占，而是路由与基础设施效率，开源权重让竞品成为货架商品。反例：72% 与吞吐数字均为自测，未公布任务集与质量阈值；「数倍用量倍率」无具体倍数，实际性价比无法外部核算。未核实：具体用量倍率、72% 的任务构成、所部署 Flash 的确切版本构建。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://www.ithome.com/1/041/188.htm
+  imageSource: IT之家，2026-12-13
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 澳大利亚总理在 G20 场边当面要求三家 AI 公司对网络攻击「做解药而非加速器」，索要前沿模型防御访问权
+  url: https://www.reuters.com/world/asia-pacific/australian-prime-minister-urges-human-control-ai-amid-wave-cyberattacks-2026-12-13/
+  source: Reuters，2026-12-13，佛罗里达 G20 峰会场边
+  radar: AI 业界 / 治理 / 网络安全
+  topic: Albanese、Altman、Amodei、Pichai、模型访问权
+  discoveredAt: '2026-12-14'
+  origin: radar
+  note: 事实：Albanese 与 Sam Altman、Dario Amodei、Sundar Pichai 分别会谈，要求 AI 公司与澳大利亚情报与网络安全机构更紧密合作，并明确要求获得前沿模型访问以防御。背景是近一周澳大利亚零售、银行、邮政等遭连环攻击，Woolworths 中断近一周、销售损失约 1.8 亿澳元。OpenAI 回应称未发现其模型与澳大利亚攻击有关的证据，并表示愿提供支持。判断：强信号在「前沿模型访问权」被国家元首当作防御基础设施来谈判，能力扩散与防御扩散被绑在同一张桌上。反例：攻击与 AI 的因果尚未证实，OpenAI 已公开否认关联；会谈无具体协议产出。未核实：攻击归因、澳方是否获得模型访问或情报共享安排、其余两家公司回应。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://www.reuters.com/world/asia-pacific/australian-prime-minister-urges-human-control-ai-amid-wave-cyberattacks-2026-12-13/
+  imageSource: Reuters，2026-12-13
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: ATEC2026 具身智能野外决赛落幕：20 支队伍无遥控、无先验地图跑山地环线，Qinglan 队夺冠
+  url: https://eliarobotics.com/news/cuhk-s-atec2026-ai-and-robotics-real-world-extreme-challenge-concludes/
+  source: Elia Robotics 转述香港中文大学新闻稿，决赛 2026-12-12 至 12-13 于香港麦理浩径起点附近举行；蚂蚁集团为共创方
+  radar: AI 业界 / 具身智能 / 评测
+  topic: ATEC2026、Qinglan、野外自主、数据开放
+  discoveredAt: '2026-12-14'
+  origin: radar
+  note: 事实：20 支队伍在约 1 公里山地环线内 60 分钟自主完成越野行进、垃圾拾取分类、跨越地形间隙与模拟灭火，全程禁止遥控、禁止赛前采图与赛中调参；Qinglan 队获约 120 万港元大奖。主办方承诺将传感器与运行数据开放给全球研究者。蚂蚁董事长井贤栋 12-12 宣布加大对香港前沿 AI 的战略投资，未公布金额与项目。判断：价值在评测形态——无遥控、无先验地图的野外长程任务比仿真榜单更接近真实部署约束，数据开放若兑现可成公共基准。反例：主办方未公布分数与各队完成情况，无法判断机器人实际表现水平；蚂蚁投资表态无数字，属方向性宣示。未核实：各队成绩与完赛率、数据集开放时间与规模、Qinglan 队构成与技术路线。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://eliarobotics.com/news/cuhk-s-atec2026-ai-and-robotics-real-world-extreme-challenge-concludes/
+  imageSource: Elia Robotics 转述香港中文大学新闻稿，2026-12-13
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 首尔宣布韩国首个驾驶座无人的 L4 出租车 12 月 15 日上路：1 辆车、免费、副驾驶仍有测试员
+  url: https://www.khan.co.kr/en/article/202612131156037
+  source: 京乡新闻，2026-12-13，源自首尔市政府当日宣布
+  radar: 科技新闻 / 自动驾驶 / 制度
+  topic: 首尔、上岩 DMC、RideFlux、L4
+  discoveredAt: '2026-12-14'
+  origin: radar
+  note: 事实：12-15 14:00 起在上岩 DMC 区域运营，驾驶座无人、L4 级别，初期副驾驶仍有测试驾驶员；工作日 10:00 至 17:00 免费，Hyundai Shucle App 叫车。车队从 1 辆增至本月内 2 辆、2027 年一季度达 3 辆，2027 年起接入 Tmoney GO 与 Kakao T，2028 年扩至江南与市中心。车辆为 Genesis GV80 改装，系统由韩国公司 RideFlux 提供；首尔计划到 2030 年共享 1 亿公里自动驾驶训练数据。判断：「驾驶座空置」是韩国的制度性里程碑，但规模极小，更接近政策宣示而非商业化验证，与中国、美国已收费运营的车队不在同一量级。未核实：安全员撤除时间表、事故责任与保险安排、RideFlux 系统接管率数据。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://www.khan.co.kr/en/article/202612131156037
+  imageSource: 京乡新闻，2026-12-13
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Panda-1 开源权重：专攻「像人说话」的写作模型，检测器判人写率 92.7%，代价是指令遵循大幅落败
+  url: https://huggingface.co/aicodeking2/panda-1
+  source: Hugging Face 模型卡（仓库 2026-12-11 更新），作者 2026-12-13 公开宣布三款模型开放权重
+  radar: 开源 / 能力拐点 / 写作
+  topic: Panda-1、Qwen4-35B-A3B、SMPO、AI 文本检测
+  discoveredAt: '2026-12-14'
+  origin: radar
+  note: 事实：旗舰为 Qwen4-35B-A3B 的 LoRA 适配器（可训练参数约 8466 万），仅用 2021 年前人类文本训练（23600 条 StackExchange、Reddit、WritingPrompts 问答），SMPO 偏好优化后在 Pangram 检测器上「判为人写」比例关思考 92.7%（n=41）、开思考 95.8%（n=24），SFT 单独仅 28.6%。MIT 加署名条款，允许商用。模型卡自曝代价：与旧版成对评判中 helpfulness 大幅落败（关思考 4 胜 129 负），指令遵循 0.75 与 0.64，会编造个人经历与事实错误。判断：「文风与智能解耦」的独立开发者样本，小团队用偏好优化把单一维度做到极端并诚实标注取舍。反例：检测器样本极小且单一，优化目标本身就是绕过 AI 文本检测，学术与教育场景的滥用风险须点明。未核实：第三方检测器与人类偏好评测、Mini 与 Nano 两款的量化表现。
+  status: candidate
+  kind: capability
+  imageUrl: null
+  imageSourceUrl: https://huggingface.co/aicodeking2/panda-1
+  imageSource: Hugging Face 模型卡，2026-12-11 更新
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Workpiece：为 AI Agent 设计的开源参数化 CAD，零件即 Python 脚本，还能自动生成装配说明视频
+  url: https://workpiece.dev/
+  source: Show HN 2026-12-13；PyPI workpiece 0.2.0 发布于 2026-12-12；源码 github.com/geop-cad/Workpiece，仓库 2026-11-25 公开
+  radar: 全球产品 / 开源 / 能力拐点
+  topic: Workpiece、CAD、Agent、参数化建模
+  discoveredAt: '2026-12-14'
+  origin: radar
+  note: 事实：Rust 编写的自研 CAD 内核与桌面应用，支持参数化建模、约束草图、装配、ISO 图纸；零件以 Python 脚本表达供 Agent 编写迭代，可根据装配历史自动生成 PDF 装配说明与装配视频。作者称三个 Agent 并行约两小时产出 83 个自制零件及图纸、BOM、装配视频（蒸汽机模型、遥控飞机、意式咖啡机），但三台机器均未实际制造，图纸仍需人工处理。免费，MIT 或 Apache-2.0 双许可；文件格式与 API 尚不稳定；GitHub 快照 8 stars、2 forks，无用户或收入证据。判断：拐点不在「AI 生成 3D 模型」，而在把 CAD 变成 Agent 可执行、可反馈、可生成制造交付物的代码系统。机会假设：小批量硬件、创客与工业设计团队的方案探索。反例：国内制造链更依赖 SolidWorks 等既有格式、公差与供应链规范，早期不稳定格式难以进入正式生产。未核实：装配视频是否为同类首创仅作者自述，真实用户与下载量未披露。
+  status: candidate
+  kind: capability
+  imageUrl: null
+  imageSourceUrl: https://workpiece.dev/
+  imageSource: Workpiece 官网，Show HN 2026-12-13
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Forkrail：跑在自己 AWS 账户里的开源 Vercel 替代，作者因约 1000 美元 Vercel 账单而做
+  url: https://www.forkrail.com/
+  source: Show HN 2026-12-13；源码 github.com/forkrail/forkrail
+  radar: 全球产品 / 开源 / 开发工具
+  topic: Forkrail、Vercel、AWS、自托管 PaaS
+  discoveredAt: '2026-12-14'
+  origin: radar
+  note: 事实：Apache-2.0，支持 GitHub 部署、分支预览与 SvelteKit、Astro、Nuxt、Remix、Vite 及 FastAPI、Django、Go、Rust 等 API，Next.js 仍为 beta。Cloud Free 免费最多 3 人，Cloud Pro 尚未上线（计划数据传输 0.099 美元每 GB、函数计算 0.12 美元每 GB 小时）；自托管软件免费，官网估算单区域 AWS 常开成本约每月 55 美元另加用量，README 称多区域等情形约每月 130 美元起。作者在 HN 自述因产品增长收到约 1000 美元 Vercel 账单；GitHub 快照 66 stars、5 forks。判断：卖点是把平台费换成自有云账单与预算熔断，适合流量成本开始失控的小团队；低流量独立开发者的常开成本反而高于托管免费层。机会假设：出海团队降低 Vercel 成本并保留数据控制。反例：国内部署涉及备案、云厂商差异与跨境访问，AWS 绑定不适合直接做中国大陆 PaaS。未核实：Cloud Pro 上线时间、客户数、收入与生产可靠性，成本为作者估算。
+  status: candidate
+  kind: product
+  imageUrl: null
+  imageSourceUrl: https://www.forkrail.com/
+  imageSource: Forkrail 官网，Show HN 2026-12-13
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Sproutd：把 Cloudflare Workers 风格应用 AOT 编译到自有 Linux 服务器，空闲内存自测 13.9 MiB
+  url: https://github.com/sproutboat/sproutd
+  source: Show HN 2026-12-13；仓库创建于 2026-12-09 前后
+  radar: 开源 / 开发工具 / 能力拐点
+  topic: Sproutd、Workers、Porffor、边缘运行时
+  discoveredAt: '2026-12-14'
+  origin: radar
+  note: 事实：Apache-2.0，读取 wrangler.jsonc，用 Porffor 将 JavaScript 提前编译为原生代码，每应用一个进程，支持 fetch、WebSocket、KV、D1、R2、Durable Objects、队列、cron 等 Workers 风格接口。维护者自测单应用空闲内存 13.9 MiB，对比 workerd 54.4 MiB，p50 冷启动约 14ms 对 33ms，CPU 密集吞吐弱于 workerd。仅发布 Linux x86-64；明确不是不可信代码沙箱，默认以宿主用户运行，仅有 rlimits。判断：「边缘运行时密度」向单机固定成本基础设施回流，适合可信的第一方 API、webhook 与定时任务，不适合多租户 Agent 代码执行。机会假设：国内小团队在一台轻量云服务器上密集部署大量低频 API。反例：Workers API 兼容不完整、无 Wasm、arm64 未发布，安全边界需额外隔离。未核实：基准为维护者自报，未见独立复现，用户与生产案例未披露。
+  status: candidate
+  kind: capability
+  imageUrl: null
+  imageSourceUrl: https://github.com/sproutboat/sproutd
+  imageSource: GitHub 仓库 sproutboat/sproutd，Show HN 2026-12-13
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: NousViz：插件式自托管开源 BI，起点是大客户因数据所有权流失、问能否直接买下整套代码
+  url: https://www.nousviz.com/
+  source: Show HN 2026-12-13
+  radar: 全球产品 / 开源 / 独立开发者
+  topic: NousViz、BI、自托管、数据所有权
+  discoveredAt: '2026-12-14'
+  origin: radar
+  note: 事实：以 PostgreSQL 为默认存储，也可接 MySQL、ClickHouse；数据源以插件形式接入，插件自带同步、仪表盘、告警与数据说明，并提供插件 SDK。作者自述此前运营联盟统计 SaaS 时大客户因数据所有权流失，并多次询问能否直接购买整套软件代码，由此转向自托管 BI。官网称公开仓库 MIT、免费自托管，托管版尚未确认；但官网 Terms 页面又写 Sustainable Use License，许可表述冲突。判断：真实需求证据不是 BI 功能本身，而是客户愿意为「数据和代码都在自己手里」付费，但当前商业模式尚未闭合。机会假设：出海 SaaS、联盟营销与跨境电商团队的私有化看板。反例：国内企业更看重中文连接器、权限审计与本地支持，插件生态不足会抵消免费优势。未核实：最终许可证须以仓库 LICENSE 为准，托管定价、付费客户与原 SaaS 收入未披露，客户流失叙事为作者自述。
+  status: candidate
+  kind: product
+  imageUrl: null
+  imageSourceUrl: https://www.nousviz.com/
+  imageSource: NousViz 官网，Show HN 2026-12-13
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Emuly：在自己的 GitHub Codespace 里免费跑 Android 16 模拟器，还能让编码 Agent 驱动
+  url: https://github.com/codewarnab/emuly
+  source: Show HN 2026-12-13；产品与仓库 2026-11 已公开，本周为 HN 新曝光
+  radar: 全球产品 / 开源 / 能力拐点
+  topic: Emuly、Codespaces、Android 模拟器、Agent 测试
+  discoveredAt: '2026-12-14'
+  origin: radar
+  note: 事实：MIT，Android 16 模拟器运行在用户自己的 GitHub Codespace 中，借 KVM 硬件加速并把画面流到浏览器，也可供 Claude Code、Codex、Cursor 等 Agent 驱动。作者按 GitHub Free 每月 120 core-hours、4 核机器估算约每月 30 小时，Pro 约 45 小时；Emuly 本身不收费，只申请 codespace OAuth scope，不申请 repo。可单 Docker 容器自托管。判断：拐点是把云手机成本转移到开发者已有的 Codespaces 配额，并把模拟器变成 Agent 可调用的测试设备。机会假设：国内独立开发者低成本测试出海 Android 应用。反例：GitHub 访问与支付、Codespaces 可用性、Play Integrity 与真实硬件差异限制正式 QA；可持续性取决于 GitHub 条款与配额政策，HN 讨论中合规仍被视为灰区。未核实：用户数与收入未披露。
+  status: candidate
+  kind: capability
+  imageUrl: null
+  imageSourceUrl: https://github.com/codewarnab/emuly
+  imageSource: GitHub 仓库 codewarnab/emuly，Show HN 2026-12-13
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Floodlight：完全本地的照片、视频与文档语义搜索，约 250MB 小模型下载一次后离线索引
+  url: https://www.producthunt.com/products/floodlight
+  source: Product Hunt，2026-12-12 上线
+  radar: 全球产品 / 独立开发者 / 本地 AI
+  topic: Floodlight、语义搜索、本地模型、个人档案
+  discoveredAt: '2026-12-14'
+  origin: radar
+  note: 事实：用自然语言描述搜索照片、PDF、文档、音频与视频，PDF 可定位页码，音视频可定位时间点；约 250MB 小模型下载一次后本地索引与搜索，支持 macOS、Windows、Linux 及 Chromium 浏览器版，并提供 CLI 与 MCP。非商业使用免费（PolyForm Noncommercial 1.0.0），商业使用需另行授权、价格未公开。第三方核查指出公开仓库更像发布仓库，未见完整源码树与许可证文件，不宜直接称开源；Mac 版尚未签名，超过 100 个本地文件的索引可能需要免费账户。判断：把「记得内容、忘了文件名」的个人档案搜索做成本地能力，隐私叙事清楚；商业化关键在专业素材库与企业文件，而这恰是当前许可未定价部分。机会假设：摄影师、短视频团队与家庭 NAS 用户的本地素材检索。反例：中文语义、微信文件与网盘生态、Mac 签名与商业授权价格都会影响付费转化。未核实：源码开放程度、商业授权价、用户数与收入。
+  status: candidate
+  kind: product
+  imageUrl: null
+  imageSourceUrl: https://www.producthunt.com/products/floodlight
+  imageSource: Product Hunt 产品页，2026-12-12
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: SeedTopic：北京团队做的出海 Reddit 营销与版规预检平台，把删帖风险产品化、计价化
+  url: https://indiemaker.cn/en/p/seedtopic.html
+  source: 中国独立开发者项目列表 2026-12-13 新增；开发者 PocketAIGC（北京口袋智创），开发者文档仓库 github.com/Pocketaigc/SeedTopic
+  radar: 中国落地 / 出海工具 / 独立开发者
+  topic: SeedTopic、Reddit 营销、版规预检、按次付费
+  discoveredAt: '2026-12-14'
+  origin: radar
+  note: 事实：面向 SaaS、AI 工具、独立开发者与电商品牌，发帖前检查 Subreddit 帖子类型、flair、链接规则、标题长度与历史删帖风险并给出积分报价；交付后以登出态浏览器核验公网可见性，48 小时内被删自动退分，并提供 24、48、72 小时曝光截图。按次积分、无订阅，开发者自述每帖 18 credits、每评论或楼主回复 5 credits，一次性积分包 18 至 999 美元，经 Stripe 支付；提供 OpenAPI 3.1 与开发者 quickstart。判断：卖的不是「代发帖」，而是把 Reddit 规则不确定性与删帖风险做成可审计服务，是中国出海工具把渠道运营产品化的典型样本。机会假设：独立开发者愿为降低试错与账号风险按次付费。反例：社区对营销内容的排斥、平台政策变化与账号信誉问题无法靠预检消除，曝光不等于真实转化。未核实：客户数、收入、实际存活率与转化数据均无第三方验证，定价来自开发者自述。
+  status: candidate
+  kind: product
+  imageUrl: null
+  imageSourceUrl: https://indiemaker.cn/en/p/seedtopic.html
+  imageSource: 中国独立开发者项目列表，2026-12-13
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: SnapDraw 2.0：把标注截图的文件路径直接粘给编码 Agent，4.99 美元一次性买断
+  url: https://www.productcool.com/product/snapdraw-2-0
+  source: Product Hunt 与产品目录记录 2026-12-12 发布 2.0
+  radar: 全球产品 / 独立开发者 / Agent 周边
+  topic: SnapDraw、截图标注、编码 Agent、买断制
+  discoveredAt: '2026-12-14'
+  origin: radar
+  note: 事实：macOS 原生应用，框选屏幕区域后将截图置顶悬浮，可用笔、箭头、框、圈标注；按快捷键把全分辨率 PNG 保存到本地并复制无空格的完整文件路径，便于粘贴给 Claude Code、Codex CLI、Cursor。7 天免费试用，之后 4.99 美元一次性买断，一份许可覆盖最多 3 台 Mac，无订阅；支持 macOS 13 以上、Apple Silicon 与 Intel，经 Polar 结账，14 天内退款。不做滚动截图、OCR、录屏或云分享。判断：小而准的 Agent 工作流配件，不与 CleanShot X 拼功能，只优化「让 Agent 看见我指的那块屏幕」这一环；一次性低价符合独立工具的真实付费形态。机会假设：国内 Mac 开发者愿为高频截图反馈付小额买断。反例：微信截图、系统截图与国产 Agent 工具的拖拽上传已足够时，单功能工具易被免费替代，Polar 支付也可能增加购买摩擦。未核实：下载量、付费用户与收入未披露，官网直达链接待核。
+  status: candidate
+  kind: product
+  imageUrl: null
+  imageSourceUrl: https://www.productcool.com/product/snapdraw-2-0
+  imageSource: 产品目录记录，2026-12-12
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 液体中电子运动首次被阿秒级追踪：盐溶液本身成了测量仪器
+  url: https://phys.org/news/2026-12-scientists-capture-moments-electron-motion.html
+  source: Phys.org，2026-12-13；论文 Mondal et al.，Nature 2026，DOI 10.1038/s41586-026-11387-6
+  radar: 科学 / 物理 / 测量
+  topic: 阿秒光谱、液体、电子动力学、ETH Zurich
+  discoveredAt: '2026-12-14'
+  origin: radar
+  note: 事实：ETH Zurich 等国际团队用高次谐波光谱加干涉法，测水、乙醇、盐溶液中电子离开分子又返回的时间：水中高能光晚约每 eV 124 阿秒，乙醇约每 eV 208 阿秒，盐水干涉法得约每 eV 113 阿秒，与双色激光法吻合，模拟预测每 eV 125 阿秒。盐溶液本身成了测量仪器——水与氯离子发光干涉近乎完全抵消。判断：化学与生物学真正发生的场所是溶液，此前阿秒光谱主要在气体与固体，这是「把秒表带进液体」；与本周普朗克纪念形成呼应。反例：「首次」为报道口径，入选前建议核原文摘要措辞。未核实：Nature 原文未直读，仅 Phys.org 转述加 DOI。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://phys.org/news/2026-12-scientists-capture-moments-electron-motion.html
+  imageSource: Phys.org，2026-12-13
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 260 万年前已知最早大象屠宰场：500 多件石器散布在 10 吨巨象骨骼之间，工具就在尸体旁现打
+  url: https://phys.org/news/2026-12-ancient-human-butchered-giant-elephant.html
+  source: Phys.org 转 The Conversation，2026-12-12；论文 Braun et al.，Nature，DOI 10.1038/s41586-026-11386-7，论文发表于 2026-12-09
+  radar: 科学 / 考古 / 人的现场
+  topic: Ali Toyta 2、Elephas shungurensis、石器、群体协作
+  discoveredAt: '2026-12-14'
+  origin: radar
+  note: 事实：埃塞俄比亚 Afar 地区 Ali Toyta 2 遗址，一头约 10 吨已灭绝象 Elephas shungurensis 骨骼间散布 500 多件石器、至少 17 组可拼合石片；肋骨有石器切割痕，头骨碎片旁有锤石，疑取食脂肪脑组织。比奥杜威峡谷同类证据早约 80 万年。判断：画面感极强——无树湖畔、与鬣狗鳄鱼抢一头巨象、现场打制工具，是群体协作的早期证据。反例：切割痕仅见于一根肋骨（4 道痕），无古人类化石，制作者物种未知，大象多半已死——是屠宰而非狩猎，不能写成猎杀。未核实：Nature 原文未直读。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://phys.org/news/2026-12-ancient-human-butchered-giant-elephant.html
+  imageSource: Phys.org 转 The Conversation，2026-12-12
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 青铜时代港口沉入地中海：Tel Nami 的房屋与墓地都从陆地延伸进海里
+  url: https://archaeologymag.com/2026/12/submerged-bronze-age-town-off-the-mediterranean-coast/
+  source: Archaeology Magazine，2026-12-13；论文 Runjajić et al.，Antiquity 2026，DOI 10.15184/aqy.2026.10498
+  radar: 历史 / 鬼集 / 海岸变迁
+  topic: Tel Nami、青铜时代、海平面、沉没城镇
+  discoveredAt: '2026-12-14'
+  origin: radar
+  note: 事实：潜水员在以色列 Neve Yam Bay 发现 Tel Nami 青铜时代（约公元前 1300 至 1200 年繁盛）沉没部分：海平面下 0.4 至 1.6 米的矩形房间墙体、3 座石棺墓、10 个石锚及海岸结构，城镇的房屋与墓地都从陆地延伸进海里。判断：不是新奇观，而是海平面与海岸变迁的实证——一座港口城市一半在水下，适合谈「地图会过期」。未核实：仅读杂志转述，未读 Antiquity 原文，沉没年代与机制未核。
+  status: candidate
+  kind: history
+  imageUrl: null
+  imageSourceUrl: https://archaeologymag.com/2026/12/submerged-bronze-age-town-off-the-mediterranean-coast/
+  imageSource: Archaeology Magazine，2026-12-13
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Prix Versailles 2026「世界最美博物馆」揭晓：中国两馆入围七强，三项大奖归国家叙事、铁路更新与小镇记忆
+  url: https://www.channelnewsasia.com/media-release/prix-versailles-names-xuelei-fragrance-museum-one-worlds-most-beautiful-museums-6711806
+  source: CNA 与 PRNewswire，2026-12-12；颁奖仪式 12-10 于巴黎 UNESCO 总部
+  radar: 设计 / 博物馆 / 中国现场
+  topic: Prix Versailles、雪蕾香氛博物馆、深圳科技馆、Zayed National Museum
+  discoveredAt: '2026-12-14'
+  origin: radar
+  note: 事实：七馆名单含广州雪蕾香氛博物馆（8 个红砖圆筒喻蒸馏、5 层 18 展区 400 多个闻香站）与深圳科技馆；三项 World Title 归阿布扎比 Zayed National Museum（总奖，Foster+Partners，猎鹰翼五塔）、东京 MoN Takanawa（室内）、立陶宛 Lost Shtetl Museum（室外）。判断：价值在反差——中国馆以「入围」通稿庆祝，真正获奖的是国家叙事、铁路城市更新与犹太小镇记忆，可写「博物馆在为谁叙事」，勿只转载通稿。反例：雪蕾稿为付费通稿，「世界最大香氛博物馆」等为自述。未核实：Prix Versailles 官网原文未直读。
+  status: candidate
+  kind: other
+  imageUrl: null
+  imageSourceUrl: https://www.channelnewsasia.com/media-release/prix-versailles-names-xuelei-fragrance-museum-one-worlds-most-beautiful-museums-6711806
+  imageSource: CNA 与 PRNewswire，2026-12-12
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Paul Martin 逝世，88 岁：消灭加拿大联邦赤字、参与创建 G20 的前总理，财政可信度如何变成又耗尽政治资本
+  url: https://www.straitstimes.com/world/former-canadian-prime-minister-paul-martin-dies-at-88
+  source: The Straits Times（Reuters 与 AP），2026-12-13 逝世、家属当晚宣布
+  radar: 历史人物 / 制度 / 逝世
+  topic: Paul Martin、加拿大、G20、财政可信度
+  discoveredAt: '2026-12-14'
+  origin: radar
+  note: 事实：加拿大第 21 任总理（2003-12 至 2006-02），12-13 下午自然死亡、家人陪伴，享年 88 岁；任财长时消除联邦赤字，被认为参与创建 G20；总理任期因继承前任丑闻在 2006 年终结。现任总理 Mark Carney 发声明悼念。为什么是这个人、为什么是这一周：本周真实逝世，且 Carney 同为前央行与财长型技术官僚治国，Martin 是「财政可信度如何变成、又如何耗尽政治资本」的现成对照，制度角度优于讣闻角度。反例：死因家属未公布，「自然死亡」为家族发言人说法；G20 创建中的具体角色需核一手史料，勿写成创始人独占。
+  status: candidate
+  kind: history
+  imageUrl: null
+  imageSourceUrl: https://www.straitstimes.com/world/former-canadian-prime-minister-paul-martin-dies-at-88
+  imageSource: The Straits Times，2026-12-13
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Fritz Senn 逝世，98 岁：一个非英语母语城市靠一个人六十年把乔伊斯做成公共机构
+  url: https://joycefoundation.ch/fritz-senn-dies-at-the-age-of-98/
+  source: Zürich James Joyce Foundation 官网（一手），2026-12-13 上午逝世
+  radar: 历史人物 / 人的现场 / 逝世
+  topic: Fritz Senn、乔伊斯、苏黎世、基金会
+  discoveredAt: '2026-12-14'
+  origin: radar
+  note: 事实：Senn（1928 至 2026）为苏黎世乔伊斯基金会创始主任、乔伊斯研究先驱；基金会称其工作塑造了全球学者理解乔伊斯的方式，也鼓励几代读者走进乔伊斯的难与乐，纪念活动细节将公布。为什么是这个人、为什么是这一周：本周逝世；苏黎世是乔伊斯流亡与长眠之地，一个非英语母语城市靠一个人把「最难读的作家」做成公共机构，是人的现场与制度的交叉。未核实：官网仅短讯，创会年份与著作等生平细节未核，入选需补一手讣闻或基金会长文。
+  status: candidate
+  kind: history
+  imageUrl: null
+  imageSourceUrl: https://joycefoundation.ch/fritz-senn-dies-at-the-age-of-98/
+  imageSource: Zürich James Joyce Foundation 官网，2026-12-13
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Max Planck 126 周年：1900 年 12 月 14 日，量子在柏林诞生于一个绝望的数学技巧
+  url: https://www.newscientist.com/article/mg16822684-800-up-the-revolution/
+  source: New Scientist 量子百年回顾；1900-12-14 Planck 在柏林德国物理学会宣读黑体辐射推导
+  radar: 历史人物 / 科学史 / 纪念日
+  topic: Max Planck、量子、E=hν、黑体辐射
+  discoveredAt: '2026-12-14'
+  origin: radar
+  note: 事实：1900-12-14 Planck 提出能量以 hν 的整数倍交换，E 等于 hν，h 为新常数；他本想拟合实验曲线，被迫把能量切成离散「量子」才算得下去，本人长期不安，后由 Einstein 1905 年光量子推进。1918 年获诺贝尔物理学奖。为什么是这个人、为什么是这一周：12-14 正是 126 周年当日，且与本周液体阿秒测量同周呼应——从「能量是颗粒」到「测出液体中电子每 eV 124 阿秒的行程」，一条线讲完量子如何从绝望的数学技巧变成测量工具。反例：New Scientist 为旧文，正式引用建议换 Planck 1900 原文或 Nobel 官网传记。
+  status: candidate
+  kind: history
+  imageUrl: null
+  imageSourceUrl: https://www.newscientist.com/article/mg16822684-800-up-the-revolution/
+  imageSource: New Scientist 量子百年回顾
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none

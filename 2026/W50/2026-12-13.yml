@@ -1,0 +1,308 @@
+- title: 加州州长签行政令：为 AI 紧急关停与递归自我改进上限预建执法机器
+  url: https://www.gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/
+  source: 加州州长办公室官方新闻稿，2026-12-11
+  radar: AI 业界 / 平台政策 / 治理
+  topic: 加州、紧急关停、RSI、加密
+  discoveredAt: '2026-12-13'
+  origin: radar
+  note: 事实：行政令指令州机构为待审新法做技术准备、定义开发者应披露的递归自我改进（RSI）指标、制定含失控 AI 紧急关停程序的风险遏制指引、州系统淘汰弱加密换抗 AI 与量子攻击的密码标准。判断：前沿实验室最集中的司法辖区第一次把关停权与 RSI 上限从专家建议推进到机构建制层，与 Anthropic Model 7 风险上调同周互证。反例：行政令本身不创设关停权或 RSI 上限，仍需州议会立法，不能写成加州已能关停模型；州长 2027 年 1 月离任，执行连续性存疑。未核实：行政令全文与加密指令时限。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://www.gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/
+  imageSource: 加州州长办公室官方新闻稿，2026-12-11
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: OpenAI 与 Anthropic 前安全员工转投立法游说：Claude 主导研发占比据称 1% 升至 26%
+  url: https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/
+  source: TechCrunch，2026-12-12
+  radar: AI 业界 / 安全 / 人物
+  topic: Encode、SB 27、自动化 AI 研发
+  discoveredAt: '2026-12-13'
+  origin: radar
+  note: 事实：前 Anthropic 安全研究员 Gavin Weinberg 与前 OpenAI 安全员工 Jasmine Wang 加入非营利组织 Encode，推动加州 SB 27（可限制前沿研发算力、权重更新后强制等待期）、AB 1（州派独立评估员进驻加紧急叫停权）等法案。Weinberg 称 2 月入职时 Claude 主导约 1% 研发、8 月升至约 26%；METR 11 月估计 AI 贡献了 Anthropic 模型改进加速的约 80%，强调高度不确定。判断：自动化研发从风险等级落成内部占比数字。反例：26% 与 80% 均为当事人或机构估计、非审计数据；两家公司均表态支持强制监管，分歧在 pacing 硬上限。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/
+  imageSource: TechCrunch，2026-12-12
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: OpenAI 首个中国大陆子公司曝光：上海奥链，服务硬件供应链而非产品入华
+  url: https://technode.com/2026/12/11/openai-establishes-first-china-subsidiary-in-shanghai-for-supply-chain-and-hardware-business/
+  source: TechNode 引财新，2026-12-11；Reuters 同日报道
+  radar: AI 业界 / 中国落地 / 硬件供应链
+  topic: OpenAI、上海奥链、硬件
+  discoveredAt: '2026-12-13'
+  origin: radar
+  note: 事实：奥链（上海）供应链管理有限公司 2026-10-12 在上海自贸区注册，注册资本人民币 50 万元，OAI International, Inc. 100% 持股，经营范围含供应链管理、采购、工业设计、电子产品销售；Reuters 引发言人确认用途为支持供应链运营。ChatGPT 在中国大陆仍不可用。判断：模型封锁、制造依存——前沿实验室为硬件把法人实体放回中国供应链。反例：这是 10 月注册、12-11 才披露的轻资产供应链实体，不能解读为模型或服务落地；与立讯精密、歌尔的合同状态仅有消息源说法，未核实。
+  status: candidate
+  kind: news
+  opportunityNote: 假设：硬件供应链的合规、质检与本地协同服务是小团队可观察的切口；无公开采购信息，不写成市场验证。
+  imageUrl: null
+  imageSourceUrl: https://technode.com/2026/12/11/openai-establishes-first-china-subsidiary-in-shanghai-for-supply-chain-and-hardware-business/
+  imageSource: TechNode 引财新，2026-12-11；Reuters 同日报道
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: MiniMax 内部模型 MIM 小范围内测：仅限中国公民，公开版 M4 限制部分前沿能力
+  url: https://www.ithome.com/1/040/361.htm
+  source: IT之家引 MiniMax 公告，2026-12-11
+  radar: AI 业界 / 中国大模型 / 分级发布
+  topic: MiniMax、MIM、M4、密码学
+  discoveredAt: '2026-12-13'
+  origin: radar
+  note: 事实：MiniMax 称研发 M4 时模型在密码学等前沿研究超出内部预期，故分级发布：公开版 M4 限制部分能力，内部模型 MIM 保留并向受信任机构、企业与研究者内测，覆盖数学、AI、芯片设计、计算机网络、密码学 5 个方向；企业与个人双通道均只接受中国大陆手机号、要求实际使用人为中国公民，条款限自有或书面授权目标、禁转售共享。判断：中国实验室第一次公开承认模型太强、公开版要限制，并用国籍、实名、授权三重门控。反例：能力宣称来自公司自测、无独立复现；MIM 即 M4.1 为媒体推测。未核实：名额、计费、数据留存与确切能力差。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://www.ithome.com/1/040/361.htm
+  imageSource: IT之家引 MiniMax 公告，2026-12-11
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 商汤开源 SenseNova Realita：24 小时连续生成的实时交互数字人
+  url: https://www.sensetime.com/cn/news/sensenova-realita-open-source-api-20261211-1238
+  source: 商汤官网，2026-12-11；GitHub OpenSenseNova/SenseNova-Realita
+  radar: AI 业界 / 视频生成 / 开源
+  topic: SenseNova Realita、数字人、实时生成
+  discoveredAt: '2026-12-13'
+  origin: radar
+  note: 事实：一张参考图加提示词流式自回归输出音画同步数字人，动作提示词最快每 17 帧切换，单次连续生成最高 24 小时保持面容、衣着、背景一致；8 张 RTX 5090 在 768p 下达 24.8 至 25.3fps，越过 24fps 实时线，已适配昇腾、寒武纪、沐曦、海光等国产算力，代码 Apache-2.0，同步上线企业 API 定向试用。判断：视频生成从离线出片转实时可交互界面的开源实证。反例：24 小时一致性与帧率为厂商自测、无第三方复现；消费级显卡实为 8 卡 5090。未核实：端到端延迟、API 定价、权重许可细节。
+  status: candidate
+  kind: capability
+  opportunityNote: 假设：直播、教学的实时数字人有具体抓手；价格与延迟未公开，商业可行性未验证。
+  imageUrl: null
+  imageSourceUrl: https://www.sensetime.com/cn/news/sensenova-realita-open-source-api-20261211-1238
+  imageSource: 商汤官网，2026-12-11；GitHub OpenSenseNova/SenseNova-Realita
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Meta 发布 PSIVal：最强个人智能体在数周级任务上只过 27.6%
+  url: https://research.meta.ai/blog/psival
+  source: Meta Superintelligence Labs 官方研究博客，2026-12-11
+  radar: AI 业界 / 评估 / 个人智能体
+  topic: PSIVal、Muse Wonder、长程任务可靠性
+  discoveredAt: '2026-12-13'
+  origin: radar
+  note: 事实：37 个模拟场景（1 至 13 周，如照护年迈父母、少年足球经理），每模型 5 次 rollout。最强 Muse Wonder Full 平均通过率 27.6%、五次全过仅 5.4%、约 23 美元每次；Muse Ember 1.1 为 10.9% 但仅 0.25 美元。Meta 自评失败主因是判断（时机、权限、主动跟进、隐私）而非事实与计算，基准严格 held-out。判断：给长程委托立了第一把公开尺子，结论与行业叙事相反——能力够、可靠性差一个数量级。反例：只测自家 5 个模型、无公开题集，数字为厂商自报、不可复现。
+  status: candidate
+  kind: capability
+  imageUrl: null
+  imageSourceUrl: https://research.meta.ai/blog/psival
+  imageSource: Meta Superintelligence Labs 官方研究博客，2026-12-11
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: WSJ 披露 OpenAI 11 月财务：企业目标落后 42%，月增速降至 3%
+  url: https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98
+  source: The Wall Street Journal，2026-12-12
+  radar: AI 业界 / 商业模式 / 财务
+  topic: OpenAI 财务、企业收入、模型切换
+  discoveredAt: '2026-12-13'
+  origin: radar
+  note: 事实：WSJ 引其所见内部 figures 称 11 月几乎所有业务线落后 Q4 目标，企业产品落后内部目标 42%、广告落后近 20%，整体月增速 3%；GPT-6.2 Astra 发布近两周后，GitHub、Jane Street、OpenRouter 三家在该高端版上的支出较前代同期合计降 95%。判断：大客户两周内砍掉九成支出，证明模型层切换成本极低，发布节奏被收入目标倒逼。反例：内部数字未经 OpenAI 确认全貌，公司称业务收入 run rate Q3 已翻倍；单月放缓不等于趋势。未核实：12 月 GPT-6.3 上线后是否回升。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98
+  imageSource: The Wall Street Journal，2026-12-12
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 据报 Google 暂停与数据标注商 Mercor 合作，Mercor 同步退出中国业务
+  url: https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/
+  source: TechCrunch 引 Forbes，2026-12-12
+  radar: AI 业界 / 后训练数据 / 中美竞争
+  topic: Mercor、数据标注、蒸馏指控
+  discoveredAt: '2026-12-13'
+  origin: radar
+  note: 事实：Forbes 引两名知情者称 Google 已暂停与 Mercor 合作，消息源称与 Mercor 中国业务无关；Google 拒绝评论，Mercor 不评论客户关系。背景是竞对指控中国公司靠蒸馏与买同一批美国专家后训练数据追赶，Mercor CEO 否认并称中国销售占收入不足 1%，公司正 winding down 中国客户业务；其上月刚以 200 亿美元估值融资 7.5 亿美元（二手数字）。判断：芯片之后，专家数据供应链成为中美 AI 竞争新前线。反例：暂停原因无任何一方证实，蒸馏指控来自竞对与匿名账号，证据等级低，不得写成因果。
+  status: hold
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/
+  imageSource: TechCrunch 引 Forbes，2026-12-12
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: iDroid：在安卓手机里原生跑未修改的 iOS，用户空间直达主屏
+  url: https://github.com/tiann/iDroid
+  source: GitHub tiann/iDroid，2026-12-09 公开，12-12 发 v0.6
+  radar: 开源 / 能力拐点 / 移动系统
+  topic: iDroid、weishu、iOS on Android
+  discoveredAt: '2026-12-13'
+  origin: radar
+  note: 事实：作者 weishu（KernelSU 作者），GPL-3.0，无 root、无刷机、无 CPU 模拟，在普通安卓 App 内以 arm64 原生运行 iOS 27.2.1 用户空间至主屏，ikernel 层应答 iOS 系统调用；仓库不含 Apple 软件，首次设置从 Apple 服务器下载约 11GB 固件，要求 8GB RAM、50GB 空闲，明确标注 Work in progress，App Store 加密应用不能跑。判断：双系统实验的门槛从刷机降到装一个 App。反例：Apple 许可限 Apple 硬件使用，合规风险在用户侧；无蜂窝、Apple Pay 与完整相机支持，不是消费级替代品。未核实：独立实机复现与 Apple 是否回应。
+  status: candidate
+  kind: capability
+  opportunityNote: 假设：中国安卓存量与开发者、安全研究人群可支撑兼容清单与中文教程服务；无法正当商业化分发 iOS。
+  imageUrl: null
+  imageSourceUrl: https://github.com/tiann/iDroid
+  imageSource: GitHub tiann/iDroid，2026-12-09 公开，12-12 发 v0.6
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Egron：单人三周做的开源 macOS 应用防火墙，Pro 一次性买断
+  url: https://github.com/Azzurriii/egron
+  source: Show HN 2026-12-12；上游 GitHub 仓库
+  radar: 全球产品 / 独立开发者 / 开源
+  topic: Egron、macOS 防火墙、Little Snitch 替代
+  discoveredAt: '2026-12-13'
+  origin: radar
+  note: 事实：作者 Thanh 自述单人开发约三周，Swift 加 Apple Network Extension，AGPL-3.0-or-later，macOS 15+，已签名公证；按应用、域名、IP 段、端口建规则，含流量历史与追踪器报告，无账号、无分析、无服务器。防火墙功能全免费，Pro 一次性购买最多 5 台 Mac、自编译可解锁全部。判断：开源可审计加买断制对 Little Snitch 的信任型定价。反例：LuLu 已是免费开源竞品；三周项目稳定性与误拦未经独立验证。未核实：Pro 具体价格与下载量。
+  status: candidate
+  kind: product
+  opportunityNote: 假设：国内 Mac 开发者的出站审计与中文规则集有需求；支付渠道对国内用户不便。
+  imageUrl: null
+  imageSourceUrl: https://github.com/Azzurriii/egron
+  imageSource: Show HN 2026-12-12；上游 GitHub 仓库
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: SidePulse：塞进 MacBook SD 卡槽的 Agent 状态灯，写一个文本文件就控制
+  url: https://sidepulse.io/
+  source: Product Hunt 2026-12-12；官网与用户指南
+  radar: 全球产品 / 硬件 / Agent 周边
+  topic: SidePulse、状态灯、Claude Code
+  discoveredAt: '2026-12-13'
+  origin: radar
+  note: 事实：Pro 版 8 颗 RGB LED 齐平塞入 14/16 寸 MacBook Pro SD 槽，Dot 版 USB-C 双 LED；设备挂载为小文件系统，写 LEDS.LED 文本文件即控制动画，无驱动无 SDK，配套软件挂钩 Claude Code、Codex、Cursor，含合盖保持唤醒与任务完成自动睡眠。Pro 59 美元包邮、Dot 29 美元。判断：长时 agent 催生物理状态界面，接口退化到写文件是其聪明处。反例：纯软件克隆已免费出现；合盖运行的散热与电池风险；需求与 agent 风口强绑定。未核实：累计出货量。
+  status: candidate
+  kind: product
+  opportunityNote: 假设：深圳供应链可把成本压到百元内，配合国产 agent 工具与微信小店、小红书分发；销量未验证。
+  imageUrl: null
+  imageSourceUrl: https://sidepulse.io/
+  imageSource: Product Hunt 2026-12-12；官网与用户指南
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Wardmap：算清一把被盗 GitHub 凭据能摸到哪些云角色
+  url: https://breaktroughf1.com/blog/wardmap-what-one-ci-credential-can-reach
+  source: Show HN 2026-12-12；作者博客，PyPI 1.1.0 于 2026-12-04 发布
+  radar: 开源 / 开发工具 / 安全
+  topic: Wardmap、OIDC、CI 供应链
+  discoveredAt: '2026-12-13'
+  origin: radar
+  note: 事实：Apache-2.0 开源。背景为 2026-11-10 的 wfx-loot 事件（Aikido 统计 4837 个被劫持账号探测 61764 个仓库）。Wardmap 把 GitHub 密钥作用域、分支保护、环境审批与 AWS、Azure、GCP 的 OIDC 信任策略拼成可达图，模拟攻击者能铸造的全部 token 家族，无法评估的明确报告而非默认安全；只读 GET、不读密钥值。判断：把凭据风险从清单变成可达性问题。反例：国内主流 CI 盘子不同，GitHub Actions 加 OIDC 存量有限。未核实：真实组织采用案例与误报率。
+  status: candidate
+  kind: capability
+  opportunityNote: 假设：支持阿里云、腾讯云 RAM 信任策略的版本可卖给出海小团队做 CI 审计；未验证。
+  imageUrl: null
+  imageSourceUrl: https://breaktroughf1.com/blog/wardmap-what-one-ci-credential-can-reach
+  imageSource: Show HN 2026-12-12；作者博客，PyPI 1.1.0 于 2026-12-04 发布
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: horin：能用命令行和 MCP 驱动的极简 Mac 日历，直读系统账号
+  url: https://www.producthunt.com/products/horin
+  source: Product Hunt 2026-12-12；上游 github.com/pwittchen/horin
+  radar: 全球产品 / 开源 / 开发工具
+  topic: horin、日历、MCP、CLI
+  discoveredAt: '2026-12-13'
+  origin: radar
+  note: 事实：作者 Piotr Wittchen，Rust 加 Tauri，Apache-2.0 免费开源，macOS 14+；经 Apple EventKit 直读系统已登录的 Google、iCloud、Exchange、CalDAV 账号，无需二次登录；同一二进制兼作 CLI 并提供 MCP 接口，配置为可热重载的 TOML。判断：日历的 agent 接口不必等平台开放，本地系统层就是桥。反例：国内日历数据锁在飞书、钉钉、微信生态，EventKit 路径不通。未核实：下载量与 Exchange 实际兼容性。
+  status: candidate
+  kind: product
+  opportunityNote: 假设：飞书、钉钉日历的本地极简客户端加 CLI/MCP 是空白；接入需走平台开放 API 并过审。
+  imageUrl: null
+  imageSourceUrl: https://www.producthunt.com/products/horin
+  imageSource: Product Hunt 2026-12-12；上游 github.com/pwittchen/horin
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Plooi：把每个客户的服务器装进一个 Mac 应用，按客户而非协议分组
+  url: https://plooi.app/?lang=en
+  source: Product Hunt 2026-12-12；官网定价页
+  radar: 全球产品 / 独立开发者 / SaaS 工具
+  topic: Plooi、独立开发者、服务器管理
+  discoveredAt: '2026-12-13'
+  origin: radar
+  note: 事实：荷兰独立开发者 Johannes Verhoeff 自报 solo，原生 Swift，macOS 26+；按站点与客户分组管理 SFTP、S3、SSH 终端、MySQL、PostgreSQL、同步备份，底层用 rclone，无账号无追踪、密码存 Keychain。14 天免费，Personal 2 台 Mac 首年 29 欧元、后 49 欧元每年。判断：分组维度从协议换成客户，是外包与独立开发者真实工作形态的产品化。反例：macOS 26 限定砍掉大量存量 Mac；单点工具深度更强。未核实：付费用户数。
+  status: candidate
+  kind: product
+  opportunityNote: 假设：国内多服务器多客户场景真实，可借鉴形态做支持国内云与微信、支付宝收款的版本；订阅制接受度存疑。
+  imageUrl: null
+  imageSourceUrl: https://plooi.app/?lang=en
+  imageSource: Product Hunt 2026-12-12；官网定价页
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 小行星 Bennu 样本首次发现多聚磷酸盐，含 ATP 的核心三磷酸链
+  url: https://www.nature.com/articles/s41550-026-03037-8
+  source: Naraoka 等，Nature Astronomy，2026-12-11；NASA 同日新闻稿
+  radar: 科学 / 天体化学
+  topic: Bennu、多聚磷酸、OSIRIS-REx
+  discoveredAt: '2026-12-13'
+  origin: radar
+  note: 事实：对 OSIRIS-REx 带回的 Bennu 样本水提取物做离子色谱与超高分辨质谱，检出二磷酸、三磷酸、少量四磷酸及长达七聚磷酸；多聚磷酸此前从未在地外材料中检出，三磷酸是 ATP 的核心链。NASA 明确强调这不表明 Bennu 上存在或曾存在生命，只说明生命关键成分可在太空自然形成。判断：能量货币的零件在小行星上现成存在，且结论克制，是反标题党样本。未核实：分布均匀性与形成机制仍为推断。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://www.nature.com/articles/s41550-026-03037-8
+  imageSource: Naraoka 等，Nature Astronomy，2026-12-11；NASA 同日新闻稿
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Rubin 天文台正式落成：十年巡天已发现近 5 万颗新小行星
+  url: https://RubinObs.org/news/rubin-inauguration
+  source: NSF–DOE Vera C. Rubin Observatory 官方新闻稿，2026-12-11
+  radar: 科学 / 基础设施
+  topic: Rubin 天文台、LSST、巡天警报
+  discoveredAt: '2026-12-13'
+  origin: radar
+  note: 事实：8.4 米 Simonyi 巡天望远镜加 32 亿像素 LSST 相机执行 Legacy Survey of Space and Time，2026 年 6 月已开始十年巡天；截至 12-08 已发现近 5 万颗新小行星，含数千颗海王星外天体与木星特洛伊，将每晚发出数百万条天文警报。判断：这是长时、持续、自动警报的科学版系统，其数据治理与警报分发设计可与长时 agent 对照（编辑类比）。反例：落成是仪式节点、非开机日；官方数字口径含混，只引用近 5 万并注明截至日期。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://RubinObs.org/news/rubin-inauguration
+  imageSource: NSF–DOE Vera C. Rubin Observatory 官方新闻稿，2026-12-11
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 世界最长寿者 Ethel Caterham 去世，117 岁，1900 年代出生者的最后一位
+  url: https://www.cnn.com/2026/12/12/uk/ethel-caterham-oldest-person-dies?cid=external-feeds_iluminar_meta
+  source: CNN 2026-12-12，引 LongeviQuest 与当地议员确认；Reuters 同日报道
+  radar: 人的现场 / 人物
+  topic: Ethel Caterham、最长寿者
+  discoveredAt: '2026-12-13'
+  origin: radar
+  note: 事实：1909-08-21 生，2026-12-10 在英格兰 Surrey 的 Lightwater 养老院睡梦中去世，享年 117 岁 111 天；为有记录以来英国最长寿者、史上第 10 长寿者，继任者为美国 116 岁的 Naomi Whitehead。判断：一个完整世纪的活体记忆断代——机器记忆可复制，人的见证不可（编辑角度）。未核实：最后一位 1900 年代出生者为 LongeviQuest 口径；去世日为 12-10、12-11 公布。
+  status: candidate
+  kind: history
+  imageUrl: null
+  imageSourceUrl: https://www.cnn.com/2026/12/12/uk/ethel-caterham-oldest-person-dies?cid=external-feeds_iluminar_meta
+  imageSource: CNN 2026-12-12，引 LongeviQuest 与当地议员确认；Reuters 同日报道
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 塔尔塔利亚逝世 469 周年：以诗藏公式、以誓言守秘密的人
+  url: https://mathshistory.st-andrews.ac.uk/DSB/Tartaglia.pdf
+  source: St Andrews 数学史档案 DSB 传记条目；1557-12-13 卒于威尼斯
+  radar: 历史人物 / 知识产权
+  topic: 塔尔塔利亚、卡尔达诺、三次方程
+  discoveredAt: '2026-12-13'
+  origin: radar
+  note: 事实：1535 年塔尔塔利亚在数学竞赛中重新发现三次方程解法（del Ferro 更早私下得到、未发表）；1539 年卡尔达诺立誓永不发表、且自记也要用密码书写，他才以诗体口诀传授；1545 年卡尔达诺在《大术》中公布并致谢两人，理由是看到 del Ferro 更早的未刊手稿后认为誓言不再约束自己，随后爆发公开论战。为什么是这周：本周议题含 AI 密码学与模型权重版权，这是秘密知识作为竞争武器、附条件披露、优先权与署名的经典案例（编辑类比，非史实）。未核实：誓言细节主要来自塔尔塔利亚自己的记述。
+  status: candidate
+  kind: history
+  imageUrl: null
+  imageSourceUrl: https://mathshistory.st-andrews.ac.uk/DSB/Tartaglia.pdf
+  imageSource: St Andrews 数学史档案 DSB 传记条目；1557-12-13 卒于威尼斯
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 《公地悲剧》发表 58 周年：开放获取不等于无规则公地
+  url: https://math.uchicago.edu/~shmuel/Modeling/Hardin,%20Tragedy%20of%20the%20Commons.pdf
+  source: Garrett Hardin，Science 162(3859):1243–1248，1968-12-13
+  radar: 历史制度 / 治理
+  topic: 哈丁、公地悲剧、Ostrom
+  discoveredAt: '2026-12-13'
+  origin: radar
+  note: 事实：哈丁以牧民共用草场为例论证人口问题是无技术解问题，名句为 Freedom in a commons brings ruin to all；后世批评其混淆共同产权与开放获取、历史图景不准确，Ostrom 等人指出真实公地常有自治规则。为什么是这周：长时 agent 与数据抓取本质是共享资源（网络、数据源、公共语料、API 配额）被自动化主体高频占用时的治理问题，哈丁原文加 Ostrom 修正可作制度对照（编辑推断）。反例：入选须同时呈现批评面，避免把哈丁当定论。
+  status: candidate
+  kind: history
+  imageUrl: null
+  imageSourceUrl: https://math.uchicago.edu/~shmuel/Modeling/Hardin,%20Tragedy%20of%20the%20Commons.pdf
+  imageSource: Garrett Hardin，Science 162(3859):1243–1248，1968-12-13
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Skiva：用 NFC 迷你黑胶和动物令牌取代菜单的儿童复古主机
+  url: https://simedw.com/2026/12/10/skiva-retro-console/
+  source: 作者 Simon Edwardsson 原文 2026-12-10；12-12 上 Hacker News
+  radar: 鬼集 / 设计 / 个人作品
+  topic: Skiva、NFC、物理界面
+  discoveredAt: '2026-12-13'
+  origin: radar
+  note: 事实：树莓派 5 加自写 Rust 运行时，支持 SNES、N64、GBA、PS；每款游戏是一张内嵌 NTAG215 的 3D 打印迷你黑胶，放上转盘即启动、拿起自动存档；每个孩子有猫或龙形角色令牌、独立存档与每日时长，LED 环倒计时；物料约 208 英镑，作者称周四下单、周日晚做成。判断：在 agent 界面全面对话化的当下，这是物理对象即界面、无菜单、无账号、无广告的反向设计样本。反例：全部为作者自述，ROM 来源与合法性原文未交代；非产品、无售卖。
+  status: candidate
+  kind: other
+  imageUrl: null
+  imageSourceUrl: https://simedw.com/2026/12/10/skiva-retro-console/
+  imageSource: 作者 Simon Edwardsson 原文 2026-12-10；12-12 上 Hacker News
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
