@@ -103,6 +103,12 @@ MTPLX 的速度表要分着读：第一个字要等多久、默认解码和有�
 
 [阅读完整文章 →](/weekly/014/when-your-mac-serves-the-model)
 
+### [不要让模型做程序擅长的事](/weekly/014/when-the-program-keeps-score)
+
+从 Cloudflare 重写审计工具看三种责任：程序记范围，模型读材料，维护者决定证据是否足以支撑改动。
+
+[阅读完整文章 →](/weekly/014/when-the-program-keeps-score)
+
 ## AI 安全与公共治理
 
 ### [一滴水与一瓶水：AI 的环境账应该怎么算？](/weekly/014/a-drop-and-a-bottle)
@@ -158,6 +164,12 @@ LibreOffice 的下载回升。比安装量更难衡量的是，一份预算表�
 Viktor Jobs 把入口从软件菜单换成业务目标。生成界面容易了，最难交付的却是权限、接班和持续维护。
 
 [阅读完整文章 →](/weekly/014/how-many-apps-do-we-need)
+
+### [企业软件的下一个入口，可能不再是自己的首页](/weekly/014/the-ledger-behind-the-chat)
+
+QuickBooks 把对账搬进 Claude，却没有把总账交给 Claude。关于入口与责任，美国的小企业已有一个可以观察的案例。
+
+[阅读完整文章 →](/weekly/014/the-ledger-behind-the-chat)
 
 ## 鬼集
 
