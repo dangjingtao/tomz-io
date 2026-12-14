@@ -201,7 +201,7 @@ LibreOffice 的下载回升。比安装量更难衡量的是，一份预算表�
 
 ![女性海军军官背影站在大型计算机开关面板前，穿孔纸带孔洞变成横线流向光里](https://assets.tomz.io/tomz-io/media/f9/f9d1040bfdc6c3bdfe7d1a617cce4b327bc9772fa5f89eb70beb401dad8d4269.webp)
 
-从一遍遍抄写指令的 UNIVAC，到尝试让业务人员读懂程序的 FLOW-MATIC：霍珀问的是，哪些工作根本不该由人来做？
+她拆过家里的闹钟，讲过计算机里那只著名的飞蛾，在商业计算机时代推动自动编程，七十九岁才从海军退休。诞辰一百二十周年，重新认识这位不肯让人迁就机器的女人。
 
 [阅读完整文章 →](/weekly/014/grace-hopper-programming-for-people)
 
