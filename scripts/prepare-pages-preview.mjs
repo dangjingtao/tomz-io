@@ -25,4 +25,22 @@ for (const path of filesUnder(dist).filter((path) => path.endsWith(".html"))) {
 }
 
 writeFileSync(resolve(dist, "robots.txt"), "User-agent: *\nDisallow: /\n");
+if (process.env.VITE_DISABLE_PWA === "1") {
+  const workerPath = resolve(dist, "sw.js");
+  if (existsSync(workerPath) || existsSync(resolve(dist, "manifest.webmanifest"))) {
+    throw new Error("Disabled preview unexpectedly contains active PWA artifacts");
+  }
+  // Existing registrations check the old script URL for updates. Serve an
+  // unregister-only worker there; never register it from the preview page.
+  writeFileSync(workerPath, `// Preview PWA retirement worker: no fetch handler or precaching.
+self.addEventListener("install", event => event.waitUntil(self.skipWaiting()));
+self.addEventListener("activate", event => event.waitUntil((async () => {
+  const clients = await self.clients.matchAll({ type: "window" });
+  await caches.delete("workbox-precache-v2-" + self.registration.scope).catch(() => {});
+  await self.registration.unregister();
+  await Promise.allSettled(clients.map(client => client.navigate(client.url)));
+})()));
+`);
+  console.log("Preview PWA disabled; retirement worker emitted for existing registrations.");
+}
 console.log(`Preview noindex applied to ${htmlCount} HTML files; robots.txt disallows crawling.`);
