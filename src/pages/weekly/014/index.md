@@ -59,11 +59,11 @@ C 保留了几十年积累的接口和工具链，Rust 把一部分安全审查�
 
 [阅读完整文章 →](/weekly/014/agent-jevons-paradox)
 
-### [给 AI 一千美元，让它自己创业](/weekly/014/ai-startup-in-77-hours)
+### [给 AI 一千美元：创业的最后一道门槛](/weekly/014/ai-startup-in-77-hours)
 
 ![夜里一排亮灯小柜台与大时钟，末端一家店门紧闭挂红牌](https://assets.tomz.io/tomz-io/media/65/65da80f5a38919d538d579696ac85853a2eaf2fb555d4d4d94743ece4fd7652d.webp)
 
-十五家生意在 77 小时成交十二单，没有一家盈利。为什么最少亏钱的那组，一单都没卖？
+十五家 AI 企业在 77 小时内成交十二单，却没有一家盈利。从获客账本、创业决策到企业组织，追问生产成本下降之后，真正的经营能力还缺什么。
 
 [阅读完整文章 →](/weekly/014/ai-startup-in-77-hours)
 
