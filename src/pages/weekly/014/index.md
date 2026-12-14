@@ -131,6 +131,12 @@ LibreOffice 的下载回升。比安装量更难衡量的是，一份预算表�
 
 [阅读完整文章 →](/weekly/014/thirty-years-of-office-formats)
 
+### [答案还在，读者却不来了](/weekly/014/when-readers-stop-coming)
+
+45 篇英文统计词条的页面浏览量四年约少 56%。同一份流量数据，能告诉我们的，比这条曲线看起来更少。
+
+[阅读完整文章 →](/weekly/014/when-readers-stop-coming)
+
 ## 人物与传记
 
 ### [了不起的格蕾丝：那个不肯让人迁就机器的女人](/weekly/014/grace-hopper-programming-for-people)
@@ -152,6 +158,14 @@ LibreOffice 的下载回升。比安装量更难衡量的是，一份预算表�
 Viktor Jobs 把入口从软件菜单换成业务目标。生成界面容易了，最难交付的却是权限、接班和持续维护。
 
 [阅读完整文章 →](/weekly/014/how-many-apps-do-we-need)
+
+## 鬼集
+
+### [鬼集｜从阿尔卑斯山到浏览器里的安卓手机](/weekly/014/ghost-collection-alps-and-android)
+
+一条无线链路刚听到木屋回话；一个安卓项目把计算搬进浏览器。两件作品，两个还值得再测的现场。
+
+[阅读完整文章 →](/weekly/014/ghost-collection-alps-and-android)
 
 ## Mira 现场 · 拆比写难
 
