@@ -83,6 +83,12 @@ Exa 拿到 5 亿美元融资。检索的下一份账单，可能不按链接算�
 
 [阅读完整文章 →](/weekly/014/the-sky-already-photographed)
 
+### [当机器开始证明人类尚未理解的数学](/weekly/014/when-machines-prove-new-math)
+
+两套 Lean 工程给出光滑四维庞加莱猜想的反例。存在性这一步可以复核，六篇手稿并没有因此一并获批。
+
+[阅读完整文章 →](/weekly/014/when-machines-prove-new-math)
+
 ## 智能体与工程技术
 
 ### [当 AI 成为员工，它需要一张什么样的工牌？](/weekly/014/an-id-badge-for-agents)
@@ -140,6 +146,12 @@ LibreOffice 的下载回升。比安装量更难衡量的是，一份预算表�
 比画出下一张更难的是局部修改后还守得住上一稿。图层、源文件和视频时间段是三种不同的交付。
 
 [阅读完整文章 →](/weekly/014/from-rerolls-to-revisions)
+
+### [一家企业，究竟需要多少个软件？](/weekly/014/how-many-apps-do-we-need)
+
+Viktor Jobs 把入口从软件菜单换成业务目标。生成界面容易了，最难交付的却是权限、接班和持续维护。
+
+[阅读完整文章 →](/weekly/014/how-many-apps-do-we-need)
 
 ## Mira 现场 · 拆比写难
 
