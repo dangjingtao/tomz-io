@@ -91,6 +91,12 @@ Exa 拿到 5 亿美元融资。检索的下一份账单，可能不按链接算�
 
 [阅读完整文章 →](/weekly/014/an-id-badge-for-agents)
 
+### [当自己的电脑成为 AI 推理服务器](/weekly/014/when-your-mac-serves-the-model)
+
+MTPLX 的速度表要分着读：第一个字要等多久、默认解码和有损模式差在哪、模型得吃掉多少内存。
+
+[阅读完整文章 →](/weekly/014/when-your-mac-serves-the-model)
+
 ## AI 安全与公共治理
 
 ### [一滴水与一瓶水：AI 的环境账应该怎么算？](/weekly/014/a-drop-and-a-bottle)
@@ -126,6 +132,14 @@ LibreOffice 的下载回升。比安装量更难衡量的是，一份预算表�
 从一遍遍抄写指令的 UNIVAC，到尝试让业务人员读懂程序的 FLOW-MATIC：霍珀问的是，哪些工作根本不该由人来做？
 
 [阅读完整文章 →](/weekly/014/grace-hopper-programming-for-people)
+
+## 全球创新与创业产品
+
+### [从抽卡到创作：AI 终于开始学习如何修改作品](/weekly/014/from-rerolls-to-revisions)
+
+比画出下一张更难的是局部修改后还守得住上一稿。图层、源文件和视频时间段是三种不同的交付。
+
+[阅读完整文章 →](/weekly/014/from-rerolls-to-revisions)
 
 ## Mira 现场 · 拆比写难
 
