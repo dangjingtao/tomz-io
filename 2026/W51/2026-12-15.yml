@@ -1,0 +1,323 @@
+- title: DeepSeek 同名同价换芯：V4.1-Flash-1214 上线，Terminal-Bench 4.1 自报 39.2 升至 61.1，权重 MIT 开源
+  url: https://api-docs.deepseek.com/updates/
+  source: DeepSeek API 官方更新日志，2026-12-14
+  radar: AI 业界 / 中国大模型 / 开源
+  topic: DeepSeek、V4.1-Flash-1214、昇腾 950DT
+  discoveredAt: '2026-12-15'
+  origin: radar
+  note: 事实：网页/App/API 同步切换，API 模型名仍为 deepseek-flash、调用方式与价格不变；权重 MIT 许可放出至 Hugging Face 与 ModelScope。新增并行工具调用，强化长程电脑操作。官方自报 Terminal-Bench 4.1 61.1（前代 39.2）、OSWorld V2.1 83.3、SWE-sweep 13.1；官方称由 NVIDIA GPU 与华为昇腾 950DT 联合训练。判断：凡调用 deepseek-flash 的流程已被静默换芯，值得重跑回归集；昇腾参与训练（此前多为推理侧）是国产算力信号。反例：全部基准为官方自评，无独立复测，参数量口径不一致。未核实：独立复测、昇腾训练占比。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://api-docs.deepseek.com/updates/
+  imageSource: DeepSeek API 官方更新日志，2026-12-14
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: OpenAI 推出 Skydive：ChatGPT 内语音实时操控 Mac，自称默认档快 17 倍、最快档 26 倍
+  url: https://www.macrumors.com/2026/12/14/openai-skydive-real-time-mac-control/
+  source: MacRumors，2026-12-14，源自 OpenAI 官方发布 Meet Skydive
+  radar: AI 业界 / 产品 / 电脑操作
+  topic: Skydive、GPT-6.1 Terra、OSWorld
+  discoveredAt: '2026-12-15'
+  origin: radar
+  note: 事实：ChatGPT macOS 应用新模式，不再逐步截图，改为持续接收桌面实时视频流，语音/文字下令点击、打字、跨应用操作，可在屏幕上画标注。底层 GPT-6.1 Terra。OpenAI 自测默认档快 17 倍、最快档 26 倍，OSWorld 2.1 平均耗时约 11 分钟降至约 2 分钟。仅 EEA/英国/瑞士以外 Pro 与全球 Business Premium，Plus 不含；消耗现有额度，Pro 100 约 5 小时/周。官方称不保存屏幕图像/视频/音频，删除文件、发消息需人工确认。判断：电脑操作从截图等待转向实时视频流，速度成新竞争维度；与同日豆包系统级智能体下线形成对照。反例：速度为自测，真实成功率未公布，额度折算可用时长有限。未核实：独立测评、Windows 时间。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://www.macrumors.com/2026/12/14/openai-skydive-real-time-mac-control/
+  imageSource: MacRumors，2026-12-14
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Google 推出免费版 Gemini agent：4 国先行、后台并行办事加主动晨报，Live 升级 70 多种语言
+  url: https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/
+  source: Google 官方博客，2026-12-14
+  radar: AI 业界 / 产品 / 个人智能体
+  topic: Gemini agent、Gemini 4 Live、主动提醒
+  discoveredAt: '2026-12-15'
+  origin: radar
+  note: 事实：Gemini 应用新增 Agent 标签，一个连续对话处理提问、计划与后台任务，可后台找优惠、给商家打电话、Google Pay 结账，提供晨间简报与主动提醒，原生连接 Gmail、日历、Drive、Photos。免费向美国、加拿大、澳大利亚、韩国成年个人账号推送，明年初扩围。后台网页任务跑在硬件隔离虚拟机，发送消息/完成购买需批准。Gemini Live 升级 70 多种语言、190 多个国家地区免费推出（英国/EEA 除外）。判断：三家同一周把聊天产品推向替你执行加主动打扰，个人智能体开始免费普及；Google 差异化在自有应用与支付零配置打通。反例：主动提醒的打扰阈值是成败关键，尚无用户数据。未核实：免费额度、后台任务成功率。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/
+  imageSource: Google 官方博客，2026-12-14
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 豆包手机助手下线系统级智能体：二代机上市不足 90 天，155 个应用曾明确拒绝被操作
+  url: https://tech.ifeng.com/c/8yqYqXnDv1H
+  source: 凤凰网科技，2026-12-14，源自豆包手机助手团队公告
+  radar: AI 业界 / 中国市场 / 平台生态
+  topic: 豆包、努比亚、SAEP、超级 App
+  discoveredAt: '2026-12-15'
+  origin: radar
+  note: 事实：因功能调整，12-14 22:00 下线系统级智能体服务（含图形界面智能体），涉及努比亚 M153 与 NaviX Ultra；豆包 App 与语音助手仍可用。补偿为客服口径二选一/三选一。背景是 9 月屏幕自动化声明协议 SAEP，10-14 公示结束时 155 个应用明确拒绝被智能体操作，涵盖微信、淘宝、支付宝、美团、拼多多、小红书等。NaviX Ultra 9-16 上市起价 5999 元，距下线约 90 天。判断：国内 AI 替你操作手机路线明显回撤，卡点不在模型而在超级 App 生态墙，是 WhatsApp 清第三方助手的中国版且已走到下线。反例：官方未说明具体原因，政策调整说法未经证实。未核实：是否恢复、补偿正式公告全文。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://tech.ifeng.com/c/8yqYqXnDv1H
+  imageSource: 凤凰网科技，2026-12-14
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 韩国全民 AI 12 月 15 日免费开放：2027 预算约 2500 亿韩元、约 1700 亿投算力，只用国产模型
+  url: https://www.straitstimes.com/asia/east-asia/south-korea-to-launch-free-homegrown-ai-service-in-challenge-to-foreign-rivals
+  source: 路透社 2026-12-14 首尔电，Straits Times 转载
+  radar: AI 业界 / 制度 / 主权 AI
+  topic: 韩国、AI for All、国产模型
+  discoveredAt: '2026-12-15'
+  origin: radar
+  note: 事实：政府支持的免费 AI 服务 12-15 10:00 开放，SK 电讯、KT、Kakao 运营，全部使用国产模型，入口包括 App、电话、短信、KakaoTalk 与电视。12-15 至 12-30 公众试用收集反馈。2027 预算约 2500 亿韩元，其中约 1700 亿用于 GPU 等算力。科技部长称性能接近海外付费服务 90%。判断：全国范围、只用国产模型、政府买单的免费智能体，是主权 AI 基础设施加民生分发的系统实验，与豆包下线、美国厂商免费 agent 形成三种路径对照。反例：90% 无对照模型与测法，独立评测中韩国模型仍明显落后。未核实：用户量、任务完成率、付费层定价。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://www.straitstimes.com/asia/east-asia/south-korea-to-launch-free-homegrown-ai-service-in-challenge-to-foreign-rivals
+  imageSource: 路透社，2026-12-14
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Fish Audio 开源全双工语音 Realtime1-Mini：35B 总 3B 激活，托管版自报语音指数第 5、约 1.20 美元/小时
+  url: https://fish.audio/blog/fish-audio-realtime1-mini/
+  source: Fish Audio 官方博客，2026-12-14
+  radar: AI 业界 / 开源 / 语音
+  topic: Fish Audio、Realtime1-Mini、全双工
+  discoveredAt: '2026-12-15'
+  origin: radar
+  note: 事实：开放权重全双工语音到语音模型核心，Thinker 为 35B-A3B 混合 MoE（Qwen3.5-35B-A3B 初始化，262K 上下文），直接处理原始音频；配流式轮次检测。官方引 Artificial Analysis 榜单称托管生产版指数 84.9、23 个系统中第 5，托管价约 1.20 美元/对话小时，提供 OpenAI Realtime 兼容 API，支持 8kHz 电话音频。判断：开放权重加电话级全双工加低价托管，小团队可自部署语音代理，属能力拐点。反例：84.9 是含未开源语音层的托管系统分数，下载权重无 TTS/声码器，自部署效果不等于榜单；许可证为社区许可，年营收 50 万美元以上或提供托管需另行授权。未核实：独立复现、中文表现。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://fish.audio/blog/fish-audio-realtime1-mini/
+  imageSource: Fish Audio 官方博客，2026-12-14
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Vite 后门专偷 AI 编程工具登录：CVE-2026-140097 在野利用，CISA 修复期限 12 月 14 日
+  url: https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html
+  source: The Hacker News，2026-12-14，基于 Lupovis 12-13 研究
+  radar: 科技新闻 / 安全 / 开发工具
+  topic: Vite、CVE-2026-140097、Claude Code、Codex
+  discoveredAt: '2026-12-15'
+  origin: radar
+  note: 事实：攻击者利用 Vite 开发服务器漏洞 CVE-2026-140097（CVSS 9.1，仅 dev server 对网络可达时），植入内存后门，优先窃取 Claude Code 登录、Codex token、Antigravity/Gemini CLI OAuth token，再扩至 .env、云配置、SSH 私钥并植入攻击者密钥。蜜罐 12-12 捕获，7 小时内 3 个版本，流量来自 20 国 48 个地址；另一家族自 11-15 起已在利用。CISA 列入 KEV，修复期限 12-14。判断：信号不在 Vite 本身，而在攻击者先偷 agent 登录，开发者 home 目录已成智能体时代高价值目标，与独立开发者直接相关。反例：纯 localhost 不受影响。未核实：攻击者归因、真实受害规模、8.2 线修复版本号两说。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html
+  imageSource: The Hacker News，2026-12-14
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Genmo 发布 Mochi 2：45B 世界模型在 70 多种机器人形态上训练，自称零样本控制双臂与人形
+  url: https://github.com/allenai/molmospaces/issues/258
+  source: Ai2 MolmoSpaces 基准条目，2026-12-14，源自 Genmo 官方发布
+  radar: AI 业界 / 具身智能 / 世界模型
+  topic: Genmo、Mochi 2、MolmoSpaces
+  discoveredAt: '2026-12-15'
+  origin: radar
+  note: 事实：45B 稀疏 MoE 世界模型，因果下一帧预测在 70 多种人类与机器人形态数据上训练，同一骨干做视频预测/物理仿真与机器人控制。Genmo 称双臂 YAM、宇树 G1 真机演示全部零样本。自报 WorldJudge 盲评第一、领先 Seedance 2.0 共 82.7 Elo，MolmoSpaces 综合成功率 59.59%，单张 B200 推理中位约 1194ms。判断：具身方向世界模型统一仿真加控制的代表信号。反例：WorldJudge 为自建评测，模型与数据均未开源，零样本演示为厂商自选任务。未核实：第三方真机复现、延迟口径。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://github.com/allenai/molmospaces/issues/258
+  imageSource: Ai2 MolmoSpaces 基准条目，2026-12-14
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Grad：把生产 LLM traces 训成 100M–27B 任务小模型的开源后训练栈，MIT、beta
+  url: https://news.ycombinator.com/item?id=50893397
+  source: Show HN，2026-12-14，仓库 github.com/gradiated/grad
+  radar: 全球产品 / 开源 / 能力拐点
+  topic: Grad、后训练、小模型、traces
+  discoveredAt: '2026-12-15'
+  origin: radar
+  note: 事实：CLI 加 recipes 管理训练任务，SDK 覆盖 Python/TypeScript/Go/Rust，可本地、Kubernetes 自托管或托管；数据可从 Langfuse/Braintrust/PostHog/Hugging Face 导入，quickstart 示例 Qwen3.5-0.8B SFT 约 0.02 美元。作者称六个月用生产 traces 训小模型在窄任务上胜过前沿模型，成本/延迟低 100–1000 倍；商业模式拟推理托管、权重可移植。明确 beta，尚无数据清洗与 evals。判断：后训练从 ML 团队工种变成开发者 CLI 流程。反例：胜过前沿为作者自述，无公开可复现 benchmark。机会假设：中国小团队可用自有 traces 训本地小模型降本、数据不出境，需验证中文基座与合规。未核实：托管定价、真实客户。
+  status: candidate
+  kind: product
+  opportunityNote: 假设：中国小团队本地小模型降本，托管收费未验证。
+  imageUrl: null
+  imageSourceUrl: https://news.ycombinator.com/item?id=50893397
+  imageSource: Show HN，2026-12-14
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Sculta：1.7MB 纯 Rust 无头 3D 引擎替代 headless Blender，12 天 2.6 万星，GPL-3.0
+  url: https://github.com/wrong-nebula/sculta
+  source: GitHub，仓库 2026-12-02 创建，2026-12-15 抓取 26186 stars
+  radar: 全球产品 / 开源 / Agent 工具
+  topic: Sculta、Rust、CAD、MCP
+  discoveredAt: '2026-12-15'
+  origin: radar
+  note: 事实：约 1.7MB native、0.8MB WASM，CLI 加 MCP 加声明式语言、语义选择器、流形 CSG 布尔、零 GPU 渲染，导出 STEP/GLB/3MF/SVG。README 自测冷启动加导出 15.3ms 对 Blender 1306.8ms，通过率 95.5–100% 对 79.1%。许可证 GPL-3.0。判断：agent 不再驱动 953MB 桌面栈写脆弱脚本，适合参数化零件与 3D 打印；不做雕刻、绑骨、动画，不是全替代，GPL 是闭源嵌入硬约束。机会假设：深圳硬件小团队用 MCP 生成可打印外壳并出 STEP，需验证 GPL 合规与制造验收。未核实：独立复现、维护者身份。
+  status: candidate
+  kind: product
+  opportunityNote: 假设：硬件小团队 agent 生成可打印零件，合规待验证。
+  imageUrl: null
+  imageSourceUrl: https://github.com/wrong-nebula/sculta
+  imageSource: GitHub 仓库，2026-12-15
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: GPUI Kit 1.0：源自 Longbridge Pro 的 Rust 桌面 UI 工具包首个稳定版，承诺自身 API semver
+  url: https://whatsnew.fyi/product/gpui-kit/releases/v1.0.0
+  source: GitHub release，2026-12-14，v1.0.0
+  radar: 科技新闻 / 开源 / 开发工具
+  topic: GPUI Kit、Rust、桌面 UI
+  discoveredAt: '2026-12-15'
+  origin: radar
+  note: 事实：75 多个组件、WASM、AccessKit 无障碍、UI 集成测试；默认后端切到 Zed 官方独立 GPUI 0.3.0 crates，新增 driver 可用脚本/socket 驱动真实窗口。1.x 内 Kit 自身 API 不破坏，GPUI 上游破坏性变更只进 minor 并列明。判断：信号在商业桌面应用沉淀的组件层公开承诺稳定性，Rust 桌面此前缺完整层。反例：底层 GPUI 仍 0.x，稳定性是分层承诺。机会假设：国内 Rust/金融终端可用一套依赖替代 Electron，需验证中文输入法与国产 OS。未核实：许可证原文、外部采用量。
+  status: candidate
+  kind: product
+  opportunityNote: 假设：替代 Electron 的 Rust 桌面层，本地化待验证。
+  imageUrl: null
+  imageSourceUrl: https://whatsnew.fyi/product/gpui-kit/releases/v1.0.0
+  imageSource: GitHub release，2026-12-14
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: TabRetake：JSON 步骤可重录 Web 演示，一次出 16:9 README GIF 与 9:16 竖屏视频，MIT 本地免费
+  url: https://github.com/gnawbit/tabretake
+  source: Show HN，2026-12-14，npm 0.6.0
+  radar: 全球产品 / 独立开发者 / 开源
+  topic: TabRetake、Playwright、演示视频
+  discoveredAt: '2026-12-15'
+  origin: radar
+  note: 事实：Playwright 真浏览器回放加 FFmpeg/Sharp 本地渲染，无注册无云上传；交互存 demo.json 不存密码，UI 改版后重跑即更新 GIF/MP4/海报，带点击缩放、字幕，可只换主题重渲染；附 Agent Skill，README 含简体中文与 npmmirror 镜像说明。判断：把每次发版重录演示变成可版本控制的 story 文件，是独立开发者发布流水线真实痛点。反例：仅 Web 原生录制，选择器随 UI 改名会断。机会假设：国内独立开发者一键产出 README 动图加小红书/抖音竖屏演示。未核实：收入与采用规模。
+  status: candidate
+  kind: product
+  opportunityNote: 假设：README 动图加竖屏短视频一键产出。
+  imageUrl: null
+  imageSourceUrl: https://github.com/gnawbit/tabretake
+  imageSource: Show HN，2026-12-14
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Chargerless Ray：7 克无充电口太阳能健康手环，219 美元一次性无订阅，Batch 3 预售
+  url: https://getchargerless.com/
+  source: Product Hunt 2026-12-14 更新，官网核实 2026-12-15
+  radar: 全球产品 / 硬件 / 商业模式
+  topic: Chargerless、太阳能、反订阅
+  discoveredAt: '2026-12-15'
+  origin: radar
+  note: 事实：创始人 Andy Kong（MIT、ex-Google）；无屏无按键无充电口，表盘即太阳能电池，宣称户外日光约 1 分钟/天可维持、满电黑暗中约 60 天，室内光基本不能充。追踪睡眠、心率/HRV、皮温、步数、光照，IP68；银 219 美元/金 249 美元一次性零订阅，Batch 3 预计 2027-01 中发货、仅美国。判断：反订阅加反充电的减法定位打 WHOOP/Oura 年费模型。反例：预售非现货，精度无第三方验证，长袖冬季与室内办公是天然反例。机会假设：中国供应链压低成本做无订阅手环，需验证医疗宣称合规与付费意愿。未核实：销量、传感器精度、量产良率。
+  status: candidate
+  kind: product
+  opportunityNote: 假设：中国供应链无订阅健康手环，合规待验证。
+  imageUrl: null
+  imageSourceUrl: https://getchargerless.com/
+  imageSource: 官网，2026-12-15
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Treehouse：普通文件夹即团队加 Agent 共享工作区，AGPL 自托管免费、Agent 不占席位
+  url: https://www.trytree.house/
+  source: Product Hunt，2026-12-13，英国工作室 Pixelhop
+  radar: 全球产品 / SaaS / 定价模型
+  topic: Treehouse、文件同步、Agent 席位
+  discoveredAt: '2026-12-15'
+  origin: radar
+  note: 事实：纯文件文件夹同步到每台电脑加浏览器工作区，Markdown/HTML 直接渲染，公开链接只能由人创建、agent key 不能；agent 经同步文件夹或 MCP 工作，每 key 变更可单独撤销。定价免费档 1 人/1GB，Grove 12 美元/人/月，Forest 24 美元/人/月，agent keys 所有计划无限；AGPL-3.0 自托管免费无限。判断：定价模型本身是信号，只为人类付费、agent 不是席位，与按席位卖 AI 相反。反例：无实时共编、无手机 App，团队需自带 agent。机会假设：国内小团队自托管做 agent 共享文件层、数据留自有服务器。未核实：付费客户数、同步规模上限。
+  status: candidate
+  kind: product
+  opportunityNote: 假设：自托管 agent 共享文件层。
+  imageUrl: null
+  imageSourceUrl: https://www.trytree.house/
+  imageSource: Product Hunt，2026-12-13
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: CozyMac：9.99 美元一次性桌面雪景应用，30 天 Stripe 验证收入约 8300 美元后已挂牌出售
+  url: https://cozymac.app/
+  source: OPC Report / TrustMRR，2026-12-14 报道
+  radar: 全球产品 / 独立开发者 / 失败证据
+  topic: CozyMac、TrustMRR、一次性买断
+  discoveredAt: '2026-12-15'
+  origin: radar
+  note: 事实：美国 solo 开发者 Sukhmanpreet Singh 2026-11-10 创立，桌面雪/雨随本地天气、雪积在窗口上，9.99 美元一次性无订阅无账号。TrustMRR 经 Stripe 验证 30 天约 8122–8304 美元、MRR 为 0，两天约 4156 美元，渠道为 Instagram/TikTok 短视频零 SEO；上线第 2 天挂牌出售，要价 3.5 万降至 3 万美元。判断：收入证据硬，但恰是短命证据，季节性、一次性、无留存，创始人自己不当长期生意，8300 美元不可年化。机会假设：节日氛围桌面应用加短视频分发在中国可复制，需验证 Mac 付费意愿。未核实：利润、出售是否成交。
+  status: candidate
+  kind: product
+  opportunityNote: 假设：节日氛围应用加短视频分发。
+  imageUrl: null
+  imageSourceUrl: https://cozymac.app/
+  imageSource: OPC Report，2026-12-14
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: alpstuga-esphome：往宜家 ALPSTUGA 传感器 I2C 总线塞 ESP32，修温度并加 Wi-Fi，MIT
+  url: https://github.com/tuct/alpstuga-esphome
+  source: Show HN / GitHub，仓库 2026-12-12 创建
+  radar: 鬼集 / 硬件改装 / 开源
+  topic: ALPSTUGA、ESP32、Home Assistant
+  discoveredAt: '2026-12-15'
+  origin: radar
+  note: 事实：宜家 ALPSTUGA（29.99 美元）温度约偏高 1.7 摄氏度且无校正设置；作者在机壳内塞 ESP32-C3，共享传感器 I2C 总线，经 Home Assistant 写温度 offset 并被动读出颗粒物/湿度/CO2 走 Wi-Fi，不改宜家固件。需开壳焊接、失去保修，作者弄坏过一台；ESP32 发热需更大 offset。判断：锁死的消费硬件传感器留了后门，能力拐点在总线级共存而非刷机。反例：单人新项目、仅测一版固件，宜家更新可能打破。机会假设：国内玩家做改装套件，需验证国行固件是否同款。未核实：长期稳定性、社区复现数。
+  status: candidate
+  kind: product
+  opportunityNote: 假设：智能家居改装套件，国行同款待验证。
+  imageUrl: null
+  imageSourceUrl: https://github.com/tuct/alpstuga-esphome
+  imageSource: GitHub 仓库，2026-12-12
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 山东五大考古新发现揭晓：海岱首次发现史前制玉地点，大汶口确认晚期城址
+  url: https://sd.dzwww.com/sdnews/202612/t20261214_18385659.htm
+  source: 大众网，2026-12-14
+  radar: 历史制度 / 考古 / 中国现场
+  topic: 大汶口、东村遗址、制玉
+  discoveredAt: '2026-12-15'
+  origin: radar
+  note: 事实：12-14 公布五项。东村遗址首次发现海岱地区史前制玉遗存，出土大汶口文化时期玉料、玉器、半成品及工具 400 余件；大汶口遗址发现围墙加壕沟，基本确认晚期城址，M78 墓主应为制陶工匠随葬成套工具；裴家营西北为山东第三座商代城址约 5.1 万平方米。判断：增量在东村，把庙岛群岛从路过改写为主动经营加跨海交流支点，制玉与陶工墓互证社会复杂化。反例：省级评选是年度盘点，黑龙潭初步测年 4–14 万年跨度极大不宜当定论。未核实：测年方法、玉料产地溯源。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://sd.dzwww.com/sdnews/202612/t20261214_18385659.htm
+  imageSource: 大众网，2026-12-14
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 汽车设计师 Paul Bracq 逝世消息 12 月 13 日公布：一支笔定义了奔驰的六十年代与宝马的七十年代
+  url: https://carrozzieri-italiani.com/paul-bracq-master-of-automotive-design/
+  source: Carrozzieri Italiani 悼念文，2026-12-13；费加罗报 12-14 报道卒于生日当天 93 岁
+  radar: 人物 / 设计 / 逝世
+  topic: Paul Bracq、奔驰、宝马
+  discoveredAt: '2026-12-15'
+  origin: radar
+  note: 事实：Bracq 1933-12-13 生于波尔多，1957 年加入奔驰，作品含 600、W113 Pagoda；1970 年接掌宝马设计，主导初代 5 系及 3/6/7 系与 1972 年 Turbo 概念车；1974 年回标致，1996 年退休。2026-11 刚宣布入选 2027 年 Automotive Hall of Fame，原定 2027-09-23 入选，如今将缺席自己的仪式。判断：为什么是这一周，逝世紧贴终身荣誉已宣布、仪式未举行的窗口，且正值汽车设计被软件与空气动力学接管，他是草图与直觉时代最后的见证人之一。反例：贡献常被单人叙事放大，系列车型为团队成果。未核实：准确逝世日期各源不一、死因未公开。
+  status: candidate
+  kind: person
+  imageUrl: null
+  imageSourceUrl: https://carrozzieri-italiani.com/paul-bracq-master-of-automotive-design/
+  imageSource: Carrozzieri Italiani，2026-12-13
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 华特·迪士尼逝世 60 周年（12 月 15 日）：同一周迪士尼在破产法庭为 AI 角色出价 2000 万美元
+  url: https://www.britannica.com/biography/Walt-Disney
+  source: Britannica，2026-12-11 更新；Character.AI 破产案进展汇总截至 2026-12-07
+  radar: 人物 / 历史 / AI 角色
+  topic: 华特·迪士尼、Character.AI、Sora
+  discoveredAt: '2026-12-15'
+  origin: radar
+  note: 事实：迪士尼生于 1901-12-05，卒于 1966-12-15，今天逝世整 60 周年。本周特拉华州破产法庭举行 Character.AI 资产出售听证，迪士尼以 2000 万美元竞购部分知识产权非独占永久许可（不含应用与用户数据），平台由另一买家 2470 万美元竞得，法官尚未裁决。背景是 2025-12-11 迪士尼曾拟投 OpenAI 10 亿美元授权 200 多个角色进 Sora，随 Sora 关停未完成、无资金转移。判断：为什么是这个人、为什么是这一周，创始人逝世 60 年之际公司正以角色为核心资产在法庭为 AI 许可定价，从 10 亿美元宏大授权退到 2000 万破产拍卖许可。反例：买的是许可与索赔，不是收购 Character.AI。未核实：听证结果、退出截止日说法不一。
+  status: candidate
+  kind: person
+  imageUrl: null
+  imageSourceUrl: https://www.britannica.com/biography/Walt-Disney
+  imageSource: Britannica，2026-12-11 更新
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 史密森尼开放阿瑟·克拉克 9.5 万页书信众包转录，目标在其 110 岁诞辰前完成
+  url: https://www.si.edu/newsdesk/releases/smithsonians-national-air-and-space-museum-announces-challenge-transcribe-arthur
+  source: Smithsonian Institution 官方新闻稿，2026-12-09
+  radar: 人物 / 档案 / 历史
+  topic: 阿瑟·克拉克、史密森尼、众包转录
+  discoveredAt: '2026-12-15'
+  origin: radar
+  note: 事实：国家航空航天博物馆与转录中心发起挑战，公众志愿者转录克拉克约 9.5 万页通信，对象包括萨根、库布里克、C.S. 路易斯、汤姆·汉克斯及宇航员；目标 2027-12-16 前完成，即克拉克 110 周年诞辰（生于 1917-12-16，本周四 109 周年）。全宗 95 立方英尺含 2001 太空漫游早期手稿。判断：为什么是这一周，公告落在诞辰周，且在 AI 转录已廉价的 2026 年机构仍选择人读人信的众包，理由是可发现性与沉浸式阅读，本身是档案与自动化的编辑命题。反例：9.5 万页是目标估算、分批开放。未核实：已开放项目数、转录成果许可。
+  status: candidate
+  kind: person
+  imageUrl: null
+  imageSourceUrl: https://www.si.edu/newsdesk/releases/smithsonians-national-air-and-space-museum-announces-challenge-transcribe-arthur
+  imageSource: Smithsonian Institution，2026-12-09
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 太平洋海底两颗微球锶同位素异常超出太阳系范围十倍：系外行星碎片，还是取样地点之争未了
+  url: https://avi-loeb.medium.com/discovery-of-isotopic-evidence-for-materials-from-outside-the-solar-system-at-the-site-of-an-504218a890fc
+  source: Avi Loeb 本人 Medium 含 2026-12-14 新闻稿，论文称已被 ApJL 接受
+  radar: 鬼集 / 科学 / 异常
+  topic: IM1、锶同位素、Loeb
+  discoveredAt: '2026-12-15'
+  origin: radar
+  note: 事实：作者测量 2023 年 IM1 海底回收约 850 颗球粒中两颗的锶同位素比，偏离地球参考值 3692 ppm 与 3094 ppm，太阳系参照材料最大异常小于 300 ppm；结合元素组成，主张材料来自太阳系外有铁核的岩石行星。判断：鬼集价值在异常真实存在于数据中、解释却悬空，测量方法严肃，但归属链条最弱，2024 年团队主张火流星位置偏北约 100 英里，回收球粒未必来自 IM1，且仅测两颗。反例：作者顺势要求检测政府 UAP 材料，议程与科学结论需分开。未核实：论文未正式刊出、独立复测、污染排除。证据不足，标 hold，标题不可写成证实系外碎片。
+  status: hold
+  kind: ghost
+  imageUrl: null
+  imageSourceUrl: https://avi-loeb.medium.com/discovery-of-isotopic-evidence-for-materials-from-outside-the-solar-system-at-the-site-of-an-504218a890fc
+  imageSource: Avi Loeb Medium，2026-12-14
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
