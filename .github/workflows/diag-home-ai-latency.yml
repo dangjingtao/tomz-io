@@ -1,0 +1,121 @@
+name: Homepage AI latency diagnostic
+
+on:
+  push:
+    branches: [diag/home-ai-latency-20261216]
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        probe: [small, recent]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install isolated OpenCode runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          runtime_dir="$RUNNER_TEMP/tomz-opencode-runtime"
+          mkdir -p "$runtime_dir"
+
+          npm install \
+            --prefix "$runtime_dir" \
+            --no-audit \
+            --no-fund \
+            --package-lock=false \
+            opencode-ai@1.18.34 \
+            @opencode-ai/sdk@1.18.34
+
+          cat > "$runtime_dir/resolve-sdk.mjs" <<'NODE'
+          import { fileURLToPath } from 'node:url';
+          process.stdout.write(fileURLToPath(import.meta.resolve('@opencode-ai/sdk/v2')));
+          NODE
+
+          sdk_entry="$(node "$runtime_dir/resolve-sdk.mjs")"
+          rm -f "$runtime_dir/resolve-sdk.mjs"
+          echo "OPENCODE_SDK_ENTRY=$sdk_entry" >> "$GITHUB_ENV"
+          echo "$runtime_dir/node_modules/.bin" >> "$GITHUB_PATH"
+
+      - name: Measure model request without deploying
+        shell: bash
+        env:
+          CF_PAGES: "1"
+          HOMEPAGE_AI_PROVIDER: opencode-go
+          HOMEPAGE_AI_API_KEY: ${{ secrets.HOMEPAGE_AI_API_KEY }}
+          HOMEPAGE_AI_MODEL: deepseek-v4.1-flash
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROBE: ${{ matrix.probe }}
+        run: |
+          set -euo pipefail
+          if [ -z "${HOMEPAGE_AI_API_KEY:-}" ]; then
+            echo 'probe: secret not available to this CI run'
+            exit 1
+          fi
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("scripts/homepage-ai-opencode.mjs")
+          s = p.read_text()
+          assert s.count("timeoutMs = 45_000") == 1
+          s = s.replace("timeoutMs = 45_000", "timeoutMs = 150_000")
+          s = s.replace("    instance = await sdk.createOpencode({", "    const starting = performance.now();\n    instance = await sdk.createOpencode({", 1)
+          s = s.replace("    const created = await", "    console.log('probe_open_code_ms=' + Math.round(performance.now() - starting));\n    const created = await", 1)
+          s = s.replace("    const result = await withHomepagePromptDeadline", "    console.log('probe_input_bytes=' + Buffer.byteLength(prompt));\n    const prompting = performance.now();\n    const result = await withHomepagePromptDeadline", 1)
+          s = s.replace("    return structuredOutputFrom(result);", "    console.log('probe_prompt_ms=' + Math.round(performance.now() - prompting));\n    return structuredOutputFrom(result);", 1)
+          p.write_text(s)
+          p = Path("scripts/generate-home-recent.mjs")
+          s = p.read_text()
+          assert s.count("const aiMaxAttempts = 2;") == 1
+          s = s.replace("const aiMaxAttempts = 2;", "const aiMaxAttempts = 1;").replace("retryCount: 1,", "retryCount: 0,")
+          p.write_text(s)
+          PY
+          if [ "$PROBE" = recent ]; then
+            node scripts/generate-content-times.mjs
+            command=(node scripts/generate-home-recent.mjs)
+          else
+            cat >scripts/ci-home-ai-small.mjs <<'JS'
+          import { runHomepageStructuredPrompt } from "./homepage-ai-opencode.mjs";
+          try {
+            const output = await runHomepageStructuredPrompt({
+              title: "Homepage CI smoke",
+              prompt: "Return the JSON object with ok equal to true, and no other data.",
+              schema: {type:"object",additionalProperties:false,properties:{ok:{type:"boolean"}},required:["ok"]},
+              retryCount: 0
+            });
+            console.log(output.ok === true ? "probe_small_success=yes" : "probe_small_success=no");
+            process.exit(output.ok === true ? 0 : 1);
+          } catch (err) {
+            console.error(err?.message || "unclassified");
+            process.exit(1);
+          }
+          JS
+            command=(node scripts/ci-home-ai-small.mjs)
+          fi
+          start=$(date +%s)
+          set +e
+          timeout 180s "${command[@]}" >"$RUNNER_TEMP/ai-probe.log" 2>&1
+          code=$?
+          set -e
+          echo "probe_total_seconds=$(($(date +%s)-start))"
+          echo "probe_process_exit=$code"
+          python3 - <<'PY'
+          from pathlib import Path
+          import os,re
+          s = Path(os.environ["RUNNER_TEMP"], "ai-probe.log").read_text()
+          for pattern in [r'probe_(?:open_code_ms|input_bytes|prompt_ms)=\d+', r'factsBytes=\d+', r'probe_small_success=(?:yes|no)', r'Homepage recent snapshot generated by AI', r'opencode_prompt_timeout:\d+ms', r'model_error:APIError:status=(?:\d{3}|unknown)', r'ServeError', r'Server exited with code \d+', r'structured_output_(?:failed|missing)', r'opencode_session_create_failed']:
+              for match in dict.fromkeys(re.findall(pattern,s)):
+                  print(match)
+          PY
+          rm -f "$RUNNER_TEMP/ai-probe.log"
