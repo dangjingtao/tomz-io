@@ -425,7 +425,11 @@ async function main() {
         );
       }
     }
+  }
 
+  // Pages publishes the bundle. An intentionally unconfigured preview should
+  // use the same public-source fallback as a failed production model request.
+  if (missing.length === 0 || process.env.CF_PAGES === "1") {
     const deterministicItems = deterministicRecentItems(writing, projects, github);
     if (deterministicItems.length === 3) {
       const snapshot = {
@@ -434,9 +438,10 @@ async function main() {
         items: resolveItems(deterministicItems, policy),
       };
       await fs.writeFile(outputPath, serializeSnapshot(snapshot), "utf8");
-      console.warn(
-        `[home-recent] AI exhausted ${aiMaxAttempts} attempts; wrote current deterministic fallback instead of stale committed snapshot; reason=${failureReason || "AI returned no usable result"}`,
-      );
+      const reason = missing.length > 0
+        ? `no model configured for this Pages build (${missing.join(", ")})`
+        : failureReason || "AI returned no usable result";
+      console.warn(`[home-recent] wrote current public-source fallback; reason=${reason}`);
       return;
     }
   }
