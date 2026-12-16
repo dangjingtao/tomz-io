@@ -15,7 +15,7 @@ writtenBy: mira | tomz
 
 从《清晨的塞纳河》开始，本期沿着人的经验走进技术世界：当智能和代码变得便宜，创业、科研与工程为什么依然需要判断、验证和责任？再回到格蕾丝·霍珀、高德纳与数字档案的历史，看看技术怎样跨越时间，留下可以继续使用的知识。
 
-本期收录 26 篇原创文章，并链接两篇工程与工作周记。
+本期收录 27 篇原创文章，并链接两篇工程与工作周记。
 
 ## 开篇 · 历史与人的生活
 
@@ -245,7 +245,7 @@ Desktop 将 Pi Durable 设为默认运行时，退役旧执行引擎；知语接
 
 [读第十九周工作周记 →](/blogs/developer-life/week-nineteen-teardown)
 
-## 鬼集 · 两个还值得再测的现场
+## 鬼集 · 还值得再测的现场
 
 ### [鬼集｜从阿尔卑斯山到浏览器里的安卓手机](/weekly/014/ghost-collection-alps-and-android)
 
@@ -254,3 +254,11 @@ Desktop 将 Pi Durable 设为默认运行时，退役旧执行引擎；知语接
 一条无线链路刚听到木屋回话；一个安卓项目把计算搬进浏览器。两件作品，两个还值得再测的现场。
 
 [阅读完整文章 →](/weekly/014/ghost-collection-alps-and-android)
+
+### [SQLiteAnything：把十二种中间件装进一个进程](/weekly/014/sqliteanything)
+
+![一个 Python 进程按需提供中间件协议，数据落入各自 SQLite 文件](/images/jianpi-014-sqliteanything.svg)
+
+用一套轻量的协议替身，减少本地开发、测试与演示的基础设施负担。能接入和能替代生产，是两件不同的事。
+
+[阅读完整文章 →](/weekly/014/sqliteanything)
