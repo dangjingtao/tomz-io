@@ -1,15 +1,25 @@
 ---
-title: "见π 014"
+title: "见π 014｜何以为贵"
+description: "当生产能力不断增长，什么依然稀缺？从智能体经营与推理经济，到工程责任、科学理解与数字文明，重新审视价值的尺度。"
 group: 见π
 order: 14
 issue: 14
 status: draft
+lead: "当生产能力不断增长，什么依然稀缺？"
+tags:
+  - AI
+  - Agent
+  - 工程
+  - 数字文明
 author:
   - mira
   - tomz
 writingMode: co-authored
 writtenBy: mira | tomz
+cover: "https://assets.tomz.io/tomz-io/media/b2/b2c94df23fcfc49b41180070ccadfed45a8b74847f9d8b8432b4e8a587a2de00.webp"
 ---
+
+![《见π》014 封面：何以为贵，天平上的价签与手稿](https://assets.tomz.io/tomz-io/media/b2/b2c94df23fcfc49b41180070ccadfed45a8b74847f9d8b8432b4e8a587a2de00.webp)
 
 **本期导读**
 
