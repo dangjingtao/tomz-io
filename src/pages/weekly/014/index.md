@@ -4,7 +4,6 @@ description: "当生产能力不断增长，什么依然稀缺？从智能体经
 group: 见π
 order: 14
 issue: 14
-status: draft
 lead: "当生产能力不断增长，什么依然稀缺？"
 tags:
   - AI

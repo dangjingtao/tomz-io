@@ -19,7 +19,7 @@ writtenBy: zhiwei
 
 ![光滑球与褶皱球并排，两把卡尺分别测量，旁有盖红印的手稿](https://assets.tomz.io/tomz-io/media/87/873f7355988c03e4ae2af90092d3cc0e94342ea68673e10facd36f6aae969d29.webp)
 
-*量得出相同，也量得出不同。*
+*两种等价关系的概念示意；外观的皱褶并不能证明光滑结构不同。*
 
 *《见π》014 · AI 与科学研究*
 

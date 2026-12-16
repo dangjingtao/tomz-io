@@ -101,6 +101,7 @@ export async function runHomepageStructuredPrompt({
   prompt,
   schema,
   retryCount = 1,
+  promptTimeoutMs,
 }) {
   const missing = missingHomepageAiConfiguration();
   if (missing.length > 0) return null;
@@ -191,7 +192,7 @@ export async function runHomepageStructuredPrompt({
         schema,
         retryCount,
       },
-    }, { signal }));
+    }, { signal }), promptTimeoutMs);
 
     return structuredOutputFrom(result);
   } finally {
