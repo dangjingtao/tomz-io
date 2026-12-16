@@ -150,7 +150,9 @@ export default function Homepage({ darkMode }: { darkMode: boolean }) {
                 <RecentItem item={item} key={`${item.kind}-${item.title}`} />
               ))}
             </div>
-            <p className="home-v1-generated-at">最近一次摘要 · {homeRecentSnapshot.generatedAt}</p>
+            <p className="home-v1-generated-at">
+              {{ ai: "最近一次摘要", fallback: "公开记录整理" }[homeRecentSnapshot.generatedBy]} · {homeRecentSnapshot.generatedAt}
+            </p>
           </div>
         </section>
 
