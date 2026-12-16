@@ -151,7 +151,7 @@ export default function Homepage({ darkMode }: { darkMode: boolean }) {
               ))}
             </div>
             <p className="home-v1-generated-at">
-              {homeRecentSnapshot.generatedBy === "ai" ? "最近一次摘要" : "公开记录整理"} · {homeRecentSnapshot.generatedAt}
+              {{ ai: "最近一次摘要", fallback: "公开记录整理" }[homeRecentSnapshot.generatedBy]} · {homeRecentSnapshot.generatedAt}
             </p>
           </div>
         </section>
