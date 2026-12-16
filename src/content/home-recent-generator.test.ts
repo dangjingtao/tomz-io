@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 
 const command = fileURLToPath(new URL("../../scripts/generate-home-recent.mjs", import.meta.url));
 
-function buildSnapshot(isPages: boolean) {
+function buildSnapshot(isPages: boolean, simulateTimeout = false) {
   const cwd = mkdtempSync(path.join(tmpdir(), "tomz-home-recent-"));
   const output = path.join(cwd, "src/content/home-recent.generated.ts");
   const entries = [
@@ -24,19 +24,48 @@ function buildSnapshot(isPages: boolean) {
       writeFileSync(path.join(cwd, file + ".md"), `---\ntitle: ${title}\ndate: ${date}\ndescription: 公开记录\n---\n`);
     }
 
+    const sdkEntry = path.join(cwd, "sdk.mjs");
+    const trace = path.join(cwd, "trace.txt");
+    if (simulateTimeout) {
+      writeFileSync(sdkEntry, `
+        import { appendFileSync } from "node:fs";
+        const log = (value) => appendFileSync(${JSON.stringify(trace)}, value + "\\n");
+        const schedule = globalThis.setTimeout;
+        globalThis.setTimeout = (callback, delay, ...args) => {
+          if (delay >= 45_000) {
+            log("deadline:" + delay);
+            return schedule(callback, 1, ...args);
+          }
+          return schedule(callback, delay, ...args);
+        };
+        export async function createOpencode() {
+          return { client: { session: {
+            create: async () => ({ data: { id: "test" } }),
+            prompt: ({ format }) => {
+              log("schema-retries:" + format.retryCount);
+              return new Promise(() => {});
+            },
+          } } };
+        }
+      `);
+    }
+
     execFileSync(process.execPath, [command], {
       cwd,
       env: {
         ...process.env,
         CF_PAGES: isPages ? "1" : "",
-        HOMEPAGE_AI_API_KEY: "",
-        HOMEPAGE_AI_MODEL: "",
-        OPENCODE_SDK_ENTRY: "",
+        HOMEPAGE_AI_API_KEY: simulateTimeout ? "fixture-key-not-a-secret" : "",
+        HOMEPAGE_AI_MODEL: simulateTimeout ? "fixture-model" : "",
+        OPENCODE_SDK_ENTRY: simulateTimeout ? sdkEntry : "",
         HOMEPAGE_GITHUB_REPOS: ",",
       },
       stdio: "pipe",
     });
-    return readFileSync(output, "utf8");
+    return {
+      snapshot: readFileSync(output, "utf8"),
+      trace: simulateTimeout ? readFileSync(trace, "utf8").trim().split("\n") : [],
+    };
   } finally {
     rmSync(cwd, { recursive: true, force: true });
   }
@@ -44,7 +73,7 @@ function buildSnapshot(isPages: boolean) {
 
 describe("homepage recent snapshot with no model configured", () => {
   it("uses current public facts on Cloudflare Pages instead of a stale snapshot", () => {
-    const result = buildSnapshot(true);
+    const { snapshot: result } = buildSnapshot(true);
     expect(result).toContain('generatedBy: "fallback"');
     expect(result).not.toContain("2026-08-19");
     expect(result).toContain('"/blogs/example/recent"');
@@ -54,6 +83,16 @@ describe("homepage recent snapshot with no model configured", () => {
   });
 
   it("preserves the tracked snapshot in a local or ordinary PR build", () => {
-    expect(buildSnapshot(false)).toContain("2026-08-19");
+    expect(buildSnapshot(false).snapshot).toContain("2026-08-19");
+  });
+});
+
+describe("homepage recent model timeout", () => {
+  it("allows 150 seconds once with no schema retry, then uses fresh public records", () => {
+    const { snapshot, trace } = buildSnapshot(true, true);
+    expect(trace).toEqual(["deadline:150000", "schema-retries:0"]);
+    expect(snapshot).toContain('generatedBy: "fallback"');
+    expect(snapshot).toContain('"/blogs/example/recent"');
+    expect(snapshot).not.toContain("2026-08-19");
   });
 });
