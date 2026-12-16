@@ -1,0 +1,337 @@
+- title: OpenAI「动态奇异机器编程」：GPT-6 Cyber 在高负载 NGINX 上每次打通，静态 exploit 每次失败
+  url: https://openai.com/index/dynamic-weird-machine-programming/
+  source: OpenAI 官方，2026-12-15
+  radar: AI 业界 / 安全 / 能力拐点
+  topic: GPT-6 Cyber、NGINX、CVE-2026-123007
+  discoveredAt: '2026-12-16'
+  origin: radar
+  note: 事实：模型在 exploit 运行中根据实时泄露的堆内存决定下一步、动态改 payload，并拿到 NGINX 源码对照。对象为 Ikotas Labs 用 Codex 发现的 NGINX HTTP/2 漏洞 CVE-2026-123007，F5 已修复于 1.31.9 / 1.30.7。OpenAI 自报：Rocky Linux 高负载测试机上硬编码 exploit 每次都停，GPT-6 Cyber agentic exploit 每次都达到代码执行，且事先不知道是 Rocky Linux，有无 AVX-512 均可。OpenAI 建议防守方把 AI 辅助测试纳入漏洞分诊、必要时上调 CVSS。判断：本周最强信号之一。「难利用」这个一直给防守方买时间的缓冲，被模型在运行时补齐移植工作而压缩，漏洞优先级评估的方法论要变。反例：全部为 OpenAI 自报受控实验，试验次数未披露；前提是已有 live memory reader 原语加源码，离任意漏洞自动打通很远；GPT-6 Cyber 为受限访问模型。未核实：独立复现、真实野外利用情况。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://openai.com/index/dynamic-weird-machine-programming/
+  imageSource: OpenAI 官方，2026-12-15
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Google Gemini Decision 2：79 分并列第一，120–170ms、每百万输入 token 仍 0.10 美元
+  url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/
+  source: Google 官方博客，2026-12-15
+  radar: AI 业界 / 模型 / 决策模型
+  topic: Gemini Decision 2、Decisions API
+  discoveredAt: '2026-12-16'
+  origin: radar
+  note: 事实：不生成文本，一次前向返回固定问题的概率；Artificial Analysis Decision Index 79 分并列第一，较 Decision 1 高 13 分；端到端延迟 120–170ms；上下文 256K，原生支持文本/图片/音频/视频/PDF；定价 0.10 美元/1M 输入 token、输出 0 美元，共享输入只计费一次。Google 自报上月 Decisions API 上线以来已完成超 300 亿次决策，YouTube 内容质量与 Google Shopping 比价已接入。判断：与同日 NVIDIA 开源决策模型形成对照，决策模型从生成模型的附属路由层变成独立产品品类；Agent 每一步路由/工具选择/安全检查的成本与延迟结构随之改变。反例：79 分为 Google 引用的第三方榜单分数，未独立复测；300 亿次为自报且含内部流量；概率校准与中文表现未披露。未核实：单请求问题数上限、中国可用性。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/
+  imageSource: Google 官方博客，2026-12-15
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: NVIDIA 首款开源决策模型 Nemotron 3.5 Decision：8.49B、约 18ms 一次判断，权重开放
+  url: https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents
+  source: NVIDIA Technical Blog，2026-12-15
+  radar: AI 业界 / 开源 / 决策模型
+  topic: Nemotron 3.5 Decision、OpenMDW
+  discoveredAt: '2026-12-16'
+  origin: radar
+  note: 事实：8.49B 参数，BF16（约 17GB）与 NVFP4（约 7.09GB）双 checkpoint，OpenMDW 1.1 许可，可商用、可后训练；上下文 131,072 token。NVIDIA 自报单张 RTX PRO 6000 上中位延迟约 18ms/次；模型卡列 Artificial Analysis Decision Index v2.1 66 分（NVFP4 throughput 模式）。NVIDIA 引 OpenRouter 数据称 2026 年 9 月中至 10 月底决策模型已占其请求超 20%。合作方自报 CrowdStrike 微调后安全分诊准确率相对提升 15%、算力约五分之一。判断：Google 卖 API、NVIDIA 给权重，同一品类两种打法同日对撞；小团队可自托管后训练做路由/审核层。反例：66 分与 Google 79 分模式/量化条件不同，不可直接排名；NVIDIA 明说返回置信度不是校准过的正确概率，且不替代专用 guardrail。未核实：BF16 模式独立分数、中文决策任务表现。
+  status: candidate
+  kind: capability
+  opportunityNote: 中国小团队假设：自托管决策模型做 Agent 路由/审核层可直接试，但中文任务表现与置信度校准未验证，不能把英文榜单当落地证据。
+  imageUrl: null
+  imageSourceUrl: https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents
+  imageSource: NVIDIA Technical Blog，2026-12-15
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Sakana AI 开源 Sakana Code 核心引擎：Apache-2.0，默认编排模型 Fugu Max v2 仍是付费 API
+  url: https://sakana.ai/sakana-code-release/
+  source: Sakana AI 官方，2026-12-15
+  radar: AI 业界 / 开源 / 编码 Agent
+  topic: Sakana Code、Fugu Max v2
+  discoveredAt: '2026-12-16'
+  origin: radar
+  note: 事实：核心引擎与 CLI 以 Apache 2.0 开源（macOS 桌面端、macOS/Linux CLI，无 Windows），控制循环/工具集/中间件/界面可插拔，系统提示词可查看改写，可用 WebAssembly 写中间件。默认模型 Fugu Max v2 为多模型编排/路由模型，定价 1.0/4.5/0.1 美元每 1M 输入/输出/缓存 token，输入价较 v1 砍半；前 5000 个账户送 10 美元额度。Sakana 自报 Terminal-Bench 4.0 72.2%、DeepSWE 85.0%，harness 平均 75.4%、0.57 美元/任务；并主动剔除 SWE-PolyBench Verified，因部分运行未隔离网络、有 agent 下载了参考修复。判断：harness 开源、模型闭源收费的拆分打法对 Agent 工程有直接参照，主动披露污染一节也值得记。反例：所有分数为厂商自跑，对比模型分数取自不同第三方设置，不可横比；仓库标注 experimental，EU/EEA 尚不可用。未核实：独立评测、隐私条款原文、中国可用性。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://sakana.ai/sakana-code-release/
+  imageSource: Sakana AI 官方，2026-12-15
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Google Lyria 4：先写歌曲大纲再生成，45 秒–5 分钟、48kHz，API 0.10 美元/次
+  url: https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/
+  source: Google 官方博客，2026-12-15
+  radar: AI 业界 / 产品 / 生成媒体
+  topic: Lyria 4、Flow Music
+  discoveredAt: '2026-12-16'
+  origin: radar
+  note: 事实：生成前先产出带时间戳的结构大纲（段落/BPM/配器/歌词）；支持上传自有录音作锚点、单段/单轨编辑、曲风转换、歌词翻译；时长 45 秒–5 分钟，48kHz；同日上线 Flow Music、Gemini API、AI Studio，Gemini app 仅 AI Ultra 早期预览。据定价页二手核对 API 0.10 美元/请求（无免费层，每次编辑另计）；同日 lyria-realtime-exp 关停且无自动迁移。判断：音乐生成从一键出歌转可编辑的共制工作流，是 Google 把生成媒体做成生产工具的组合拳。反例：官方未给任何基准，音质主张靠自述与音乐人引言；训练数据权利表述为有权使用。未核实：中文歌词表现、定价未在博客原文出现。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/
+  imageSource: Google 官方博客，2026-12-15
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Anthropic 提出 7 条原则，要求 2027 年立法把独立评估员嵌进前沿实验室
+  url: https://todayforai.com/en/items/art-abe2ff61-a2f
+  source: Anthropic 官方政策文，2026-12-15（转载页，官方直链未检索到）
+  radar: AI 业界 / 制度 / 监管
+  topic: Anthropic、独立验证组织 IVO
+  discoveredAt: '2026-12-16'
+  origin: radar
+  note: 事实：主张法律强制独立验证组织（IVO）常驻前沿开发者内部，权限约等于内部安全团队（内部模型、算力、记录、员工访谈）；聚焦 5 类灾难风险；适用门槛含模型训练算力大于 10^25 FLOPs（Anthropic 自认该指标不完美）；IVO 报告可不经开发者编辑公开，政府可罚款或申请法院限制令。Anthropic 称已嵌入 METR 团队，并承认现有安排尚不完全符合自家建议、合格 IVO 数量不足。判断：与同日 OpenAI 提案构成对照，一个要政府新设机构管能力上限，一个要把审计员塞进实验室；头部实验室主动设计监管形态，是本周谁来验证之争的核心。反例：仍是企业提案，无政府采纳；评估科学未成熟，IVO 供给瓶颈被作者自己点名。未核实：Anthropic 官网原文直链，故暂标 hold，入库前建议补官方 URL。
+  status: hold
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://todayforai.com/en/items/art-abe2ff61-a2f
+  imageSource: Anthropic 官方政策文，2026-12-15（转载页，官方直链未检索到）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: OpenAI 游说设联邦 AI 监管机构加国际配套机构：可设能力上限、检查开发、叫停整改
+  url: https://www.pymnts.com/news/artificial-intelligence/2026/openai-floats-concept-of-government-agency-to-oversee-ai/
+  source: PYMNTS，2026-12-15，引 OpenAI 当日博客与 Axios
+  radar: AI 业界 / 制度 / 监管
+  topic: OpenAI、联邦 AI 监管机构
+  discoveredAt: '2026-12-16'
+  origin: radar
+  note: 事实：拟议机构双重使命（防严重伤害加确保普惠），三项权力：为最强系统设能力上限加安全检查点、直接或委托独立专家检查开发、未达标者先整改风险再继续；另设国际机构协调共同标准。无 bill、无机构名、无经费数字；Altman 与 Brockman 12-15 在华盛顿向国会与特朗普政府推介，12-14 已在 G20 场合向多国领导人提出。OpenAI 称不等联邦、先与加州等州合作。判断：从呼吁监管走到给出机构设计加亲自跑华盛顿，且与 Anthropic 嵌入评估同日，监管形态之争进入具体方案阶段。反例：纯游说提案；最强系统阈值、谁测能力、开源权重如何处理均未定义；头部企业参与定规则有抬高合规门槛、挤压小开发者的反面解读。未核实：OpenAI 官方博客原文直链、白宫/国会实质回应。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://www.pymnts.com/news/artificial-intelligence/2026/openai-floats-concept-of-government-agency-to-oversee-ai/
+  imageSource: PYMNTS，2026-12-15，引 OpenAI 当日博客与 Axios
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Anthropic 经济指数《Undercurrents》：AI 给美国劳动生产率的谨慎估计只有每年 0.3–1 个百分点
+  url: https://www.anthropic.com/research/economic-index-december-2026-report
+  source: Anthropic 官方研究，2026-12-15
+  radar: AI 业界 / 研究 / 经济
+  topic: Anthropic Economic Index、生产率
+  discoveredAt: '2026-12-16'
+  origin: radar
+  note: 事实：AI 高暴露行业劳动生产率自 2022 年底涨超 20%，低暴露行业仅 3%；但作者谨慎估计 AI 自 2025 年起每年只贡献 0.3–1 个百分点，并明说仍怀疑这高估了；朴素外推的 4.4 个百分点被作者自己否掉。失业率与工资未见 AI 暴露分化（总体失业率 4.0%）；美国 25% 企业报告用 AI（一年前 17%）；受访者称 AI 可独立完成其 44% 工作任务（4 月 36%）；美国四年制大学计算机专业入学自 2024 年跌近 20%。判断：前沿实验室亲手把自家技术的宏观效应数字压小、公开否掉大数字，这种反宣传式报告本身就是信号；生产率先动、就业未动、专业选择先变。反例：暴露度用 Claude 自家使用量度量；2025 起点是看数据后选的（作者自认）；问卷为个人版用户小样本。未核实：报告页正文未显示发布日期，日期由数据发布页与多家二手一致确认。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://www.anthropic.com/research/economic-index-december-2026-report
+  imageSource: Anthropic 官方研究，2026-12-15
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: OpenAI 未命名内部模型宣称证明 Beal 猜想：12-15 合入仓库，MIT 独立 Lean 检查通过
+  url: https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf
+  source: 'openai/math 仓库，手稿标注 2026-12-14，PR #9 于 2026-12-15 合入'
+  radar: AI 业界 / 数学 / 形式化
+  topic: Beal 猜想、Lean、openai/math
+  discoveredAt: '2026-12-16'
+  origin: radar
+  note: 事实：45 页主论文加约 394 页配套手稿，宣称证明 Beal 猜想（100 万美元奖）并给出费马大定理新证明；仓库目录已达 752 篇手稿/380 个家族，约 42% 顶层结果有形式化。MIT Andrew Sutherland 称 Lean 检查全过：925 个模块、176,218 行，仅依赖 Lean 三条标准公理。OpenAI 自注 Lean 证明与论文证明不是同一个证明，且不覆盖其余三篇；README 明说未形式化结果可能有问题。判断：即便只看模型产出加机器可检形式化加外部数小时内复核的链条，也已改变数学宣称的验证方式。反例：未经同行评审，论文论证本身无人确认；Lean 通过只证明形式化命题，不等于论文正确；模型未命名。未核实：Sutherland 核查页原文、数论界专家评论、奖金资格。故标 hold。
+  status: hold
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf
+  imageSource: 'openai/math 仓库，手稿标注 2026-12-14，PR #9 于 2026-12-15 合入'
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Diffusers.js：8 个扩散模型家族在浏览器本地跑，257 个 WebGPU 内核，权重 3.6–13.1GB
+  url: https://huggingface.co/blog/diffusersjs
+  source: Hugging Face 官方博客，2026-12-15
+  radar: 开源 / 能力拐点 / 浏览器推理
+  topic: Diffusers.js、WebGPU、Transformers.js
+  discoveredAt: '2026-12-16'
+  origin: radar
+  note: 事实：JS 库在浏览器本地 GPU 上跑扩散模型，无服务器、无 API key；8 个模型家族含 Qwen-Image 2.1、FLUX.3 Klein、Wan 2.1（视频）、ACE-Step 1.5（音乐）。直接读 safetensors/GGUF 等原始权重，无转换步骤；基于 257 个优化 WebGPU 内核。官方自测（M4 Max）FLUX.3 Klein 每步 3.56s vs PyTorch MPS 4.20s。权重下载 3.6–13.1 GB/个，首次下载后缓存。背景：Transformers.js 2026-10 单月 npm 下载超 2450 万（官方自报）。判断：生成式媒体推理成本从云端 GPU 账单转到用户自有硬件，静态站点即可提供生图/生视频/生歌。反例：preview 版 API 会变；最快路径需开实验性 WebGPU flag；各模型许可证参差，商用需逐个核。未核实：代码许可证、中低端 GPU 与移动端表现。
+  status: candidate
+  kind: capability
+  opportunityNote: 中国小团队假设：零推理成本的垂类创作工具成立的前提是过权重分发（数 GB 下载与 CDN 成本）、微信内置浏览器 WebGPU 支持、模型许可证三关，均未验证。
+  imageUrl: null
+  imageSourceUrl: https://huggingface.co/blog/diffusersjs
+  imageSource: Hugging Face 官方博客，2026-12-15
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: RSCode：VS Code 1.150 用 Rust+GPUI 重写，12-13 发版、约 10,693 星，作者称移植由 AI Agent 写成
+  url: https://github.com/rokartur/rscode
+  source: GitHub 仓库，release v1.150.0.1 发布于 2026-12-13
+  radar: 开源 / 开发工具 / 能力拐点
+  topic: RSCode、GPUI、VS Code
+  discoveredAt: '2026-12-16'
+  origin: radar
+  note: 事实：把 VS Code 1.150.0 重建为 Rust+GPUI 原生应用，去掉 Electron，保留工作台/快捷键/设置与 Open VSX 扩展（扩展仍跑在 Bun 上的原 extension host）。非 fork：仓库只含移植层，构建时读 VS Code 发布 tag 的纯净 checkout。星数快照 10,693，第三方测得 12-14 至 12-15 单日加 3,646 星。作者称移植由 AI Agent 在 2026-11-23 至 12-11 的 1,997 个会话中写成（自报）。判断：AI Agent 把百万行级编辑器移植到原生栈，移植/重写类工程的成本结构被改写。反例：故意砍掉 AI 功能、微软服务、遥测、远程开发；Linux 为 preview，Windows 未签名；140 个 open issues；性能数字自报未复测。未核实：扩展兼容率、长期跟版能力。
+  status: candidate
+  kind: product
+  opportunityNote: 中国小团队假设：可借此做国产 IDE 壳或垂类编辑器，但扩展生态与上游每月发版的同步成本仍在。
+  imageUrl: null
+  imageSourceUrl: https://github.com/rokartur/rscode
+  imageSource: GitHub 仓库，release v1.150.0.1 发布于 2026-12-13
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Freefall：12-15 新建仓库一天冲到 6,741 星的 macOS 语音加屏幕 Agent，自称 Skydive 开源替代
+  url: https://github.com/walidboulanouar/freefall
+  source: GitHub 仓库，创建于 2026-12-15
+  radar: 开源 / 产品 / 电脑操作
+  topic: Freefall、Skydive、computer-use
+  discoveredAt: '2026-12-16'
+  origin: radar
+  note: 事实：按住快捷键说话，Agent 看屏幕、动鼠标键盘；可接 OpenAI/Anthropic/Gemini/OpenRouter 或本地模型。Swift 菜单栏应用，macOS 14+；Windows/Linux 为 preview。星数快照 6,741 stars、1,171 forks，第三方测得 12-15 当日从 182 涨到 5,839。作者称约 30 分钟做出来、Skydive 发布后不到一天跟进（二手报道）。判断：能力拐点不在技术深度而在速度，大厂新品类发布后 24 小时内开源克隆靠任意模型加本地运行拿到数千星，computer-use 的壳已商品化。反例：第一名无排名依据纯自封；Live 模式为 preview，Realtime 后端未用真实 API 测过；DMG 未签名；无独立性能基准。未核实：真实留存、任务成功率、安全审计。
+  status: candidate
+  kind: product
+  opportunityNote: 中国小团队假设：微信/飞书语音入口版想象空间在，但屏幕全可见的隐私与权限审核是硬门槛。
+  imageUrl: null
+  imageSourceUrl: https://github.com/walidboulanouar/freefall
+  imageSource: GitHub 仓库，创建于 2026-12-15
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Namo v2：7.4MB 单二进制把飞书/Lark 接到本地编码 Agent，中国独立开发者作品，MIT
+  url: https://github.com/dofy/namo
+  source: GitHub 仓库 README 与作者 dev.to 发布文，2026-12-15
+  radar: 开源 / 中国开发者 / 飞书
+  topic: Namo、飞书、编码 Agent
+  discoveredAt: '2026-12-16'
+  origin: radar
+  note: 事实：中国独立开发者 dofy 的项目 v2 重写：TypeScript+Web 工作台改为纯 Rust 单进程守护进程，约 7.4MB；处理飞书/Lark WebSocket、CardKit 2.0 流式卡片、附件下载、热重载、持久化 wait/cron 触发。一个文件夹定义一个 Agent；内置 Codex、Claude Code 等流式适配，可接任意 PTY/CLI 或 OpenAI 兼容端点；支持并行隔离 worktree 与等 CI 完成后回原会话汇报。判断：少见的中国分发渠道原生信号，直接以飞书为控制面、自托管本地机器为执行面。反例：GitHub 仅 3 stars、0 forks，牵引力极弱；同类飞书桥已有多个，非独占赛道。未核实：真实用户数、7.4MB 为 README 自报。
+  status: candidate
+  kind: product
+  opportunityNote: 小团队假设：飞书群里派活、CI 完成回卡片汇报可成为国内团队用编码 Agent 的低摩擦入口，但需企业自建应用权限与 allowlist 治理，付费意愿未验证。
+  imageUrl: null
+  imageSourceUrl: https://github.com/dofy/namo
+  imageSource: GitHub 仓库 README 与作者 dev.to 发布文，2026-12-15
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: ControlResell：468 个付费订阅撑起 22,643 美元 MRR 的二手服装卖家工具，Stripe 验证收入
+  url: https://theaireceipts.com/case-studies/controlresell/
+  source: The AI Receipts 案例页，收入最后验证 2026-12-15
+  radar: 产品 / 独立开发者 / 真实收入
+  topic: ControlResell、Vinted、TrustMRR
+  discoveredAt: '2026-12-16'
+  origin: radar
+  note: 事实：法国 solo 创始人为 Vinted/Shopify 二手服装卖家做杂活自动化：照片生成 listing 文案、刷新旧 listing、调价、在利润底线内回砍价、7 天未售自动重上架、物流与记账。收入为 Stripe 经 TrustMRR 验证：2026-12-07 读数 22,643 美元 MRR、468 个活跃订阅、累计 201,289 美元，约 48 美元/客户/月；12-15 复核 22,600 美元 MRR、470 订阅。获客靠法语 YouTube 加卖家播客，无广告（二手汇总）。判断：不到 500 个客户、客单价 48 美元、只做一个垂直人群的无聊杂活，是较硬的独立开发者收入证据。反例：收入不等于利润，成本未公开；自动化操作第三方市场有平台政策/封号风险；单人加单平台依赖。未核实：流失率、退款、Vinted 官方态度。
+  status: candidate
+  kind: product
+  opportunityNote: 中国假设与事实分开：对应人群是闲鱼/小红书二手卖家与跨境小卖家，但平台自动化政策、支付与分发完全不同，不能平移结论；可借鉴的是选一个能聊上天的人群、自动化其重复劳动。
+  imageUrl: null
+  imageSourceUrl: https://theaireceipts.com/case-studies/controlresell/
+  imageSource: The AI Receipts 案例页，收入最后验证 2026-12-15
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: NEXT HMI：单人做的开源工业触摸屏，AGPL、零席位费、项目文件是 JSON/CSV，还带 MCP 接口
+  url: https://news.ycombinator.com/item?id=50905187
+  source: Show HN，2026-12-15
+  radar: 开源 / 工业软件 / 小团队
+  topic: NEXT HMI、OPC-UA、PLC
+  discoveredAt: '2026-12-16'
+  origin: radar
+  note: 事实：作者一人开发，版本 1.3.0。Python/FastAPI 订阅 PLC 的 OPC-UA，WebSocket 推到浏览器操作屏；浏览器内编辑器实时预览；工程存为纯 JSON/CSV，可 Git diff。含报警、历史数据、配方、用户权限；内置 MCP server（写操作默认关）。开源版即完整产品，另有带审计轨迹的专有版卖给受监管工厂，商业授权卖白标。判断：工业软件里罕见的开源全功能加合规版收费小团队打法，且把工程文件文本化、给 Agent 留接口。反例：仅支持 OPC-UA 一种协议；单人维护；HN 仅 2 分 0 评论，牵引力弱；作者自警能写 PLC 必须跑在可信 OT 网络后，非认证控制系统。未核实：真实装机量、付费客户。
+  status: candidate
+  kind: product
+  opportunityNote: 中国假设：制造业小厂/集成商对零席位费 HMI 可能有需求，但国产 PLC 协议、现场支持与责任归属是落地关键，未验证。
+  imageUrl: null
+  imageSourceUrl: https://news.ycombinator.com/item?id=50905187
+  imageSource: Show HN，2026-12-15
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 1040 万个大气压下，硅第一次被 8 个氧包围：超级地球内部物态首次被实验摸到
+  url: https://www.nature.com/articles/s41467-026-80669-4
+  source: Nature Communications，2026-12-15
+  radar: 科学 / 行星 / 能力拐点
+  topic: 镁橄榄石、八配位硅、国家点火装置
+  discoveredAt: '2026-12-16'
+  origin: radar
+  note: 事实：用美国国家点火装置激光把行星地幔主要成分镁橄榄石 Mg2SiO4 斜坡压缩到 1.04 TPa（1040 万大气压），纳秒 X 射线衍射显示其转为钍磷化物型结构，硅呈八配位，所有已知硅酸盐矿物中未见；与 DFT 理论预测一致。相关天体是最高约 10 倍地球质量的大型岩石系外行星，其深部此前实验不可及。判断：实验第一次摸到超级地球内部的物态，数字自带标题。反例：极端条件下的瞬态相，对行星演化的影响是 may strongly influence 级推断；与地球地幔无直接关系，勿写成地球内部新发现。未核实：独立团队复现情况。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://www.nature.com/articles/s41467-026-80669-4
+  imageSource: Nature Communications，2026-12-15
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 50 个种群 60 轮感染只变 20 处：巨型病毒突变率低至前纪录的 1/28
+  url: https://phys.org/news/2026-12-giant-virus-mutation.html
+  source: Phys.org，2026-12-15；论文 PNAS
+  radar: 科学 / 病毒 / 反直觉
+  topic: 拟菌病毒、突变率、DNA 修复
+  discoveredAt: '2026-12-16'
+  origin: radar
+  note: 事实：拟菌病毒基因组约 110 万个 DNA 字母（甲型流感约 1.35 万）。50 个种群、60 轮阿米巴感染后仅发现 18 处单字母变化加 2 处插入/缺失，突变率约为此前病毒纪录保持者 HSV-1 的 1/28，接近许多细菌。它有 12 个 DNA 修复相关基因；对 343 种巨型病毒的比较显示基因组越大、修复基因越多。判断：病毒等于善变的反例，大基因组需要低突变率才能维持，病毒也服从细胞生命的同一条规律。反例：修复基因与低突变率的因果未被直接证实，作者自述为推测；只测了一种巨型病毒。未核实：PNAS 原文突变率绝对数值。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://phys.org/news/2026-12-giant-virus-mutation.html
+  imageSource: Phys.org，2026-12-15；论文 PNAS
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 1500 光年外 3 颗约 100 万岁的候选系外卫星：近 6500 颗系外行星至今无一颗确认卫星
+  url: https://www.smithsonianmag.com/blogs/smithsonian-astrophysical-observatory/2026/12/15/three-baby-moons-in-a-star-nursery-close-to-earth/
+  source: Smithsonian Magazine，2026-12-15；研究发表于 The Astrophysical Journal Letters
+  radar: 科学 / 天文
+  topic: 系外卫星、STORM 58、韦布望远镜
+  discoveredAt: '2026-12-16'
+  origin: radar
+  note: 事实：韦布望远镜监测猎户座星云约 40 个年轻类行星天体，在约 8 倍木星质量的 STORM 58 光变曲线中发现 3 颗候选卫星；周期小于 1 天至约 5 天，速度最高约 45 km/s，年龄约 100 万年，可能是迄今报告中最年轻的候选系外卫星。判断：方法本身是信号，把凌星法从恒星移到年轻发热的自由漂浮行星，绕开恒星眩光。反例：未确认，最快一颗只抓到 2 次凌星，另两颗各 1 次，未达 3 次金标准；尘埃团块仍可解释亮度凹陷；STORM 58 本身是否自由漂浮也未定。标题必须写候选，故标 hold。未核实：论文 DOI 全文细节、后续观测申请结果。
+  status: hold
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://www.smithsonianmag.com/blogs/smithsonian-astrophysical-observatory/2026/12/15/three-baby-moons-in-a-star-nursery-close-to-earth/
+  imageSource: Smithsonian Magazine，2026-12-15；研究发表于 The Astrophysical Journal Letters
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 近 2000 年的香水瓶上刻着大天使的名字和 5 个 Α：歌罗西出土护符铭文
+  url: https://www.anatolianarchaeology.net/2000-year-old-perfume-bottle-from-colossae-bears-the-names-of-archangels/
+  source: Anatolian Archaeology，2026-12-15；土耳其文化遗产与博物馆总局同日宣布
+  radar: 考古 / 人的现场
+  topic: 歌罗西、大天使、护符铭文
+  discoveredAt: '2026-12-16'
+  origin: radar
+  note: 事实：土耳其西部古城歌罗西出土近 2000 年香水瓶，高光谱成像读出肉眼难见的希腊文铭文：大天使之名、连续 5 个 alpha 及求护佑的短语，鉴定为护符铭文；可能是安纳托利亚最早祈求大天使护佑的证据。歌罗西因《歌罗西书》及后来的大天使米迦勒崇拜闻名，2025 年起系统发掘。判断：小物件、大现场，普通日用品被赋予宗教护佑，与该地后来的米迦勒朝圣传统形成长时段呼应。反例：官方未公布完整转写与翻译，5 个 Α 含义、瓶主宗教身份不明；与米迦勒传统的直接联系未建立，最早为 could represent 级。未核实：土耳其官方帖原文、铭文学术发表计划。
+  status: candidate
+  kind: history
+  imageUrl: null
+  imageSourceUrl: https://www.anatolianarchaeology.net/2000-year-old-perfume-bottle-from-colossae-bears-the-names-of-archangels/
+  imageSource: Anatolian Archaeology，2026-12-15；土耳其文化遗产与博物馆总局同日宣布
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 曾被以为毁于火灾的档案首展：Paul R. Williams 跨越种族界线 60 年，Getty 12-15 开幕
+  url: https://www.getty.edu/exhibitions/paul-r-williams/
+  source: Getty 官方展览页，展期 2026-12-15 至 2027-03-14
+  radar: 设计 / 人物档案 / 制度
+  topic: Paul R. Williams、Getty、洛杉矶
+  discoveredAt: '2026-12-16'
+  origin: radar
+  note: 事实：Paul R. Williams（1894–1980）是美国西部首位获执照的黑人建筑师，在种族隔离时代同时为黑人与白人客户设计。本展是其档案的公开首展，聚焦 1910 年代至 1970 年代初他为洛杉矶黑人社区所建的教堂、银行、住房，与 LACMA、USC Fisher 三馆联展，为其首批大型博物馆回顾展。档案 2020 年由 Getty 与 USC 共同购藏。判断：为什么是这个人、为什么是这一周，档案首展日就在本周，叙事从为白人富豪建豪宅翻转到黑人洛杉矶的集体建造。反例：二手报道称档案曾被以为毁于火灾、实为家人保存，Getty 官方页未见此说，引用须另核。未核实：档案总件数、火灾说一手出处。
+  status: candidate
+  kind: history
+  imageUrl: null
+  imageSourceUrl: https://www.getty.edu/exhibitions/paul-r-williams/
+  imageSource: Getty 官方展览页，展期 2026-12-15 至 2027-03-14
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 82 岁，南非国家桂冠诗人 Mongane Wally Serote 逝世：用诗记录种族隔离的一生
+  url: https://mg.co.za/friday/2026-12-15-south-african-literary-giant-wally-serote-dies-aged-82/
+  source: Mail & Guardian，2026-12-15
+  radar: 人物 / 文学
+  topic: Mongane Wally Serote、南非、桂冠诗人
+  discoveredAt: '2026-12-16'
+  origin: radar
+  note: 事实：Serote 1944 年生于约翰内斯堡 Sophiatown，2026-12-15 短暂患病后在医院逝世，82 岁。1972 年诗集 Yakhalinkomo 获 Ingrid Jonker 诗歌奖；黑人意识运动与 ANC 成员，曾流亡，1990 年返国；2018 年成为南非第三位国家桂冠诗人。判断：本周人物扫描正选，逝世就发生在本周；与本周 Getty 展的种族空间叙事可互文，但各自独立成立。反例：具体病因、逝世医院、葬礼安排未公布，勿补写。未核实：ANC 声明原文、代表作中文译介情况。
+  status: candidate
+  kind: history
+  imageUrl: null
+  imageSourceUrl: https://mg.co.za/friday/2026-12-15-south-african-literary-giant-wally-serote-dies-aged-82/
+  imageSource: Mail & Guardian，2026-12-15
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 一块 FPGA 重造整台 486：90MHz 跑 Win95/98，源码 12-14 开源，Apache 2.0
+  url: https://open486.com/
+  source: 项目官网，源码 2026-12-14 发布；HN 2026-12-15 讨论
+  radar: 鬼集 / 旧技术复活 / 开源硬件
+  topic: open486、FPGA、486
+  discoveredAt: '2026-12-16'
+  origin: radar
+  note: 事实：open486 在 Digilent Arty A7-100T 一块 FPGA 上实现自研八级流水 486 指令集核心加 x87 FPU，90MHz，启动 DOS、Windows 95 OSR2.5、98 SE，含 Sound Blaster/FM/CD 音频、NE2000 以太网、microSD 做 IDE 硬盘与光驱；TOPBENCH 425。用 lockstep 检查器逐指令对照 QEMU 486 模型。FPGA 设计/驱动/工具以 Apache 2.0、扩展板以 CERN-OHL-P 2.0 于 12-14 在 GitHub 发布；项目 11-12 才起步。判断：鬼集正选，旧技术不是被模拟而是被重新造出来，从怀旧玩具跨到可复现的开源硬件。反例：性能数字为开发中自测；2D 加速未完成；自研核心仍保留部分 ao486 芯片组逻辑。未核实：独立复现与第三方评测。
+  status: candidate
+  kind: other
+  imageUrl: null
+  imageSourceUrl: https://open486.com/
+  imageSource: 项目官网，源码 2026-12-14 发布；HN 2026-12-15 讨论
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
