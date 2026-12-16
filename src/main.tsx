@@ -87,9 +87,10 @@ if (normalizedBuildBase !== "/" && window.location.pathname === normalizedBuildB
 
 document.documentElement.dataset.theme = initialTheme;
 
-if (isWeChatBrowser(navigator.userAgent)) {
-  // Treat WeChat as a regular browser: skip new PWA registration, and retire a
-  // Workbox worker left by older visits if this WebView permits access to it.
+const pwaDisabled = import.meta.env.VITE_DISABLE_PWA === "1";
+if (pwaDisabled || isWeChatBrowser(navigator.userAgent)) {
+  // Preview builds and WeChat use normal browser navigation; retire an old
+  // Workbox registration if the browser permits access to it.
   if ("serviceWorker" in navigator) {
     const worker = navigator.serviceWorker;
     const wasControlled = Boolean(worker.controller);
@@ -104,7 +105,7 @@ if (isWeChatBrowser(navigator.userAgent)) {
       try {
         // Unregistering takes effect on the next navigation. Reload once so
         // an already controlled page can leave the stale worker behind.
-        const reloadKey = "tomz:wechat-pwa-retired";
+        const reloadKey = pwaDisabled ? "tomz:preview-pwa-retired" : "tomz:wechat-pwa-retired";
         if (window.sessionStorage.getItem(reloadKey) === "1") return;
         window.sessionStorage.setItem(reloadKey, "1");
         window.location.reload();

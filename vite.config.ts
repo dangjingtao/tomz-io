@@ -376,6 +376,7 @@ export default defineConfig(({ mode }) => {
       react(),
       tailwindcss(),
       VitePWA({
+        disable: process.env.VITE_DISABLE_PWA === "1",
         // Auto-update prevents a stale service worker from keeping an old HTML
         // shell that points at hashed assets removed by a newer deployment.
         registerType: "autoUpdate",

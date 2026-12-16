@@ -15,7 +15,8 @@ import {
 import { normalizeSiteTags } from "./tag-taxonomy";
 import { slug } from "../utils/slug";
 
-export type AuthorKey = "tomz" | "mira" | "t-zt" | "simon-willison";
+import { normalizeAuthorKey, type AuthorKey } from "./author-profiles";
+export type { AuthorKey } from "./author-profiles";
 export type WritingMode = "authored" | "co-authored";
 
 export const pageDirectories = miraDocsRoots;
@@ -69,13 +70,6 @@ function dataList(data: Record<string, unknown>, key: string): string[] {
     .split(/[|,，]/)
     .map((item) => item.trim())
     .filter(Boolean);
-}
-
-function normalizeAuthorKey(value?: string): AuthorKey | undefined {
-  const lowered = value?.trim().toLowerCase();
-  return lowered === "tomz" || lowered === "mira" || lowered === "t-zt" || lowered === "simon-willison"
-    ? lowered
-    : undefined;
 }
 
 function inferDocAuthors(

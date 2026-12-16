@@ -115,7 +115,8 @@ const sitemapPath = resolve(distRoot, "sitemap.xml");
 const robotsPath = resolve(distRoot, "robots.txt");
 const redirectsPath = resolve(distRoot, "_redirects");
 const serviceWorkerPath = resolve(distRoot, "sw.js");
-for (const file of [indexPath, notFoundPath, sitemapPath, robotsPath, serviceWorkerPath]) {
+const pwaDisabled = process.env.VITE_DISABLE_PWA === "1";
+for (const file of [indexPath, notFoundPath, sitemapPath, robotsPath, ...(pwaDisabled ? [] : [serviceWorkerPath])]) {
   if (!existsSync(file)) failures.push(`缺少构建产物: ${file}`);
 }
 
@@ -266,7 +267,16 @@ if (existsSync(sitemapPath)) {
   }
 }
 
-if (existsSync(serviceWorkerPath)) {
+if (pwaDisabled) {
+  if (existsSync(serviceWorkerPath)) failures.push("PWA-disabled build still contains a generated worker");
+  if (existsSync(resolve(distRoot, "manifest.webmanifest"))) failures.push("PWA-disabled build still contains a manifest");
+  for (const route of visibleRoutes) {
+    const file = routeFile(route);
+    if (existsSync(file) && /<link\b[^>]*\brel=["\']manifest["\']/i.test(readFileSync(file, "utf8"))) {
+      failures.push("PWA-disabled page still links a manifest: " + route);
+    }
+  }
+} else if (existsSync(serviceWorkerPath)) {
   const serviceWorker = readFileSync(serviceWorkerPath, "utf8");
   if (!serviceWorker.includes("about\\/origin")) {
     failures.push("PWA navigation fallback 未排除 /about/origin，旧域 301 可能被 Service Worker 吞掉");

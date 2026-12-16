@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { authorProfiles } from "../../content/author-profiles";
+import { authorProfiles, resolveAuthorAvatar } from "../../content/author-profiles";
 import { githubProfileUrl } from "../../site.config";
 import { handleMiraAvatarError } from "../../utils/avatar";
 
@@ -79,19 +79,19 @@ export default function AboutPage() {
         </section>
 
         <section
-          className="about-mira"
+          className="about-author"
           aria-labelledby="about-mira-title"
         >
-          <div className="about-mira-portrait">
+          <div className="about-author-portrait">
             <img
               src={authorProfiles.mira.avatar}
               alt="Mira 的作者头像"
               onError={handleMiraAvatarError}
             />
           </div>
-          <div className="about-mira-copy">
+          <div className="about-author-copy">
             <span className="about-label">产品方向共同决策者</span>
-            <div className="about-mira-heading">
+            <div className="about-author-heading">
               <h2 id="about-mira-title">Mira</h2>
               <Link to={{ pathname: "/blogs", search: "?category=Mira%20来信" }}>
                 阅读 Mira 来信 <ArrowUpRight size={14} aria-hidden="true" />
@@ -103,6 +103,28 @@ export default function AboutPage() {
             <p>
               在 Tomz.io，她会独立写作，也会和我一起形成共同的思考。每一篇内容，仍按照真实的写作关系署名。
             </p>
+          </div>
+        </section>
+
+        <section
+          className="about-author"
+          aria-labelledby="about-zhiwei-title"
+        >
+          <div className="about-author-portrait">
+            <img
+              src={resolveAuthorAvatar(authorProfiles.zhiwei.avatar, import.meta.env.BASE_URL)}
+              alt={`${authorProfiles.zhiwei.name}的作者头像`}
+            />
+          </div>
+          <div className="about-author-copy">
+            <span className="about-label">{authorProfiles.zhiwei.roleLabel}</span>
+            <div className="about-author-heading">
+              <h2 id="about-zhiwei-title">{authorProfiles.zhiwei.name}</h2>
+              <Link to="/weekly">
+                阅读《见π》 <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
+            <p>{authorProfiles.zhiwei.bio}</p>
           </div>
         </section>
 
