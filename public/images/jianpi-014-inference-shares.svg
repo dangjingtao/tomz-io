@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 465" width="800" height="465" role="img" aria-labelledby="title desc"><title id="title">谁在承接中国模型的推理请求？</title><desc id="desc">Vercel AI Gateway 样本：2025年12月美国总部推理商的Token份额不足10%，2026年11月超过80%；后者估算支出约96%。</desc><rect width="800" height="465" rx="12" fill="#f6f4ef"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" fill="#20292b">
+<text x="40" y="50" font-size="30" font-weight="700">谁在承接中国模型的推理请求？</text><text x="40" y="86" font-size="22" fill="#61706e">Vercel AI Gateway · 中国开放权重模型子集</text>
+<text x="40" y="133" font-size="23">Token 份额 · 2025 年 12 月</text><text x="760" y="133" text-anchor="end" font-size="25" font-weight="700" fill="#426d67">不足 10%</text>
+<rect x="40" y="150" width="720" height="24" rx="4" fill="#e1e6df"/><rect x="40" y="150" width="72" height="24" rx="4" fill="#a4b6b0"/><path d="M112 142v40 M104 162l-7-6m7 6l-7 6" fill="none" stroke="#426d67" stroke-width="2.5"/>
+<text x="40" y="224" font-size="23">Token 份额 · 2026 年 11 月</text><text x="760" y="224" text-anchor="end" font-size="25" font-weight="700" fill="#426d67">超过 80%</text>
+<rect x="40" y="241" width="720" height="24" rx="4" fill="#e1e6df"/><rect x="40" y="241" width="576" height="24" rx="4" fill="#426d67"/><path d="M616 233v40 M621 253h38m-7-7 7 7-7 7" stroke="#426d67" stroke-width="3" fill="none"/>
+<text x="40" y="316" font-size="23">估算支出份额 · 2026 年 11 月</text><text x="760" y="316" text-anchor="end" font-size="26" font-weight="700" fill="#ad713b">约 96%</text>
+<rect x="40" y="333" width="720" height="24" rx="4" fill="#e1e6df"/><rect x="40" y="333" width="691.2" height="24" rx="4" fill="#ad713b"/>
+<path d="M40 383H760" stroke="#cdd3cb"/><text x="40" y="414" font-size="21" fill="#61706e">条形为 0–100% 尺度；前两项表示阈值。</text><text x="40" y="443" font-size="21" fill="#61706e">按服务商总部统计；不代表机房位置、收入或利润。</text></g></svg>

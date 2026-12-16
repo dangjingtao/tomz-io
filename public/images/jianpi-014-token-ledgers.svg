@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-labelledby="title desc"><title id="title">一笔调用，三门不同的生意</title><desc id="desc">客户经采购入口向推理服务商发出请求，推理服务商利用模型实验室的权重交付结果；角色不等同于现金流。</desc><rect width="800" height="500" rx="12" fill="#f6f4ef"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" fill="#20292b">
+<text x="40" y="50" font-size="30" font-weight="700">一笔调用，三门不同的生意</text><text x="40" y="85" font-size="22" fill="#61706e">同一家企业可以同时承担多个角色</text>
+<rect x="40" y="116" width="720" height="55" rx="8" fill="#e6e8e1"/><text x="400" y="151" text-anchor="middle" font-size="24" font-weight="700">应用 / 企业客户</text>
+<path d="M400 171v26m-7-7 7 7 7-7" stroke="#61706e" stroke-width="2.5" fill="none"/>
+<rect x="40" y="199" width="720" height="79" rx="8" fill="#e2eae4" stroke="#a4b6b0"/><text x="64" y="230" font-size="24" font-weight="700" fill="#426d67">入口账</text><text x="64" y="259" font-size="20">接入、路由、统一账单</text><text x="736" y="245" font-size="23" text-anchor="end">网关 / 采购入口</text>
+<path d="M400 278v24m-7-7 7 7 7-7" stroke="#61706e" stroke-width="2.5" fill="none"/>
+<rect x="40" y="304" width="720" height="79" rx="8" fill="#f1e4d3" stroke="#d3b58e"/><text x="64" y="335" font-size="24" font-weight="700" fill="#945c2c">推理账</text><text x="64" y="364" font-size="20">GPU、缓存、容量、交付</text><text x="736" y="350" font-size="23" text-anchor="end">模型托管商</text>
+<path d="M400 407v-24m-7 7 7-7 7 7" stroke="#61706e" stroke-width="2.5" fill="none"/>
+<rect x="40" y="408" width="720" height="64" rx="8" fill="#e6e8e1"/><text x="64" y="449" font-size="24" font-weight="700">模型账</text><text x="195" y="449" font-size="21">训练与权重</text><text x="736" y="449" font-size="23" text-anchor="end">模型实验室</text>
+<text x="418" y="400" font-size="18" fill="#61706e">权重</text></g></svg>
