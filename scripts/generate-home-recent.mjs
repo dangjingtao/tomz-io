@@ -1,5 +1,6 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { normalizedDateOnly } from "./content-date.mjs";
 
 import {
   homepageAiRoute,
@@ -11,6 +12,7 @@ const root = process.cwd();
 const outputPath = path.join(root, "src/content/home-recent.generated.ts");
 const blogsRoot = path.join(root, "src/pages/blogs");
 const projectsRoot = path.join(root, "src/pages/projects");
+const contentTimesPath = path.join(root, ".mira-cache/content-times.json");
 const aiMaxAttempts = 2;
 const githubToken = process.env.HOMEPAGE_GITHUB_TOKEN || process.env.GITHUB_TOKEN;
 const githubRepos = (process.env.HOMEPAGE_GITHUB_REPOS || "dangjingtao/tomz-io,dangjingtao/uichat-mira")
@@ -74,14 +76,31 @@ function frontmatterValue(source, key) {
   return match?.[1]?.trim() || "";
 }
 
-async function collectMarkdownFacts(contentRoot, routeRoot, sourcePrefix) {
+async function readContentTimes() {
+  try {
+    return JSON.parse(await fs.readFile(contentTimesPath, "utf8"));
+  } catch (error) {
+    if (error?.code === "ENOENT") return {};
+    throw error;
+  }
+}
+
+function dateOrder(value) {
+  const day = normalizedDateOnly(value);
+  return Date.parse(day ? `${day}T00:00:00+08:00` : value) || 0;
+}
+
+async function collectMarkdownFacts(contentRoot, routeRoot, sourcePrefix, contentTimes) {
   const files = await walkMarkdown(contentRoot);
   const facts = [];
   for (const file of files) {
     const source = await fs.readFile(file, "utf8");
     const relative = path.relative(contentRoot, file).replaceAll(path.sep, "/");
     const title = frontmatterValue(source, "title") || path.basename(file, ".md");
-    const date = frontmatterValue(source, "date");
+    const date = contentTimes[`${routeRoot}/${relative}`]?.publishedAt
+      || frontmatterValue(source, "publishedAt")
+      || normalizedDateOnly(frontmatterValue(source, "date"))
+      || "";
     const description = frontmatterValue(source, "description");
     const merge = frontmatterValue(source, "merge");
     const mergeIndex = frontmatterValue(source, "mergeIndex") === "true";
@@ -99,7 +118,7 @@ async function collectMarkdownFacts(contentRoot, routeRoot, sourcePrefix) {
       relative,
     });
   }
-  return facts.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  return facts.sort((a, b) => dateOrder(b.date) - dateOrder(a.date));
 }
 
 async function collectGithubFacts() {
@@ -277,7 +296,7 @@ function deterministicRecentItems(writing, projects, github) {
         };
       })
       .filter(Boolean),
-  ].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  ].sort((a, b) => dateOrder(b.date) - dateOrder(a.date));
 
   const selected = [];
   const laneCounts = new Map();
@@ -392,9 +411,10 @@ function factsForAi(writing, projects, github) {
 }
 
 async function main() {
+  const contentTimes = await readContentTimes();
   const [writing, projects, github] = await Promise.all([
-    collectMarkdownFacts(blogsRoot, "blogs", "writing"),
-    collectMarkdownFacts(projectsRoot, "projects", "project-page"),
+    collectMarkdownFacts(blogsRoot, "blogs", "writing", contentTimes),
+    collectMarkdownFacts(projectsRoot, "projects", "project-page", contentTimes),
     collectGithubFacts(),
   ]);
   const policy = createLinkPolicy(writing, projects, github);
@@ -425,7 +445,11 @@ async function main() {
         );
       }
     }
+  }
 
+  // Pages publishes the bundle. An intentionally unconfigured preview should
+  // use the same public-source fallback as a failed production model request.
+  if (missing.length === 0 || process.env.CF_PAGES === "1") {
     const deterministicItems = deterministicRecentItems(writing, projects, github);
     if (deterministicItems.length === 3) {
       const snapshot = {
@@ -434,9 +458,10 @@ async function main() {
         items: resolveItems(deterministicItems, policy),
       };
       await fs.writeFile(outputPath, serializeSnapshot(snapshot), "utf8");
-      console.warn(
-        `[home-recent] AI exhausted ${aiMaxAttempts} attempts; wrote current deterministic fallback instead of stale committed snapshot; reason=${failureReason || "AI returned no usable result"}`,
-      );
+      const reason = missing.length > 0
+        ? `no model configured for this Pages build (${missing.join(", ")})`
+        : failureReason || "AI returned no usable result";
+      console.warn(`[home-recent] wrote current public-source fallback; reason=${reason}`);
       return;
     }
   }
