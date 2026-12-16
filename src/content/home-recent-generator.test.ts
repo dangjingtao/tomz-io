@@ -11,8 +11,9 @@ function buildSnapshot(isPages: boolean) {
   const cwd = mkdtempSync(path.join(tmpdir(), "tomz-home-recent-"));
   const output = path.join(cwd, "src/content/home-recent.generated.ts");
   const entries = [
-    ["src/pages/blogs/example/recent", "最近公开文章", "2026-12-13"],
-    ["src/pages/blogs/example/older", "另一篇公开文章", "2026-12-12"],
+    ["src/pages/blogs/example/recent", "最近公开文章", "2026年12月13日"],
+    ["src/pages/blogs/example/older", "另一篇公开文章", "2026年12月12日"],
+    ["src/pages/blogs/example/old-september", "九月旧文章", "2026年9月9日"],
     ["src/pages/projects/recent", "最近公开项目", "2026-12-11"],
   ];
   try {
@@ -49,6 +50,7 @@ describe("homepage recent snapshot with no model configured", () => {
     expect(result).toContain('"/blogs/example/recent"');
     expect(result).toContain('"/blogs/example/older"');
     expect(result).toContain('"/projects/recent"');
+    expect(result).not.toContain('"/blogs/example/old-september"');
   });
 
   it("preserves the tracked snapshot in a local or ordinary PR build", () => {
