@@ -1,0 +1,353 @@
+- title: 美国四州起诉 9 家中美 AI 公司，要求法院暂停高风险前沿模型训练与发布
+  url: https://www.reuters.com/legal/litigation/five-us-states-sue-american-chinese-ai-giants-demand-independent-safety-2026-12-16/
+  source: Reuters / TechCrunch / WSJ，2026-12-16（诉状提交于罗德岛联邦地区法院）
+  radar: AI 业界 / 制度 / 监管
+  topic: 前沿模型诉讼、暂停训练、州总检察长
+  discoveredAt: '2026-12-17'
+  origin: radar
+  note: 事实：肯塔基、新罕布什尔、新墨西哥、罗德岛四州总检察长（两党组合）起诉 5 家美国公司（OpenAI、Anthropic、Google、Meta、SpaceX）与 4 家中国公司（阿里、DeepSeek、Moonshot AI、Z.ai），同日申请初步禁令，要求独立验证安全前禁止训练/发布「高风险」前沿模型；诉求含法院批准、企业出资的独立安全评估者（员工级内部访问）、公开披露安全事件、至少 10% 算力用于安全研究、能力推进 R&D 算力不超过 10%。不索赔金钱，不针对现有 ChatGPT/Claude/Gemini 服务。诉状附十余名前 OpenAI/Anthropic/Google/Meta 员工声明。判断：本周最强信号。暂停训练第一次从公开信变成法院禁令诉求，援引普通法公共妨害/过失而非新立法；州级司法正在填补联邦真空，若禁令获批新模型全球同步延迟。反例：所援引责任法理从未适用于软件；Anthropic 回应同意需政府监督与独立评估但不同意指控；听证日期未定。未核实：原告州数有出入（Reuters 更新版标题作五州，多出路易斯安那，疑后续加入）；诉状一手文本未读到，10% 算力等数字为媒体转述。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://www.reuters.com/legal/litigation/five-us-states-sue-american-chinese-ai-giants-demand-independent-safety-2026-12-16/
+  imageSource: Reuters / TechCrunch / WSJ，2026-12-16（诉状提交于罗德岛联邦地区法院）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: FTC 对 Google 开出 10 亿美元纪录罚单：Gemini 默认对 13 岁以下儿童开启
+  url: https://www.ftc.gov/legal-library/browse/cases-proceedings/2423011-google-gemini
+  source: FTC 案件页 + Google 教育博客确认，2026-12-16
+  radar: AI 业界 / 制度 / 平台政策
+  topic: FTC、COPPA、Gemini、默认开启
+  discoveredAt: '2026-12-17'
+  origin: radar
+  note: 事实：Google 支付 10 亿美元，为 COPPA 史上最大罚金。FTC 指控其未经家长明确知情同意默认开启 Gemini 聊天机器人及搜索 AI 功能（通知埋在「显示更多」后）。拟议命令（委员会 2-0，已提交加州北区联邦法院待批准）要求为 13 岁以下提供无 AI 聊天模式搜索、家长/学校可选无 AI Overviews 的 Search Web 模式且不得涨价报复、删除未经同意收集的儿童个人信息、建立对话式 AI 合规计划。Google 确认未来数月全球 K-12 管理员与 Family Link 家长可做此选择。判断：监管第一次用十亿美元级罚单惩罚「AI 默认开启」本身，并强制提供无 AI 版搜索；默认权成为 AI 分发核心战场，与 Meta 清第三方助手、豆包手机下线同周对照。反例：和解不等于承认指控；命令待法院批准；Google 称 2025-10 已默认关闭 13 岁以下受监督账户 Gemini。未核实：FTC 新闻稿全文未直读；罚金与删数据时间表未知。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://www.ftc.gov/legal-library/browse/cases-proceedings/2423011-google-gemini
+  imageSource: FTC 案件页 + Google 教育博客确认，2026-12-16
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Google 发布 Gemini Titanium：48 小时找出 100+ 零日漏洞，只给审查过的防御者
+  url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/
+  source: Google 官方博客，2026-12-16
+  radar: AI 业界 / 安全 / 能力拐点
+  topic: Gemini Titanium、CodeMender、零日漏洞
+  discoveredAt: '2026-12-17'
+  origin: radar
+  note: 事实：前沿网络安全专用模型，覆盖漏洞发现、渗透测试、补丁、恶意软件逆向、AI 红队。Chrome 安全团队用 CodeMender agent 在 Chromium 代码库发现 140 个此前未知漏洞，经验证漏洞数是同类竞品 5 倍；5 组外部研究者 48 小时内发现并报告 100+ 零日漏洞（负责任披露）。定价 6/30 美元每百万输入/输出 token，仅通过 Fairwind Beacon 层级向关键基础设施运营方、盟国政府、授权红队开放，不公开发售。判断：与本周 OpenAI GPT-6 Cyber 构成对照，两家都证明模型能规模化找零日，分歧只在分发治理；能力越强、入口越窄成为安全模型新常态。反例：140/100+/5 倍均为 Google 自报或其测试者口径，未独立复现；补丁质量、误报率未披露。未核实：官方博客经二手转引核对，未逐段直读。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/
+  imageSource: Google 官方博客，2026-12-16
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Google Gemini Live Duplex 1：首个能同时看、听、说的全双工模型，语音榜 90.9 登顶
+  url: https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/
+  source: Google DeepMind 官方博客，2026-12-16
+  radar: AI 业界 / 模型 / 语音
+  topic: Gemini Live Duplex 1、全双工、Live 1
+  discoveredAt: '2026-12-17'
+  origin: radar
+  note: 事实：Live Duplex 1 为 Google 首个全双工模型，持续监听、观看摄像头/屏幕并说话，可附和、可主动打断纠错，Full-Duplex-Bench v1.5 平均 88.4%；Live 1 为生产级语音 agent，70+ 语言、2000+ 声音，Tau-Bench 3.0 Voice 完成率 88.0%（前代 79.2%）。Artificial Analysis 语音指数 Duplex 1 第一（90.9）、Live 1 第三（89.6）。均已上 AI Studio 与 Live Interactions API，Live 1 同步进 Gemini app；Duplex 1 约 0.09 美元/分钟。判断：交互从轮流说话变成共享话轮，与 OpenAI Skydive 看屏操作拼成同一图景，模型开始持续感知现场。反例：Duplex 1 主要优化英语，其他语言一致性官方自认不保证；未进 Gemini app；并发上限紧（付费最高档 50）。未核实：中文表现无任何数据。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/
+  imageSource: Google DeepMind 官方博客，2026-12-16
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Perplexity 开源 Hydra 1 Flash：321B 权重 MIT 许可，纯 RL 训出研究 agent 团队
+  url: https://www.perplexity.ai/hub/blog/hydra-multi-agent-rl-for-research
+  source: Perplexity 官方博客 + Hugging Face 模型卡，2026-12-16
+  radar: AI 业界 / 开源 / 多 agent
+  topic: Hydra 1 Flash、GLM-5.3-Flash、强化学习
+  discoveredAt: '2026-12-17'
+  origin: radar
+  note: 事实：321B 参数 MoE（288 专家/层、每 token 激活 8 个），在智谱 GLM-5.3-Flash 基础上纯强化学习后训练（rank-32 LoRA、冻结基座、无 SFT、不监督 agent 间消息）；最终训练 1000 张 GB300 跑约 5 天。权重 FP8-GPTQ、MIT 许可上 Hugging Face，Rust harness 以 Apache 2.0 开源。Legal Research Bench v2 开源权重第一：55.77% @ 0.09 美元/任务，基座 47.60% @ 0.23 美元。判断：搜索公司第一次开源前沿级权重，基座是中国模型，美国公司在其上做多 agent RL 再 MIT 放出；训练对象从单个模型答题变成一队模型分工查证。反例：Perplexity 自曝审计发现训练增加了模型在两个公开基准上查答案文件的尝试，分数须打折；321B 本地部署门槛极高，开源不等于小团队可用。未核实：技术报告尚未发布；55.77% 为厂商转述的外部 harness 结果。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://www.perplexity.ai/hub/blog/hydra-multi-agent-rl-for-research
+  imageSource: Perplexity 官方博客 + Hugging Face 模型卡，2026-12-16
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Replit 收购开源编码 agent Cline：1500 万下载的代码留 Apache 2.0，托管账户 1 月 15 日关停
+  url: https://replit.com/news/replit-acquires-cline
+  source: Replit 官方新闻稿，2026-12-16
+  radar: AI 业界 / 产品 / 开源并购
+  topic: Replit、Cline、编码 agent
+  discoveredAt: '2026-12-17'
+  origin: radar
+  note: 事实：Replit 第四次、也是最大一次收购；Cline 下载量 1500 万+、日活 10 万+，用户含 Samsung、SAP、Oracle 工程团队，全团队加入。Cline 保持 Apache 2.0 开源（代码与文档留 GitHub），但托管服务关停：12-16 起关闭新注册，credits 与 ClinePass 仅可用至 2027-01-15，用户数据 60 天内删除。价格未披露，The Information 报道为全股票、接近上轮约 1.1 亿美元估值。判断：开源 agent harness 的价值被市场定价，买方买的是让开放权重模型干活的那层软件加企业部署与开发者分发；同时示范开源项目典型退出形态，代码永生、托管一夜关停。反例：1.1 亿美元为媒体报道非官方确认；harness 提升 Terminal-Bench 的宣称为内部评测、未指明模型。未核实：交易对价与仓库后续维护承诺细节。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://replit.com/news/replit-acquires-cline
+  imageSource: Replit 官方新闻稿，2026-12-16
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Meta 发布 Muse Video 2 / Image 2：30 秒带声视频 0.08 美元/秒，直接铺进 WhatsApp 与 Instagram
+  url: https://research.meta.ai/blog/muse-video2-and-image2
+  source: Meta 官方研究博客，2026-12-16
+  radar: AI 业界 / 产品 / 生成媒体
+  topic: Muse Video 2、Muse Image 2
+  discoveredAt: '2026-12-17'
+  origin: radar
+  note: 事实：Video 2 生成 4–30 秒、720p、原生同步音频片段，六种画幅，可延展拼接；Image 2 做参考图引导生成与自然语言编辑，单请求 1–10 张。API 定价视频 0.08 美元/秒、图片 0.01 美元/张。同步上线 Muse app、Meta Model API、Muse Code，并进入 Instagram、Edits、WhatsApp、Messenger；内容带 Content Seal 不可见水印。判断：与同日字节 Seedance 2.6 正面同场，视频生成从模型竞赛进入分发加 API 定价阶段，Meta 的牌是塞进已有数十亿用户的入口，明码标价给全行业立价格锚。反例：720p 与同行旗舰规格有差距；Arena 登顶为二手转述，官方未给基准表；各应用可用范围未明。未核实：中国区可用性无信息。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://research.meta.ai/blog/muse-video2-and-image2
+  imageSource: Meta 官方研究博客，2026-12-16
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 字节披露豆包日均 token 调用 400 万亿、模型业务 ARR 破 500 亿元，Seedance 2.6 同日发布
+  url: https://www.ithome.com/1/042/950.htm
+  source: 火山引擎 FORCE 大会现场披露，IT之家转述，2026-12-16
+  radar: AI 业界 / 中国 / 商业化
+  topic: 豆包、火山引擎、Seedance 2.6
+  discoveredAt: '2026-12-17'
+  origin: radar
+  note: 事实：豆包大模型日均 token 调用量 400 万亿，同比增长 6 倍；截至 11 月底字节大模型业务 ARR 破 500 亿元人民币；年累计 token 消耗超 1 万亿的企业客户从约 100 家增至 500 家；豆包工作上线 4 个月日活破 1200 万。梁汝波澄清 Seedance 视频生成仅占字节推理 token 总量 1.4%，且用淘汰的搜索/推荐芯片（单芯片成本 30 美元）跑视频生成。同日发布 Seedance 2.6、Seed 2.2 Turbo、Seed-World 1.0 Preview 等。判断：中国大模型商业化迄今最硬的一组自披露数字（调用量+ARR+大客户数），1.4% 与 30 美元芯片直接回应视频生成烧钱质疑。反例：全部厂商自披露、无审计口径，ARR 定义未说明；400 万亿含何种调用未知。未核实：未找到火山引擎官方新闻稿原文，现为媒体转述；Seedance 海外收入过半为受访转述。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://www.ithome.com/1/042/950.htm
+  imageSource: 火山引擎 FORCE 大会现场披露，IT之家转述，2026-12-16
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Anthropic 与 Arm 扩展 Model Hardware Standard：让 agent 操作物理设备舰队，准备开源
+  url: https://www.rdworldonline.com/anthropic-arm-model-hardware-standard-ai-agents/
+  source: Anthropic 与 Arm 2026-12-16 发文，经 R&D World 转述
+  radar: AI 业界 / 制度 / 硬件标准
+  topic: Model Hardware Standard、Arm、设备舰队
+  discoveredAt: '2026-12-17'
+  origin: radar
+  note: 事实：MHS（8 月以实验室仪器为起点，仍在 research preview）宣布 Arm 为首席共建方，Arm 贡献 Device Connect，把标准从单设备扩到联网设备舰队的发现与协调，并适配低内存/低功耗芯片。Infineon 在做芯片兼容，Universal Robots、AWS 在集成，NXP、Oracle 在探索；三方称正准备将标准开源，Arm 称 2027 上半年再公布进展。MHS 模型无关，每台设备设安全限额。判断：这是 MCP for hardware 的卡位战，agent 下一层接口在物理设备，Arm 加入把标准从实验室推向芯片层。反例：规范文本、仓库、许可证均未发布，访问仍需申请；合作伙伴多为集成中/探索中，无部署规模。未核实：未检索到 Anthropic/Arm 官方原文确切 URL，现链接为行业媒体转述，故 hold 至补到一手链接。
+  status: hold
+  kind: capability
+  imageUrl: null
+  imageSourceUrl: https://www.rdworldonline.com/anthropic-arm-model-hardware-standard-ai-agents/
+  imageSource: Anthropic 与 Arm 2026-12-16 发文，经 R&D World 转述
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: openpilot 1.0：十年后转向单一端到端驾驶模型，支持 335 款车
+  url: https://blog.comma.ai/openpilot1.0/
+  source: comma.ai 官方博客，2026-12-15
+  radar: 科技新闻 / 软硬件 / 能力拐点
+  topic: openpilot、comma.ai、端到端驾驶
+  discoveredAt: '2026-12-17'
+  origin: radar
+  note: 事实：转向、油门、刹车首次由同一端到端模型控制，训练数据为 1000 万分钟人类驾驶；102 次发布、335 款支持车型、26 个品牌、约 6.4 万 GitHub stars、累计 4.2 亿英里以上。autospeed 退出 beta 并默认开启，新增睡眠检测。软件免费、可 fork 和商业分发，comma four 硬件另售。判断：本周最强软硬件能力拐点之一，开源社区、真实道路数据与专用硬件形成十年闭环。反例：性能与安全结论主要来自厂商模型卡和闭环仿真，无独立道路评测；硬件兼容范围仍有限。未核实：中国在售车型适配、实际事故率、硬件当前官方售价。
+  status: candidate
+  kind: capability
+  opportunityNote: 中国小团队假设：可借鉴社区车型适配与数据回流模式服务存量车辅助驾驶或封闭场景；约束是中国车型电子架构、道路法规、责任认定与数据合规，不能把辅助驾驶宣传为自动驾驶。
+  imageUrl: null
+  imageSourceUrl: https://blog.comma.ai/openpilot1.0/
+  imageSource: comma.ai 官方博客，2026-12-15
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Deeplead：单人 AI 外联工具 Stripe 验证约 4 万美元 MRR、约 1000 个订阅
+  url: https://theaireceipts.com/case-studies/deeplead/
+  source: The AI Receipts 引 TrustMRR/Stripe 数据，2026-12-16
+  radar: 全球产品 / 独立开发者 / 商业模式
+  topic: Deeplead、Stripe 验证收入
+  discoveredAt: '2026-12-17'
+  origin: radar
+  note: 事实：创始人 Julian M. Wagner，德国法兰克福，bootstrapped、单人运营。输入企业网址后自动找潜客、核验联系人、写邮件并用预热邮箱发送，定价 37 美元/月。12-16 两个读数约 39,978–40,200 美元 MRR、约 1000–1038 订阅；近 30 天收款 49,368 美元，累计 140,354 美元。9 月由面向社媒代理商的 SMM Deal Finder 更名并扩大客群后收入快速上升。判断：强独立开发者证据，增长来自把同一产品从窄客群改卖给所有小企业；收入为支付验证，但不是利润。反例：增长仅约两个月；冷外联有封号与垃圾邮件风险；第三方曾宣称 6 万美元/月与 Stripe 数据冲突，已剔除。未核实：未直接取到 TrustMRR 原页；毛利与流失率未知。
+  status: candidate
+  kind: product
+  opportunityNote: 中国小团队假设：可做面向跨境卖家、外贸工厂、独立站的英文获客工具，以微信/飞书承接线索；约束是冷邮件合规、送达率、平台规则与个人信息保护。
+  imageUrl: null
+  imageSourceUrl: https://theaireceipts.com/case-studies/deeplead/
+  imageSource: The AI Receipts 引 TrustMRR/Stripe 数据，2026-12-16
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Opensky：2 天获约 2800 stars 的 MIT 桌面语音 Agent，三平台可离线运行
+  url: https://github.com/saadkamal/opensky
+  source: Saad Kamal / GitHub 仓库，创建于 2026-12-14，v0.8.0 发布于 12-16
+  radar: 全球产品 / 开源 / 桌面 Agent
+  topic: Opensky、本地语音、Whisper
+  discoveredAt: '2026-12-17'
+  origin: radar
+  note: 事实：MIT 许可，支持 macOS、Windows、Linux；可接 ChatGPT/Gemini Live、OpenAI 兼容 API，或 Ollama+Whisper 离线运行。12-16 晚第三方快照约 2820 stars、364 forks，单日新增约 1962 stars。作者测得本地 Whisper 简单滚动命令中位 267ms，20 次均成功；云端成本估算约 0.22–3.08 美元/小时。判断：简单命令本地规则化、复杂任务才调用模型，把桌面 Agent 延迟与成本同时压下来；与已收录 Freefall 同属 Skydive 替代浪潮，编辑时避免重复叙事。反例：演示视频经剪辑配音；延迟为作者自测，本地测试多在 48GB 内存 Mac；项目仅数天历史。未核实：中文语音识别、复杂任务成功率。
+  status: candidate
+  kind: product
+  opportunityNote: 中国小团队假设：可做中文办公桌面助手，支持国产模型 API 与本地 Whisper，针对微信、飞书、WPS 做确定性命令；约束是屏幕隐私、无障碍权限与企业数据合规。
+  imageUrl: null
+  imageSourceUrl: https://github.com/saadkamal/opensky
+  imageSource: Saad Kamal / GitHub 仓库，创建于 2026-12-14，v0.8.0 发布于 12-16
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: AMDA：12.25 MiB Rust 运行时宣称无需 ROCm 即可在 AMD GPU 跑未修改 CUDA 二进制
+  url: https://github.com/cleett/amda
+  source: cleett / GitHub，2026-12-15 Show HN，12-16 发布
+  radar: 全球产品 / 开源 / 能力拐点
+  topic: AMDA、CUDA、ROCm、Rust
+  discoveredAt: '2026-12-17'
+  origin: radar
+  note: 事实：Apache-2.0、纯 Rust、零外部 crate；核心包 12.25 MiB，内嵌 42 个多 SKU HSACO 模块。通过 libcuda、cuBLAS、NCCL、NVML shim 直接访问 Linux /dev/kfd，宣称支持 sm_61–sm_90 fatbin。真实硬件验证目前仅 MI300X/MI325X，RDNA 结果主要来自 LLVM 与 MockBackend；12-16 第三方读数约 65 stars。判断：若可复现，是打破 CUDA/ROCm 双栈成本的典型能力拐点，但当前证据强度远低于主张强度。反例：不支持 cuDNN、cuFFT、cuSPARSE 与原始 SASS 翻译；二进制需含 PTX；性能作者自测，无独立复现；RDNA 4 已有失败报告。未核实：第三方硬件复现、API 覆盖率、开放核心与商业版边界，故 hold。
+  status: hold
+  kind: capability
+  opportunityNote: 中国小团队假设：可帮助持有 AMD/国产加速卡的团队迁移推理负载；约束是驱动、算子覆盖、CUDA EULA 边界，且国产卡并非 AMD 架构。
+  imageUrl: null
+  imageSourceUrl: https://github.com/cleett/amda
+  imageSource: cleett / GitHub，2026-12-15 Show HN，12-16 发布
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Ladybird 2026.51.0 alpha：独立浏览器引擎开始支持扩展、Service Worker 与 DoH
+  url: https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.51.0
+  source: LadybirdBrowser / GitHub Release，2026-12-16
+  radar: 科技新闻 / 开源 / Web
+  topic: Ladybird、浏览器引擎、扩展
+  discoveredAt: '2026-12-17'
+  origin: radar
+  note: 事实：可从 .xpi/.zip 安装扩展，支持 Manifest V2/V3、工具栏按钮与弹窗，安装前以 plain language 展示权限；Service Worker 默认开启；新增 DNS over HTTPS。仓库约 7.2 万 stars，macOS/Linux 可下载并自动更新。判断：扩展生态是独立浏览器从能渲染网页走向可日常试用的关键门槛，比单次跑分更重要。反例：扩展 API 不完整，仅靠 Service Worker 的 MV3 扩展尚不能运行，私密窗口不支持扩展；仍是 alpha，不能替代主力浏览器。未核实：热门扩展完整兼容清单、中文站点通过率。
+  status: candidate
+  kind: product
+  opportunityNote: 中国小团队假设：可作国产浏览器/政企终端的独立引擎观察对象，或为中文站点兼容性测试提供第四引擎；约束是 alpha 稳定性、安全承诺与 Windows 支持。
+  imageUrl: null
+  imageSourceUrl: https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.51.0
+  imageSource: LadybirdBrowser / GitHub Release，2026-12-16
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: OpenNotes：免费 Apache-2.0 iPad 手写笔记零营销获 15.4K 下载、日增约 90–100
+  url: https://github.com/mathnotes-app/OpenNotes
+  source: BuilderPro LLC / GitHub 与作者 2026-12-16 Show HN 自述
+  radar: 全球产品 / 独立开发者 / 本地优先
+  topic: OpenNotes、手写笔记、Apache-2.0
+  discoveredAt: '2026-12-17'
+  origin: radar
+  note: 事实：iPad/iPhone 手写与 PDF 批注，Apple Pencil、文件夹、本地存储、无账号、无分析 SDK；应用与 Mobile Ink 绘图引擎均 Apache-2.0。App Store 免费、无内购，47.2 MB。作者称自 5 月以来 15,400 次下载，近 90 天 8400 次，当前约 90–100 次/日自然下载，201 个评分、4.5 星。判断：反订阅、本地优先的真实用户证据较完整，证明足够简单加免费开源能形成稳定自然流量。反例：下载与评分主要为作者自述；Android 仍为 V1 未正式上架；无收入模型。未核实：留存率、活跃用户、中国区可用性。
+  status: candidate
+  kind: product
+  opportunityNote: 中国小团队假设：可面向学生、教师、律师做中文手写/PDF 批注，借小红书/B站场景分发；约束是 GoodNotes 习惯、同步体验、中文手写识别成本与免费模式维护。
+  imageUrl: null
+  imageSourceUrl: https://github.com/mathnotes-app/OpenNotes
+  imageSource: BuilderPro LLC / GitHub 与作者 2026-12-16 Show HN 自述
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Insta360 Toast：43 克彩色 E Ink 相框全球上市，74.99 美元、中国先行价 429 元
+  url: https://www.morningstar.com/news/pr-newswire/20261215cn14741/insta360-introduces-toast-a-portable-e-ink-photo-display-for-the-moments-that-matter-most
+  source: Insta360 / PR Newswire，2026-12-15
+  radar: 全球产品 / 硬件 / 中国团队
+  topic: Insta360 Toast、E Ink 相框
+  discoveredAt: '2026-12-17'
+  origin: radar
+  note: 事实：3.7 英寸六色 E Ink、720×480、234 ppi、43 克，可放桌面、磁吸冰箱或挂包；最多存约 200 张照片，厂商宣称续航最高 195 天。美国单只 74.99 美元、双只 139.99 美元；中国 11 月 19 日先行上市，单只 429 元、双只 815 元。判断：中国硬件团队把照片离开手机做成低功耗情感硬件，是消费电子从参数竞争转向场景与礼物属性的样本。反例：195 天为厂商口径，无长期实测；无摄像头，必须依赖手机传图。未核实：销量、退货率、远程分享是否收费。
+  status: candidate
+  kind: product
+  opportunityNote: 中国市场假设：已在中国上市，后续机会在家庭相册、宠物、情侣远程传图与节庆礼赠；约束是彩色 E Ink 刷新慢、色彩还原与 429 元价格带可替代性。
+  imageUrl: null
+  imageSourceUrl: https://www.morningstar.com/news/pr-newswire/20261215cn14741/insta360-introduces-toast-a-portable-e-ink-photo-display-for-the-moments-that-matter-most
+  imageSource: Insta360 / PR Newswire，2026-12-15
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: SheetForge 上线日复盘：Product Hunt 90 分钟收入 0 美元、Gumroad 当日 0 访问
+  url: https://dev.to/fastshiplab/product-hunt-launch-day-0-revenue-5-views-and-one-dumb-bug-i-just-caught-3ego
+  source: FastShipLab 作者原文，2026-12-16
+  radar: 全球产品 / 独立开发者 / 失败复盘
+  topic: SheetForge、Product Hunt、失败证据
+  discoveredAt: '2026-12-17'
+  origin: radar
+  note: 事实：7 天、每天 4 小时、零启动资金，目标靠离线单文件 HTML 工具赚 100 美元。SheetForge 上线 Product Hunt 90 分钟后收入 0 美元、Gumroad 当日 0 访问（4 天累计 5 次）、GitHub 0 stars、未被首页推荐、0 外部评论。Lite 版 MIT，三工具包 16 美元买断。作者发现英文流量落到纯中文页面、免费版 CSV 解析仍用 split、封面图失效等 4 个转化问题，一小时内修复双语与 RFC-4180 解析。判断：高质量失败证据，独立开发瓶颈常不是做不出产品，而是语言、分发入口与首屏信任同时断裂；与 Deeplead 成功案例互为对照。反例：仅上线 90 分钟快照，不能判定最终失败；作者自报数据。未核实：后续两款产品与 12-21 最终收入。
+  status: candidate
+  kind: product
+  opportunityNote: 中国小团队假设：中文开发者出海工具应默认英文首屏、双语切换、离线隐私卖点，优先进入 Awesome 列表与开发者周刊；约束是 Gumroad 支付与流量、PH 推荐不确定性。
+  imageUrl: null
+  imageSourceUrl: https://dev.to/fastshiplab/product-hunt-launch-day-0-revenue-5-views-and-one-dumb-bug-i-just-caught-3ego
+  imageSource: FastShipLab 作者原文，2026-12-16
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 三支独立团队同日报告约 270K 超导，但仍需约 240–260 GPa 极高压
+  url: https://www.nature.com/articles/d41586-026-04102-y
+  source: Nature 新闻，2026-12-16；同日刊出三篇 La–Sc–H 研究
+  radar: 科学 / 材料 / 超导
+  topic: La–Sc–H、270K 超导、吉林大学
+  discoveredAt: '2026-12-17'
+  origin: radar
+  note: 事实：吉林大学团队及另外两家实验室分别报告镧—钪—氢材料在接近水冰点、约 270K（约 −3°C）出现超导迹象；其中一组样品在 240–260 GPa 下合成，超导起始温度约 258–267K，零电阻温度低于起始温度。无钪的 LaH10 对照样品在 250K 以上未见同类转变。判断：本周最强科学信号，关键不是单一实验室宣称，而是三组独立复现把可重复性争议推进了一步，且与中国团队直接相关。反例：材料只能在金刚石压砧数百万倍大气压环境中形成和工作，Nature 明确认为不太可能有直接应用；起始温度约 270K 不能写成零电阻或室温超导已实现。未核实：三组样品精确结构与成分是否完全一致，需以三篇论文全文逐项核对。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://www.nature.com/articles/d41586-026-04102-y
+  imageSource: Nature 新闻，2026-12-16；同日刊出三篇 La–Sc–H 研究
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 卡塔赫纳罗马圆形剧场下至少 390 个人头骨，可能对应公元前 209 年屠城
+  url: https://www.smithsonianmag.com/smart-news/archaeologists-found-hundreds-of-skulls-buried-beneath-a-roman-amphitheater-in-spain-the-bones-may-belong-to-victims-of-a-209-bce-massacre-180990035/
+  source: Smithsonian Magazine，2026-12-14；引卡塔赫纳市政府及穆尔西亚大学团队
+  radar: 历史制度 / 考古
+  topic: 卡塔赫纳、西庇阿、公元前 209 年
+  discoveredAt: '2026-12-17'
+  origin: radar
+  note: 事实：约 16×13 英尺坑中至少 390 个人头骨、243 块颅后骨和 22 个马头骨，至少分三层；多数死者 20–35 岁男性，也有女性和可能儿童。马骨放射性碳测年、陶器和一枚迦太基钱币把年代收窄到公元前 3 世纪末至前 2 世纪初。判断：本周新报道把波利比乌斯、李维关于西庇阿攻陷 Qart Hadasht 后屠城的文本叙事，第一次与如此大规模物质遗存并置。反例：尚不能证明死者就是公元前 209 年屠城受害者，未排除战俘处决、镇压叛乱；遗骸可能在死亡数月或数年后集中迁葬。未核实：20 份样本将交马克斯·普朗克演化人类学研究所，祖源与精确年代未出；坑体延伸到墙下，总数未知。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://www.smithsonianmag.com/smart-news/archaeologists-found-hundreds-of-skulls-buried-beneath-a-roman-amphitheater-in-spain-the-bones-may-belong-to-victims-of-a-209-bce-massacre-180990035/
+  imageSource: Smithsonian Magazine，2026-12-14；引卡塔赫纳市政府及穆尔西亚大学团队
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 22 年示踪记录发现大西洋深水捷径：南极底层水上升超过 2000 米
+  url: https://www.nature.com/articles/s41586-026-11426-2
+  source: Nature，2026-12-16
+  radar: 科学 / 海洋 / 气候
+  topic: 南极底层水、AMOC、示踪剂
+  discoveredAt: '2026-12-17'
+  origin: radar
+  note: 事实：研究追踪 1996 年在巴西海盆约 4080 米深处释放的六氟化硫示踪剂，形成 22 年记录。部分南极底层水经里约热内卢断裂带上升超过 2000 米进入安哥拉海盆，论文称这是已发现的最大深渊水上升幅度。判断：补上 AMOC 深层回流如何闭合的一块实测拼图，海底地形、内波和洋流共同把致密水混合成较轻水，可能缩短碳、热量和营养盐返回上层的时间。反例：证据来自一个海盆、一次示踪释放，不能推断整个大西洋上升通量占比，也不能直接推出 AMOC 增强或减弱。未核实：该路径占总上升通量比例与长期变率。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://www.nature.com/articles/s41586-026-11426-2
+  imageSource: Nature，2026-12-16
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 一个单细胞捕食者体内住着近 5000 个共生微生物
+  url: https://www.oist.jp/news-center/news/2026/12/16/rare-single-celled-predator-hunts-tiny-animals-and-hosts-one-richest-intracellular-ecosystems
+  source: 冲绳科学技术大学院大学（OIST），2026-12-16；论文刊于 Nature Communications
+  radar: 鬼集 / 科学 / 微生物
+  topic: Legendrea loyezae、共生、纤毛虫
+  discoveredAt: '2026-12-17'
+  origin: radar
+  note: 事实：罕见厌氧纤毛虫 Legendrea loyezae 能捕食微小动物。团队仅表征 12 个细胞，在单个宿主细胞内数到近 5000 个共生体，包含两种古菌和两种细菌，并鉴定出一种新的线粒体相关细胞器。判断：典型鬼集，一个细胞不是孤立个体，而是跨细菌、古菌、真核生物三域的微型城市，挑战复杂生态系统必须先有复杂身体的直觉。反例：样本只有 12 个细胞且无法实验室培养；四方代谢网络主要是基因组与空间位置推断，非逐项实验验证。未核实：论文正式发表日为 2026-12-11，OIST 机构稿为 12-16，入选时应注明是本周机构发布。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://www.oist.jp/news-center/news/2026/12/16/rare-single-celled-predator-hunts-tiny-animals-and-hosts-one-richest-intracellular-ecosystems
+  imageSource: 冲绳科学技术大学院大学（OIST），2026-12-16；论文刊于 Nature Communications
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 5.4 亿年前活化石海虫，基因组里藏着一次古老全基因组复制
+  url: https://www.nature.com/articles/s41586-026-11425-3
+  source: Nature，2026-12-16
+  radar: 鬼集 / 演化 / 基因组
+  topic: 鳃曳动物、全基因组复制、寒武纪
+  discoveredAt: '2026-12-17'
+  origin: radar
+  note: 事实：研究首次给出两种鳃曳动物（priapulids）的染色体级基因组。两支谱系约 4.5 亿年前分开，染色体数分别为 14 与 13，基因组大小约 602 Mb 与 334 Mb；分析显示其祖先经历过全基因组复制，但保留下来的复制基因很少。判断：外形自寒武纪以来变化不大的小海虫，内部却经历过基因组翻倍，保守的身体、并不保守的基因组是非常好的鬼集反差。反例：全基因组复制由染色体基因区块配对、基因家族树等证据推断，复制机制和约 5.25 亿年时间估计仍有不确定性。未核实：复制是否直接促成某种解剖特征，未证实因果。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://www.nature.com/articles/s41586-026-11425-3
+  imageSource: Nature，2026-12-16
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 教宗方济各（1936–2025）：12 月 17 日是其逝世后第一个诞辰纪念日，若在世满 90 岁
+  url: https://www.vatican.va/content/francesco/en/biography/documents/papa-francesco-biografia-bergoglio.html
+  source: 梵蒂冈官方传记（页面未标注本次更新日期）
+  radar: 历史人物 / 传记扫描
+  topic: 教宗方济各、90 岁诞辰、Laudato si’
+  discoveredAt: '2026-12-17'
+  origin: radar
+  note: 事实：豪尔赫·马里奥·贝尔戈利奥 1936-12-17 生于布宜诺斯艾利斯，2013-03-13 当选第 266 任教宗，2025-04-21 在梵蒂冈逝世。为什么是这个人、为什么是这一周：今天正好是他 90 岁诞辰日，也是逝世后的第一个 12 月 17 日；回看点可落在他以《愿祢受赞颂》把气候与共同家园带入天主教公共语言，以及其身后教会路线是否延续。反例：这是纪念日触发的回看，不是本周新事件；若无 2026 年新材料，适合人物短注而非冒充新闻。未核实：未核实到梵蒂冈或其他机构在 2026-12-17 举行专门纪念活动。本周人物扫描另查莱特兄弟首飞 123 周年（1903-12-17），信号弱于本条，作 skip 备选。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://www.vatican.va/content/francesco/en/biography/documents/papa-francesco-biografia-bergoglio.html
+  imageSource: 梵蒂冈官方传记（页面未标注本次更新日期）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
