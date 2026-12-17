@@ -2,9 +2,12 @@ import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { authorProfiles, resolveAuthorAvatar } from "../../content/author-profiles";
 import { githubProfileUrl } from "../../site.config";
-import { handleMiraAvatarError } from "../../utils/avatar";
+import type { ReactEventHandler } from "react";
 
-export default function AboutPage() {
+export default function AboutPage({ base, onMiraAvatarError }: {
+  base: string;
+  onMiraAvatarError?: ReactEventHandler<HTMLImageElement>;
+}) {
   const timeline = [
     {
       year: "过去十年",
@@ -72,7 +75,7 @@ export default function AboutPage() {
           </div>
           <figure className="about-intro-visual">
             <img
-              src={`${import.meta.env.BASE_URL}images/about-architecture-transparent.webp`}
+              src={`${base}images/about-architecture-transparent.webp`}
               alt="黑白与金色构成的抽象建筑空间"
             />
           </figure>
@@ -86,7 +89,7 @@ export default function AboutPage() {
             <img
               src={authorProfiles.mira.avatar}
               alt="Mira 的作者头像"
-              onError={handleMiraAvatarError}
+              onError={onMiraAvatarError}
             />
           </div>
           <div className="about-author-copy">
@@ -112,7 +115,7 @@ export default function AboutPage() {
         >
           <div className="about-author-portrait">
             <img
-              src={resolveAuthorAvatar(authorProfiles.zhiwei.avatar, import.meta.env.BASE_URL)}
+              src={resolveAuthorAvatar(authorProfiles.zhiwei.avatar, base)}
               alt={`${authorProfiles.zhiwei.name}的作者头像`}
             />
           </div>

@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "jsx": "react-jsx",
     "composite": true,
     "target": "ES2022",
     "outDir": "./node_modules/.cache/tsc-node",
@@ -12,6 +13,7 @@
   "include": [
     "vite.config.ts",
     "mira-docs-static.ts",
+    "src/features/about/AboutPage.tsx",
     "site-policy.json",
     "src/site.config.ts",
     "src/content/author-profiles.ts",
