@@ -1,0 +1,355 @@
+- title: Mistral 与 NVIDIA 联合预训练发布开放权重 Mistral 5 Nano / Flash：95B 单卡可跑
+  url: https://mistral.ai/news/mistral-5/
+  source: Mistral 官方博客，2026-12-17
+  radar: AI 业界 / 开源模型
+  topic: Mistral 5、NVIDIA、开放权重
+  discoveredAt: '2026-12-18'
+  origin: radar
+  note: 事实：两款 preview MoE 开放权重。Nano 95B 总参/7B 激活，官方称单张 NVIDIA Hopper GPU 可跑，API 0.105/0.30 美元每百万输入/输出 token；Flash 422B/24B 激活，AA Intelligence Index 40.4，API 0.21/0.60 美元。与 NVIDIA Nemotron Coalition 联合预训练、Mistral 后训练，权重上 Hugging Face。许可证为 Mistral Ecosystem Open-Weight 5（修改版 MIT），模型托管商与大公司需另行授权。判断：本日最强开源信号，欧洲厂商以远小于中国头部开放模型的体量追平开放前沿，Nano 单卡可跑是主权/私有化部署的真实能力拐点；叙事明确放在欧洲+美国对中国开放前沿。反例：AA 分数与内部编码评测为厂商自报，未独立复现；preview 状态，GA 未公布；许可证不等于纯 MIT。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：单卡私有化对国内政企/金融的国产替代叙事有参照，但该许可证对托管商设限，中国团队更可能借鉴其小激活 MoE 路线而非直接商用。
+  imageUrl: null
+  imageSourceUrl: https://mistral.ai/news/mistral-5/
+  imageSource: Mistral 官方博客，2026-12-17
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Anthropic 发布 Claude Conjectures：数百条 AI 生物学猜想加最高 1 亿美元验证基金
+  url: https://www.anthropic.com/conjectures
+  source: Anthropic 官方，2026-12-17；Nature 同日报道
+  radar: AI 业界 / AI for Science
+  topic: Claude Conjectures、科学假设、验证基金
+  discoveredAt: '2026-12-18'
+  origin: radar
+  note: 事实：过去两个月数千个 Claude agent 扫描公开基因组/蛋白结构数据，产生数万候选，人工筛选出数百条公开目录，例子包括以 8/16 个字母读取的遗传密码、人脑中被忽视的基因、天然基因编辑器。Anthropic 自有实验室对其中 4 条已有初步实验支持（技术报告未同行评审）。验证基金最高 1 亿美元，Reuters 称入选学术/非营利项目首期 12 万美元现金加 10 万美元 Claude credits，2027 年 1 月起评审，要求阴性结果也公开。判断：AI for Science 从回答科学家问题转向批量生产可检验假设并出钱让学界证伪。反例：全部未经实验确认，Anthropic 自认部分将为假或已被人所知；学者担忧 AI 互证幻觉与把验证苦活外包给学界；1 亿美元为上限非已拨付。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://www.anthropic.com/conjectures
+  imageSource: Anthropic 官方，2026-12-17；Nature 同日报道
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 美国商务部拟强制 AI 芯片内置位置验证、抵达中国自动关停
+  url: https://www.reuters.com/world/lutnick-says-chip-tracking-requirement-works-2026-12-17/
+  source: Reuters，2026-12-17（参议院银行委员会听证会）
+  radar: AI 业界 / 制度 / 出口管制
+  topic: 芯片追踪、位置验证、出口管制
+  discoveredAt: '2026-12-18'
+  origin: radar
+  note: 事实：商务部长 Lutnick 称规则未来几周内出台，要求芯片厂商在芯片中置入位置验证软件，产品抵达中国须关停。背景是大量 NVIDIA 芯片被走私入华的指控；NVIDIA 近期已要求部分非美国客户使用身份/位置验证技术。Chip Security Act 已并入国防授权法案但该法案停滞。判断：出口管制从许可证加执法下沉到产品内生地理围栏，是监管形态质变，直接影响中国团队算力获取与二手芯片市场。反例：规则文本未发布，范围、技术实现、误杀处理均未知；专家警告追踪可靠性存疑、不能替代销售端管制；时间表为口头表态。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://www.reuters.com/world/lutnick-says-chip-tracking-requirement-works-2026-12-17/
+  imageSource: Reuters，2026-12-17（参议院银行委员会听证会）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 台积电确认 226 亿美元在得州建 2 纳米厂，美国第三个制造基地
+  url: https://pr.tsmc.com/english/news/3364
+  source: 台积电官方新闻稿，2026-12-17
+  radar: 科技新闻 / 半导体 / 供应链
+  topic: 台积电、2 纳米、得州
+  discoveredAt: '2026-12-18'
+  origin: radar
+  note: 事实：Brazos County 建厂，采用 2 纳米工艺，总资本开支约 226 亿美元，直接创造 2000+ 高科技岗位；已启动购地并向供应链下单定制设备与长周期部件。此前亚利桑那投资规模为 2650 亿美元（Reuters 转述）。判断：先进制程产能继续向美国本土迁移的硬证据，与芯片位置验证规则一守一攻。反例：官方未给投产时间与月产能；二手报道引激励申请称 2027 开工、2031 完工，未经台积电确认，不宜写死。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://pr.tsmc.com/english/news/3364
+  imageSource: 台积电官方新闻稿，2026-12-17
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: SpaceX 被曝与博通合作自研 AI 芯片，马斯克公开否认
+  url: https://www.thehindubusinessline.com/info-tech/spacex-developing-in-house-ai-chip-with-broadcom-sources-say/article71825492.ece
+  source: Reuters 原创 2026-12-16，Hindu BusinessLine 转载 2026-12-17
+  radar: AI 业界 / 芯片 / 争议
+  topic: SpaceX、博通、定制芯片
+  discoveredAt: '2026-12-18'
+  origin: radar
+  note: 事实：两名知情人士称 SpaceX 与博通开发 AI 芯片，最早 2028 年中投产、设计可能 2029 年才可流片，用于地面数据中心，拟交台积电代工。博通称正与五家未具名前沿模型厂商合作 2029 年后部署的芯片。SpaceX 本月刚达成最高 513 亿美元 NVIDIA Vera Rubin 芯片租赁。判断：若属实又一家前沿实验室加入去 NVIDIA 化阵营，但证据等级低，价值在记录博通定制芯片客户扩张这一可核实侧面。反例：马斯克在 X 上直接称报道 not true；SpaceX/博通/NVIDIA 均未正式回应。证据不足，hold。
+  status: hold
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://www.thehindubusinessline.com/info-tech/spacex-developing-in-house-ai-chip-with-broadcom-sources-say/article71825492.ece
+  imageSource: Reuters 原创 2026-12-16，Hindu BusinessLine 转载 2026-12-17
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Meta 向开发者开放 Muse Realtime Voice：语音模型与推理后端解耦
+  url: https://research.meta.ai/blog/muse-realtime-voice
+  source: Meta AI Research 官方博客，2026-12-17
+  radar: AI 业界 / 产品 / 语音
+  topic: Muse Realtime Voice、语音 agent
+  discoveredAt: '2026-12-18'
+  origin: radar
+  note: 事实：支撑 Muse 语音的 speech-to-speech 模型开放至 Meta Model API 及 LiveKit、Pipecat。核心设计是异步 delegation：语音模型持续对话，复杂推理/工具任务交给 Muse 文本模型或开发者自有 agent 后台执行。200+ 预置音色，训练覆盖 70+ 语言、11 种深度验证（含普通话）。AA Speech-to-Speech Index 87 分，成本 1.41 美元/小时输入音频（含后端 token）。判断：嘴与脑分离且嘴可换自有 agent，对独立开发者做电话/客服产品是可直接接入的能力拐点。反例：AA 为私有评测；实际账单随 delegation 频率变化；会话按连接时长计费（含静默）为二手文档信息。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：中文深度验证含普通话，国内出海客服/外呼小团队可直接评估；中国境内可用性与合规（录音告知、号码资质）未核实。
+  imageUrl: null
+  imageSourceUrl: https://research.meta.ai/blog/muse-realtime-voice
+  imageSource: Meta AI Research 官方博客，2026-12-17
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Google 开放 EmbeddingGemma for Biomedicine：200MB 以下离线跑的医疗多模态嵌入
+  url: https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/
+  source: Google 官方博客，2026-12-17
+  radar: AI 业界 / 医疗 / 小模型
+  topic: EmbeddingGemma、医疗嵌入、离线
+  discoveredAt: '2026-12-18'
+  origin: radar
+  note: 事实：把医学影像、临床文本、单细胞基因表达映射到同一 768 维空间；编码器 270M（纯文本）/440M（文本+图像），8192 token 上下文；权重约 550MB/880MB，压缩版 200MB 以下可离线运行。官方称模型卡 33 个生物医学基准中 32 个领先；合成健康记录 QA 上配 MedGemma 2 达 95.0%。Hugging Face/Kaggle 可下载，HAI-DEF 条款非标准开源。判断：隐私敏感场景（医院内网、离线基层医疗）的本地 RAG 基础设施，乌干达 Crane AI Labs 离线检索案例给了真实落地侧面。反例：基准为 Google 自选自测，健康记录用合成数据；官方明示非临床级；HAI-DEF 限制商用形态，勿称开源而不加注。
+  status: candidate
+  kind: capability
+  imageUrl: null
+  imageSourceUrl: https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/
+  imageSource: Google 官方博客，2026-12-17
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Anthropic 把零数据保留下放到 Claude 平台开发者的终端客户
+  url: https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards
+  source: Claude 官方，2026-12-17
+  radar: AI 业界 / 平台政策
+  topic: 零数据保留、Enterprise Frontier Safeguards
+  discoveredAt: '2026-12-18'
+  origin: radar
+  note: 事实：Enterprise Frontier Safeguards ZDR 进入公开 beta，此前仅覆盖企业内部使用，现允许在 Claude 上建产品的公司向合格终端客户提供 ZDR，同时用自动化安全监测（分析存放在客户/开发者自有 S3 或 GCS 中的数据）检测跨请求滥用；Anthropic 与云厂商不保留、不人工审阅、不用于训练。覆盖 Claude Platform、AWS、Bedrock、Google Cloud，Microsoft Foundry 待上线。判断：安全监测与数据主权被做成可转售的合规能力，直接决定法律/金融/编码 agent 产品能否进受监管客户，是平台竞争而非模型竞争。反例：开发者与终端客户双重资格审核，标准未在公告展开；无检测率/误报率数据；beta 条款可变。
+  status: candidate
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards
+  imageSource: Claude 官方，2026-12-17
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 澳大利亚 Maincode 拼接两个 Qwen 27B 做出 40B 开放模型 Matilda Quokka 1
+  url: https://huggingface.co/Maincode/Matilda-Quokka-1-40B
+  source: Maincode Hugging Face 模型卡，2026-12-17 宣布
+  radar: AI 业界 / 开源 / 能力拐点
+  topic: Matilda Quokka、层拼接、Qwen
+  discoveredAt: '2026-12-18'
+  origin: radar
+  note: 事实：39.1B 稠密推理模型、96 层、262K 上下文，Apache 2.0；不用从零预训练，把两个 Qwen 27B 开放模型的前/后层以新 Relay 层拼接后继续训练。基础模型约 8800 MI355X GPU 小时，官方估计比同架构从零预训练少 240–580 倍。自有 harness 下 24 基准平均 88.1、SWE-bench Verified 73.8%、Terminal-Bench 2.1 71.2%。BF16 权重 78.3GB。判断：小团队用层拼接加少量算力复用中国开放权重做出有竞争力模型，开放权重的二次创新生态已成型。反例：全部基准厂商自跑，差距显著性未检验；非标准架构需专用插件，部署摩擦真实；技术报告未发布。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：对中国小团队是直接参照——开放权重加结构手术可能比微调更省算力；但推理引擎适配与评测可信度是落地门槛。
+  imageUrl: null
+  imageSourceUrl: https://huggingface.co/Maincode/Matilda-Quokka-1-40B
+  imageSource: Maincode Hugging Face 模型卡，2026-12-17 宣布
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Infino for OpenSearch 1.0 GA：把 Lucene 换成对象存储，宣称成本降至十分之一
+  url: https://infino.ai/blog/opensearch-infino-ga/
+  source: Infino 官方博客，2026-12-17 GA
+  radar: 产品与工具 / 基础设施
+  topic: Infino、OpenSearch、对象存储
+  discoveredAt: '2026-12-18'
+  origin: radar
+  note: 事实：Apache-2.0 插件非 fork，装入 OpenSearch 3.9.0/3.10.1，REST API、Dashboards、安全插件与客户端不变；索引以 Parquet 存对象存储。官方测算 1PB 场景约 39.8 万美元/月，对比 Amazon OpenSearch Service 约 383 万美元/月，为厂商自有计算器估算非客户账单。Cloud 定价存储 0.30 美元/GB-月起，7 天免费无卡。判断：存算分离若成立，中小团队可把日志/站内搜索常驻集群成本转为按量付费。反例：成本对比依赖厂商假设；Query DSL 覆盖仍在补齐，高频低延迟场景无第三方基准；账户最低消费各源说法不一。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：中国可用 OSS/COS 做适配，但国内云厂商已有类似产品，卖点应是迁移服务而非引擎本身；数据驻留与等保是约束。
+  imageUrl: null
+  imageSourceUrl: https://infino.ai/blog/opensearch-infino-ga/
+  imageSource: Infino 官方博客，2026-12-17 GA
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: OpenSpans 1.0.0：Agent 轨迹的开源路由器，一次上报、多处脱敏分发
+  url: https://github.com/openspans/openspans
+  source: Show HN，2026-12-17；GitHub 仓库同日创建
+  radar: 产品与工具 / Agent 基础设施
+  topic: OpenSpans、轨迹治理、脱敏
+  discoveredAt: '2026-12-18'
+  origin: radar
+  note: 事实：Apache-2.0，Rust 单二进制约 28MB 镜像，无数据库；OpenTelemetry 接入，YAML 配置按目的地采样、PII 脱敏（掩码/哈希/删除）、schema 映射。官方称 39 个目的地（Langfuse、Datadog、LangSmith、S3、Kafka、Slack 等），第三方核查称 31 个 preset 加 11 种 sink、仅 5 个 preset 标记 verified；自报单核约 16000 spans/秒。Cloud 托管版 early access 无公开价格。判断：Agent 进生产后轨迹治理成刚需，同一份轨迹给内部全量、给供应商脱敏版。反例：仓库新建、stars 个位数，无生产用户证据；目的地数量口径不一致。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：面向国内模型厂商/出海团队的合规分发层有切口，国内可观测平台适配 preset 是本地化入口；个人信息保护法下轨迹跨境需评估。
+  imageUrl: null
+  imageSourceUrl: https://github.com/openspans/openspans
+  imageSource: Show HN，2026-12-17；GitHub 仓库同日创建
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Keyplar：Lemon Squeezy 停服前夜，给 Stripe 补上交付层
+  url: https://www.producthunt.com/products/keyplar
+  source: Product Hunt 2026-12-17 上榜；官方文档 docs.keyplar.com
+  radar: 创业产品 / 独立开发者
+  topic: Keyplar、Stripe、license 交付
+  discoveredAt: '2026-12-18'
+  origin: radar
+  note: 事实：连接自有 Stripe（亦支持 Lemon Squeezy、Polar），自动交付 license keys（带激活上限与 License API）、限时下载链接、GitHub/Google Drive 访问，退款自动回收；自带客户门户、REST API 与 MCP server。免费起步，付费固定月费不抽成；第三方对比站读其定价页为 Starter 29 美元/月、Pro 79 美元/月，官方数字待核。背景：Lemon Squeezy 已停收新用户、2027-03-31 停处理交易并引导卖家迁 Stripe。判断：MoR 退潮后独立开发者被迫自持 Stripe 加自补交付/税务，中间层出现窗口。反例：无用户/收入数据；定价为第三方转述；与 Polar、Gumroad 正面竞争。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：大陆开发者开 Stripe 仍需海外主体，Keyplar 只解决交付不解决收款主体与税务；本土版需微信/支付宝收款加卡密交付，支付合规是硬门槛。
+  imageUrl: null
+  imageSourceUrl: https://www.producthunt.com/products/keyplar
+  imageSource: Product Hunt 2026-12-17 上榜；官方文档 docs.keyplar.com
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Plumbline：MCP 服务器安全审查，免费扫描器加付费信任页
+  url: https://plumblinesecurity.com/pricing/
+  source: Product Hunt 2026-12-17 上榜；官方定价页
+  radar: 创业产品 / 安全
+  topic: Plumbline、MCP、安全审查
+  discoveredAt: '2026-12-18'
+  origin: radar
+  note: 事实：开源 CLI plumbline-trust 为 Apache-2.0，确定性扫描（不用 LLM、不执行被检服务器），查代码、依赖、密钥与工具描述投毒；托管只读 MCP 查询免费无需账号。商业模式：首次审查免费，Trust Page 4800 美元/年（每次发布自动复审加徽章加问卷包），Enterprise 15000 美元/年起；官方明示付费买审查不买结果，失败也进公开日志。仓库 2026-12-10 创建，v0.1.0 beta。判断：MCP 生态扩张后谁来证明 server 安全成为企业采购卡点，信任页是向发布者收费的 B2B 切口。反例：运行时审查管线不开源，结论可复现性有限；无付费客户证据；与免费扫描器功能重叠。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：国内 MCP 市场尚早，企业更认等保/信创资质；可先做面向出海 MCP 发布者的中文审查服务，客单价需大幅下调验证。
+  imageUrl: null
+  imageSourceUrl: https://plumblinesecurity.com/pricing/
+  imageSource: Product Hunt 2026-12-17 上榜；官方定价页
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Whiteboard（YC W26）：为万行 PR 做的可视化代码评审
+  url: https://whiteboard.build
+  source: Show HN，2026-12-17（创始人帖）
+  radar: 创业产品 / 开发工具
+  topic: Whiteboard、代码评审、PR
+  discoveredAt: '2026-12-18'
+  origin: radar
+  note: 事实：把 PR 变成交互式 RFC：先视频与架构图，点击下钻到 diff；Agent 经 CLI/MCP 把轨迹与验证证据随代码推送，图必须链到代码、设计主张必须链到来源；Rust AST diff 折叠未改代码。定价：开源项目与 5 人以下组织免费，Team 2027-01-31 前免费、之后 20 美元/人/月；自托管 alpha。判断：AI 写代码速度超过人评审速度后，评审界面成为新品类。反例：Show HN 热度低，无用户/收入数据；GitHub、CodeRabbit 等随时可加同类功能。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：小团队可做垂直版评审（数据库迁移、前端视觉回归）；国内以 GitLab/Gitee/云效为主需移植，企业轨迹数据出境敏感，自托管是前提。
+  imageUrl: null
+  imageSourceUrl: https://whiteboard.build
+  imageSource: Show HN，2026-12-17（创始人帖）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Vocci 录音戒指把会议任务直接派给 Claude/Codex
+  url: https://checkout.vocci.ai/blogs/news/vocci-vs-plaud
+  source: Product Hunt 2026-12-17 上榜；官方对比页
+  radar: 创业产品 / 硬件
+  topic: Vocci、录音戒指、MCP
+  discoveredAt: '2026-12-18'
+  origin: radar
+  note: 事实：Gyges Labs（新加坡）钛合金录音戒指，双击录音、自报最长 8 小时、5 米拾音；转写 100+ 语言，摘要与待办经 MCP 只读开放给 ChatGPT/Claude/Codex，12 月新推桌面端无 bot 录会并把任务派给 Agent。定价多源不一：官方对比页 249 美元，12-17 报道称限时 219 美元至 12-20；订阅 Plus 15.99 美元/月、Pro 29.99 美元/月。无销量/收入证据。判断：硬件形态之争未定，真正拐点是对话上下文直达 Agent 执行。反例：价格口径冲突；不公开转写/AI 供应商；续航与拾音为厂商自报。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：国内已有 Plaud 等竞品与供应链优势，靠 MCP/Agent 派单做差异化比拼硬件更可行；录音隐私与企业同意机制、中文转写质量是本地化关键。
+  imageUrl: null
+  imageSourceUrl: https://checkout.vocci.ai/blogs/news/vocci-vs-plaud
+  imageSource: Product Hunt 2026-12-17 上榜；官方对比页
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: charts-rs v2.7：零浏览器 Rust 图表库，面向 Agent/MCP（中文作者）
+  url: https://crates.io/crates/charts-rs
+  source: crates.io 2026-12-15 发布 2.7.0；V2EX 2026-12-17 帖
+  radar: 产品与工具 / 开源 / 中国开发者
+  topic: charts-rs、Rust、服务端出图
+  discoveredAt: '2026-12-18'
+  origin: radar
+  note: 事实：作者 vicanso，Apache-2.0；纯 Rust 单 crate，32 种数据图表加 8 种架构/流程图语言，无需 Headless Chromium/Node，直接出 SVG/图片；为 AI/MCP 提供两级 JSON Schema、chart_catalog()、多问题校验、llms.txt；配套 charts-rs-web 提供无状态 MCP server（7 个工具）与在线 Playground，同为 Apache-2.0。免费开源，无收入证据。判断：Agent 生成报告/周刊配图时服务端出图是高频刚需，免浏览器意味着成本与稳定性拐点。反例：未与 ECharts 做独立对比；stars 与下载量未核到；种类数为社区转述口径。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：本身即中文作者项目，国内报表、公众号配图场景直接可用；变现需靠托管出图 API/模板/企业支持，纯库难以收费。
+  imageUrl: null
+  imageSourceUrl: https://crates.io/crates/charts-rs
+  imageSource: crates.io 2026-12-15 发布 2.7.0；V2EX 2026-12-17 帖
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 一次走出非洲，在阿曼停了下来：10.9 万年前扩散的石器证据
+  url: https://www.science.org/doi/10.1126/science.aeg9511
+  source: Science 论文，2026-12-17 发表
+  radar: 科学 / 考古 / 历史
+  topic: 走出非洲、阿曼、Nubian Levallois
+  discoveredAt: '2026-12-18'
+  origin: radar
+  note: 事实：Rose 等用光释光测年定出阿曼南部三个 Nubian Levallois 石器遗址的占据期约 10.9 万–9.5 万年前，约 1.4 万年窗口；该技术源于尼罗河谷。干旱化后该传统消失，被更小型的石器工业取代。作者推论这是一次人口学上脆弱、依赖气候的离散扩散，未在现代非非洲人群中留下可检出遗传祖源。判断：把走出非洲从一次成功远征改写成多次失败尝试，且失败有明确时间边界。反例：无化石/古 DNA 直接证据，扩散者身份靠石器技术推断；因干旱消失是与气候记录的对应推论，非直接因果证明。
+  status: candidate
+  kind: history
+  imageUrl: null
+  imageSourceUrl: https://www.science.org/doi/10.1126/science.aeg9511
+  imageSource: Science 论文，2026-12-17 发表
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 一个碳太少、造不出太阳那样恒星的星系
+  url: https://www.natureasia.com/en/info/press-releases/detail/9503
+  source: Nature 论文 2026-12-16 发表；Nature Asia 新闻稿 12-17
+  radar: 科学 / 天文
+  topic: UMP-DLA-1、原始星系
+  discoveredAt: '2026-12-18'
+  origin: radar
+  note: 事实：UMP-DLA-1 位于大爆炸后约 10 亿年，碳氢比比太阳低约 11000 倍，是迄今测得最原始的星系（比此前纪录再低约 4 倍）；碳、氧丰度低到无法高效形成太阳质量及以下的恒星。靠背景类星体光谱吸收线偶然发现，估计恒星少于 1 万颗。判断：宇宙早期本该到处是这种气体，它却成了孤例，原始不是常态而是幸存。反例：仅一条视线穿过该星系，成分是否代表全星系未知；尘埃冷却仍可能让部分小质量恒星形成；JWST 观测只是已申请。
+  status: candidate
+  kind: other
+  imageUrl: null
+  imageSourceUrl: https://www.natureasia.com/en/info/press-releases/detail/9503
+  imageSource: Nature 论文 2026-12-16 发表；Nature Asia 新闻稿 12-17
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 耶路撒冷地下 156 米：2800 年前的王家雨水系统
+  url: https://cityofdavid.org.il/en/royal-waterworks/
+  source: 以色列文物局+特拉维夫大学，12-15 刊于 Atiqot，12-16 对外宣布
+  radar: 历史制度 / 考古
+  topic: 大卫城、雨水系统、第一圣殿时期
+  discoveredAt: '2026-12-18'
+  origin: radar
+  note: 事实：大卫城 Givati 停车场下发现第一圣殿时期水道，已追踪 156 米，高约 1.1 米、宽约 1.2 米，建于公元前 8 世纪初或更早，使用约 200 年至公元前 586 年巴比伦毁城。侧壁有排水口连接邻近建筑屋顶雨水，推测汇入城南水库；石上烟灰箭头标记证实这就是 1867 年 Charles Warren 记录过、此后失踪近 160 年的那条通道。判断：城市制度的物质证据，富人区的房子第一次被证明接入全城雨水系统；国家能力不是口号，是排水口。反例：王家工程、富人区为研究者推断；全长与水库连接尚未完整发掘证实；Atiqot 原文未直接读到。
+  status: candidate
+  kind: history
+  imageUrl: null
+  imageSourceUrl: https://cityofdavid.org.il/en/royal-waterworks/
+  imageSource: 以色列文物局+特拉维夫大学，12-15 刊于 Atiqot，12-16 对外宣布
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 米兰给 Gio Ponti 一间常设的房间
+  url: https://www.adidesignmuseum.org/en/exhibition-categories/exhibitions/spazio-gio-ponti/
+  source: ADI Design Museum 官方页，2026-12-17 开幕（常设展）
+  radar: 设计 / 文化
+  topic: Gio Ponti、ADI、Domus
+  discoveredAt: '2026-12-18'
+  origin: radar
+  note: 事实：Fulvio Irace 策展，按时间线串起 Ponti（1891–1979）从 1923 年 Richard-Ginori 陶瓷、1928 年创办《Domus》到大型建筑的并行实践；核心线索是轻——Superleggera 椅、陶瓷面、穿孔立面。Fuorisalone 报道展厅约 700 平方米、免费开放，含 Ponti 继承人、Museo Ginori 与帕尔马大学 CSAC 档案合作。判断：Ponti 是设计师作为出版人加建筑师加编辑的原型；ADI 源于他参与创立的工业设计协会与 Compasso d'Oro，展览地点即论点。反例：面积与免费信息来自 Fuorisalone 而非官方页；开幕是否如期未见事后报道。
+  status: candidate
+  kind: other
+  imageUrl: null
+  imageSourceUrl: https://www.adidesignmuseum.org/en/exhibition-categories/exhibitions/spazio-gio-ponti/
+  imageSource: ADI Design Museum 官方页，2026-12-17 开幕（常设展）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 都灵裹尸布的科学家私信，3000 份上网了
+  url: https://www.smallbusinessnewswatch.com/article/963011756-120-hours-with-the-shroud-of-turin-scientists-private-letters-now-online
+  source: STERA 经 EIN Presswire 发布，2026-12-17，archives.shroud.com 上线
+  radar: 鬼集 / 档案
+  topic: 都灵裹尸布、STURP、科学家私信
+  discoveredAt: '2026-12-18'
+  origin: radar
+  note: 事实：档案自称收 1934–2018 年逾 3000 份文件、15 个收藏，含 1978 年 STURP 现场检验团队的 290 份内部文件、1988 年碳十四测年前后的往来信件。免费可检索看首页预览，全文需付费会员（9.99 美元/月起）。判断：鬼集的正统形态——不争论裹尸布真假，争论科学家私下怎么说；一份关于证据如何被生产出来的档案比结论本身更耐看。反例：文件数量、独家性均为 STERA 自述，未经独立核验；发布方是裹尸布研究倡导组织，立场不中立；付费墙后内容未查。
+  status: candidate
+  kind: other
+  imageUrl: null
+  imageSourceUrl: https://www.smallbusinessnewswatch.com/article/963011756-120-hours-with-the-shroud-of-turin-scientists-private-letters-now-online
+  imageSource: STERA 经 EIN Presswire 发布，2026-12-17，archives.shroud.com 上线
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Harvey Goldsmith 逝世，80 岁：把 Live Aid 办成的人
+  url: https://www.iqmagazine.com/2026/12/harvey-goldsmith-cbe-passes-unexpectedly-at-80/
+  source: AP、BBC、IQ Magazine 等 2026-12-17 报道（公布日，确切逝世日期未披露）
+  radar: 人物 / 逝世
+  topic: Harvey Goldsmith、Live Aid
+  discoveredAt: '2026-12-18'
+  origin: radar
+  note: 事实与人物：英国现场音乐产业奠基型 promoter 之一；1985 年与 Geldof、Midge Ure 组织伦敦温布利 Live Aid，同年先办了 Wham! 中国行（西方流行乐队首访）；2005 年 Live 8、2007 年齐柏林飞艇重组演出亦出自他手。公关声明称短病后意外逝世，享年 80，逝世时正筹备 2027-02-03 曼彻斯特 Songs of Freedom 乌克兰义演。为什么是这一周：本周公布逝世，且死在又一场慈善演唱会筹备中途，他以把几万人和电视直播组织起来为业，终点仍在同一件事上。未核实：死因仅称 brief illness；义演是否照常未见确认。
+  status: candidate
+  kind: history
+  imageUrl: null
+  imageSourceUrl: https://www.iqmagazine.com/2026/12/harvey-goldsmith-cbe-passes-unexpectedly-at-80/
+  imageSource: AP、BBC、IQ Magazine 等 2026-12-17 报道（公布日，确切逝世日期未披露）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Steve Biko 诞辰 80 周年（12-18）：他只活了 30 年，新数字档案同日发布
+  url: https://afribeat.com/jaa.html
+  source: Steve Biko 生于 1946-12-18；Song for Biko 多媒体展览/数字档案定于 2026-12-18 发布
+  radar: 人物 / 纪念日 / 档案
+  topic: Steve Biko、黑人意识、数字档案
+  discoveredAt: '2026-12-18'
+  origin: radar
+  note: 事实与人物：南非黑人意识运动奠基思想者，1977 年死于警方拘留，年仅 30 岁；解放先解放头脑的论述影响远超其寿命。2025 年南非已重启对其死因的 inquest，2026 年 9 月听证延期，旧案未结。为什么是这一周：诞辰 80 周年正日加新数字档案/视频同日发布（Music and Heritage Education NPC 制作，国家遗产委员会资助，与 Steve Biko Centre 等合作），把爵士流亡档案带进 10–12 年级课堂与社区；纪念不是仪式，是教材。未核实：以北京时间今晨计南非当地发布尚未举行，属定于今日；inquest 延期细节仅见二手来源。备选同日人物：Spielberg 同为 1946-12-18 生、今日满 80 岁，一生一死对照可成一条，本次只收 Biko 为主选。
+  status: candidate
+  kind: history
+  imageUrl: null
+  imageSourceUrl: https://afribeat.com/jaa.html
+  imageSource: Steve Biko 生于 1946-12-18；Song for Biko 多媒体展览/数字档案定于 2026-12-18 发布
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
