@@ -91,7 +91,7 @@ for (const category of removedBlogCategories) {
   if (existsSync(resolve(pagesRoot, "blogs", category))) failures.push(`已删除博客分类仍存在: ${category}`);
 }
 
-const visibleRoutes = new Set(["/"]);
+const visibleRoutes = new Set(["/", "/about"]);
 const docsByRoute = new Map();
 for (const file of markdownFiles(pagesRoot)) {
   const sourcePath = relative(pagesRoot, file).replace(/\\/g, "/");
@@ -102,6 +102,18 @@ for (const file of markdownFiles(pagesRoot)) {
   const route = routeFor(sourcePath, doc);
   visibleRoutes.add(route);
   docsByRoute.set(route, doc);
+}
+
+const aboutFile = routeFile("/about");
+if (existsSync(aboutFile)) {
+  const aboutHtml = readFileSync(aboutFile, "utf8");
+  if (!/<h1[^>]*>你好，我是 Tomz。<\/h1>/.test(aboutHtml) ||
+      !aboutHtml.includes(`<link rel="canonical" href="${routeUrl("/about")}">`) ||
+      !aboutHtml.includes("知薇") ||
+      !aboutHtml.includes(`src="${expectedBase}/zhiwei-avatar.webp"`) ||
+      !aboutHtml.includes(`href="${expectedBase}/weekly"`)) {
+    failures.push("/about: 静态正文、作者图像或内部链接缺失");
+  }
 }
 
 for (const route of visibleRoutes) {

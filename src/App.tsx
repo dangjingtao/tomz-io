@@ -23,6 +23,7 @@ import { Route, Routes, useLocation } from "react-router-dom";
 import type { ThemeName } from "./types/site";
 import { getPageTitle } from "./utils/page-title";
 import { appBase } from "./utils/paths";
+import { handleMiraAvatarError } from "./utils/avatar";
 
 const themeOptions: { name: ThemeName; label: string }[] = [
   { name: "claude", label: "Claude" },
@@ -102,7 +103,7 @@ function RoutedApp() {
       />
       <Routes>
         <Route path="/" element={<Homepage darkMode={darkMode} />} />
-        <Route path="/about" element={<AboutPage />} />
+        <Route path="/about" element={<AboutPage base={appBase} onMiraAvatarError={handleMiraAvatarError} />} />
         <Route path="/weekly/*" element={<WeeklyPublication />} />
         <Route path="/books" element={<BookshelfHub />} />
         {books.map((book) => (

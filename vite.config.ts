@@ -9,6 +9,10 @@ import { basename, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { StaticRouter } from "react-router-dom";
+import AboutPage from "./src/features/about/AboutPage";
 import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
 import { miraDocs } from "@uichat-mira/docs/vite";
@@ -343,6 +347,21 @@ function siteStaticBuild() {
           jsonLd: collectionJsonLd(context, book, entries),
         });
       }
+
+      const basename = context.base.replace(/\/$/, "");
+      transformed.push({
+        path: "/about",
+        title: "关于 Tomz Dang",
+        description: "了解 Tomz Dang 的开发、产品设计与写作，以及 Mira 和知薇。",
+        body: renderToStaticMarkup(
+          createElement(
+            StaticRouter,
+            { basename, location: `${basename}/about` },
+            createElement(AboutPage, { base: context.base }),
+          ),
+        ),
+        type: "website",
+      });
 
       return transformed;
     },
