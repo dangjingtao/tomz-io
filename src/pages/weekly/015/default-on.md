@@ -2,7 +2,7 @@
 title: "默认开启"
 description: "同意书还在，家长的名字还在系统里。只是开关在人到场之前，就已经被拨好了。"
 group: 见π
-order: 4
+order: 5
 issue: 15
 readTime: 3 分钟阅读
 tags:

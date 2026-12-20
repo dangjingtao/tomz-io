@@ -2,7 +2,7 @@
 title: "51%"
 description: "造智能体的人以为自己在回路里。OpenAI 的自测说，重要性没有把人请回来，只是把不知道换成了以为知道。"
 group: 见π
-order: 3
+order: 4
 issue: 15
 readTime: 3 分钟阅读
 tags:
