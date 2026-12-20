@@ -287,11 +287,11 @@ Folio 0.5 的图片类型和尺寸选项是站点级配置。`src/publishing/sha
 
 ## 9. PWA
 
-`@uichat-mira/folio/pwa` 基于 `vite-plugin-pwa` 生成 manifest、Service Worker 与 `folio-version.json`。预缓存限于站点入口、图标和版本，所有 HTML 导航与重定向由源站处理。
+`@uichat-mira/folio/pwa` 基于 `vite-plugin-pwa` 生成 manifest、Service Worker 与 `folio-version.json`。预缓存只包含入口、样式、图标及版本等必要资源，排除 HTML 与按需脚本。联网时导航由源站决定，保留真实重定向和 404。六个公开根目录的下级阅读页采用 Workbox NetworkFirst，浏览器断网时可尝试按原地址重开之前读取成功的页面。按部署 base 隔离，最多 30 项、14 天，带查询参数和认证头的请求除外。
 
-`src/main.ts` 在空闲时加载 `src/client/pwa.tsx`，通过 `FolioPwaUpdatePrompt` 提示读者选择更新时间。微信内和显式关闭 PWA 的构建清理本作用域的旧注册。
+`src/main.ts` 联网空闲时加载 `src/client/pwa.tsx`。`FolioPwaUpdatePrompt` 让读者选择更新时间。微信内和显式关闭 PWA 的构建清理本作用域的旧注册、预缓存及阅读缓存。新旧资产切换期间，按需模块不可用仍应保留静态阅读和普通链接。
 
-修改 PWA 时必须注意旧 HTML shell 引用已被清理的 hashed assets 这一类发布风险。
+发布前执行[断网重开、升级与恢复演练](folio/PRESERVATION.md)。该文也说明如何盘点外部媒体、从公开资料恢复历史以及保留静态存档。
 
 ## 10. 生产部署
 
