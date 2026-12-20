@@ -1,0 +1,407 @@
+- title: WAICO 理事会在上海实体化运行：300 多名代表出席，首任秘书长任命
+  url: https://www.news.cn/politics/20261219/43f7a5a932e44780aa83c8e4bca5b201/c.html
+  source: 新华社，2026-12-19（原文已直读）
+  radar: AI 业界 / 平台政策 / 全球治理
+  topic: WAICO、政府间组织、中国 AI 治理
+  discoveredAt: '2026-12-20'
+  origin: radar
+  note: 事实：12-19 世界人工智能合作组织（WAICO）理事会全体会议在上海召开，300 多名创始成员国及国际组织代表出席，通过理事会议事规则、秘书处工作条例与财务条例，任命首任秘书长；王毅称其正式投入实体化运行，自称人工智能领域首个政府间国际组织。判断：中国把 AI 治理从倡议变成常设制度平台，后续看秘书处编制、预算与 2027 工作计划。反例：新华社稿未公布秘书长姓名，姓名说法来自肯尼亚 ICT 部声明及二手转述，未在原文核到；组织成立协议为 2026-07 背景，非本日新闻。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：若 WAICO 后续向全球南方输出模型、算力与能力建设项目，中国小团队出海可能多一条多边渠道；目前无具体项目清单，不可写成市场验证。
+  imageUrl: null
+  imageSourceUrl: https://www.news.cn/politics/20261219/43f7a5a932e44780aa83c8e4bca5b201/c.html
+  imageSource: 新华社，2026-12-19（原文已直读）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Anthropic 下一代 Opus 全面封锁预训练研究，自家内部模型豁免
+  url: https://www.channelnewsasia.com/business/anthropic-expands-claude-safeguards-ai-research-6726601
+  source: Channel News Asia 转 Reuters，2026-12-19；Anthropic 12-18 宣布，官方原文未直读
+  radar: AI 业界 / 平台政策
+  topic: 预训练封锁、compute multiplier、自我限速
+  discoveredAt: '2026-12-20'
+  origin: radar
+  note: 事实：自下一代 Opus 起，Claude 将拒绝一切规模的 LLM 预训练研究请求（训练数据、tokenizer、架构、优化器、scaling），默认对所有用户生效，拦截可见并回退旧模型；公开模型训练方式同步调整，目标是其 AI 研发能力不大幅超过 Opus 5.5；Anthropic 自身下一次大预训练推迟至少 6 周，并测试新模型用于造后继者前等待 14 天。判断：前沿实验室第一次公开把不帮别人造前沿模型做成产品级封锁。反例：内部研究模型不受限，构成抽梯子争议；非 LLM 的 ML 与编码不在封锁内；下一代 Opus 无发布日期，封锁尚未生效；官方原文未直读。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：用 Claude 做模型研发的小团队需预备多模型冗余，预训练工作流可能被迫迁移；属风险提示，非机会验证。
+  imageUrl: null
+  imageSourceUrl: https://www.channelnewsasia.com/business/anthropic-expands-claude-safeguards-ai-research-6726601
+  imageSource: Channel News Asia 转 Reuters，2026-12-19；Anthropic 12-18 宣布，官方原文未直读
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: NVIDIA 开源 Cascade-3：30B MoE 仅激活 3B，Terminal-Bench 2.1 自报 85.3
+  url: https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B
+  source: NVIDIA Hugging Face 模型卡，2026-12-18（二手交叉日期，卡页未显示）
+  radar: AI 业界 / 开源 / 模型
+  topic: Cascade-3、本地编码 agent、OpenMDW
+  discoveredAt: '2026-12-20'
+  origin: radar
+  note: 事实：总参约 31.58B、激活约 3B，52 层混合架构（23 Mamba + 23 MoE + 6 attention），1M 上下文，OpenMDW-1.1 许可，基于 Nemotron-3-Nano-30B-A3B-Base 后训练，称构建近 100 万个 agent 环境与任务。自报数字未独立验证：SWE Verified 75.7、Terminal-Bench 2.1 85.3、SWE Pro V1 59.4，HLE（无工具）仅 15.4 为全表最低。判断：卖点是后训练环境规模而非新基座，终端强、知识弱的偏科明显。反例：BF16 权重约 63GB，官方测试硬件为 H100/H200/GB200，本地门槛不低；OpenMDW 非 Apache/MIT，商用须读条款；技术报告未出。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：3B 激活若量化后能在消费级硬件跑稳，小团队可做低成本常驻编码与运维 agent；需先验证 GGUF/MLX 生态与中文任务表现。
+  imageUrl: null
+  imageSourceUrl: https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B
+  imageSource: NVIDIA Hugging Face 模型卡，2026-12-18（二手交叉日期，卡页未显示）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: DeepSeek 3FS 切 vnext 并发首篇系统论文：日均 100 万亿 token、约 1 EiB 存储
+  url: https://github.com/deepseek-ai/3FS
+  source: DeepSeek GitHub 仓库，默认分支已为 vnext，MIT；切换时点 2026-12-18 下午为媒体转述
+  radar: AI 业界 / 开源 / 基础设施
+  topic: 3FS、KVCache、推理成本
+  discoveredAt: '2026-12-20'
+  origin: radar
+  note: 事实：vnext 新增纠删码与专用 KVCache client（chunk API 直读存储，不再把缓存当普通文件）；README 确认专用 300 节点实例存约 100 PiB KVCache，平均聚合读带宽 6.3 TiB/s、峰值 10.8 TiB/s，中位读延迟 14.7ms，缓存命中率 V4-Flash 约 95.0%、V4-Pro 97.6%。判断：长上下文与 agent 场景的成本拐点在缓存命中，生产级存储架构开源是罕见的 infra 披露。反例：全部为 DeepSeek 自家生产集群自报，未独立验证；日均超 100 万亿 token、总存储约 1 EiB 等为论文二手转述，未直读论文 PDF；仓库已有 vnext 安全与正确性 issue，部署需谨慎。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：国内做长上下文 API 与 agent 的小团队可评估借 3FS 思路做 SSD 层 KVCache 降本，但 300 节点量级不可直接平移，先做小规模命中率测算。
+  imageUrl: null
+  imageSourceUrl: https://github.com/deepseek-ai/3FS
+  imageSource: DeepSeek GitHub 仓库，默认分支已为 vnext，MIT；切换时点 2026-12-18 下午为媒体转述
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: OpenAI 模型 28 小时为陌生芯片写出 97% roofline 的 kernel
+  url: https://openai.com/index/faster-inference-with-etched/
+  source: OpenAI 官方博客，2026-12-18（日期为二手交叉，页面未显示）
+  radar: AI 业界 / 能力拐点 / 芯片软件
+  topic: Etched、kernel 生成、异构算力
+  discoveredAt: '2026-12-20'
+  origin: radar
+  note: 事实：OpenAI 与 Etched 合作，模型仅凭文档（架构自述不在训练数据内）从零写出 Kimi-K3 Gated MLA kernel，28 小时优化到 97% roofline，余弦相似度大于 0.999；Kimi-K3-2.8T prefill 吞吐 30 小时再提升 14.2%；DeepSeek-V3.1 671B decode 在并发 1/16/256 分别提升 27%/49%/116%。判断：若成立，新芯片软件适配周期从团队数周数月压缩到天级，直接改变定制 ASIC 可行性。反例：全部为 OpenAI 自报，无绝对 tok/s、无代码、无第三方复现，未公布模型、算力预算与人工介入程度；97% 是单个 kernel 对估算上限，非整机性能；Etched 一代系统仍在量产爬坡。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：国产与小众推理芯片厂商若能拿到同类 kernel 自动生成能力，生态短板可被部分对冲；但该能力目前在 OpenAI 手里，非可采购商品。
+  imageUrl: null
+  imageSourceUrl: https://openai.com/index/faster-inference-with-etched/
+  imageSource: OpenAI 官方博客，2026-12-18（日期为二手交叉，页面未显示）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Prime Intellect 开源 INTELLECT-4：284B/激活 13B，MIT，连训练栈一起放出
+  url: https://www.primeintellect.ai/blog/intellect-4
+  source: Prime Intellect 官方博客，2026-12-18 发布、12-19 上 OpenRouter（日期二手交叉）
+  radar: AI 业界 / 开源 / 模型
+  topic: INTELLECT-4、RLM、开源后训练
+  discoveredAt: '2026-12-20'
+  origin: radar
+  note: 事实：基于 DeepSeek-V4-Flash 基座全量后训练，284B 总参、13B 激活、1M 上下文，原生按 recursive language model 训练（持久 Python kernel 写代码调工具、分派子 agent、自我压缩上下文）；权重 MIT 开源，prime-rl、verifiers、Prime Agent 训练与运行栈同步开源；RL 自述 1130 步、9.5 天、456 张 B200、超 500 万 rollouts。自报综合均分 54.3%、Terminal-Bench 2.1 81.0，未独立验证。判断：卖点是可复现的开源后训练全栈而非又一个权重。反例：对比表自家用 RLM harness、对手用生产 harness且取较高者，不可横比；284B 自托管是多卡节点活儿；免费档收集 traces 训练下一版。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：中国小团队可借其开源栈在国产基座上复刻长程 agent 后训练管线；先验证 harness 绑定程度与中文任务迁移。
+  imageUrl: null
+  imageSourceUrl: https://www.primeintellect.ai/blog/intellect-4
+  imageSource: Prime Intellect 官方博客，2026-12-18 发布、12-19 上 OpenRouter（日期二手交叉）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 腾讯 WorkBuddy 内置阿里 Qwen4-Max：2.4 万亿参数，订阅用户优先
+  url: https://www.ithome.com/1/044/423.htm
+  source: IT之家，2026-12-19；腾讯与阿里官方原文未直读
+  radar: AI 业界 / 中国落地 / 平台
+  topic: WorkBuddy、Qwen4-Max、模型超市
+  discoveredAt: '2026-12-20'
+  origin: radar
+  note: 事实：12-19 腾讯办公 agent WorkBuddy 宣布内置阿里 Qwen4-Max（自述 2.4 万亿参数、原生视觉、1M 上下文），因资源紧张订阅用户优先、后续逐步全量；其模型菜单此前已含 DeepSeek-V4.1-Flash、MiniMax-M4、GLM-5.4/5.3、Kimi-K3.1-Pro 等。判断：中国办公 agent 平台正变成模型超市，分发与工作流入口的价值高于自有模型独占。反例：参数与能力为厂商自述，未独立验证；Qwen4-Max 本体是 11 月已发布模型，本日新闻是渠道接入而非新模型；全量开放无时间表。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：小团队做办公 agent 不必自研模型，拼工作流、数据接入与积分定价；但入口被大厂平台聚合后，独立分发（微信与企微生态）仍是硬约束。
+  imageUrl: null
+  imageSourceUrl: https://www.ithome.com/1/044/423.htm
+  imageSource: IT之家，2026-12-19；腾讯与阿里官方原文未直读
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Google 开源 SpannerCG：编码 agent token 自报最高省 50%、工具调用省 65%
+  url: https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner
+  source: Google Cloud 官方博客，2026-12-19
+  radar: AI 业界 / 开源 / 开发工具
+  topic: SpannerCG、代码图、MCP
+  discoveredAt: '2026-12-20'
+  origin: radar
+  note: 事实：Spanner code graph 为开源代码图索引加 MCP 工具，把语法结构、符号定义、调用路径、跨仓依赖索引进 Spanner，经 MCP 接 Claude Code、Antigravity、Codex；源码留在客户环境，图元数据存自有 Spanner 实例。Google 内部 A/B 自报最高少用 50% token、少 65% 工具调用，未独立验证，且自承随代码库结构、语言与推理强度而变。判断：若 agent 大量预算花在找代码，代码图是确定的降本杠杆。反例：生产使用需付费 Spanner Enterprise 实例，开源的是工具不是后端；未公布测试仓库、模型与轮次；同类产品早已存在，新意在分发。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：国内团队可用本地图数据库加 MCP 做无云锁定的代码图服务，卖点是省 token 而非换模型；需先在自有仓库测真实节省率。
+  imageUrl: null
+  imageSourceUrl: https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner
+  imageSource: Google Cloud 官方博客，2026-12-19
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 传 Kimi K3.2 Flash 已部署内测：1M 上下文加视觉视频，国产芯片推理
+  url: https://www.ithome.com/1/044/543.htm
+  source: IT之家，2026-12-19；源头为 X 博主爆料加晚点此前报道，未直读全文
+  radar: AI 业界 / 模型 / 中国落地
+  topic: Kimi K3.2 Flash、国产芯片推理
+  discoveredAt: '2026-12-20'
+  origin: radar
+  note: 事实：仅有爆料称月之暗面首款 Flash 级模型 Kimi K3.2 Flash 已部署、早期测试者试用中，保留 1M 上下文，具备视觉、视频与推理；晚点此前称该 Flash 模型可用国产芯片推理。判断：若属实，Flash 档加国产芯片推理是成本与供应链双信号。反例：截至 12-20 月之暗面无官方公告、模型卡、Model ID 或定价，K3.2 与 Flash 是否同一模型未明；全部规格为传闻，未独立验证。hold，待官方发布。
+  status: hold
+  kind: news
+  imageUrl: null
+  imageSourceUrl: https://www.ithome.com/1/044/543.htm
+  imageSource: IT之家，2026-12-19；源头为 X 博主爆料加晚点此前报道，未直读全文
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Polystatus：输入域名约 10 秒生成免费状态页，12-19 登 Product Hunt 当日第 1（186 票）
+  url: https://polystatus.dev/blog/best-status-pages
+  source: Product Hunt 2026-12-19；Polystatus 官方博客
+  radar: 全球创新产品 / 开发工具
+  topic: 状态页、免费获客、MCP、Cloudflare Workers
+  discoveredAt: '2026-12-20'
+  origin: radar
+  note: 事实：AI SRE 创业公司 Polylane 的免费工具，输入域名即从 DNS 与证书日志自动发现公开服务、匹配 Logo 与品牌色、做 HTTPS 可用性检查；认领后可用自定义域名、发 incident、邮件与 Webhook 与 RSS 订阅，并通过远程 MCP 让编码 agent 开、更新、关闭 incident。架构为 Cloudflare Workers 加每页一个 SQLite Durable Object 加 D1 索引，官方称近乎零服务器成本。判断：免费工具做获客漏斗，把收费的自定义域名状态页免费送，页脚署名导向付费 AI 根因分析。反例：认领页每 15 分钟检查一次，远粗于专业监控；免费是否长期、用户量与转化率未披露，186 票不是市场验证。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：国内独立开发者与小 SaaS 缺便宜状态页加故障通知，微信与飞书群机器人通知更贴合；但需 ICP 备案域名与国内云，免费模式靠主产品转化才成立，单做状态页收费空间小。
+  imageUrl: null
+  imageSourceUrl: https://polystatus.dev/blog/best-status-pages
+  imageSource: Product Hunt 2026-12-19；Polystatus 官方博客
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Agentrail：开源 Agent 分析与评测网关上 PH，免费层每月 100 万事件、5000 次 journey
+  url: https://www.agentrail.co/
+  source: Product Hunt 2026-12-19；Agentrail 官方定价页
+  radar: 开发工具 / AI 基础设施
+  topic: Agent 分析、评测、开源核心、用量定价
+  discoveredAt: '2026-12-20'
+  origin: radar
+  note: 事实：面向被外部 AI agent 使用的软件产品，追踪 agent 在网站、文档、API、CLI、MCP 等表面的完整 journey、失败点与转化流失；在隔离沙箱用 9 种 harness 乘 9 个模型家族跑评测；含 Agent Gateway 做运行时访问治理。核心 Apache-2.0 开源，可 Docker Compose 自托管；云免费层每月 1M 事件、5000 journeys、10 次托管评测，超量 0.002 美元/journey、1 美元/评测，BYOK 不计额度。判断：当用户从人变成 agent，Agent 版分析加评测成为独立预算项。反例：已分析 18.4M+ 会话、72 小时 200+ stars 为厂商自报，未第三方核实；客户与收入未披露。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：国内做 MCP 与 API 的团队同样看不见 agent 怎么用自己的产品，自托管开源核心可绕开数据出境顾虑；但国内 agent 流量规模与付费意愿未验证。
+  imageUrl: null
+  imageSourceUrl: https://www.agentrail.co/
+  imageSource: Product Hunt 2026-12-19；Agentrail 官方定价页
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Vesper：12-19 上线 iPhone 远程控制 Mac，内置 Claude Code 与 Codex，无账号无订阅
+  url: https://rss.globenewswire.com/news-release/2026/12/19/3424767/0/en/vesper-launches-remote-desktop-app-for-mac-that-controls-claude-code-and-codex-from-an-iphone.html
+  source: GlobeNewswire 发布稿，2026-12-19；macremote.io 官网材料
+  radar: 全球创新产品 / 开发工具
+  topic: 远程桌面、移动端 agent 控制、Mac mini
+  discoveredAt: '2026-12-20'
+  origin: radar
+  note: 事实：Synscribe 出品的原生 Apple 远程桌面，iPhone、iPad、Mac 同步上线；虚拟显示让无头 Mac mini 无需显示器，同一 app 内置 Claude Code、Codex 与 Shell，可从手机在指定文件夹或新 git worktree 启动会话、看谁在等你、一键回复；声称无账号、无服务器中转画面与按键，家中直连、外出走用户自有 Tailscale，Face ID 解锁。判断：把远程桌面和手机上盯 agent 合成一个产品，正对 Mac mini 常开跑 agent 的工作流。反例：需 Apple Silicon 加 macOS 26 与 iOS 26 以上，无 Windows、Linux、Android；不管理睡眠；无订阅为上线材料说法，发布稿未公布价格，长期收费未确认；无用户与收入数据。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：国内 Mac mini 加 agent 用户群真实存在，但 Tailscale 在国内网络体验参差、App Store 付费转化与无订阅变现都是问号；小团队做同类需先解决异地组网与合规中继。
+  imageUrl: null
+  imageSourceUrl: https://rss.globenewswire.com/news-release/2026/12/19/3424767/0/en/vesper-launches-remote-desktop-app-for-mac-that-controls-claude-code-and-codex-from-an-iphone.html
+  imageSource: GlobeNewswire 发布稿，2026-12-19；macremote.io 官网材料
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: NeedleVox：约 3.2 MB 纯 Swift 离线 Mac 语音输入，30 天试用后 24.99 美元一次性买断
+  url: https://www.producthunt.com/products/needlevox
+  source: Product Hunt 2026-12-19；作者站对比页 v0.5.3
+  radar: 独立开发者 / 全球创新产品
+  topic: 语音输入、本地优先、一次性定价
+  discoveredAt: '2026-12-20'
+  origin: radar
+  note: 事实：独立开发者 hooosberg 作品，借 macOS 26 系统端侧语音引擎不打包模型：app 约 3.2 MB、空闲约 20 MB RAM、100% 离线、无账号、14 个离线语音包、10 种界面语言。定价 30 天全功能试用免卡，早鸟 24.99 美元一次性（原价 49 美元，3 台 Mac，离线验签），团队版 69 美元/10 台，14 天退款。判断：系统级端侧语音 API 成熟后，过去要云端订阅或 GB 级本地模型的事，一个 3 MB 原生 app 加一次性定价就能做。反例：仅 macOS 26 以上 Apple Silicon，闭源；规则化文本清理不如 LLM 重写；延迟与准确率为作者自测，无销量数据。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：中文语音输入需求大、离线隐私卖点成立，一次性买断契合国内用户对订阅的抵触；但需验证 macOS 26 中文端侧识别质量，支付走 App Store 与海外渠道。
+  imageUrl: null
+  imageSourceUrl: https://www.producthunt.com/products/needlevox
+  imageSource: Product Hunt 2026-12-19；作者站对比页 v0.5.3
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Morphy：单人桌面 Agent 画布，Stripe 核实 1176 美元 MRR、123 订阅，Pro 现价 14 美元/月
+  url: https://www.appmorphy.com/pricing
+  source: OPC Report 2026-12-19（引 Stripe 核实数据，截至 2026-12-12）；Morphy 官方定价页
+  radar: 独立开发者 / 小团队商业模式
+  topic: Agent 工作台、自带账号、收入核实
+  discoveredAt: '2026-12-20'
+  origin: radar
+  note: 事实：2026-10 单人创办的桌面画布，并排运行 Claude Code、Codex、Gemini 等编码 agent，用户用自己已付费的模型账号，Morphy 不转售 token。Stripe 核实口径：首个 30 天 1948 美元、近 30 天 2370 美元、MRR 1176 美元（123 订阅，均价 9.56 美元，两个月增 137%）、累计 3050 美元。免费层完整但限 3 个 agent 与 2 个项目，Pro 现价 14 美元/月、终身 299 美元。判断：难得的可核实小收入样本，不付模型成本、免费层限量不限功能。反例：MRR 仍小，获客渠道未公开；品类拥挤，平台方若自带多 agent 画布即被挤压。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：自带账号加本地画布模式在国内同样成立且避开模型合规与 token 成本；难点是国内开发者付费习惯与支付渠道，一次性或年付可能优于月订阅，分发靠开发者社区。
+  imageUrl: null
+  imageSourceUrl: https://www.appmorphy.com/pricing
+  imageSource: OPC Report 2026-12-19（引 Stripe 核实数据，截至 2026-12-12）；Morphy 官方定价页
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Snap by Brila：拍一段店铺视频生成免费单页网站，12-18 上 PH 约 213 票
+  url: https://www.producthunt.com/products/snap-by-brila
+  source: Product Hunt 2026-12-18；官方页 snap.brila.ai 二手核实
+  radar: 全球创新产品 / 中国落地机会
+  topic: 视频生成网站、小商户、音视频理解
+  discoveredAt: '2026-12-20'
+  origin: radar
+  note: 事实：Icons8 团队出品，用手机边走边拍边说（店名、卖什么、营业时间、联系方式），模型同时看视频听音频，生成一页静态站免费托管，可语音、文字、录屏修改，可下载单个 HTML；原视频处理后删除。厂商称使用 GPT-6.3 Astra 音视频理解，未独立核实；制作方明确没提到、没拍到的价格绝不编造，并承认录制提示漏了价格项。判断：把建站输入从打字换成拍摄，是面向非技术用户的真创新。反例：Snap 尚无付费层、无自定义域名；Brila 原产品定价与已生成页面数是另一条产品线数字，不能算 Snap 的市场验证；无购物车与支付。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：国内小店真实阵地是微信生态而非独立网站，单页站 SEO 价值弱；可迁移的是拍视频生成门店页、价目表、预约页的输入方式，落地须接微信支付与小程序审核。
+  imageUrl: null
+  imageSourceUrl: https://www.producthunt.com/products/snap-by-brila
+  imageSource: Product Hunt 2026-12-18；官方页 snap.brila.ai 二手核实
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: sideby：中国独立开发者 Adonis0123 的 AI 编程 CLI 多账号并行管理器，MIT 开源
+  url: https://github.com/Adonis0123/sideby
+  source: 中国独立开发者项目列表 2026-12-19 新增；npm 包 sideby
+  radar: 中国独立开发者现场 / 开发工具
+  topic: 多账号、额度面板、本地优先
+  discoveredAt: '2026-12-20'
+  origin: radar
+  note: 事实：同时运行工作号、个人号、API 账号（支持 Claude Code、Codex、Grok Build、pi、Antigravity），每账号独立目录与终端，软链接共享 skills 与 hooks，内置本地 5h 与 7d 额度面板与 macOS 状态栏；纯本地、声称不读凭据；MIT 开源，npm 安装，需 Node 22.18 以上，macOS 与 Linux。判断：直击重度 agent 用户多订阅额度轮换与配置漂移的真实痛点，不读凭据、本地面板是信任设计。反例：12-19 只是收录日，项目此前已迭代，非当日首发；无 star 与下载量核实数字；多账号轮换与各平台服务条款的边界需用户自担。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：本身即中国现场；变现未明，价值在社群声誉与后续付费工具入口。
+  imageUrl: null
+  imageSourceUrl: https://github.com/Adonis0123/sideby
+  imageSource: 中国独立开发者项目列表 2026-12-19 新增；npm 包 sideby
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 码探 CodeDigger：北京开发者量化 78 个前端仓库接手要读多久，中位数 92.8 分钟
+  url: https://codedigger.leongao.me/appraise/
+  source: GitHubDaily 与 TNT-Weekly 自荐 2026-12-18；中国独立开发者列表 2026-12-18 收录
+  radar: 中国独立开发者现场 / 开发工具
+  topic: 开源选型、数据产品、浏览器端计算
+  discoveredAt: '2026-12-20'
+  origin: radar
+  note: 事实：免费免注册，浏览器直连 GitHub API 现算任意公开仓库的接手成本（核心行数除以 40 行/分钟、测试体量、维护活跃度、先读哪三个文件），无后端、不上传代码。配套数据集 78 个主流前端与 TS 仓库，中位读通 92.8 分钟、p90 322 分钟；star 与读通时间 Spearman 0.403，star 仅解释约 12% 差异。数据 CC BY 4.0，口径与生成脚本开源。判断：把接手成本从拍脑袋变成可复算的数，且作者主动写明边界。反例：40 行/分钟为假设参数、行数由字节折算有偏差；无用户量与收入，免费工具持续维护动力待观察。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：可向外包接手评估、团队技术选型报告收费，但当前免费无后端模式更像声誉资产，分发靠长文而非工具本身。
+  imageUrl: null
+  imageSourceUrl: https://codedigger.leongao.me/appraise/
+  imageSource: GitHubDaily 与 TNT-Weekly 自荐 2026-12-18；中国独立开发者列表 2026-12-18 收录
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: NoModem：5 美元 ESP32-S3 无调制解调芯片、无 SIM 卡跑通 LTE，实验室 24/24 次入网
+  url: https://github.com/jonathanmuller/NoModem
+  source: GitHub 仓库 2026-12-17/18 发布；12-20 GitHub Trending；ChipDispatch 2026-12-18
+  radar: 软硬件 / 开源 / 能力拐点
+  topic: ESP32、软件定义无线电、LTE、SoftSIM
+  discoveredAt: '2026-12-20'
+  origin: radar
+  note: 事实：Jonathan Muller 把 ESP32-S3 的 Wi-Fi 射频当软件定义无线电，在双核 240MHz、512KB RAM 上跑 srsRAN 派生的 LTE 协议栈，SoftSIM 文件替代实体卡，最终呈现为普通 ESP-IDF 网络接口。README 报告线缆连接运营商核心网的实验室小区中 24/24 次签入、获 IP 并完成 DNS、UDP、TCP 交换；含只收不发的基站扫描器。AGPL-3.0，12-20 trending 单日约增 797 stars、总量约 5373。判断：蜂窝连接从必须买调制解调模块变成 5 美元通用芯片加软件。反例：远非产品，链路约 60 秒即断、MTU 仅 80 字节、仅实验室线缆小区验证、未过认证；在授权频段无许可发射在多数法域违法，项目默认关闭发射；24/24 为作者自报。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：乐鑫 ESP32 本就是国产芯片生态，国内硬件团队跟进快；但蜂窝入网涉及进网许可与运营商授权，合规门槛决定它短期只能是研究与教育项目。
+  imageUrl: null
+  imageSourceUrl: https://github.com/jonathanmuller/NoModem
+  imageSource: GitHub 仓库 2026-12-17/18 发布；12-20 GitHub Trending；ChipDispatch 2026-12-18
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 弗朗索瓦·瓦尔泰里逝世，1970 年的空姐娜塔莎告别作者
+  url: https://www.letemps.ch/en/culture/books/francois-walthery-creator-of-natacha-and-a-major-figure-of-franco-belgian-comics-has-died-aged-80
+  source: Le Temps，2026-12-19；引出版社 Dupuis 讣告，已直读
+  radar: 人物 / 鬼集
+  topic: 法语比利时漫画、女性主角、Spirou
+  discoveredAt: '2026-12-20'
+  origin: radar
+  note: 事实：Dupuis 称 François Walthéry 于 12 月 19 日在列日逝世，享年 80 岁；代表作 Natacha 1970 年登上 Spirou，在冒险漫画女性角色仍边缘的年代塑造了自由、现代的女主角，他也是 Marcinelle 学派代表。为什么是这个人、为什么是这一周：本周逝世即触发点，值得回看欧洲大众漫画如何较早把职业女性推到冒险叙事中心。反例：Le Temps 导语写周五逝世，正文引 Dupuis 写 12 月 19 日，日期表述冲突，死因未公布。hold，待出版社或家属确认确切逝世日。
+  status: hold
+  kind: history
+  imageUrl: null
+  imageSourceUrl: https://www.letemps.ch/en/culture/books/francois-walthery-creator-of-natacha-and-a-major-figure-of-franco-belgian-comics-has-died-aged-80
+  imageSource: Le Temps，2026-12-19；引出版社 Dupuis 讣告，已直读
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 玛尔塔·梅萨罗什逝世：第一位赢得柏林金熊奖的女导演，享年 95 岁
+  url: https://www.slantmagazine.com/film/marta-meszaros-dies-95/
+  source: Slant Magazine，2026-12-19；引匈牙利电影人协会公告，已直读
+  radar: 人物 / 历史制度 / 人的现场
+  topic: 东欧电影、女性劳动、家庭记忆
+  discoveredAt: '2026-12-20'
+  origin: radar
+  note: 事实：Márta Mészáros 12 月 18 日久病后逝世，享年 95 岁；1968 年《女孩》为匈牙利首部由女性执导的长片，1975 年《收养》使她成为柏林电影节首位金熊奖女性得主，《给孩子的日记》1984 年获戛纳评审团大奖。为什么是这个人、为什么是这一周：本周逝世；她的作品把父辈在斯大林清洗中消失、女性工作与母职、国家叙事下的私人生活连成一条长线，是不在场的人如何进入电影史的强个案。反例：个别转述写 96 岁，但其生于 1931 年 9 月，2026 年 12 月应为 95 岁。
+  status: candidate
+  kind: history
+  imageUrl: null
+  imageSourceUrl: https://www.slantmagazine.com/film/marta-meszaros-dies-95/
+  imageSource: Slant Magazine，2026-12-19；引匈牙利电影人协会公告，已直读
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 一个近乎人人都有化学标记，缺失时帕金森相关蛋白更易成纤
+  url: https://www.nature.com/articles/s41467-026-81149-5
+  source: Caiella 等，Nature Communications，2026-12-19 发表，已直读论文
+  radar: 科学
+  topic: α-突触核蛋白、NatB、帕金森病机制
+  discoveredAt: '2026-12-20'
+  origin: radar
+  note: 事实：研究者用 CRISPR 敲除人 HAP1 细胞中的 NatB 亚基 NAA20 与 NAA25，发现 α-突触核蛋白的 N 端乙酰化下降，蛋白稳定性与膜结合减弱，在预制纤丝播种条件下更易形成纤丝；同时发现其他酶可部分备份。判断：价值在于把一个近乎 100% 存在的默认标记变成可实验拆解的保护机制。反例：这是培养细胞模型，部分聚集实验依赖过表达与外加纤丝播种；不能据此断言患者体内乙酰化下降导致帕金森病，也不是治疗证据。
+  status: candidate
+  kind: other
+  imageUrl: null
+  imageSourceUrl: https://www.nature.com/articles/s41467-026-81149-5
+  imageSource: Caiella 等，Nature Communications，2026-12-19 发表，已直读论文
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 只发现过四颗的甲龙头骨，短期摆进史密森的工作实验室
+  url: https://www.smithsonianmag.com/smithsonian-institution/this-magnificent-ankylosaurus-skull-is-among-the-most-complete-ever-discovered-it-could-be-key-to-revealing-some-of-the-armored-dinosaurs-secrets-180990082/
+  source: Smithsonian Magazine，2026-12-18，已直读
+  radar: 科学 / 人的现场
+  topic: 古生物、博物馆数字化、商业化石
+  discoveredAt: '2026-12-20'
+  origin: radar
+  note: 事实：2024 年在蒙大拿约 6700 万年前地层中发掘的近完整 Ankylosaurus 头骨，是该属已知第四颗头骨；12 月 18 日起在美国国家自然历史博物馆 FossiLab 短期展出至 2027-01-03，并已做摄影测量三维扫描，计划 CT 研究其迂回鼻腔。判断：著名恐龙其实样本极少与开放数字化，是比怪兽奇观更值得写的角度。反例：头骨仍缺部分骨骼，下颌可能被古河流冲失；鼻腔功能尚无结论；标本由商业化石商发掘、慈善家购买后捐赠，公共收藏与市场路径的关系应保留。
+  status: candidate
+  kind: other
+  imageUrl: null
+  imageSourceUrl: https://www.smithsonianmag.com/smithsonian-institution/this-magnificent-ankylosaurus-skull-is-among-the-most-complete-ever-discovered-it-could-be-key-to-revealing-some-of-the-armored-dinosaurs-secrets-180990082/
+  imageSource: Smithsonian Magazine，2026-12-18，已直读
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 深圳设计博物馆正式挂牌，南馆五展同日开放
+  url: https://www.hkcd.com.hk/hkcdweb/content/2026/12/19/content_8791496.html
+  source: 香港商报，2026-12-19，已直读
+  radar: 设计 / 历史制度
+  topic: 城市文化机构、岭南非遗、陶瓷与图形印
+  discoveredAt: '2026-12-20'
+  origin: radar
+  note: 事实：深圳设计博物馆 12 月 18 日在深圳湾文化广场挂牌，12 月 19 日起南馆五展开放，包括岭南非遗、设计中的人性与人形、当代陶瓷、西泠印社图形印与 Es Devlin《我心归处》；馆舍逾 5 万平方米、藏品千余组。判断：信号不在又开一座馆，而在制造业城市试图把设计从产业能力转成可收藏、可研究、可公共讨论的历史。反例：深圳湾文化广场 2025 年 11 月已开幕，本次是专业机构挂牌与五展集中开放，不能写成建筑首次落成；成效仍待收藏与研究产出验证。
+  status: candidate
+  kind: other
+  imageUrl: null
+  imageSourceUrl: https://www.hkcd.com.hk/hkcdweb/content/2026/12/19/content_8791496.html
+  imageSource: 香港商报，2026-12-19，已直读
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 巫鸿策展徐累：画家与艺术史家在同一座图像世界相遇
+  url: https://www.dangdaiyishu.com/app/13-view-26600.shtml
+  source: 中国当代艺术网展讯，展览 2026-12-20 在北京泰康美术馆开幕；馆方官网原文未直读
+  radar: 设计 / 人的现场 / 鬼集
+  topic: 当代绘画、艺术史方法、图像迁移
+  discoveredAt: '2026-12-20'
+  origin: radar
+  note: 事实：徐累的图像世界——绘画与思考在此相遇由巫鸿策展，聚焦徐累 2006 至 2026 年创作，并把策展人的艺术史线索直接写进展览结构。判断：它把策展从解释作品推进到两种观看方法互相改写，画家让多重历史在一幅画中获得形体，艺术史家追问这种相遇如何可能。反例：当前链接是行业媒体展讯，作品件数、展期细节应再以馆方页面核对；展览文本的宏大叙事不能替代现场观看。
+  status: candidate
+  kind: other
+  imageUrl: null
+  imageSourceUrl: https://www.dangdaiyishu.com/app/13-view-26600.shtml
+  imageSource: 中国当代艺术网展讯，展览 2026-12-20 在北京泰康美术馆开幕；馆方官网原文未直读
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 萩尾望都的欧洲原画，住进京都百年英式洋馆
+  url: https://www.asahigroup-oyamazaki.com/staffblog/2026/12/19/983dd5dc17645c96d6a9f21a4fa70aeb3f2eaa5a.html
+  source: 朝日集团大山崎山庄美术馆馆方日志，2026-12-19，已直读
+  radar: 设计 / 鬼集
+  topic: 少女漫画、欧洲想象、建筑与原画
+  discoveredAt: '2026-12-20'
+  origin: radar
+  note: 事实：美术馆开馆 30 周年展萩尾望都展——对欧洲的憧憬 12 月 19 日开幕，以《波族传奇》《托马的心脏》等欧洲背景漫画原画为中心；萩尾 1972 年首次赴欧、1973 年在英国留学约半年。判断：展览真正有意思的不是 IP 陈列，而是日本漫画家如何把异国文学、旅行经验与都铎哥特式洋馆空间叠成一种想象的欧洲。反例：馆方日志未列原画确切件数，二级报道称 200 余件、约 220 件，引用需注明来源层级。
+  status: candidate
+  kind: other
+  imageUrl: null
+  imageSourceUrl: https://www.asahigroup-oyamazaki.com/staffblog/2026/12/19/983dd5dc17645c96d6a9f21a4fa70aeb3f2eaa5a.html
+  imageSource: 朝日集团大山崎山庄美术馆馆方日志，2026-12-19，已直读
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 罗马把赝品请进博物馆：假作如何污染历史记忆
+  url: https://www.turismoroma.it/it/node/181479
+  source: 罗马市旅游官方站，展览 2026-12-19 至 2027-06-30，已直读
+  radar: 历史制度 / 鬼集
+  topic: 艺术伪造、文化遗产执法、真实性
+  discoveredAt: '2026-12-20'
+  origin: radar
+  note: 事实：罗马国家博物馆在戴克里先浴场八角厅推出 A regola d’arte. Indagini sul falso，与文化遗产宪兵、帕多瓦大学、罗马第三大学合作，作为意大利赝品数据库项目 F.A.T.A. 的收官展；展品横跨陶瓷、钱币、金工、绘画与伪造文件，并回溯 1940 年代末未实现的赝品展计划。判断：赝品在这里不是笑料，而是会改写文明叙述的假证人；博物馆公开自己的误判与鉴定过程，本身就是制度信号。反例：个别报道写 12 月 18 日已向公众开放，官方旅游站写 19 日起，可能是预展与正式开放之别。
+  status: candidate
+  kind: history
+  imageUrl: null
+  imageSourceUrl: https://www.turismoroma.it/it/node/181479
+  imageSource: 罗马市旅游官方站，展览 2026-12-19 至 2027-06-30，已直读
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
