@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { readingCacheName } from "../src/utils/wechat-pwa.ts";
 
 const dist = resolve(process.cwd(), "dist");
 if (!existsSync(dist)) throw new Error("dist does not exist");
@@ -36,7 +37,11 @@ if (process.env.VITE_DISABLE_PWA === "1") {
 self.addEventListener("install", event => event.waitUntil(self.skipWaiting()));
 self.addEventListener("activate", event => event.waitUntil((async () => {
   const clients = await self.clients.matchAll({ type: "window" });
-  await caches.delete("workbox-precache-v2-" + self.registration.scope).catch(() => {});
+  const scope = self.registration.scope;
+  await Promise.allSettled([
+    caches.delete("workbox-precache-v2-" + scope),
+    caches.delete(${JSON.stringify(readingCacheName(""))} + new URL(scope).pathname),
+  ]);
   await self.registration.unregister();
   await Promise.allSettled(clients.map(client => client.navigate(client.url)));
 })()));

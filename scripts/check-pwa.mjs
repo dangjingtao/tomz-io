@@ -10,6 +10,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { readingCacheName } from "../src/utils/wechat-pwa.ts";
 import { browserFixture, waitForBrowserState } from "./browser-fixture.mjs";
 
 // Two actual, independently built publications. No changes to either output.
@@ -20,7 +21,8 @@ assert.notEqual(
   readFileSync(join(next, "sw.js"), "utf8"),
   "Use two distinct builds or change one published page between builds",
 );
-const version = JSON.parse(readFileSync(join(next, "folio-version.json"), "utf8")).version;
+const retiring = process.argv[4] === "--retire";
+const version = retiring ? null : JSON.parse(readFileSync(join(next, "folio-version.json"), "utf8")).version;
 const folder = mkdtempSync(join(tmpdir(), "tomz-upgrade-"));
 const dir = join(folder, "current");
 const swap = join(folder, "new");
@@ -79,9 +81,40 @@ try {
       await page.evaluate(() => {
         document.documentElement.dataset.reading = "1";
       });
+      if (retiring) {
+        await waitForBrowserState(
+          page,
+          async (name) => {
+            const cache = await caches.open(name);
+            return Boolean(await cache.match(location.href));
+          },
+          readingCacheName(mount + "/"),
+        );
+        await page.evaluate(async () => {
+          await caches.open("another-site");
+        });
+      }
       symlinkSync(next, swap, "dir");
       renameSync(swap, dir);
       await page.evaluate(async () => (await navigator.serviceWorker.ready).update());
+      if (retiring) {
+        await waitForBrowserState(
+          page,
+          async () =>
+            !navigator.serviceWorker.controller &&
+            !(await navigator.serviceWorker.getRegistration()) &&
+            !document.documentElement.dataset.reading,
+        );
+        assert.deepEqual(await page.evaluate(() => caches.keys()), ["another-site"]);
+        assert.equal(await page.locator('link[rel="manifest"]').count(), 0);
+        assert.equal(page.url(), address(article));
+        assert.equal(await page.locator("h1").innerText(), "物质为什么会醒来");
+        console.log(
+          "Unregistered preview, removed only scoped caches, returned to current article",
+          mount || "/",
+        );
+        return;
+      }
       await waitForBrowserState(
         page,
         async () => (await navigator.serviceWorker.getRegistration())?.waiting?.state === "installed",
