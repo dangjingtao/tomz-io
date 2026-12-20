@@ -83,7 +83,7 @@ Folio 的 `staticRoutes` 负责逐页输出，开发环境用 `virtual:folio/con
 - [OPC 探索](../../src/pages/books/opc/_book.yml) 按作者原有的五篇编号编排。原生图像工具创作的[书封](../../public/books/covers/opc.webp)采用一人工作室、窗外厂房与远山的版画构图，部署为 720 × 960 WebP。`entries` 是有序的原始文章路径，也可与本书原生章节混排。缺项、重复或跨书错误会注明书目和条目序号。书目页和目录订阅指回博客，不生成新正文。
 - 两套路径各 260 个 sitemap 地址，246 篇正文，6 本书、73 个收录关系。另用独立完整 Git 目录运行 `pnpm run external-books:production`，逐项核对 `.mira-cache/external-content-history.json` 的来源与精确 SHA。《气数》三篇均来自 `dangjingtao/qishu@d0990fa97b917d9adc9392ee1cc270d0e72b4672`。外部书组合为 264 个地址、249 篇正文、7 本书、76 个收录关系，未把副本带入本站。两套组合均保留 138 条跳转，无旧 URL、作者或时间丢失。
 - `node scripts/check-library.mjs <dist>` 在 390px 触摸环境测试分类、复制链接、Web Share 调用分支（模拟接收端）、杂志封面与目录、知薇单篇、第一和末篇到达、书籍原始地址、往返阅读。禁用脚本后在 768px 再测。导入外部书时自动核验《气数》。`EXPECTED_BASE=tomz-io` 切换子路径。此次 `pnpm run test` 为 32 + 18 项。
-- 实测懒加载封面未到达前，旧期号的链接可能为零高度。现在用实测宽高预留位置。构建期 Sharp 直接读本地文件及暂存的 R2 对象，无网络依赖。远程分享图用 `node scripts/inspect-remote-covers.mjs <根路径产物> [含外部书的根路径产物]` 增量读取公开图片，仅保存格式、宽高。加 `--refresh` 会按传入的完整目录重测并替换数据。共 18 张，含 014 的 WebP 1086 × 1448。
+- 实测懒加载封面未到达前，旧期号的链接可能为零高度。现在用实测宽高预留位置。构建期 Sharp 直接读本地文件及暂存的 R2 对象，无网络依赖。远程分享图用 `node scripts/inspect-remote-images.mjs <根路径产物> [含外部书的根路径产物]` 增量读取公开图片，仅保存格式、宽高。加 `--refresh` 会按传入的完整目录重测并替换数据。共 18 张，含 014 的 WebP 1086 × 1448。
 - 历史风险在 `/blog-assets/cats-and-dogs-doing-ai/chat-selfmock.webp`。线上与仓库为同一份 10,640 字节的文件，RIFF 声明 13,350 字节。Chromium 156 能解码为 560 × 486，Sharp 拒绝解析。此前的 SVG 内嵌文件也不完整，未重画、补字节或替换脱敏原件。保留替代文字与明确的构建警告，跨浏览器完整性需用可核实的原始脱敏图复核。
 
 ## 第六阶段 · 项目、画廊与作者（#242、#243）

@@ -1,11 +1,11 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
-import remoteCovers from "../content/remote-covers.json";
+import remoteImages from "../content/remote-images.json";
 import { siteUrl } from "../site.config";
 
 type Image = { width: number; height: number; type: string };
-const images = new Map<string, Image>(Object.entries(remoteCovers));
+const images = new Map<string, Image>(Object.entries(remoteImages));
 
 // Publishing only. Read the actual bytes, including local files that the
 // existing R2 workflow has already converted and mapped to content URLs.

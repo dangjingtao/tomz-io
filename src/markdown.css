@@ -93,6 +93,10 @@
   text-decoration-color: currentColor;
 }
 .md-anchor {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 1.75rem;
+  min-block-size: 1.75rem;
   padding-inline: 0.32em;
   font: 400 0.8em var(--font-sans);
   color: var(--accent);
@@ -296,7 +300,9 @@
     padding-left: 1em;
   }
   .md-anchor {
-    opacity: 0.78;
+    min-inline-size: 2rem;
+    min-block-size: 2rem;
+    opacity: 1;
   }
 }
 
@@ -426,10 +432,10 @@
   display: inline-block;
   padding-block: 0.18rem;
 }
+/* Keep intrinsic width and height hints while waiting for a remote cover. */
 .issue-reader .markdown > p:first-child img {
   max-height: 70vh;
-  width: auto;
-  margin-inline: auto;
+  object-fit: contain;
 }
 
 .idea-in-reader {

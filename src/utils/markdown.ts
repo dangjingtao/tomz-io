@@ -1,5 +1,10 @@
 import { renderFolioMarkdown } from "@uichat-mira/folio";
 import { load } from "cheerio";
+import commonsThumbnails from "../content/commons-thumbnails.json";
+
+// Verified display sizes of the same files on Wikimedia Commons. Restrict
+// replacement to the image itself so the original citations stay intact.
+const thumbnails = new Map(Object.entries(commonsThumbnails));
 
 // Only repository-reviewed content is accepted. Folio renders headings,
 // fenced code and raw embeds. Rebase real attributes in the resulting DOM,
@@ -22,9 +27,21 @@ export function renderMarkdown(
       });
     }
   }
+  // Folio can include serialized inline links or emphasis in the accessible
+  // name. Derive it from the visible title without changing its fragment.
+  $("a.md-anchor").each((_, node) => {
+    const anchor = $(node);
+    const title = anchor.parent().clone();
+    title.find(".md-anchor").remove();
+    const label = title.text().replace(/\s+/g, " ").trim();
+    if (label) anchor.attr("aria-label", "链接到 " + label);
+  });
   $("img").each((i, node) => {
     const image = $(node);
-    const size = dimensions?.(image.attr("src") || "", base);
+    const source = image.attr("src") || "";
+    const thumbnail = thumbnails.get(source);
+    if (thumbnail) image.attr("src", thumbnail);
+    const size = dimensions?.(thumbnail ?? source, base);
     if (size && !image.attr("width") && !image.attr("height")) {
       image.attr("width", String(size.width)).attr("height", String(size.height));
     }

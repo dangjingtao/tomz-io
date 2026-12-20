@@ -1,0 +1,1097 @@
+{
+  "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/iotd/2026/red-leaf-hunting-/fallfoliagephenology_pace_20261011.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg": {
+    "type": "image/jpeg",
+    "width": 1280,
+    "height": 800
+  },
+  "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/isaias-dims-the-gulf-coast/isaias_bmhd_20261011.jpg": {
+    "type": "image/jpeg",
+    "width": 1280,
+    "height": 533
+  },
+  "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/servicing-missions/sm2/STScI-01EVT1QH07QFA3XKSG6N2JGH6J.png?fit=clip&h=1333&w=2000": {
+    "type": "image/png",
+    "width": 1999,
+    "height": 1333
+  },
+  "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia21/pia21740/PIA21740.jpg?fit=clip&h=1536&w=1536": {
+    "type": "image/jpeg",
+    "width": 1536,
+    "height": 1219
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.001.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.002.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.003.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.004.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.005.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.006.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.007.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.008.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.009.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.010.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.011.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.012.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.013.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.014.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.015.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.016.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.017.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.018.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.019.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.020.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.021.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.022.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.023.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.024.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.025.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.026.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.027.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.028.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.029.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.030.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.031.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.032.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.033.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.034.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.035.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.036.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.037.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.038.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.039.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.040.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.041.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.042.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.043.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.044.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.045.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.046.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.047.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.048.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.049.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.050.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.051.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.052.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.053.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.054.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.055.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.056.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.057.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.058.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.059.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.060.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.061.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.062.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.063.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.064.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.065.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.066.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.067.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.068.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/2026-in-llms/simon-willison-2026-in-llms-png.069.webp": {
+    "type": "image/webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "https://assets.tomz.io/images/%E6%88%91%E5%8E%BB2003_%E5%B0%81%E9%9D%A2_QR%E7%89%88_200k%E4%BB%A5%E5%86%85.webp": {
+    "type": "image/webp",
+    "width": 1086,
+    "height": 1448
+  },
+  "https://assets.tomz.io/images/%E6%B7%B1%E5%A4%9C%E5%B7%A5%E4%BD%9C%E6%A1%8C%E5%89%8D%E7%9A%84%E7%AC%AC%E4%B9%9D%E5%91%A8.webp": {
+    "type": "image/webp",
+    "width": 1916,
+    "height": 821
+  },
+  "https://assets.tomz.io/images/%E8%A7%81%CF%80004-%E8%BF%99%E4%B8%8D%E6%98%AF%E8%B7%91%E5%88%86%E8%BF%99%E6%98%AF%E6%B8%A1%E5%8A%AB-%E5%8A%A0%E4%BA%8C%E7%BB%B4%E7%A0%81.webp": {
+    "type": "image/webp",
+    "width": 1086,
+    "height": 1448
+  },
+  "https://assets.tomz.io/images/%E9%9B%A8%E5%A4%9C%E8%BD%A6%E7%AA%97%E4%B8%8B%E7%9A%84%E7%96%B2%E6%83%AB%E6%B2%89%E6%80%9D.webp": {
+    "type": "image/webp",
+    "width": 1916,
+    "height": 821
+  },
+  "https://assets.tomz.io/images/008a6822c271_qishu-qin-liye-county-administration.webp": {
+    "type": "image/webp",
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.tomz.io/images/1.webp": {
+    "type": "image/webp",
+    "width": 1672,
+    "height": 941
+  },
+  "https://assets.tomz.io/images/1790402318785-image-20260926135838260.webp": {
+    "type": "image/webp",
+    "width": 1448,
+    "height": 1086
+  },
+  "https://assets.tomz.io/images/1790402730622-image-20260926140530270.webp": {
+    "type": "image/webp",
+    "width": 1448,
+    "height": 1086
+  },
+  "https://assets.tomz.io/images/1790403956330-image-20260926142555993.webp": {
+    "type": "image/webp",
+    "width": 1055,
+    "height": 1491
+  },
+  "https://assets.tomz.io/images/1793527671551-image-20261101180751117.webp": {
+    "type": "image/webp",
+    "width": 1319,
+    "height": 703
+  },
+  "https://assets.tomz.io/images/1793530161332-image-20261101184920370.webp": {
+    "type": "image/webp",
+    "width": 2048,
+    "height": 1366
+  },
+  "https://assets.tomz.io/images/1793542133012-image-20261101220852497.webp": {
+    "type": "image/webp",
+    "width": 1004,
+    "height": 565
+  },
+  "https://assets.tomz.io/images/2.webp": {
+    "type": "image/webp",
+    "width": 1672,
+    "height": 941
+  },
+  "https://assets.tomz.io/images/29943f94434f_qishu-qin-state-capacity-cost.webp": {
+    "type": "image/webp",
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.tomz.io/images/3.webp": {
+    "type": "image/webp",
+    "width": 1672,
+    "height": 941
+  },
+  "https://assets.tomz.io/images/4358af68d5e7_qishu-qin-promo-cover.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/images/6ab86578646b585a53571981_output.webp": {
+    "type": "image/webp",
+    "width": 1080,
+    "height": 1431
+  },
+  "https://assets.tomz.io/images/6ab92e3fc1a6876112db073c_01-755-timeline.webp": {
+    "type": "image/webp",
+    "width": 1080,
+    "height": 764
+  },
+  "https://assets.tomz.io/images/6ab92e3fc1a6876112db073c_02-anshi-causal-chain.webp": {
+    "type": "image/webp",
+    "width": 1080,
+    "height": 764
+  },
+  "https://assets.tomz.io/images/6ab92e3fc1a6876112db073c_03-geopolitics-fiscal.webp": {
+    "type": "image/webp",
+    "width": 1080,
+    "height": 764
+  },
+  "https://assets.tomz.io/images/6ab92e3fc1a6876112db073c_04-structure-before-after.webp": {
+    "type": "image/webp",
+    "width": 1080,
+    "height": 764
+  },
+  "https://assets.tomz.io/images/6ab92e3fc1a6876112db073c_05-shengtang-opening.webp": {
+    "type": "image/webp",
+    "width": 1080,
+    "height": 608
+  },
+  "https://assets.tomz.io/images/6ab92e3fc1a6876112db073c_chatgpt-photo-1.webp": {
+    "type": "image/webp",
+    "width": 1080,
+    "height": 1440
+  },
+  "https://assets.tomz.io/images/6ab92e3fc1a6876112db073c_chatgpt-photo-2.webp": {
+    "type": "image/webp",
+    "width": 1080,
+    "height": 1440
+  },
+  "https://assets.tomz.io/images/6ad96fdfbc31_qishu-qin-machine-runs-order-fractures.webp": {
+    "type": "image/webp",
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.tomz.io/images/75bba26ec22b_qishu-qin-conquest-integration.webp": {
+    "type": "image/webp",
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.tomz.io/images/7ab4ce96034e_qishu-qin-three-timelines.webp": {
+    "type": "image/webp",
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.tomz.io/images/9b8fbca69fd9_qishu-qin-article-cover.webp": {
+    "type": "image/webp",
+    "width": 1672,
+    "height": 941
+  },
+  "https://assets.tomz.io/images/David_Bowie_%E5%88%9B%E4%BD%9C%E6%A1%A3%E6%A1%88_%E5%86%85%E9%A1%B5%E5%9B%BE.webp": {
+    "type": "image/webp",
+    "width": 1672,
+    "height": 941
+  },
+  "https://assets.tomz.io/images/David_Bowie_%E5%88%9B%E4%BD%9C%E7%97%95%E8%BF%B9_%E8%AF%A6%E6%83%85%E5%9B%BE.webp": {
+    "type": "image/webp",
+    "width": 1672,
+    "height": 941
+  },
+  "https://assets.tomz.io/images/e7ff1f805413_qishu-qin-qin-to-han-retain-adjust.webp": {
+    "type": "image/webp",
+    "width": 1672,
+    "height": 941
+  },
+  "https://assets.tomz.io/images/jianpi-007-human-scene-1.webp": {
+    "type": "image/webp",
+    "width": 1672,
+    "height": 941
+  },
+  "https://assets.tomz.io/images/jp005.webp": {
+    "type": "image/webp",
+    "width": 1086,
+    "height": 1448
+  },
+  "https://assets.tomz.io/images/jp006.webp": {
+    "type": "image/webp",
+    "width": 1152,
+    "height": 1536
+  },
+  "https://assets.tomz.io/images/mira-screenshot.webp": {
+    "type": "image/webp",
+    "width": 2048,
+    "height": 1175
+  },
+  "https://assets.tomz.io/images/mmexport1790036175406.jpg": {
+    "type": "image/jpeg",
+    "width": 1103,
+    "height": 1426
+  },
+  "https://assets.tomz.io/images/mmexport1792914900608.jpg": {
+    "type": "image/jpeg",
+    "width": 1086,
+    "height": 1448
+  },
+  "https://assets.tomz.io/jianpi/010/agent-attention-v1.svg": {
+    "type": "image/svg+xml",
+    "width": 960,
+    "height": 480
+  },
+  "https://assets.tomz.io/jianpi/010/conventional-rigid-formwork-v1.webp": {
+    "type": "image/webp",
+    "width": 960,
+    "height": 720
+  },
+  "https://assets.tomz.io/jianpi/010/efficiency-dark-side-cover-qr-v1.webp": {
+    "type": "image/webp",
+    "width": 1086,
+    "height": 1448
+  },
+  "https://assets.tomz.io/jianpi/010/fm-towns-ii-v1.webp": {
+    "type": "image/webp",
+    "width": 668,
+    "height": 515
+  },
+  "https://assets.tomz.io/jianpi/010/hidden-delivery-costs-v1.svg": {
+    "type": "image/svg+xml",
+    "width": 960,
+    "height": 480
+  },
+  "https://assets.tomz.io/jianpi/010/lucia-moholy-met-v1.webp": {
+    "type": "image/webp",
+    "width": 585,
+    "height": 730
+  },
+  "https://assets.tomz.io/jianpi/010/michell-cantilever-historic-v1.webp": {
+    "type": "image/webp",
+    "width": 920,
+    "height": 726
+  },
+  "https://assets.tomz.io/jianpi/010/nasa-lisa-exoplanet-v1.webp": {
+    "type": "image/webp",
+    "width": 1024,
+    "height": 386
+  },
+  "https://assets.tomz.io/jianpi/010/nyquist-analogy-v1.svg": {
+    "type": "image/svg+xml",
+    "width": 960,
+    "height": 480
+  },
+  "https://assets.tomz.io/jianpi/011/lo-ta-yu-future-owner-cover.webp": {
+    "type": "image/webp",
+    "width": 1055,
+    "height": 1491
+  },
+  "https://assets.tomz.io/jianpi/011/no-more-efficient-servant-cover-qr-v1.webp": {
+    "type": "image/webp",
+    "width": 1055,
+    "height": 1491
+  },
+  "https://assets.tomz.io/mira/comics/yuguang-vol-1/current/cover/cover-960.08d358b8.webp": {
+    "type": "image/webp",
+    "width": 960,
+    "height": 696
+  },
+  "https://assets.tomz.io/tomz-io/media/09/0979b16d334adc8645370a530c803d79c4ea3d3849b013b536fff1de6d0a2d67.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/22/22e3604ef1b7d6adffe71f52d33b32ede544bc38432d6703e125bc88598a898c.webp": {
+    "type": "image/webp",
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.tomz.io/tomz-io/media/24/248e950dc2f99dc80bff3da524d434f76cefa1b2ee668086a8c6828344cb01ad.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/24/24d98b9eb2ac50b897b366cc8e4c34d869c689624c62aea3dc76c5e897d7968c.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/25/25110b204d8eab62f5187e97d795bf6b06e210b64962cc7920837826baf91425.webp": {
+    "type": "image/webp",
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.tomz.io/tomz-io/media/27/27655e66eb5bcb190b42e021d10518890e0c3fbbc3d5916dc2a19a112b189985.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/2a/2ad173beda21f26cb429731b0645eee7e9197baab38ce2ded8c7ddde14a68f91.webp": {
+    "type": "image/webp",
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.tomz.io/tomz-io/media/2c/2c285cc7435477d7c8c9d384f0bd3b35b6bbfebb0b1a15966b33cede452b999f.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 1067
+  },
+  "https://assets.tomz.io/tomz-io/media/2f/2f6040035843f6135148f91c6a3b5ab914db60c1348812774dcf3137a9269ed2.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/32/32c8bcd5b31cf3a518318d6005eaf189deab56065aa162061579d6e08478c3bd.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 1066
+  },
+  "https://assets.tomz.io/tomz-io/media/36/36bdbd07d720ff78c95d4d9457bb5628bc50a3fb2f6bfb003cfe26fd5201e3be.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 1066
+  },
+  "https://assets.tomz.io/tomz-io/media/3f/3fa31e9dc1b90352cb38bfcdbd01aa5a4ff4128328722612e12bad0047777e63.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 1067
+  },
+  "https://assets.tomz.io/tomz-io/media/43/435886c5a302883ca8146385d320672323e109d4441c798be98e75dd23db47e4.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/4e/4e31f3e6d877c2a87ddd6967e4793cd5114e30e33d56093a95b827eda0a433b4.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 904
+  },
+  "https://assets.tomz.io/tomz-io/media/4f/4f781181ecf1373992e2662aa05a1807cbf128c314b379dcd495db10953ce87c.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 1066
+  },
+  "https://assets.tomz.io/tomz-io/media/59/599d189f9b639c61766bf4c7f6f86652594660099c0a5c7cb4433985941ecdb4.webp": {
+    "type": "image/webp",
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.tomz.io/tomz-io/media/59/59f8bee88700dcdad026fa08c5563df7bd71cce5eb6ae0b472c3453bdfa8a812.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/5d/5d2ed0345e3c051b4e7f0655a5de169935c2970da227300cc5a74ac4852ce7b4.webp": {
+    "type": "image/webp",
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.tomz.io/tomz-io/media/5e/5e9a87213279c89f036e1caaf0ac150c9da23b754c4889b4211de0e3ab40d2a6.webp": {
+    "type": "image/webp",
+    "width": 1672,
+    "height": 941
+  },
+  "https://assets.tomz.io/tomz-io/media/64/64bba2c1ad49188660ae1529d5fcb1bd1865bf6eaf0cad265d7988c4bd44f15a.webp": {
+    "type": "image/webp",
+    "width": 1672,
+    "height": 941
+  },
+  "https://assets.tomz.io/tomz-io/media/65/654b5cc5dc1e12360379e42246d9c9ecc0a3fa73925cda11934de86dae0dbd04.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 1067
+  },
+  "https://assets.tomz.io/tomz-io/media/65/65da80f5a38919d538d579696ac85853a2eaf2fb555d4d4d94743ece4fd7652d.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/70/7014df5d9c24c33940a526fe032c30c76943c91fb92a676845a4d56b9a0d1623.webp": {
+    "type": "image/webp",
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.tomz.io/tomz-io/media/72/724c294fd4187dabbda17be292bf211c29716991b70367488a2b98f95f1e800d.webp": {
+    "type": "image/webp",
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.tomz.io/tomz-io/media/72/7279c2eea823abab072b5345822251df519c6adcce995766f812d1e28a548b1c.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/84/84eebaefcf50f6e80fca95ad45235c09d8b2de8a15b9eb304850c1461e3221b6.webp": {
+    "type": "image/webp",
+    "width": 1200,
+    "height": 1500
+  },
+  "https://assets.tomz.io/tomz-io/media/87/873f7355988c03e4ae2af90092d3cc0e94342ea68673e10facd36f6aae969d29.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/89/8909bdbd1f63f1d3ef6a8ab9dd814d245b10002d071f9a6e261e51b12b0e2ed9.webp": {
+    "type": "image/webp",
+    "width": 1800,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/92/92144be37c5047b641c0b9d1b3dbc8ad39f64677c4574a52734916ec31d15579.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/9a/9a29464b3ef777844b43f91de94c8a283b80ca8253ae9e31a00a94555a898d2b.webp": {
+    "type": "image/webp",
+    "width": 1672,
+    "height": 941
+  },
+  "https://assets.tomz.io/tomz-io/media/a6/a6230009f193bc089fc412145387cfd3f01f12f6c943d6a2a8f3c20a1d8247c9.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/a7/a7046bb9be8a03e0de97a5de0a812dcbc5228c4a9f91dc4d459d1dcc53714c0b.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/a9/a94747232afcc1b0dc6fe784d6413a089c52934c056f50e87303f788d51ab0b6.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/aa/aa6ebb7c7514c37a184a030817e8fe220359854b4079f68d092f29fad2bf2ec0.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/ab/abf768c49024179902e01a2fd2c1ca9710388cc14423d312ec2c8bce527a3f2d.webp": {
+    "type": "image/webp",
+    "width": 1672,
+    "height": 941
+  },
+  "https://assets.tomz.io/tomz-io/media/ac/ac3da9258974a70a5a78b1dfebc214cdea1d5ea19dd3861c16340afcb16ceae5.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/ac/acc9a3220eb73d53d809f5a770cd921ca79832db4834077700a66680c507a486.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/ad/ad106f1c25046af35e69f8da9d2690c686d7882c1e9812df68d0f338e0c6eb03.webp": {
+    "type": "image/webp",
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.tomz.io/tomz-io/media/b2/b2c94df23fcfc49b41180070ccadfed45a8b74847f9d8b8432b4e8a587a2de00.webp": {
+    "type": "image/webp",
+    "width": 1086,
+    "height": 1448
+  },
+  "https://assets.tomz.io/tomz-io/media/b5/b55fc49c001712828775a5e7a6e5a4077323cf8974d1b97f20c49982a5d31b93.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/cc/cc997a64d08928b3bbe618e0507d0a7ca1baa186674fcf9c4150ba8a45242c42.webp": {
+    "type": "image/webp",
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.tomz.io/tomz-io/media/d1/d1786c539aeab109fc451423fe5cd9fda428a0037f1545b73be5eb9487143f96.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/d3/d3fe1030e55d694efd8aebbdbeed83851c0d55a999702f94a6fab616421bb21f.webp": {
+    "type": "image/webp",
+    "width": 650,
+    "height": 915
+  },
+  "https://assets.tomz.io/tomz-io/media/da/da1ed7277e947d0769bf1879efeb21ffd7f9c65eda7fc7388fb660879c006c93.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 1067
+  },
+  "https://assets.tomz.io/tomz-io/media/dc/dcface26984c66bd756592ad1ec27ec54d7e0db8488f33ede4ed933555e2b9d3.webp": {
+    "type": "image/webp",
+    "width": 1086,
+    "height": 1448
+  },
+  "https://assets.tomz.io/tomz-io/media/e3/e3a300d90d6e8711759eb75039db1d388712a269d8b64741683b7dfdd83a3e39.webp": {
+    "type": "image/webp",
+    "width": 1360,
+    "height": 1020
+  },
+  "https://assets.tomz.io/tomz-io/media/e6/e66227dda1a5dca9eaacf094981f3aec044689ed637dee16b0d7e8784ca44e6e.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/e8/e8b827db473d20bd5dd0b3e003edbae616ca9efbbf411e9884e47ad0198993e5.webp": {
+    "type": "image/webp",
+    "width": 1471,
+    "height": 695
+  },
+  "https://assets.tomz.io/tomz-io/media/e9/e9ea8bea69eedd4f54f4ebbeef705ec795b5c7ac01329646a49844eab3fec77a.webp": {
+    "type": "image/webp",
+    "width": 938,
+    "height": 916
+  },
+  "https://assets.tomz.io/tomz-io/media/ec/ec5e2188326f9d573af8c3363ca2691dde8e4e446628b9cac5a750ece3b38880.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 1067
+  },
+  "https://assets.tomz.io/tomz-io/media/ec/ec76a3b2fcc45588a92b6987d2c3382028f3e2d852e205e87f88c9fac944decf.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 1067
+  },
+  "https://assets.tomz.io/tomz-io/media/ed/ed0c239e82a8c1c815e65790ea2fedf679ecfeaca0a96d506620ffce80f60312.webp": {
+    "type": "image/webp",
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.tomz.io/tomz-io/media/f1/f1f932b049956c4e8edd2948f9142cf86cc2d3ff8dd7192b15f8fa432da490ff.webp": {
+    "type": "image/webp",
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.tomz.io/tomz-io/media/f2/f2725c313bb6575a67cf0d531fa75c9eb45c124281880d6116f17e674d18d60c.webp": {
+    "type": "image/webp",
+    "width": 1672,
+    "height": 941
+  },
+  "https://assets.tomz.io/tomz-io/media/f5/f5360d0ed8503ea0ea98561302728ebc884695af1600ba84a4969dea1e58b714.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/f9/f9d1040bfdc6c3bdfe7d1a617cce4b327bc9772fa5f89eb70beb401dad8d4269.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/fb/fb48647fb281bfffeb23e913f1999cf0962046558a8bbd7799ce5a6bb19206dd.webp": {
+    "type": "image/webp",
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.tomz.io/tomz-io/media/fd/fd87d993c7cd2d18ea3f0e70f3d49c67572a91fb073b7a997b3546174261efde.webp": {
+    "type": "image/webp",
+    "width": 1080,
+    "height": 1440
+  },
+  "https://commons.wikimedia.org/wiki/Special:Redirect/file/IceCube_Neutrino_Observatory_in_2023_02.jpg?width=1600": {
+    "type": "image/jpeg",
+    "width": 1920,
+    "height": 1313
+  },
+  "https://commons.wikimedia.org/wiki/Special:Redirect/file/Louis_Pasteur-portrait.jpg?width=1280": {
+    "type": "image/jpeg",
+    "width": 1280,
+    "height": 1330
+  },
+  "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA04495.jpg": {
+    "type": "image/jpeg",
+    "width": 3017,
+    "height": 2494
+  },
+  "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA23645.jpg": {
+    "type": "image/jpeg",
+    "width": 5230,
+    "height": 5175
+  },
+  "https://dscache.tencent-cloud.cn/upload/nodir/01_%E5%92%96%E5%95%A1%E6%9C%BA_3D%E6%B8%B2%E6%9F%93%E5%9B%BE-11f32cfe2577fa0c2ec8d03a5e0f05ad3c1e43dd.png": {
+    "type": "image/png",
+    "width": 372,
+    "height": 372
+  },
+  "https://dscache.tencent-cloud.cn/upload/nodir/66-4e352133f908d4909a30a5f39dcdca8acd692488.png": {
+    "type": "image/png",
+    "width": 366,
+    "height": 368
+  },
+  "https://dscache.tencent-cloud.cn/upload/nodir/777-5d7f6f53211c0dbb241e20b57aef14942250018f.png": {
+    "type": "image/png",
+    "width": 362,
+    "height": 368
+  },
+  "https://images-assets.nasa.gov/image/S69-39593/S69-39593~large.jpg?crop=faces%2Cfocalpoint&fit=clip&h=1265&w=1920": {
+    "type": "image/jpeg",
+    "width": 1920,
+    "height": 1265
+  },
+  "https://news.mit.edu/sites/default/files/download/202610/MIT-Sensing-Sheets-01-press.jpg": {
+    "type": "image/jpeg",
+    "width": 3000,
+    "height": 2000
+  },
+  "https://raw.githubusercontent.com/Konata9/inkstone/19ebcc1c5f8b7212b71eb48e2fbe9ae3bced35ec/docs/preview.png": {
+    "type": "image/png",
+    "width": 3360,
+    "height": 2436
+  },
+  "https://raw.githubusercontent.com/ReKindleOS/ReKindle/main/screenshots/ReKindle-1.png": {
+    "type": "image/png",
+    "width": 1232,
+    "height": 1544
+  },
+  "https://raw.githubusercontent.com/ThroatyMumbo/NESPC/13e6cd8cb4391d95a77eb3bd5921872d455d1d18/screenshots/desktop.png": {
+    "type": "image/png",
+    "width": 580,
+    "height": 480
+  },
+  "https://raw.githubusercontent.com/chaitin/MonkeyCode/ad169c9b946ea04a1fc19a7abff9815d38116a73/monkeyai/landing/src/assets/scene-office.webp": {
+    "type": "image/webp",
+    "width": 1280,
+    "height": 720
+  },
+  "https://raw.githubusercontent.com/dangjingtao/qishu/5badd9a2877572282f2c40ab3edaab5dcb6fb7c4/assets/graphics/qin-state-formation.svg": {
+    "type": "image/svg+xml",
+    "width": 1600,
+    "height": 900
+  },
+  "https://raw.githubusercontent.com/enactic/openarm/76f820b5234420be6d72d5b1e0923a039aa7c3c6/website/static/img/hardware/openarm-cell/calibration-workflow/step5.png": {
+    "type": "image/png",
+    "width": 960,
+    "height": 800
+  },
+  "https://raw.githubusercontent.com/inclusionAI/Ming-Image/main/assets/model_cards/ming-image-0.2-design-web-design.webp": {
+    "type": "image/webp",
+    "width": 2048,
+    "height": 2048
+  },
+  "https://raw.githubusercontent.com/maillab/cloud-mail/d115f4ccc5cb5fb9c602b3ba364acbca6d19f274/doc/demo/demo.jpg": {
+    "type": "image/jpeg",
+    "width": 2560,
+    "height": 1440
+  },
+  "https://raw.githubusercontent.com/notaroomba/keybytes/40a5ab35781a500c08a0b1576b407992178f6664/assets/keybytes.jpg": {
+    "type": "image/jpeg",
+    "width": 1600,
+    "height": 900
+  },
+  "https://science.nasa.gov/wp-content/uploads/2024/03/voyager-record-cover-446eb9.jpg": {
+    "type": "image/jpeg",
+    "width": 2389,
+    "height": 2389
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/2013_11_07_Radio_Mogadishu_A.jpg_%2810795718115%29.jpg/1280px-2013_11_07_Radio_Mogadishu_A.jpg_%2810795718115%29.jpg": {
+    "type": "image/jpeg",
+    "width": 1280,
+    "height": 852
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/The_Georgia_Negro_LCCN2013650420.jpg/1280px-The_Georgia_Negro_LCCN2013650420.jpg": {
+    "type": "image/jpeg",
+    "width": 1280,
+    "height": 1598
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/%28CHN-Hubei%29_Apollo_Go_Apollo_RT6_Temporary-%E9%84%82A1395%E8%AF%95_2025-12-17.jpg/1280px-%28CHN-Hubei%29_Apollo_Go_Apollo_RT6_Temporary-%E9%84%82A1395%E8%AF%95_2025-12-17.jpg": {
+    "type": "image/jpeg",
+    "width": 1280,
+    "height": 720
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Title_page_of_On_the_origin_of_species_LCCN92516964.jpg/500px-Title_page_of_On_the_origin_of_species_LCCN92516964.jpg": {
+    "type": "image/jpeg",
+    "width": 500,
+    "height": 850
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Superconducting_Quantum_Chip_with_Dispersive_Background.png/1280px-Superconducting_Quantum_Chip_with_Dispersive_Background.png": {
+    "type": "image/png",
+    "width": 1280,
+    "height": 720
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Hitachi_HD61700_microprocessor_top_metal_die_shot_-_code_ROM_close-up.jpg/960px-Hitachi_HD61700_microprocessor_top_metal_die_shot_-_code_ROM_close-up.jpg": {
+    "type": "image/jpeg",
+    "width": 960,
+    "height": 720
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/On_the_Origin_of_Species_diagram.PNG/960px-On_the_Origin_of_Species_diagram.PNG": {
+    "type": "image/png",
+    "width": 960,
+    "height": 748
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Margaret_Hamilton_-_restoration.jpg/960px-Margaret_Hamilton_-_restoration.jpg": {
+    "type": "image/jpeg",
+    "width": 960,
+    "height": 1194
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/VisionTek_GeForce_256.jpg/960px-VisionTek_GeForce_256.jpg": {
+    "type": "image/jpeg",
+    "width": 960,
+    "height": 570
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Classic_shot_of_the_ENIAC_%28full_resolution%29.jpg/960px-Classic_shot_of_the_ENIAC_%28full_resolution%29.jpg": {
+    "type": "image/jpeg",
+    "width": 960,
+    "height": 694
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/6/65/Herculaneum_papyri.jpg": {
+    "type": "image/jpeg",
+    "width": 2006,
+    "height": 1740
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/e/e6/Jen-Hsun_Huang_2025.jpg": {
+    "type": "image/jpeg",
+    "width": 645,
+    "height": 839
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Amelia_Earhart%2C_1928.jpg/960px-Amelia_Earhart%2C_1928.jpg": {
+    "type": "image/jpeg",
+    "width": 960,
+    "height": 1441
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Blue_Mountains_view_1_Elysian_Rock_Lookout.jpg/1280px-Blue_Mountains_view_1_Elysian_Rock_Lookout.jpg": {
+    "type": "image/jpeg",
+    "width": 1280,
+    "height": 960
+  },
+  "https://www.birmingham.ac.uk/media-library/mech-eng-single-image.xdec6428a.jpg?f=webp&q=80&w=1440": {
+    "type": "image/webp",
+    "width": 1100,
+    "height": 824
+  },
+  "https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2026/09/smile_s_first_ultraviolet_footage_shows_auroral_substorm/27545376-1-eng-GB/Smile_s_first_ultraviolet_footage_shows_auroral_substorm_pillars.gif": {
+    "type": "image/gif",
+    "width": 512,
+    "height": 512
+  },
+  "https://www.hyundai.com/content/dam/hyundai/ww/en/images/newsroom/news-image/2026/10/1012-2/mk/mk-thumbnail-1013-01.jpg": {
+    "type": "image/jpeg",
+    "width": 1600,
+    "height": 900
+  },
+  "https://www.nas.nasa.gov/SC18/assets/images/content/29_Pfaff_B_SC18_1_big.jpg": {
+    "type": "image/jpeg",
+    "width": 3000,
+    "height": 2000
+  },
+  "https://www.nist.gov/sites/default/files/images/2021/04/08/cleanroom1.jpg": {
+    "type": "image/jpeg",
+    "width": 6388,
+    "height": 3916
+  },
+  "https://www.unsw.edu.au/content/unsw-sites/au/en/newsroom/news/2026/10/could-wastewater-algae-become-a-new-material-for-manufacturing/_jcr_content/root/responsivegrid-layout-fixed-width/responsivegrid-full-top/column_layout_1/par_2_1_75/column_layout/par_1/column_layout/par_1/image_1372213361.coreimg.jpeg/1790832652173/algaefreshpictonmacroalgaetrial.jpeg": {
+    "type": "image/jpeg",
+    "width": 1280,
+    "height": 853
+  }
+}

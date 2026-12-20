@@ -3,6 +3,9 @@ import { parseFolioDoc } from "@uichat-mira/folio";
 import { publicDocuments } from "./publication";
 import { renderMarkdown } from "../utils/markdown";
 
+import thumbnails from "./commons-thumbnails.json";
+import images from "./remote-images.json";
+
 function doc(path: string, extra = "", body = "## 来处") {
   return parseFolioDoc(path, `---
 title: "题名"
@@ -43,6 +46,8 @@ describe("Folio publications", () => {
     expect(result[0]).toMatchObject({ path: "/blogs/a", modifiedAt: "2026-02-02" });
     expect(result[0].headings.map((h) => h.id)).toEqual(["来处", "来处-2"]);
     const html = renderMarkdown(result[0].body);
+    expect(html.match(/aria-label="链接到 来处"/g)).toHaveLength(2);
+    expect(html).not.toMatch(/aria-label="[^"]*&lt;a/);
     for (const h of result[0].headings) expect(html).toContain(`id="${h.id}"`);
     expect(() => publicDocuments([end], {})).toThrow("essay");
   });
@@ -53,6 +58,30 @@ describe("Folio publications", () => {
     expect(() => publicDocuments([bad], {})).toThrow("blogs/a.md");
     expect(publicDocuments([doc("blogs/d.md", "draft: true"), doc("weekly/015/index.md", "status: draft"),
       doc("weekly/015/essay.md")], {})).toEqual([]);
+  });
+
+  it("uses the measured Commons rendition without rewriting the credit or link", () => {
+    const measured = new Map(Object.entries(images));
+    for (const [url, src] of Object.entries(thumbnails)) {
+      const { width, height } = measured.get(src)!;
+      const html = renderMarkdown(`![照片](${url}) [原始出处](${url})`, "/tomz-io/", (key) =>
+        measured.get(key),
+      );
+      expect(html).toContain(`src="${src}"`);
+      expect(html).toContain(`width="${width}" height="${height}"`);
+      expect(html).toContain(`href="${url}"`);
+      expect(new URL(src).origin).toBe("https://thumb.wikimedia.org");
+      expect(new URL(src).search).toBe("");
+      expect(src).toContain(
+        "/" +
+          width +
+          "px-" +
+          url
+            .split("/")
+            .at(-1)!
+            .replace(/^1024px-/, ""),
+      );
+    }
   });
 
   it("rebases local media and links without moving external, network-relative or fragment URLs", () => {

@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { Portrait } from "../../publishing/Site";
+import { dimensions } from "../../publishing/images";
 import { authorProfiles } from "../../content/author-profiles";
 import { githubProfileUrl } from "../../site.config";
 
@@ -66,6 +67,7 @@ export default function AboutPage({ base }: { base: string }) {
           </div>
           <figure className="about-intro-visual">
             <img
+              {...dimensions("/images/about-architecture-transparent.webp")}
               src={`${base}images/about-architecture-transparent.webp`}
               alt="黑白与金色构成的抽象建筑空间"
             />

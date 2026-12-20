@@ -3,7 +3,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { load } from "cheerio";
 import sharp from "sharp";
-import remote from "../src/content/remote-covers.json" with { type: "json" };
+import remote from "../src/content/remote-images.json" with { type: "json" };
 import { checkIdeas } from "./ideas/verify.mjs";
 import policy from "../site-policy.json" with { type: "json" };
 
@@ -142,6 +142,18 @@ for (const { url, lastmod, notFound } of all) {
         .map((node) => $(node).attr("id")),
     ),
   );
+  for (const node of $(".markdown img[src]")) {
+    const src = $(node).attr("src");
+    const size = remote[src];
+    if (!size) continue;
+    for (const axis of ["width", "height"]) {
+      assert.equal(Number($(node).attr(axis)), size[axis], url + " incorrect " + axis + " for " + src);
+    }
+  }
+  for (const node of $("a.md-anchor")) {
+    const label = $(node).attr("aria-label");
+    assert(label && !/<\/?(?:a|em|strong|span|code)\b[^>]*>/i.test(label), url + " invalid heading label " + label);
+  }
   for (const node of $("a[href]")) {
     const href = $(node).attr("href");
     if (!href || /^(https?:|mailto:|tel:|\/\/)/i.test(href)) continue;
