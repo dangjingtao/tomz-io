@@ -1,9 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { renderMarkdown } from "../../utils/markdown";
-import {
-  bookReaderHeadings,
-  normalizeBookArticleSource,
-} from "./book-reader-source";
+import { normalizeBookArticleSource } from "./book-reader-source";
+import { readerHeadings } from "../../content/publication";
+import { extractHeadings } from "@uichat-mira/folio";
 
 describe("book reader source", () => {
   it("derives primary TOC headings from the exact source sent to the renderer", () => {
@@ -24,11 +23,14 @@ describe("book reader source", () => {
     expect(normalized).toContain("## 次级大段");
     expect(normalized).toContain("### 第一节里的子问题");
 
-    const headings = bookReaderHeadings(source, "标题");
+    const headings = readerHeadings(
+      { body: source, headings: extractHeadings(source), root: "books" },
+      normalized,
+    );
     expect(headings).toEqual([
-      { id: "第一节", text: "第一节" },
-      { id: "次级大段", text: "次级大段" },
-      { id: "第二节", text: "第二节" },
+      { depth: 2, id: "第一节", text: "第一节" },
+      { depth: 2, id: "次级大段", text: "次级大段" },
+      { depth: 2, id: "第二节", text: "第二节" },
     ]);
 
     const html = renderMarkdown(normalized);

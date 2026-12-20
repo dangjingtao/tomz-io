@@ -5,7 +5,7 @@ import { Magazine } from "./Weekly";
 import { AncientTree } from "./AncientTree";
 import { EntryList, Heading, useLibrary } from "./Site";
 
-export function Frontispiece() {
+function Frontispiece() {
   return (
     <header className="frontispiece">
       <div data-copy-state="candidate">

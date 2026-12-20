@@ -2,7 +2,7 @@ import { load } from "cheerio";
 import { renderFolioMarkdown } from "@uichat-mira/folio";
 import type { Doc } from "../../content/publication";
 
-export type IssueSection = { title: string; entries: Doc[] };
+type IssueSection = { title: string; entries: Doc[] };
 
 // The issue editor's links, not filenames or Git dates, define reading order.
 // Outside links and reprinted blog links stay in the original editorial text.

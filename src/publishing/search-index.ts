@@ -2,7 +2,7 @@ import { load } from "cheerio";
 import { createIndex, close } from "pagefind";
 import aliases from "../content/tag-aliases.json" with { type: "json" };
 
-export type SearchPage = { path: string; body: string };
+type SearchPage = { path: string; body: string };
 
 function searchable(page: SearchPage) {
   // This is the final public view, after all visibility, merge and canonical

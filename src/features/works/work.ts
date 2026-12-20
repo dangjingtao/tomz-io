@@ -1,11 +1,11 @@
 import publishedManifest from "./published-manifest.json";
 export const workRoute = "/works/yuguang-vol-1";
 export const progressKey = "mira:works:yuguang-vol-1:progress";
-export const comicAssetRoot = "https://assets.tomz.io/mira/comics/yuguang-vol-1/current/";
+const comicAssetRoot = "https://assets.tomz.io/mira/comics/yuguang-vol-1/current/";
 export const pageNumbers = publishedManifest.pages.map((page) => page.number);
 export type PageNumber = number;
 export type ComicManifest = typeof publishedManifest;
-export type ComicSource = ComicManifest["pages"][number]["sources"][number];
+type ComicSource = ComicManifest["pages"][number]["sources"][number];
 export const work = {
   ...publishedManifest,
   description: "男人第一次走进那家小店。上册收录封面与 32 页正文，以他的目光讲述第一次讲话之前与之后。",

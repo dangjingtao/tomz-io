@@ -9,7 +9,7 @@ const ignored = new Set(
   ),
 );
 
-export function words(text) {
+function words(text) {
   const terms = [];
   for (const { segment, isWordLike } of segmenter.segment(text.toLowerCase())) {
     if (
@@ -63,7 +63,7 @@ const searchOptions = {
   prefix: false,
   fuzzy: false,
 };
-export function buildIndex(features) {
+function buildIndex(features) {
   const store = new MiniSearch({
     fields: ["title", "lead", "text"],
     tokenize: (text) => text.split(" ").filter(Boolean),

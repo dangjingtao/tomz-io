@@ -1,12 +1,10 @@
 import { describe, expect, it } from "vitest";
-import type { Doc } from "../../content/publication";
-import {
-  weeklyDateLabel,
-  weeklyDisplayTitle,
-  weeklyIssueNumber,
-  weeklyIssuePath,
-  groupWeeklyToc,
-} from "./weekly-utils";
+import { load } from "cheerio";
+import { extractHeadings } from "@uichat-mira/folio";
+import { renderFolioStaticToc } from "@uichat-mira/folio/vite";
+import { siteDate } from "../../content/content-time";
+import { readerHeadings, type Doc } from "../../content/publication";
+import { weeklyDisplayTitle, weeklyIssueNumber, weeklyIssuePath } from "./weekly-utils";
 
 function doc(overrides: Partial<Doc>): Doc {
   return overrides as Doc;
@@ -31,38 +29,59 @@ describe("weekly helpers", () => {
   });
 
   it("normalizes Chinese calendar dates for magazine display", () => {
-    expect(weeklyDateLabel("2026年9月3日")).toBe("2026.09.03");
-    expect(weeklyDateLabel("2026-09-03")).toBe("2026-09-03");
-    expect(weeklyDateLabel()).toBe("");
+    expect(siteDate("2026年9月3日")).toBe("2026-09-03");
+    expect(siteDate("2026-09-03")).toBe("2026-09-03");
+    expect(siteDate("2026-09-03T18:00:00Z")).toBe("2026-09-04");
+    expect(siteDate()).toBeUndefined();
   });
 });
 
-describe("weekly table of contents", () => {
-  it("keeps older H2-only articles and issue categories navigable", () => {
-    const toc = groupWeeklyToc([
-      { id: "cover", text: "封面文章", depth: 2 },
-      { id: "history", text: "历史一页", depth: 2 },
-    ]);
-    expect(toc.map((group) => group.heading.id)).toEqual(["cover", "history"]);
-    expect(toc.every((group) => group.children.length === 0)).toBe(true);
+function toc(source: string) {
+  const headings = readerHeadings(
+    { root: "weekly", body: source, headings: extractHeadings(source) },
+    source,
+  );
+  return load(renderFolioStaticToc(headings), null, false);
+}
+
+describe("Folio weekly article table of contents", () => {
+  it("keeps older H2-only articles navigable", () => {
+    const $ = toc("## 封面文章\n\n## 历史一页");
+    expect(
+      $("a")
+        .toArray()
+        .map((a) => $(a).attr("href")),
+    ).toEqual(["#封面文章", "#历史一页"]);
+    expect($("li li")).toHaveLength(0);
   });
 
-  it("nests H3 arguments under their actual H2 chapter", () => {
-    const toc = groupWeeklyToc([
-      { id: "system", text: "源代码失去中心地位", depth: 2 },
-      { id: "review", text: "代码审查", depth: 3 },
-      { id: "tests", text: "单元测试", depth: 3 },
-      { id: "cost", text: "Token 为王", depth: 2 },
-      { id: "tokens", text: "Token 的门槛", depth: 3 },
-    ]);
-    expect(toc).toHaveLength(2);
-    expect(toc[0].children.map((item) => item.id)).toEqual(["review", "tests"]);
-    expect(toc[1].children.map((item) => item.id)).toEqual(["tokens"]);
+  it("nests H3 arguments under the actual H2 chapter and omits minor subheads", () => {
+    const $ = toc(
+      "## 源代码失去中心地位\n\n### 代码审查\n\n### 单元测试\n\n#### 备注\n\n## Token 为王\n\n### Token 的门槛",
+    );
+    const chapters = $("nav div > ul > li");
+    expect(chapters).toHaveLength(2);
+    expect(
+      chapters
+        .children("a")
+        .toArray()
+        .map((a) => $(a).text()),
+    ).toEqual(["源代码失去中心地位", "Token 为王"]);
+    expect(
+      chapters
+        .eq(0)
+        .children("ul")
+        .find("li > a")
+        .toArray()
+        .map((a) => $(a).text()),
+    ).toEqual(["代码审查", "单元测试"]);
+    expect(chapters.eq(1).children("ul").find("li > a").text()).toBe("Token 的门槛");
   });
 
-  it("does not lose an orphan H3 when older Markdown omits a parent chapter", () => {
-    const toc = groupWeeklyToc([{ id: "reference", text: "参考", depth: 3 }]);
-    expect(toc).toHaveLength(1);
-    expect(toc[0].heading.id).toBe("reference");
+  it("preserves an orphan H3 in a weekly article", () => {
+    const $ = toc("### [参考](/books)");
+    expect($("a")).toHaveLength(1);
+    expect($("a").attr("href")).toBe("#参考");
+    expect($("a").text()).toBe("参考");
   });
 });

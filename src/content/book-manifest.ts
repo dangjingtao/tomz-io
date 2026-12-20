@@ -2,8 +2,8 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
 
-export type BookKind = "study" | "reading-notes" | "novel" | "collection" | "other";
-export type BookStatus = "active" | "completed" | "draft" | "archived";
+type BookKind = "study" | "reading-notes" | "novel" | "collection" | "other";
+type BookStatus = "active" | "completed" | "draft" | "archived";
 
 export type BookManifest = {
   id: string;

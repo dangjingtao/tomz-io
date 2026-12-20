@@ -1,10 +1,10 @@
 import { dimensions } from "./images";
 import { renderFolioStaticPageNav, renderFolioStaticToc } from "@uichat-mira/folio/vite";
-import { extractHeadings, normalizeFolioArticleArchiveId } from "@uichat-mira/folio";
+import { normalizeFolioArticleArchiveId } from "@uichat-mira/folio";
 import { ComicLaunch } from "../features/works/ComicLaunch";
 import { workRoute } from "../features/works/work";
 import { Share2 } from "lucide-react";
-import type { Doc } from "../content/publication";
+import { readerHeadings, type Doc } from "../content/publication";
 import { isWeeklyIssueIndexDoc, weeklyIssuePath } from "../features/weekly/weekly-utils";
 import { partner } from "./constellations";
 import { ReadingThread } from "./Ideas";
@@ -69,9 +69,7 @@ export function Reader({ doc }: { doc: Doc }) {
           pageNeighbors: { previous: trail.entries[index - 1], next: trail.entries[index + 1] },
         });
   const { source, html } = site.text(doc);
-  const headings = (source === doc.body ? doc.headings : extractHeadings(source)).filter(
-    (h) => h.depth === 2 || (doc.root === "weekly" && h.depth === 3),
-  );
+  const headings = readerHeadings(doc, source);
   const issueIndex = isWeeklyIssueIndexDoc(doc);
   const toc = issueIndex ? "" : renderFolioStaticToc(headings, { title: "本页目录" });
   const cover = doc.cover && !html.includes(`src="${href(doc.cover)}"`) ? doc.cover : undefined;

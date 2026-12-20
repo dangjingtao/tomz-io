@@ -69,6 +69,12 @@ function adapt(core: FolioDoc, time: ResolvedContentTime): Doc {
   };
 }
 
+export function readerHeadings(doc: Pick<Doc, "body" | "headings" | "root">, source: string) {
+  return (source === doc.body ? doc.headings : extractHeadings(source)).filter(
+    (heading) => heading.depth === 2 || (doc.root === "weekly" && heading.depth === 3),
+  );
+}
+
 export function compareDocs(a: Doc, b: Doc): number {
   return a.order - b.order || a.directory.localeCompare(b.directory) || a.path.localeCompare(b.path);
 }

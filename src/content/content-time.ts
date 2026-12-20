@@ -1,4 +1,4 @@
-export type ContentTimePrecision = "date" | "datetime";
+type ContentTimePrecision = "date" | "datetime";
 
 export type ResolvedContentTime = {
   publishedAt?: string;

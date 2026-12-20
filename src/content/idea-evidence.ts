@@ -1,6 +1,6 @@
 export const ideaThemes = ["创造", "自由", "时间", "记忆", "判断"] as const;
 
-export type Evidence = {
+type Evidence = {
   sourceHash: string;
   body: string;
   links: { to: string; quote: string }[];
