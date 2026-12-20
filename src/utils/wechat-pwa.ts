@@ -3,6 +3,8 @@ export function isWeChatBrowser(userAgent: string): boolean {
   return /MicroMessenger/i.test(userAgent);
 }
 
+export const readingCacheName = (base: string) => "tomz-public-reading-" + base;
+
 // Remove only this deployment's old Workbox registration/cache. Never touch
 // unrelated registrations on the same origin (including other base paths).
 export async function unregisterSitePwa(
@@ -32,7 +34,11 @@ export async function unregisterSitePwa(
       const names = await cacheStorage.keys();
       await Promise.all(
         names
-          .filter((name) => name === `workbox-precache-v2-${scopeUrl}`)
+          .filter(
+            (name) =>
+              name === `workbox-precache-v2-${scopeUrl}` ||
+              name === readingCacheName(new URL(scopeUrl).pathname),
+          )
           .map((name) => cacheStorage.delete(name)),
       );
     } catch {

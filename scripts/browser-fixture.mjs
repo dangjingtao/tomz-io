@@ -74,3 +74,18 @@ export async function assertLayout(page) {
     `${page.url()} at ${width}px overflows by ${overflow}: ${columns}`,
   );
 }
+
+// Resolve the async predicate before testing its value. A Promise is truthy
+// even during worker installation. Cleanup may also reload the same page.
+export async function waitForBrowserState(page, predicate, value, timeoutMs = 15000) {
+  const deadline = Date.now() + timeoutMs;
+  do {
+    try {
+      if (await page.evaluate(predicate, value)) return;
+    } catch (error) {
+      if (!String(error).includes("Execution context was destroyed")) throw error;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  } while (Date.now() < deadline);
+  assert.fail("Browser state timed out at " + page.url() + " waiting for " + predicate);
+}

@@ -9,11 +9,18 @@ import "./explore.css";
 import "./client/menu";
 import { isWeChatBrowser, unregisterSitePwa } from "./utils/wechat-pwa";
 
-if (document.querySelector("[data-search]")) void import("./client/search");
-if (document.querySelector("[data-sky]")) void import("./client/sky");
-if (document.querySelector("[data-stars]")) void import("./client/tree");
-if (document.querySelector("[data-mermaid]")) void import("./client/diagrams");
-if (document.querySelector("[data-emergence-life-game]")) void import("./features/bookshelf/emergence-life");
+// Reading, navigation and the search directory remain in the HTML when a
+// deployment retires a lazy chunk or the article reopens without a network.
+function unavailable(error: unknown) {
+  console.warn("Optional enhancement unavailable", error);
+}
+
+if (document.querySelector("[data-search]")) void import("./client/search").catch(unavailable);
+if (document.querySelector("[data-sky]")) void import("./client/sky").catch(unavailable);
+if (document.querySelector("[data-stars]")) void import("./client/tree").catch(unavailable);
+if (document.querySelector("[data-mermaid]")) void import("./client/diagrams").catch(unavailable);
+if (document.querySelector("[data-emergence-life-game]"))
+  void import("./features/bookshelf/emergence-life").catch(unavailable);
 
 const buildBase = import.meta.env.BASE_URL;
 const pwaDisabled = import.meta.env.VITE_DISABLE_PWA === "1";
@@ -42,8 +49,9 @@ if (pwaDisabled || isWeChatBrowser(navigator.userAgent)) {
     );
   }
 } else if ("serviceWorker" in navigator && import.meta.env.PROD) {
-  const register = () => void import("./client/pwa");
-  if ("requestIdleCallback" in window) requestIdleCallback(register, { timeout: 1800 });
+  const register = () => void import("./client/pwa").catch(unavailable);
+  if (!navigator.onLine) window.addEventListener("online", register, { once: true });
+  else if ("requestIdleCallback" in window) requestIdleCallback(register, { timeout: 1800 });
   else setTimeout(register, 0);
 }
 

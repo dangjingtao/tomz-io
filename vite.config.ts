@@ -8,6 +8,7 @@ import { folio } from "@uichat-mira/folio/vite";
 import { folioPwa } from "@uichat-mira/folio/pwa";
 import { readBookManifests } from "./src/content/book-manifest";
 import { isPublicBook } from "./src/content/visibility";
+import { readingCacheName } from "./src/utils/wechat-pwa";
 import { shareMetadata } from "./src/publishing/share";
 import { staticOptions } from "./src/publishing/routes";
 import { blogDirectoryByGroup, appName, siteDescription, siteName, siteUrl } from "./src/site.config";
@@ -175,6 +176,28 @@ export default defineConfig(({ mode, command }) => {
         workbox: {
           // Keep the on-demand readers, diagrams and search out of precache.
           globIgnores: ["assets/optional/**", "brand/ideas.css"],
+          // A previously read, public page may reopen without a connection.
+          // No navigation fallback, no HTML precache and no timeout that
+          // could mask a slow but valid redirect, revision or real 404.
+          runtimeCaching: [
+            {
+              urlPattern: ({ request, url, sameOrigin }) => {
+                const root = new URL(".", self.location.href).href;
+                if (!sameOrigin || request.mode !== "navigate" || url.search || !url.href.startsWith(root))
+                  return false;
+                if (request.headers.has("Authorization")) return false;
+                return /^(blogs|weekly|submissions|projects|books|works)\/[^.?#]+$/.test(
+                  url.href.slice(root.length),
+                );
+              },
+              handler: "NetworkFirst",
+              options: {
+                cacheName: readingCacheName(base),
+                cacheableResponse: { statuses: [200] },
+                expiration: { maxEntries: 30, maxAgeSeconds: 14 * 86400, purgeOnQuotaError: true },
+              },
+            },
+          ],
         },
       }),
       bookshelfRedirects(),

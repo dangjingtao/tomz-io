@@ -10,7 +10,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { browserFixture } from "./browser-fixture.mjs";
+import { browserFixture, waitForBrowserState } from "./browser-fixture.mjs";
 
 // Two actual, independently built publications. No changes to either output.
 const [previous, next] = process.argv.slice(2).map((path) => resolve(path));
@@ -27,11 +27,14 @@ const swap = join(folder, "new");
 symlinkSync(previous, dir, "dir");
 try {
   await browserFixture(
-    async ({ browser, open, address, mount }) => {
+    async ({ browser, open, address, origin, mount }) => {
       const context = await browser.newContext({
         serviceWorkers: "allow",
         viewport: { width: 850, height: 750 },
       });
+      await context.route("**/*", (route) =>
+        new URL(route.request().url()).origin === origin ? route.continue() : route.abort(),
+      );
       let page = await context.newPage();
       const legacy = !existsSync(join(previous, "folio-version.json"));
       page.setDefaultTimeout(15000);
@@ -47,8 +50,12 @@ try {
       // First visit installs the worker. Follow a different URL under its scope.
       const article = "/blogs/shared-thinking/matter-awakens/";
       await page.goto(address("/blogs/"), { waitUntil: "load" });
-      await page.waitForFunction(
+      await waitForBrowserState(
+        page,
         async () => (await navigator.serviceWorker.getRegistration())?.active?.state === "activated",
+        undefined,
+        // The previous SPA installs hundreds of entries before it activates.
+        legacy ? 60000 : 15000,
       );
       await page.waitForLoadState("networkidle");
       await page.goto(address(article), { waitUntil: "load" });
@@ -75,8 +82,9 @@ try {
       symlinkSync(next, swap, "dir");
       renameSync(swap, dir);
       await page.evaluate(async () => (await navigator.serviceWorker.ready).update());
-      await page.waitForFunction(
-        async () => (await navigator.serviceWorker.ready).waiting?.state === "installed",
+      await waitForBrowserState(
+        page,
+        async () => (await navigator.serviceWorker.getRegistration())?.waiting?.state === "installed",
       );
       assert.equal(await page.locator("html").getAttribute("data-reading"), "1");
       assert.equal(page.url().replace(/\/$/, ""), address(article).replace(/\/$/, ""));
