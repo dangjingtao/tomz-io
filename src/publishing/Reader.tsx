@@ -66,7 +66,7 @@ export function Reader({ doc }: { doc: Doc }) {
   );
   const issueIndex = isWeeklyIssueIndexDoc(doc);
   const toc = issueIndex ? "" : renderFolioStaticToc(headings, { title: "本页目录" });
-  const html = renderMarkdown(source, folio.base, dimensions);
+  const html = renderMarkdown(source, folio.base, dimensions, href);
   const cover = doc.cover && !html.includes(`src="${href(doc.cover)}"`) ? doc.cover : undefined;
   return (
     <article

@@ -3,11 +3,15 @@
 import docs, { roots } from "virtual:folio/content";
 import { renderFolioStaticHtml } from "@uichat-mira/folio/vite";
 import type { FolioConfig } from "@uichat-mira/folio";
+import { addShareDimensions } from "./share";
 import { developmentRoute, staticOptions } from "./routes";
 
 export function render(html: string, path: string, config: FolioConfig) {
   const context = { docs, roots, config, base: "/", outDir: "dist" };
-  return renderFolioStaticHtml(html, developmentRoute(context, path), context, staticOptions);
+  return addShareDimensions(
+    renderFolioStaticHtml(html, developmentRoute(context, path), context, staticOptions),
+    context.base,
+  );
 }
 
 export async function developmentSearch(config: FolioConfig) {

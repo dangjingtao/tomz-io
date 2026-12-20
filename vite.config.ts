@@ -8,6 +8,7 @@ import { folio } from "@uichat-mira/folio/vite";
 import { folioPwa } from "@uichat-mira/folio/pwa";
 import { readBookManifests } from "./src/content/book-manifest";
 import { isPublicBook } from "./src/content/visibility";
+import { shareMetadata } from "./src/publishing/share";
 import { staticOptions } from "./src/publishing/routes";
 import { blogDirectoryByGroup, appName, siteDescription, siteName, siteUrl } from "./src/site.config";
 
@@ -154,6 +155,7 @@ export default defineConfig(({ mode, command }) => {
         staticRoutes: staticOptions,
         exclude: (sourcePath) => /(^|\/)README\.md$/i.test(sourcePath),
       }),
+      shareMetadata(base),
       developmentPages(),
       blogDirectoryCheck(),
       react(),

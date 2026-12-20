@@ -8,15 +8,17 @@ export function renderMarkdown(
   source: string,
   base = "/",
   dimensions?: (src: string, base: string) => { width: number; height: number } | undefined,
+  href?: (path: string) => string,
 ): string {
   const html = renderFolioMarkdown(source, { removeH1: true });
   if (!/<(?:a|img|video|audio|source|iframe)\b/i.test(html)) return html;
   const $ = load(html, null, false);
-  if (base !== "/") {
+  if (base !== "/" || href) {
     for (const attr of ["href", "src", "poster"]) {
       $("[" + attr + "]").each((_, node) => {
         const url = $(node).attr(attr)!;
-        if (/^\/(?!\/)/.test(url)) $(node).attr(attr, base + url.slice(1));
+        if (/^\/(?!\/)/.test(url))
+          $(node).attr(attr, attr === "href" && href ? href(url) : base + url.slice(1));
       });
     }
   }

@@ -111,6 +111,40 @@ describe("JSON Feed 1.1 published-static projection", () => {
     expect(feed.items[0]._tomzio.kind).toBe("article");
   });
 
+  it("uses the final issue directory order, confirms each publication, and rejects stale or duplicate links", () => {
+    const image = "https://assets.tomz.io/issue.webp";
+    source("weekly/012/index.md","issue: 12\ncover: /local.webp");
+    const parts = ["two","one"].map((slug,i) => {
+      source("weekly/012/" + slug + ".md", "issue: 12");
+      published("/weekly/012/" + slug, { headline: slug, author: [{name:"知薇"}] });
+      return { "@type":"Article",headline:slug, position:i+1, url:`https://tomz.io/weekly/012/${slug}/` };
+    });
+    const publish = (hasPart) => published("/weekly/012",{headline:"见π",image,hasPart});
+    publish(parts);
+    const issue = collect().items.find((item)=>item._tomzio.kind==="issue");
+    expect(issue._tomzio.contents.map((part)=>part.title)).toEqual(["two","one"]);
+    expect(issue.content_text).toContain("1. two\nhttps://tomz.io/weekly/012/two/\n2. one");
+    expect(issue._tomzio.contents[0].authors).toEqual([{name:"知薇"}]);
+    publish([parts[0]]);
+    expect(()=>collect()).toThrow("Missing published Issue entry");
+    publish([parts[0],{...parts[0],position:2}]);
+    expect(()=>collect()).toThrow("duplicate Issue directory entry");
+    publish([{...parts[0],url:"https://tomz.io/weekly/012/absent/"}]);
+    expect(()=>collect()).toThrow("Unconfirmed");
+  });
+
+  it("provides book context without copying chapter or book bodies", () => {
+    const url = "https://tomz.io/books/agent/preface/";
+    published("/books/agent/preface", {headline:"前言",description:"本章简介",articleBody:"不要分发全文"});
+    const data = catalog([["agent",url]]);
+    Object.assign(data.books[0], {url:"https://tomz.io/books/agent",title:"课程",description:"全书介绍"});
+    const item = collectJsonFeed({distRoot,pagesRoot,catalog:data}).items[0];
+    expect(item.url).toBe(url);
+    expect(item.summary).toBe("本章简介");
+    expect(item.content_text).toBe("本章简介\n\n《课程》｜全书介绍\n\nhttps://tomz.io/books/agent/");
+    expect(JSON.stringify(item)).not.toContain("不要分发全文");
+  });
+
   it("does not infer Issue relationships or invent author/date/description", () => {
     published("/weekly/011/entry", { headline: "仅有标题" });
     const item = collect().items[0];

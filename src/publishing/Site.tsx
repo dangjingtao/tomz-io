@@ -1,15 +1,27 @@
 import { createContext, Fragment, useContext, type ReactNode } from "react";
 import { Menu, Moon, Search, Sun, X } from "lucide-react";
 import type { FolioStaticBuildContext } from "@uichat-mira/folio/vite";
-import { siteName, siteNavigation, githubProfileUrl } from "../site.config";
+import { siteName, siteNavigation, githubProfileUrl, siteUrl, externalBookReferences } from "../site.config";
 import type { Library } from "../content/library";
 import type { Doc } from "../content/publication";
 import { authorProfiles, authorPath, resolveAuthorAvatar, type AuthorKey } from "../content/author-profiles";
 import { formatContentTime, siteDate } from "../content/content-time";
 
 export function siteContext(library: Library, folio: FolioStaticBuildContext) {
-  const href = (path: string) =>
-    /^(?:https?:|mailto:|#|\/\/)/.test(path) ? path : folio.base + path.replace(/^\/+/, "");
+  const href = (path: string) => {
+    if (/^(?:https?:|mailto:|#|\/\/)/.test(path)) return path;
+    // The public originals also exist when preview builds omit an external
+    // book. Never redirect unknown or unpublished local routes to production.
+    const key = path.split(/[?#]/)[0].replace(/\/$/, "");
+    if (
+      externalBookReferences.has(key) &&
+      !library.byPath.has(key) &&
+      !library.books.some((book) => book.path === key)
+    ) {
+      return siteUrl + key + "/" + path.slice(path.split(/[?#]/)[0].length);
+    }
+    return folio.base + path.replace(/^\/+/, "");
+  };
   return { ...library, folio, href };
 }
 

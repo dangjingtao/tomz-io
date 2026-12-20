@@ -22,8 +22,4 @@ export const githubProfileUrl = policy.githubProfileUrl;
 export const miraAvatarUrl = policy.miraAvatarUrl;
 export const authorAvatarUrl = policy.authorAvatarUrl;
 export const blogDirectoryByGroup: Record<string, string> = policy.blogDirectoryByGroup;
-export const removedRoots: string[] = policy.removedRoots;
-export const removedBlogCategories: string[] = policy.removedBlogCategories;
-export const seo = {
-  enabled: true,
-} as const;
+export const externalBookReferences = new Set(policy.externalBookReferences);

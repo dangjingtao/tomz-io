@@ -64,4 +64,4 @@ for (const item of feed.items) {
   }
 }
 
-console.log(`JSON Feed 1.1 verified: ${feed.items.length} canonical items; RSS and Book catalog unchanged.`);
+console.log(`JSON Feed 1.1 verified: ${feed.items.length} canonical items; RSS and Book relationships verified.`);

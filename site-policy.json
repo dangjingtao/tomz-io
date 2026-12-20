@@ -12,6 +12,7 @@
     "Mira 来信": "mira-letters",
     "开发者生活": "developer-life"
   },
+  "externalBookReferences": ["/books/qishu", "/books/qishu/tang-after-755"],
   "removedRoots": ["docs", "mira-docs-api", "design-md", "learning"],
   "removedBlogCategories": ["product-journal", "engineering", "agent-learning", "bible-notes"]
 }

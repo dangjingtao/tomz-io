@@ -102,6 +102,23 @@ function difference(columns, before, after) {
   return { added, removed, changed };
 }
 
+// Original document times stay immutable. A previously undated aggregate
+// may gain a lastmod only from the newest verifiable original in that
+// collection. Check this separately from UTC spelling changes in sitemap.
+function verifyCollectionDates(changes, before, after) {
+  for (const [path, old, next] of changes) {
+    assert.equal(old, null, "Changed a recorded modification date " + path);
+    assert.equal(before[path][8], null, "Changed an article modification date " + path);
+    assert.equal(before[path][7], null, "Replaced existing aggregate lastmod " + path);
+    assert.equal(after[path][1], path === "/" ? "WebSite" : "CollectionPage", path);
+    const times = Object.entries(after).filter(([url, row]) => row[8] && url.startsWith(path))
+      .map(([, row]) => Date.parse(row[6]));
+    assert(times.length > 0, "No dated source for " + path);
+    assert.equal(Date.parse(next), Math.max(...times), "Incorrect aggregate date " + path);
+    assert.equal(Date.parse(after[path][7]), Date.parse(next), "Sitemap time mismatch " + path);
+  }
+}
+
 const { values } = parseArgs({ options: {
   root: { type: "string" }, pages: { type: "string" }, sha: { type: "string" },
   restorations: { type: "string" }, output: { type: "string" }, compare: { type: "string" }, external: { type: "string" }, test: { type: "boolean" },
@@ -125,10 +142,13 @@ if (values.test) {
   const broken = structuredClone(rows);
   delete broken["/blogs/"];
   broken["/weekly/001/"][3].reverse();
+  broken["/weekly/001/"][6] = "2010-01-01";
+  assert.throws(() => verifyCollectionDates([["/weekly/001/",rows["/weekly/001/"][6],"2010-01-01"]],rows,broken));
+  assert.throws(() => verifyCollectionDates([["/blogs/",null,"2010-01-01"]],rows,broken));
   const diff = difference(columns, rows, broken);
   assert.deepEqual(diff.removed, ["/blogs/"]);
   assert.equal(diff.changed.authors[0][0], "/weekly/001/");
-  console.log("Negative controls detected missing /blogs/ and reversed /weekly/001/ authors");
+  console.log("Negative controls detected missing /blogs/ and reversed /weekly/001/ authors, rejected unverified dates");
 }
 if (values.compare) {
   const old = JSON.parse(read(values.compare));
@@ -144,7 +164,8 @@ if (values.compare) {
   writeFileSync(values.output + ".diff.json", JSON.stringify(diff, null, 2) + "\n");
   console.log({ added: diff.added.length, removed: diff.removed.length, missingRedirects: diff.missingRedirects.length,
     changed: Object.fromEntries(Object.entries(diff.changed).map(([key, list]) => [key, list.length])) });
-  const immutable = ["canonical", "authors", "published", "precision", "modified"];
+  const immutable = ["canonical", "authors", "published", "precision"];
+  verifyCollectionDates(diff.changed.modified ?? [], old.rows, rows);
   if (values.restorations) verifyRestorations(diff.changed.textSHA256, values.restorations);
   else immutable.push("textSHA256");
   const shifted = (diff.changed.lastmod ?? []).filter(([, a, b]) => a && Date.parse(a) !== Date.parse(b));
