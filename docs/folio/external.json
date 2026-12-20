@@ -1,0 +1,150 @@
+{
+  "sha": "d6be47886ed809118f1711f6af49ddd2a6524756",
+  "books": [
+    {
+      "repository": "dangjingtao/qishu",
+      "sha": "d0990fa97b917d9adc9392ee1cc270d0e72b4672"
+    }
+  ],
+  "resources": {
+    "rss": 243,
+    "json": 100,
+    "discovery": [
+      [
+        "rss",
+        "https://tomz.io/rss.xml"
+      ],
+      [
+        "json-feed",
+        "https://tomz.io/feed.json"
+      ],
+      [
+        "books",
+        "https://tomz.io/books/catalog.json"
+      ]
+    ],
+    "books": {
+      "agent": 16,
+      "agent-chronicle": 4,
+      "product": 1,
+      "psalms": 42,
+      "huangyan": 5,
+      "qishu": 3
+    },
+    "hashes": {
+      "rss.xml": "dee1949cd953086587180841589d3390e4cfb9f77819f121c04fc8a0736bacb1",
+      "feed.json": "37417197b75ad0ec81f38f517917693bdf5235c887a8acbd518d079a1d83a05b",
+      "books/catalog.json": "c58870a7c547234ba5c6cf2a87a713d3456186de595c3585f2c9fd6d5f02d0f8",
+      "feeds.json": "5fc5a3133904e69e02ef182de085b4420a2ad10d716db0a72b74ec39bcebbaea",
+      "robots.txt": "672ef4c94780d98f0d3a1c1c48860371e965fb43cab323d0e669f50eab3acb41"
+    }
+  },
+  "pages": {
+    "rss": 243,
+    "json": 100,
+    "discovery": [
+      [
+        "rss",
+        "https://tomz.io/tomz-io/rss.xml"
+      ],
+      [
+        "json-feed",
+        "https://tomz.io/tomz-io/feed.json"
+      ],
+      [
+        "books",
+        "https://tomz.io/tomz-io/books/catalog.json"
+      ]
+    ],
+    "books": {
+      "agent": 16,
+      "agent-chronicle": 4,
+      "product": 1,
+      "psalms": 42,
+      "huangyan": 5,
+      "qishu": 3
+    },
+    "hashes": {
+      "rss.xml": "d6660461cae6101513ef359ba8a98f62ef08af31110123088073580a6f801056",
+      "feed.json": "48a913946db09de60962dfc9cd4d5ca7675a2e2ee9dbcc72ac9adf5badeee4dc",
+      "books/catalog.json": "c58870a7c547234ba5c6cf2a87a713d3456186de595c3585f2c9fd6d5f02d0f8",
+      "feeds.json": "253f0240cc5b3352305111eb17cfb22aa383ce921ea3af7785ccfcac8f90b365",
+      "robots.txt": "fa7bd9e9644ab7e185cd098350759f3d277659aa6087a3340660818d763ab669"
+    }
+  },
+  "rows": {
+    "/books/qishu/": [
+      "https://tomz.io/books/qishu/",
+      "CollectionPage",
+      "气数 · Tomz Dang",
+      [],
+      null,
+      null,
+      null,
+      null,
+      null,
+      "eb6078ac446f02dbc93a0dc8fac77dcfb58bcee96317bdecd087848ea1288252",
+      "https://tomz.io/tomz-avatar.png",
+      "image/png",
+      "420×420",
+      "index,follow"
+    ],
+    "/books/qishu/preface/": [
+      "https://tomz.io/books/qishu/preface/",
+      "Article",
+      "发刊词 · Tomz Dang",
+      [
+        "Tomz Dang",
+        "Mira"
+      ],
+      "2026-09-28T02:19:35.000+08:00",
+      "datetime",
+      "2026-09-28T02:19:35.000+08:00",
+      "2026-09-28T02:19:35.000+08:00",
+      "906d26afbccc507bb02ebff534a784622315f5f344d61182f105e4a4eeb53ec2",
+      "5d4558f819b3ff22ef9ce8fa5b679e12f7300cb3fc03e4c50e19e92ea9c36917",
+      "https://tomz.io/tomz-avatar.png",
+      "image/png",
+      "420×420",
+      "index,follow"
+    ],
+    "/books/qishu/qin-after-unification/": [
+      "https://tomz.io/books/qishu/qin-after-unification/",
+      "Article",
+      "秦赢了战国，为什么没稳住帝国？ · Tomz Dang",
+      [
+        "Tomz Dang",
+        "Mira"
+      ],
+      "2026-10-12T01:13:38.000+08:00",
+      "datetime",
+      "2026-10-19T09:00:47.000+08:00",
+      "2026-10-19T09:00:47.000+08:00",
+      "7087e892b81207b2009d1cc4c20bb033af74340ad3ee24ed9a47b1d07cdd2860",
+      "d65104cc2fb5a2639b350d7f4dee37fe0435777f1a2ef516c6bdf265314fe50f",
+      "https://tomz.io/tomz-avatar.png",
+      "image/png",
+      "420×420",
+      "index,follow"
+    ],
+    "/books/qishu/tang-after-755/": [
+      "https://tomz.io/books/qishu/tang-after-755/",
+      "Article",
+      "盛唐回不来了，然后呢？ · Tomz Dang",
+      [
+        "Tomz Dang",
+        "Mira"
+      ],
+      "2026-09-26T08:09:06.000+08:00",
+      "datetime",
+      "2026-09-28T01:35:12.000+08:00",
+      "2026-09-28T01:35:12.000+08:00",
+      "02a40b49e7be54e5dd3ddd19d849011089c26bfb8ac8d2504f56f6e9ab2ec81b",
+      "53a06a4985f9e20e024b943e81e243fca60547fa3da38cffa9c92aab8ce7a890",
+      "https://tomz.io/tomz-avatar.png",
+      "image/png",
+      "420×420",
+      "index,follow"
+    ]
+  }
+}
