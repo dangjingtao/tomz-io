@@ -1,3 +1,4 @@
+import { books, docsByRoute } from "./public-sources.mjs";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 
@@ -9,12 +10,6 @@ import {
 
 const root = process.cwd();
 const outputPath = path.join(root, "src/content/home-focus.generated.ts");
-const contentRoots = [
-  { root: "blogs", dir: path.join(root, "src/pages/blogs") },
-  { root: "projects", dir: path.join(root, "src/pages/projects") },
-  { root: "books", dir: path.join(root, "src/pages/books") },
-];
-
 const refreshIntervalDays = 7;
 const aiMaxAttempts = 2;
 const forceAiRefresh = ["1", "true", "yes"].includes(
@@ -28,33 +23,8 @@ const fallbackQuestions = [
   "工作、创造和生活，怎样才能长期共存。",
 ];
 
-async function walk(dir) {
-  const files = [];
-  let entries = [];
-  try {
-    entries = await fs.readdir(dir, { withFileTypes: true });
-  } catch {
-    return files;
-  }
-  for (const entry of entries) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) files.push(...await walk(full));
-    else if (entry.isFile() && (entry.name.endsWith(".md") || entry.name === "_book.yml")) files.push(full);
-  }
-  return files;
-}
-
-function frontmatterValue(source, key) {
-  const match = source.match(new RegExp(`^${key}:\\s*["']?(.+?)["']?\\s*$`, "mi"));
-  return match?.[1]?.trim() || "";
-}
-
-function stripFrontmatter(source) {
-  return source.replace(/^---\s*[\s\S]*?\s*---\s*/m, "");
-}
-
 function compactExcerpt(source) {
-  return stripFrontmatter(source)
+  return source
     .replace(/```[\s\S]*?```/g, " ")
     .replace(/[#>*_`\[\]()|-]+/g, " ")
     .replace(/\s+/g, " ")
@@ -62,44 +32,23 @@ function compactExcerpt(source) {
     .slice(0, 420);
 }
 
-async function collectEvidence() {
-  const evidence = [];
-  for (const sourceRoot of contentRoots) {
-    const files = await walk(sourceRoot.dir);
-    for (const file of files) {
-      const source = await fs.readFile(file, "utf8");
-      const relative = path.relative(sourceRoot.dir, file).replaceAll(path.sep, "/");
-
-      if (file.endsWith("_book.yml")) {
-        evidence.push({
-          source: `${sourceRoot.root}:${relative}`,
-          type: "collection",
-          title: frontmatterValue(source, "title"),
-          description: frontmatterValue(source, "description"),
-          category: frontmatterValue(source, "category"),
-          status: frontmatterValue(source, "status"),
-        });
-        continue;
-      }
-
-      const title = frontmatterValue(source, "title") || path.basename(file, ".md");
-      const description = frontmatterValue(source, "description");
-      const group = frontmatterValue(source, "group");
-      const tags = frontmatterValue(source, "tags");
-      const date = frontmatterValue(source, "date");
-      evidence.push({
-        source: `${sourceRoot.root}:${relative}`,
-        type: "document",
-        title,
-        description,
-        group,
-        tags,
-        date,
-        excerpt: compactExcerpt(source),
-      });
-    }
+function collectEvidence() {
+  const evidence = books.map(({id, title, description, category, status}) => ({
+    source: `books:${id}/_book.yml`, type: "collection", title, description, category, status,
+  }));
+  for (const doc of docsByRoute.values()) {
+    if (!/^\/(blogs|books|projects)\//.test(doc.path)) continue;
+    evidence.push({
+      source: doc.sourcePath.replace("/", ":"),
+      type: "document",
+      title: doc.title,
+      description: doc.description,
+      group: doc.group,
+      tags: doc.tags.join(", "),
+      date: doc.date,
+      excerpt: compactExcerpt(doc.body),
+    });
   }
-
   return evidence
     .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")))
     .slice(0, 80);
@@ -226,7 +175,7 @@ async function main() {
     );
   }
 
-  const evidence = await collectEvidence();
+  const evidence = collectEvidence();
   const sourceCounts = evidence.reduce((counts, item) => {
     const rootName = String(item.source).split(":", 1)[0] || "unknown";
     counts[rootName] = (counts[rootName] || 0) + 1;

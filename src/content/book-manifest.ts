@@ -1,3 +1,5 @@
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { parse } from "yaml";
 
 export type BookKind = "study" | "reading-notes" | "novel" | "collection" | "other";
@@ -59,4 +61,15 @@ export function parseBookManifest(source: string, sourcePath = "_book.yml"): Boo
     legacyPrefix: text("legacyPrefix") || undefined,
     entries: entries as string[] | undefined,
   };
+}
+
+export function readBookManifests() {
+  const root = "src/pages/books";
+  if (!existsSync(root)) return [];
+  return readdirSync(root, { withFileTypes: true })
+    .filter((dir) => dir.isDirectory())
+    .map((dir) => {
+      const path = join(root, dir.name, "_book.yml");
+      return parseBookManifest(readFileSync(path, "utf8"), path);
+    });
 }

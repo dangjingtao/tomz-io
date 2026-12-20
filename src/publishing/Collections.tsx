@@ -4,23 +4,6 @@ import { dimensions } from "./images";
 import type { Book } from "../content/bookshelf";
 import { EntryList, Authors, DateLine, Heading, useLibrary } from "./Site";
 
-export function SearchIndex() {
-  const { docs } = useLibrary();
-  return (
-    <>
-      <header className="collection-head">
-        <h1>搜索</h1>
-        <label hidden data-search="">
-          按标题、作者或栏目查找
-          <input type="search" autoComplete="off" />
-          <span role="status" />
-        </label>
-      </header>
-      <EntryList compact entries={docs} />
-    </>
-  );
-}
-
 export function Blog() {
   const { blogs, href } = useLibrary();
   return (

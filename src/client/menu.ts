@@ -41,7 +41,11 @@ document.addEventListener("keydown", (event) => {
   }
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
     event.preventDefault();
-    document.querySelector<HTMLAnchorElement>(".utilities a")?.click();
+    const query = document.querySelector<HTMLInputElement>("#library-query");
+    if (query) {
+      query.focus();
+      query.select();
+    } else document.querySelector<HTMLAnchorElement>(".utilities a")?.click();
   }
 });
 
@@ -90,18 +94,18 @@ if (share) {
   });
 }
 
-const search = document.querySelector<HTMLElement>("[data-search]");
-if (search) {
-  search.hidden = false;
-  const input = search.querySelector("input")!;
-  const status = search.querySelector("[role=status]")!;
-  const rows = document.querySelectorAll<HTMLElement>("[data-group]");
-  input.addEventListener("input", () => {
-    let count = 0;
-    for (const row of rows) {
-      row.hidden = !row.textContent?.toLowerCase().includes(input.value.trim().toLowerCase());
-      if (!row.hidden) count++;
+if (document.querySelector(".topic-index")) {
+  const showTopic = () => {
+    if (!location.hash.startsWith("#topic-")) return;
+    let id: string;
+    try {
+      id = decodeURIComponent(location.hash.slice(1));
+    } catch {
+      return;
     }
-    status.textContent = count === 0 ? "没有找到结果" : count + " 篇";
-  });
+    const topic = document.getElementById(id)?.closest(".topic-row");
+    if (topic instanceof HTMLDetailsElement) topic.open = true;
+  };
+  showTopic();
+  window.addEventListener("hashchange", showTopic);
 }

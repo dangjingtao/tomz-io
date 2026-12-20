@@ -560,21 +560,6 @@ main > section + section,
   margin-bottom: 0.4rem;
   font-size: var(--small);
 }
-[data-search] {
-  display: grid;
-  margin-block: 1.5rem;
-  font-size: 0.9rem;
-  color: var(--muted);
-}
-input[type="search"] {
-  min-width: 0;
-  background: var(--paper);
-  color: var(--ink);
-  border: 0;
-  border-bottom: 1px solid var(--muted);
-  padding-block: 0.6rem;
-  font-size: 1.2rem;
-}
 @media (max-width: 47rem) {
   .site-header {
     min-height: 4.6rem;

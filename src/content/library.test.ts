@@ -1,3 +1,4 @@
+import { timeArchive } from "./archive";
 import { describe, expect, it } from "vitest";
 import { parseFolioDoc } from "@uichat-mira/folio";
 import { createLibrary, selectRecentWriting } from "./library";
@@ -111,6 +112,32 @@ describe("the static library", () => {
       expect(library.docs.map((d) => d.path)).toEqual(["/blogs/one"]);
       expect(library.books).toEqual([]);
     }
+  });
+
+  it("archives public originals once by local month and fails closed on orphan issues", () => {
+    const documents = [
+      post("blogs/jan", "上", "merge: series\nmergeIndex: true\ntags: [智能体, Agent]"),
+      post("blogs/part", "下", "merge: series"),
+      post("blogs/private", "隐藏", 'draft: "true"\nmerge: series'),
+      post("blogs/removed", "删除", "status: deleted"),
+      post("weekly/052/index", "草稿", "status: draft"),
+      post("weekly/052/essay"),
+      post("books/private/fragment", "书稿", "merge: series"),
+    ];
+    const shelf = parseBookManifest("id: private\ntitle: 书稿\nstatus: archived");
+    const { docs, topics } = createLibrary(documents, [shelf], {
+      "blogs/jan.md": { publishedAt: "2026-12-31T20:00:00Z" },
+    });
+    expect(docs.map((d) => d.path)).toEqual(["/blogs/jan"]);
+    expect(docs[0].body).not.toMatch(/书稿|隐藏|删除/);
+    expect([...topics.values()].map((topic) => [topic.title, topic.docs.length])).toEqual([["Agent", 1]]);
+    expect(timeArchive(docs)).toEqual([{ year: "2027", months: [{ month: "01", entries: docs }] }]);
+    expect(() => createLibrary([post("weekly/999/orphan")], [], {})).toThrow(
+      "missing issue index /weekly/999",
+    );
+    expect(() =>
+      createLibrary([documents[0], post("blogs/second", "重复", "merge: series\nmergeIndex: true")], [], {}),
+    ).toThrow("exactly one");
   });
 
   it("can recommend shared topics without guessing or duplicating a reading neighbor", () => {

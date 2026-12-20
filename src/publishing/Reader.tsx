@@ -1,6 +1,6 @@
 import { dimensions } from "./images";
 import { renderFolioStaticPageNav, renderFolioStaticToc } from "@uichat-mira/folio/vite";
-import { extractHeadings } from "@uichat-mira/folio";
+import { extractHeadings, normalizeFolioArticleArchiveId } from "@uichat-mira/folio";
 import { ComicLaunch } from "../features/works/ComicLaunch";
 import { workRoute } from "../features/works/work";
 import { Share2 } from "lucide-react";
@@ -137,7 +137,11 @@ export function Reader({ doc }: { doc: Doc }) {
         {doc.tags.length > 0 && (
           <ul className="subjects" aria-label="文章主题">
             {doc.tags.map((tag) => (
-              <li key={tag}>{tag}</li>
+              <li key={tag}>
+                <a href={href("/topics#topic-" + site.topics.get(normalizeFolioArticleArchiveId(tag))!.slug)}>
+                  {tag}
+                </a>
+              </li>
             ))}
           </ul>
         )}

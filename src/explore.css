@@ -1,0 +1,200 @@
+.explore-head nav,
+.browse-topics nav,
+.calendar > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.65rem 1.6rem;
+}
+.explore-head nav {
+  margin-top: 1.5rem;
+  font-size: 0.94rem;
+  color: var(--accent);
+}
+.explore-head .calendar {
+  display: grid;
+  color: var(--muted);
+  margin-top: 2.8rem;
+}
+.calendar > div > a:first-child {
+  color: var(--ink);
+  font: 600 1.15rem var(--font-serif);
+}
+.calendar a:hover {
+  text-decoration: underline;
+}
+.archive-year h2 {
+  font-family: var(--font-display);
+  font-size: 3.2rem;
+  font-weight: 500;
+  border-bottom: 1px solid var(--ink);
+}
+.archive-month {
+  margin-block: 2.5rem 4rem;
+}
+.archive-month h3 {
+  font-size: 1.45rem;
+  margin-block: 1rem;
+}
+.reading-links,
+#search-results {
+  list-style: none;
+  padding: 0;
+}
+.reading-links li {
+  display: grid;
+  grid-template-columns: 6.3rem minmax(0, 1fr);
+  gap: 0.24rem 1rem;
+  align-items: baseline;
+  padding-block: 0.6rem;
+}
+.reading-links time,
+.reading-links .authors,
+.back-index {
+  font-size: var(--small);
+  color: var(--muted);
+}
+.archive-month .reading-links li {
+  grid-template-columns: 2rem 1fr auto;
+  border-bottom: 1px solid var(--hairline);
+  padding-block: 0.86rem;
+}
+.reading-links time {
+  font-variant-numeric: tabular-nums;
+}
+.reading-links li > a {
+  font: 550 1.1rem/1.62 var(--font-serif);
+}
+.back-index {
+  display: inline-block;
+  margin-top: 1.3rem;
+}
+.topic-row {
+  border-bottom: 1px solid var(--hairline);
+}
+.topic-row:first-child {
+  border-top: 1px solid var(--ink);
+}
+.topic-row summary {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 0.86rem;
+  list-style: none;
+}
+.topic-row summary::-webkit-details-marker {
+  display: none;
+}
+.topic-row summary span {
+  font: 600 1.25rem var(--font-serif);
+}
+.topic-row summary small,
+.browse-topics small {
+  font-size: 0.83rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.topic-row summary::after {
+  content: "+";
+  margin-left: auto;
+  color: var(--accent);
+}
+.topic-row[open] summary::after {
+  content: "−";
+}
+.topic-row[open] summary {
+  color: var(--accent);
+}
+.topic-row .reading-links {
+  padding-block: 0.1rem 1.8rem;
+}
+[data-search] {
+  display: grid;
+  margin-block: clamp(2rem, 6vw, 4rem) 1.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.query-row {
+  display: flex;
+  border-bottom: 1px solid var(--ink);
+  align-items: center;
+  margin-top: 0.55rem;
+}
+.query-row:focus-within {
+  border-color: var(--accent);
+}
+.query-row input[type="search"]:focus-visible {
+  outline-offset: 1px;
+}
+.query-row input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  background: var(--paper);
+  color: var(--ink);
+  padding-block: 0.6rem;
+  font-size: 1.2rem;
+  border: 0;
+}
+.query-row button,
+[data-more-results] {
+  color: var(--accent);
+  padding: 0.7rem 0.6rem;
+  margin-left: 0.3rem;
+}
+[data-search] [role="status"] {
+  margin-top: 1rem;
+  min-height: 1.7em;
+  font-size: 0.9rem;
+}
+.browse-topics h2 {
+  font-size: 1.35rem;
+  margin-bottom: 1.4rem;
+}
+.browse-topics nav {
+  gap: 1rem 2rem;
+}
+.browse-topics small {
+  margin-left: 0.3rem;
+}
+#search-results li {
+  padding-block: 1.65rem;
+  border-top: 1px solid var(--hairline);
+}
+#search-results h2 {
+  font-size: clamp(1.22rem, 1.1rem + 0.65vw, 1.52rem);
+}
+#search-results small {
+  display: block;
+  color: var(--muted);
+  margin-top: 0.6rem;
+}
+#search-results p {
+  font-size: 1rem;
+  margin-top: 0.68rem;
+}
+#search-results mark {
+  background: transparent;
+  color: var(--accent);
+  font-weight: 600;
+}
+[data-more-results] {
+  margin-top: 1.2rem;
+}
+@media (max-width: 42rem) {
+  .archive-month .reading-links li {
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    gap: 0.22rem 0.75rem;
+  }
+  .reading-links .authors {
+    grid-column: 2;
+  }
+  .topic-row .reading-links li {
+    display: block;
+  }
+  .topic-row time {
+    display: block;
+  }
+  .calendar > div {
+    gap: 0.5rem 1.1rem;
+  }
+}

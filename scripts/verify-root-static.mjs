@@ -1,34 +1,12 @@
-import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { relative, resolve } from "node:path";
-import { parseFolioDoc } from "@uichat-mira/folio";
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { docsByRoute, pagesRoot } from "./public-sources.mjs";
 import policy from "../site-policy.json" with { type: "json" };
 
 const root = process.cwd();
-const pagesRoot = resolve(root, "src/pages");
 const distRoot = resolve(root, "dist");
 const { siteUrl, removedRoots, removedBlogCategories } = policy;
 const failures = [];
-
-function markdownFiles(directory) {
-  if (!existsSync(directory)) return [];
-  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
-    const path = resolve(directory, entry.name);
-    if (entry.isDirectory()) return markdownFiles(path);
-    return entry.name.endsWith(".md") && !/^README\.md$/i.test(entry.name) ? [path] : [];
-  });
-}
-
-function dataString(data, key) {
-  const value = data[key];
-  if (Array.isArray(value)) return value.length ? String(value[0]) : undefined;
-  if (value == null || value === "") return undefined;
-  return String(value);
-}
-
-function routeFor(sourcePath, doc) {
-  const path = doc.path;
-  return path || "/";
-}
 
 function routeFile(route) {
   return route === "/"
@@ -47,15 +25,7 @@ for (const category of removedBlogCategories) {
   if (existsSync(resolve(pagesRoot, "blogs", category))) failures.push(`removed blog category still exists: ${category}`);
 }
 
-const visibleRoutes = new Set(["/"]);
-for (const file of markdownFiles(pagesRoot)) {
-  const sourcePath = relative(pagesRoot, file).replaceAll("\\", "/");
-  const doc = parseFolioDoc(sourcePath, readFileSync(file, "utf8"));
-  const merge = dataString(doc.data, "merge");
-  const mergeIndex = dataString(doc.data, "mergeIndex") === "true";
-  if (merge && !mergeIndex) continue;
-  visibleRoutes.add(routeFor(sourcePath, doc));
-}
+const visibleRoutes = new Set(["/", ...docsByRoute.keys()]);
 
 for (const route of visibleRoutes) {
   const file = routeFile(route);

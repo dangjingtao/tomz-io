@@ -15,12 +15,7 @@ export function createLibrary(
   times: Readonly<Record<string, ResolvedContentTime>>,
   links: ProjectLinks = {},
 ) {
-  const hiddenBooks = new Set(
-    manifests.filter((book) => ["draft", "archived"].includes(book.status)).map((book) => book.id),
-  );
-  const docs = publicDocuments(input, times).filter(
-    (doc) => !(doc.root === "books" && doc.book && hiddenBooks.has(doc.book)),
-  );
+  const docs = publicDocuments(input, times, manifests);
   const byPath = new Map<string, Doc>();
   for (const doc of docs) {
     if (byPath.has(doc.path)) throw Error(`Duplicate article route: ${doc.path}`);

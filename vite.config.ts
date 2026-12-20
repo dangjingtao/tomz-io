@@ -6,7 +6,9 @@ import react from "@vitejs/plugin-react";
 import { defineFolioConfig } from "@uichat-mira/folio";
 import { folio } from "@uichat-mira/folio/vite";
 import { folioPwa } from "@uichat-mira/folio/pwa";
-import { readBookManifests, staticOptions } from "./src/publishing/routes";
+import { readBookManifests } from "./src/content/book-manifest";
+import { isPublicBook } from "./src/content/visibility";
+import { staticOptions } from "./src/publishing/routes";
 import { blogDirectoryByGroup, appName, siteDescription, siteName, siteUrl } from "./src/site.config";
 
 const config = defineFolioConfig({
@@ -20,6 +22,37 @@ function developmentPages(): Plugin {
   return {
     name: "tomz-dev-publication",
     apply: "serve",
+    configureServer(server) {
+      let pending: Promise<Map<string, Uint8Array>> | undefined;
+      server.watcher.on("all", (_, file) => {
+        if (file.includes("/src/")) pending = undefined;
+      });
+      server.middlewares.use("/pagefind/", async (request, response, next) => {
+        try {
+          const name = new URL(request.url ?? "", "http://localhost").pathname.slice(1);
+          pending ??= server.ssrLoadModule("/src/publishing/dev.ts").then((m) => m.developmentSearch(config));
+          const file = (await pending)!.get(name);
+          if (!file) {
+            response.statusCode = 404;
+            response.end();
+            return;
+          }
+          response.setHeader(
+            "Content-Type",
+            name.endsWith(".js")
+              ? "text/javascript"
+              : name.endsWith(".json")
+                ? "application/json"
+                : "application/octet-stream",
+          );
+          response.setHeader("Cache-Control", "no-store");
+          response.end(file);
+        } catch (error) {
+          pending = undefined;
+          next(error);
+        }
+      });
+    },
     async transformIndexHtml(html, ctx) {
       if (!ctx.server) return html;
       const url = new URL(ctx.originalUrl ?? ctx.path, "http://localhost");
@@ -78,11 +111,12 @@ function bookshelfRedirects(): Plugin {
         "/blogs/shared-thinking/why-agent-chat-sync-feels-laggy/ /submissions/t-zt/why-agent-chat-sync-feels-laggy 301",
       ];
       for (const book of readBookManifests()) {
-        if (!book.legacyPrefix || ["draft", "archived"].includes(book.status)) continue;
+        if (!book.legacyPrefix || !isPublicBook(book)) continue;
         for (const file of markdownFiles(resolve(booksRoot, book.id))) {
           const slug = basename(file).replace(/\.md$/i, "");
           const legacy = `${book.legacyPrefix}/${slug}`;
           const canonical = `/books/${book.id}/${slug}`;
+          if (!existsSync(resolve("dist" + canonical, "index.html"))) continue;
           lines.push(`${legacy} ${canonical} 301`);
           lines.push(`${legacy}/ ${canonical} 301`);
         }

@@ -11,6 +11,7 @@ function buildSnapshot(isPages: boolean, simulateTimeout = false) {
   const cwd = mkdtempSync(path.join(tmpdir(), "tomz-home-recent-"));
   const output = path.join(cwd, "src/content/home-recent.generated.ts");
   const entries = [
+    ["src/pages/blogs/example/draft", "不应公开", "2026年12月15日"],
     ["src/pages/blogs/example/recent", "最近公开文章", "2026年12月13日"],
     ["src/pages/blogs/example/older", "另一篇公开文章", "2026年12月12日"],
     ["src/pages/blogs/example/old-september", "九月旧文章", "2026年9月9日"],
@@ -21,7 +22,7 @@ function buildSnapshot(isPages: boolean, simulateTimeout = false) {
     writeFileSync(output, 'export const homeRecentSnapshot = { generatedAt: "2026-08-19", generatedBy: "ai", items: [] };\n');
     for (const [file, title, date] of entries) {
       mkdirSync(path.dirname(path.join(cwd, file)), { recursive: true });
-      writeFileSync(path.join(cwd, file + ".md"), `---\ntitle: ${title}\ndate: ${date}\ndescription: 公开记录\n---\n`);
+      writeFileSync(path.join(cwd, file + ".md"), `---\ntitle: ${title}\ndate: ${date}\n${file.endsWith("/draft") ? "draft: true\n" : ""}description: 公开记录\n---\n`);
     }
 
     const sdkEntry = path.join(cwd, "sdk.mjs");
@@ -76,6 +77,8 @@ describe("homepage recent snapshot with no model configured", () => {
     const { snapshot: result } = buildSnapshot(true);
     expect(result).toContain('generatedBy: "fallback"');
     expect(result).not.toContain("2026-08-19");
+    expect(result).not.toContain("不应公开");
+    expect(result).not.toContain("/example/draft");
     expect(result).toContain('"/blogs/example/recent"');
     expect(result).toContain('"/blogs/example/older"');
     expect(result).toContain('"/projects/recent"');

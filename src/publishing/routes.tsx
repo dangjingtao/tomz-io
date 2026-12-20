@@ -1,5 +1,3 @@
-import { readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import {
@@ -10,14 +8,15 @@ import {
   type FolioStaticRoute,
 } from "@uichat-mira/folio/vite";
 import { contentTimes } from "../content/content-times.generated";
-import { parseBookManifest } from "../content/book-manifest";
+import { readBookManifests } from "../content/book-manifest";
 import { authorPath, authorProfiles, type AuthorKey } from "../content/author-profiles";
 import { createLibrary } from "../content/library";
 import type { Doc } from "../content/publication";
 import { siteDescription, siteName, siteUrl } from "../site.config";
 import AboutPage from "../features/about/AboutPage";
-import { Blog, BookIndex, Gallery, Shelf, SearchIndex } from "./Collections";
+import { Blog, BookIndex, Gallery, Shelf } from "./Collections";
 import { work, workRoute, comicCover } from "../features/works/work";
+import { Archive, SearchIndex, Topics } from "./Explore";
 import { Directory, Writer } from "./Authors";
 import { Projects } from "./Projects";
 import projectLinks from "../content/project-links.json";
@@ -25,16 +24,6 @@ import { Weekly } from "./Weekly";
 import { Home } from "./Home";
 import { Reader } from "./Reader";
 import { Publication, Shell, siteContext } from "./Site";
-
-export function readBookManifests() {
-  const root = "src/pages/books";
-  return readdirSync(root, { withFileTypes: true })
-    .filter((dir) => dir.isDirectory())
-    .map((dir) => {
-      const path = join(root, dir.name, "_book.yml");
-      return parseBookManifest(readFileSync(path, "utf8"), path);
-    });
-}
 
 type Page = {
   path: string;
@@ -135,9 +124,21 @@ function pages(context: FolioStaticBuildContext) {
     {
       path: "/search",
       title: "搜索",
-      description: "按标题、作者与关键词查找站内的公开文章。",
+      description: "在公开文章、书目和作者介绍中查找标题、署名、主题和正文。",
       schema: "SearchResultsPage",
       view: <SearchIndex />,
+    },
+    {
+      path: "/archive",
+      title: "时间归档",
+      description: "按年、月和原始发表日浏览博客、期刊、书籍章节、项目、画廊和来稿。",
+      view: <Archive />,
+    },
+    {
+      path: "/topics",
+      title: "主题索引",
+      description: "从公开文章的主题标签出发，跨越栏目与年份阅读相关写作。",
+      view: <Topics />,
     },
     {
       path: "/blogs",

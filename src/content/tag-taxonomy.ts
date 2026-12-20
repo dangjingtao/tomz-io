@@ -1,7 +1,5 @@
-const TAG_ALIASES: Readonly<Record<string, string>> = {
-  智能体: "Agent",
-  多智能体: "Multi-Agent",
-};
+import aliases from "./tag-aliases.json";
+const TAG_ALIASES: Readonly<Record<string, string>> = aliases;
 
 /**
  * Normalize public site tags without turning taxonomy into a rigid whitelist.
@@ -12,10 +10,7 @@ const TAG_ALIASES: Readonly<Record<string, string>> = {
  * - duplicates created by normalization are removed;
  * - unknown but meaningful topic tags are preserved.
  */
-export function normalizeSiteTags(
-  tags: readonly string[] | undefined,
-  group?: string,
-): string[] {
+export function normalizeSiteTags(tags: readonly string[] | undefined, group?: string): string[] {
   const normalizedGroup = group?.trim();
   const seen = new Set<string>();
 

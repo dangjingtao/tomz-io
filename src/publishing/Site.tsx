@@ -5,7 +5,7 @@ import { siteName, siteNavigation, githubProfileUrl } from "../site.config";
 import type { Library } from "../content/library";
 import type { Doc } from "../content/publication";
 import { authorProfiles, authorPath, resolveAuthorAvatar, type AuthorKey } from "../content/author-profiles";
-import { formatContentTime } from "../content/content-time";
+import { formatContentTime, siteDate } from "../content/content-time";
 
 export function siteContext(library: Library, folio: FolioStaticBuildContext) {
   const href = (path: string) =>
@@ -63,6 +63,8 @@ export function Shell({ path, children }: { path: string; children: ReactNode })
       </main>
       <footer className="site-footer">
         <nav aria-label="更多入口">
+          <a href={href("/archive")}>归档</a>
+          <a href={href("/topics")}>主题</a>
           <a href={href("/authors")}>作者</a>
           <a href={href("/submissions")}>投稿</a>
           <a href={href("/books/catalog.json")}>书目</a>
@@ -117,7 +119,7 @@ export function DateLine({ doc, detail = false }: { doc: Doc; detail?: boolean }
         <time dateTime={doc.publishedAt} data-content-time="published">
           {detail
             ? "发布于 " + formatContentTime(doc.publishedAt)
-            : doc.publishedAt.slice(0, 10).replaceAll("-", ".")}
+            : siteDate(doc.publishedAt)?.replaceAll("-", ".")}
         </time>
       )}
       {detail && doc.modifiedAt && (

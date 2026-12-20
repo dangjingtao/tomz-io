@@ -52,3 +52,8 @@ export function formatContentTime(value?: string): string | undefined {
   const [, year, month, day, hour, minute] = match;
   return `${year}年${Number(month)}月${Number(day)}日 ${hour}:${minute}`;
 }
+
+export function siteDate(value?: string): string | undefined {
+  if (!value) return;
+  return normalizedDateOnly(value) || toSiteIso(value)?.slice(0, 10);
+}

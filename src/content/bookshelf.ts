@@ -1,4 +1,5 @@
 import type { BookManifest } from "./book-manifest";
+import { isPublicBook } from "./visibility";
 import { compareDocs, type Doc } from "./publication";
 
 export type Book = BookManifest & { path: string; chapters: Doc[] };
@@ -16,7 +17,7 @@ export function buildBooks(manifests: BookManifest[], docs: Doc[]): Book[] {
     }
   }
   return manifests
-    .filter((book) => book.status !== "draft" && book.status !== "archived")
+    .filter(isPublicBook)
     .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id))
     .map((book) => {
       const path = "/books/" + book.id;

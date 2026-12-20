@@ -1,38 +1,14 @@
-import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { relative, resolve } from "node:path";
-import { parseFolioDoc } from "@uichat-mira/folio";
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { books, docsByRoute, pagesRoot, excluded } from "./public-sources.mjs";
 import { load } from "cheerio";
-import { parseBookManifest } from "../src/content/book-manifest.ts";
 import policy from "../site-policy.json" with { type: "json" };
 
 const root = process.cwd();
-const pagesRoot = resolve(root, "src/pages");
-const booksRoot = resolve(pagesRoot, "books");
 const distRoot = resolve(root, "dist");
 const { siteUrl, removedRoots, removedBlogCategories } = policy;
 const configuredBase = (process.env.EXPECTED_BASE || "").replace(/^\/+|\/+$/g, "");
 const expectedBase = configuredBase ? `/${configuredBase}` : "";
-
-function markdownFiles(directory) {
-  if (!existsSync(directory)) return [];
-  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
-    const path = resolve(directory, entry.name);
-    if (entry.isDirectory()) return markdownFiles(path);
-    return entry.name.endsWith(".md") && !/^README\.md$/i.test(entry.name) ? [path] : [];
-  });
-}
-
-function dataString(data, key) {
-  const value = data[key];
-  if (Array.isArray(value)) return value.length ? String(value[0]) : undefined;
-  if (value == null || value === "") return undefined;
-  return String(value);
-}
-
-function routeFor(sourcePath, doc) {
-  const path = doc.path;
-  return path || "/";
-}
 
 function routeFile(route) {
   if (route === "/") return resolve(distRoot, "index.html");
@@ -43,16 +19,6 @@ function routeUrl(route) {
   return `${siteUrl}${expectedBase}${route === "/" ? "/" : `${route}/`}`;
 }
 
-function bookManifests() {
-  if (!existsSync(booksRoot)) return [];
-  return readdirSync(booksRoot, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => resolve(booksRoot, entry.name, "_book.yml"))
-    .filter(existsSync)
-    .map((path) => parseBookManifest(readFileSync(path, "utf8"), path))
-    .filter((book) => !["draft", "archived"].includes(book.status));
-}
-
 const failures = [];
 for (const removedRoot of removedRoots) {
   if (existsSync(resolve(pagesRoot, removedRoot))) failures.push(`已删除分类仍存在: ${removedRoot}`);
@@ -61,17 +27,10 @@ for (const category of removedBlogCategories) {
   if (existsSync(resolve(pagesRoot, "blogs", category))) failures.push(`已删除博客分类仍存在: ${category}`);
 }
 
-const visibleRoutes = new Set(["/", "/about", "/blogs", "/books", "/weekly", "/works", "/projects", "/authors", "/search"]);
-const docsByRoute = new Map();
-for (const file of markdownFiles(pagesRoot)) {
-  const sourcePath = relative(pagesRoot, file).replace(/\\/g, "/");
-  const doc = parseFolioDoc(sourcePath, readFileSync(file, "utf8"));
-  const merge = dataString(doc.data, "merge");
-  const mergeIndex = dataString(doc.data, "mergeIndex") === "true";
-  if (merge && !mergeIndex) continue;
-  const route = routeFor(sourcePath, doc);
-  visibleRoutes.add(route);
-  docsByRoute.set(route, doc);
+const visibleRoutes = new Set(["/", "/about", "/blogs", "/books", "/weekly", "/works", "/projects", "/authors", "/search", "/topics", "/archive"]);
+for (const route of docsByRoute.keys()) visibleRoutes.add(route);
+for (const doc of excluded) {
+  if (existsSync(routeFile(doc.path))) failures.push(`未发布或已归并正文仍有静态页面: ${doc.path}`);
 }
 
 const aboutFile = routeFile("/about");
@@ -180,7 +139,6 @@ for (const [route, doc] of docsByRoute) {
   }
 }
 
-const books = bookManifests();
 if (!books.length) {
   failures.push("没有找到 Book Manifest");
 } else {
@@ -207,7 +165,7 @@ if (!books.length) {
   for (const book of books) {
     const bookRoute = `/books/${book.id}`;
     const bookFile = routeFile(bookRoute);
-    const entryFiles = markdownFiles(resolve(booksRoot, book.id));
+    const entries = [...docsByRoute.keys()].filter((path) => path.startsWith(bookRoute + "/"));
     if (!existsSync(bookFile)) {
       failures.push(`缺少书首页: ${bookRoute}`);
     } else {
@@ -217,17 +175,13 @@ if (!books.length) {
       if (!html.includes('"@type":"ItemList"')) failures.push(`书首页缺少 ItemList JSON-LD: ${bookRoute}`);
       if (book.cover && !html.includes(book.cover)) failures.push(`书首页未展示书封: ${bookRoute}`);
       if (book.cover && !html.includes('"image"')) failures.push(`书首页 JSON-LD 缺少书封 image: ${bookRoute}`);
-      for (const entryFile of entryFiles) {
-        const slug = relative(resolve(booksRoot, book.id), entryFile).replace(/\\/g, "/").replace(/\.md$/i, "");
-        const entryRoute = `${bookRoute}/${slug}`;
+      for (const entryRoute of entries) {
         const doc = docsByRoute.get(entryRoute);
         if (doc && !html.includes(doc.title)) failures.push(`书首页未列出条目: ${entryRoute}`);
       }
     }
 
-    for (const entryFile of entryFiles) {
-      const slug = relative(resolve(booksRoot, book.id), entryFile).replace(/\\/g, "/").replace(/\.md$/i, "");
-      const entryRoute = `${bookRoute}/${slug}`;
+    for (const entryRoute of entries) {
       const entryStaticFile = routeFile(entryRoute);
       if (!existsSync(entryStaticFile)) continue;
       const html = readFileSync(entryStaticFile, "utf8");
@@ -238,7 +192,7 @@ if (!books.length) {
       if (doc?.date && !html.includes('"datePublished"')) failures.push(`迁移条目 JSON-LD 缺少 datePublished: ${entryRoute}`);
 
       if (book.legacyPrefix) {
-        const legacyRoute = `${book.legacyPrefix}/${slug}`;
+        const legacyRoute = book.legacyPrefix + entryRoute.slice(bookRoute.length);
         if (existsSync(routeFile(legacyRoute))) failures.push(`旧 Blog 静态正文仍存在: ${legacyRoute}`);
         if (redirects && !redirects.includes(`${legacyRoute} ${entryRoute} 301`)) failures.push(`缺少永久重定向: ${legacyRoute} -> ${entryRoute}`);
       }
@@ -248,6 +202,9 @@ if (!books.length) {
 
 if (existsSync(sitemapPath)) {
   const sitemap = readFileSync(sitemapPath, "utf8");
+  for (const doc of excluded) {
+    if (sitemap.includes(`<loc>${routeUrl(doc.path)}</loc>`)) failures.push(`sitemap 仍包含未发布内容: ${doc.path}`);
+  }
   for (const route of visibleRoutes) {
     const url = routeUrl(route);
     if (!sitemap.includes(`<loc>${url}</loc>`)) failures.push(`sitemap 缺少路由: ${route}`);

@@ -1,3 +1,4 @@
+import { docsByRoute } from "./public-sources.mjs";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { normalizedDateOnly } from "./content-date.mjs";
@@ -10,8 +11,6 @@ import {
 
 const root = process.cwd();
 const outputPath = path.join(root, "src/content/home-recent.generated.ts");
-const blogsRoot = path.join(root, "src/pages/blogs");
-const projectsRoot = path.join(root, "src/pages/projects");
 const contentTimesPath = path.join(root, ".mira-cache/content-times.json");
 const githubToken = process.env.HOMEPAGE_GITHUB_TOKEN || process.env.GITHUB_TOKEN;
 const githubRepos = (process.env.HOMEPAGE_GITHUB_REPOS || "dangjingtao/tomz-io,dangjingtao/uichat-mira")
@@ -54,27 +53,6 @@ const fallback = {
   ],
 };
 
-async function walkMarkdown(dir) {
-  const files = [];
-  let entries = [];
-  try {
-    entries = await fs.readdir(dir, { withFileTypes: true });
-  } catch {
-    return files;
-  }
-  for (const entry of entries) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) files.push(...await walkMarkdown(full));
-    else if (entry.isFile() && entry.name.endsWith(".md")) files.push(full);
-  }
-  return files;
-}
-
-function frontmatterValue(source, key) {
-  const match = source.match(new RegExp(`^${key}:\\s*["']?(.+?)["']?\\s*$`, "mi"));
-  return match?.[1]?.trim() || "";
-}
-
 async function readContentTimes() {
   try {
     return JSON.parse(await fs.readFile(contentTimesPath, "utf8"));
@@ -89,31 +67,19 @@ function dateOrder(value) {
   return Date.parse(day ? `${day}T00:00:00+08:00` : value) || 0;
 }
 
-async function collectMarkdownFacts(contentRoot, routeRoot, sourcePrefix, contentTimes) {
-  const files = await walkMarkdown(contentRoot);
+function collectMarkdownFacts(routeRoot, sourcePrefix, contentTimes) {
   const facts = [];
-  for (const file of files) {
-    const source = await fs.readFile(file, "utf8");
-    const relative = path.relative(contentRoot, file).replaceAll(path.sep, "/");
-    const title = frontmatterValue(source, "title") || path.basename(file, ".md");
-    const date = contentTimes[`${routeRoot}/${relative}`]?.publishedAt
-      || frontmatterValue(source, "publishedAt")
-      || normalizedDateOnly(frontmatterValue(source, "date"))
-      || "";
-    const description = frontmatterValue(source, "description");
-    const merge = frontmatterValue(source, "merge");
-    const mergeIndex = frontmatterValue(source, "mergeIndex") === "true";
-    if (merge && !mergeIndex) continue;
-
-    const route = relative.replace(/\/index\.md$/i, "").replace(/\.md$/i, "");
-    const category = relative.split("/")[0] || "";
+  for (const doc of docsByRoute.values()) {
+    if (!doc.path.startsWith(`/${routeRoot}/`)) continue;
+    const relative = doc.sourcePath.slice(routeRoot.length + 1);
+    const route = doc.path.slice(routeRoot.length + 2);
     facts.push({
       sourceId: `${sourcePrefix}:${route}`,
-      href: `/${routeRoot}/${route}`,
-      title,
-      date,
-      description,
-      category,
+      href: doc.path,
+      title: doc.title,
+      date: contentTimes[doc.sourcePath]?.publishedAt || doc.publishedAt || normalizedDateOnly(doc.date) || "",
+      description: doc.description || "",
+      category: relative.split("/")[0] || "",
       relative,
     });
   }
@@ -413,8 +379,8 @@ function factsForAi(writing, projects, github) {
 async function main() {
   const contentTimes = await readContentTimes();
   const [writing, projects, github] = await Promise.all([
-    collectMarkdownFacts(blogsRoot, "blogs", "writing", contentTimes),
-    collectMarkdownFacts(projectsRoot, "projects", "project-page", contentTimes),
+    collectMarkdownFacts("blogs", "writing", contentTimes),
+    collectMarkdownFacts("projects", "project-page", contentTimes),
     collectGithubFacts(),
   ]);
   const policy = createLinkPolicy(writing, projects, github);
