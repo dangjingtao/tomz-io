@@ -220,6 +220,7 @@ prepare:site
 → generate:book-catalog
 → generate:json-feed
 → generate:feed-discovery
+→ generate:search
 ~~~
 
 GitHub Pages build：
@@ -231,6 +232,7 @@ prepare:site
 → generate:book-catalog
 → generate:json-feed
 → generate:feed-discovery
+→ generate:search
 ~~~
 
 两种模式共享内容、静态 SEO 与 RSS 逻辑，主要差别是 base：
@@ -245,15 +247,22 @@ prepare:site
 ~~~text
 src/publishing/routes.tsx
 vite.config.ts
+scripts/feed-entries.mjs
 scripts/generate-rss.mjs
+scripts/generate-json-feed.mjs
 scripts/verify-rss.mjs
+scripts/verify-publication.mjs
 ~~~
 
 公开页面构建时输出或校验静态正文 HTML、canonical、metadata、JSON-LD、Article / CollectionPage 语义、sitemap、lastmod、404 / noindex 行为与历史 URL redirect。
 
 RSS 不维护第二套文章清单，而是从最终静态 HTML 中的 canonical 与 Article JSON-LD 派生 `dist/rss.xml`，并把 RSS alternate link 写回静态 HTML。这样 RSS、SEO 与实际公开正文共用同一事实源。
 
-书籍原生内容、客座投稿与《见π》都必须进入同一套静态 SEO / 内容时间链，而不是只在客户端能打开。
+书籍原生内容、客座投稿与《见π》都进入同一条静态 SEO 与内容时间链。两种更新流使用共同的 `scripts/feed-entries.mjs`。博客、单篇、投稿使用摘要，期号按 Article.hasPart 的编排加入目录，原生章节补上书介和书页入口。博客逻辑收录保留原文地址。RSS 保持全部 Article，JSON Feed 按最近修改取 100 条。书架目录独立提供全量状态。
+
+Folio 0.5 的图片类型和尺寸选项是站点级配置。`src/publishing/share.ts` 在 Folio 输出之后、PWA 生成版本之前读取各页真实 og:image，按 `src/publishing/images.ts` 的实测值附加类型和尺寸。新增远端分享图先按 [施工记录](folio/README.md) 补充图像实测。历史原稿及改动见 [URL 与 SEO 差异](folio/URL-SEO.md)。
+
+`src/content/visibility.ts` 统一过滤未发行内容。搜索索引只处理正式输出的 sitemap 与规范页。Pagefind 按查询读取分片，主题索引使用 Folio 标签归档。`/archive/` 与 `/topics/` 使用普通链接和原生折叠区，关闭浏览器脚本仍能找到正文。
 
 《见π》期号索引的封面已经由本期 Markdown frontmatter `cover` 声明，并投影到最终静态页面的 Article JSON-LD `image`。JSON Feed 1.1 的期号条目应从**最终发布的 Article.image** 输出标准 `items[].image`，不得解析正文第一张图片或按期号猜路径；存在期号但未声明真实封面、或最终静态页面缺失有效封面时构建失败。普通文章不得被附加虚构的期号封面；媒体管线将本地图片改为 R2 URL 时，以最终静态产物为准。
 

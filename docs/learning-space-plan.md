@@ -103,7 +103,9 @@ legacyPrefix: /blogs/agent-learning
 - status：active | completed | draft | archived
 - legacyPrefix：可选；用于从历史内容前缀生成永久重定向
 
-当前运行时书架列表会过滤 draft / archived，但静态正文与 sitemap 链还没有把它们当作完整的“未发布”机制。**不要依赖 status 隐藏敏感或未公开正文。** 在静态发布链补齐一致过滤之前，未准备公开的 Book 不应提交可发布 Markdown；status 目前只表示书架聚合层状态。
+- entries 为可选有序原文地址列表，支持本书原生章节与公开博客。省略时按原有顺序编排本书章节。参见 [OPC 探索](../src/pages/books/opc/_book.yml)。不复制博客，不改变原 URL。
+
+`draft` 和 `archived` 书目及其原生章节会从书架、正文、sitemap、搜索、订阅和首页衍生输入中排除。被收录的公开博客仍能从原地址阅读。**不要依赖 status 隐藏敏感或未公开正文。** 源仓库与 Git 历史仍可能公开。
 
 ## 5. Book Entry
 
