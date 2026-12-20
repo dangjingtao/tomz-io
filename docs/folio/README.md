@@ -85,3 +85,11 @@ Folio 的 `staticRoutes` 负责逐页输出，开发环境用 `virtual:folio/con
 - `node scripts/check-library.mjs <dist>` 在 390px 触摸环境测试分类、复制链接、Web Share 调用分支（模拟接收端）、杂志封面与目录、知薇单篇、第一和末篇到达、书籍原始地址、往返阅读。禁用脚本后在 768px 再测。导入外部书时自动核验《气数》。`EXPECTED_BASE=tomz-io` 切换子路径。此次 `pnpm run test` 为 32 + 18 项。
 - 实测懒加载封面未到达前，旧期号的链接可能为零高度。现在用实测宽高预留位置。构建期 Sharp 直接读本地文件及暂存的 R2 对象，无网络依赖。远程分享图用 `node scripts/inspect-remote-covers.mjs <根路径产物> [含外部书的根路径产物]` 增量读取公开图片，仅保存格式、宽高。加 `--refresh` 会按传入的完整目录重测并替换数据。共 18 张，含 014 的 WebP 1086 × 1448。
 - 历史风险在 `/blog-assets/cats-and-dogs-doing-ai/chat-selfmock.webp`。线上与仓库为同一份 10,640 字节的文件，RIFF 声明 13,350 字节。Chromium 156 能解码为 560 × 486，Sharp 拒绝解析。此前的 SVG 内嵌文件也不完整，未重画、补字节或替换脱敏原件。保留替代文字与明确的构建警告，跨浏览器完整性需用可核实的原始脱敏图复核。
+
+## 第六阶段 · 项目、画廊与作者（#242、#243）
+
+四个项目仍由 `projects/<id>/index.md` 自动发现，项目与原生手记均为 Tomz 署名。项目的 GitHub 入口来自原文。[补充链接](../../src/content/project-links.json)只记录已核验的官网和相关博客，双向展示而不改历史文章。缺失或重复引用会报错。实际访问了 [Mira](https://mira.tomz.io/)、[Mira Mobile](https://mira.tomz.io/mira/mobile/)、[UIChat](https://uichat.tomz.io/) 以及四个原稿仓库入口，均返回 200（含跟随重定向）。[ComDesign](https://github.com/dangjingtao/com-design) 使用原项目仓库及本站手记，没有臆造独立官网。
+
+画廊沿用 `/works/yuguang-vol-1` 和独立媒体链。将过往手录的 960px 地址替换为[已发布清单](../../src/features/works/published-manifest.json)，与[线上 manifest](https://assets.tomz.io/mira/comics/yuguang-vol-1/current/manifest.json)逐项相符。版本 `upper-final-2026-08-03`，正式版 32 页完整，保留“实验版手记”中的缺页记录。未上传图片或改动发布流程。取公开的 manifest、report 和所列的 100 份派生图共 15,054,802 图片字节到独立临时目录。`pnpm run comic:verify <媒体目录>` 核对大小、SHA-256、宽高及清单。`COMIC_BUILD=<媒体目录> node scripts/check-gallery.mjs <dist>` 复用该校验，把相同的已验证字节送给浏览器。省略环境变量另测媒体不可用时的错误提示和本地缩略图。打开阅读器之前只加载封面，打开时仅请求当页。测试键盘、滑动、横屏尺寸变化、放大拖动、目录跳到 22、末页 32、退出恢复焦点、续读和无脚本原图直链。横屏锁定依赖设备能力，仍需实机复核。
+
+页尾进入 `/authors`。站内作者页使用 ProfilePage 与 Person。客座作者 t-zt 的原页 `/submissions/t-zt` 与来稿路径继续有效。所有正文的可见署名、落款链接、Article/TechArticle 的 Person.name、Person.url 与来源署名有序比对。`node scripts/check-authors.mjs <dist>` 关闭脚本，逐个比对目录与全站署名反查所得作品集合。当前常规构建为 Tomz 155、Mira 186、知薇 23、Simon Willison 1、t-zt 3，共同作品计入每位作者。投稿说明、客座名录及个人简介不计入作品数。只参与审核的人不会被加入署名。各画像实际 URL 访问正常，远端不可用时保留首字母与全名。此阶段单测 34 + 18。

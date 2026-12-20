@@ -20,6 +20,27 @@ ${body}`,
 }
 
 describe("the static library", () => {
+  it("counts only public work and keeps submission directories out of an author's bibliography", () => {
+    const directory = post("submissions/contributors");
+    const profile = post("submissions/index");
+    const entry = post("blogs/one");
+    const { authors } = createLibrary([directory, profile, entry], [], {});
+    expect(authors.map((a) => [a.id, ...a.entries.map((d) => d.path)])).toEqual([["tomz", "/blogs/one"]]);
+  });
+  it("connects native and collected project notes without changing the blog path", () => {
+    const project = post("projects/foo/index", "[代码](https://github.com/author/project)");
+    const note = post("projects/foo/note/index");
+    const blog = post("blogs/one");
+    const links = { "/projects/foo": { website: "https://example.org/", writing: ["/blogs/one"] } };
+    const site = createLibrary([project, note, blog], [], {}, links);
+    const info = site.projectInfo.get(site.projects[0]);
+    expect(info?.entries.map((d) => d.path)).toEqual(["/projects/foo/note", "/blogs/one"]);
+    expect(info?.repository).toBe("https://github.com/author/project");
+    expect(site.projectBacklinks.get(site.blogs[0])).toEqual(site.projects);
+    expect(() => createLibrary([note], [], {})).toThrow("missing project overview");
+    expect(() => createLibrary([project], [], {}, links)).toThrow("invalid or duplicate writing");
+  });
+
   it("orders a month boundary and a same-day release by actual publication precision", () => {
     const posts = [post("blogs/a"), post("blogs/b"), post("blogs/c")];
     const { blogs } = createLibrary(posts, [], {

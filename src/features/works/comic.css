@@ -11,25 +11,22 @@
   background: #12110f;
   overflow: hidden;
 }
-html:has(.comic-dialog[open]) { overflow: hidden; }
-.comic-dialog button:focus-visible { outline-color: #f3af8c; outline-offset: 2px; }
+html:has(.comic-dialog[open]) {
+  overflow: hidden;
+}
+.comic-dialog button:focus-visible {
+  outline-color: #f3af8c;
+  outline-offset: 2px;
+}
 .comic-reader {
   position: absolute;
   inset: 0;
   color: #f4efe6;
-  background: radial-gradient(circle at 50% 45%, #2a2722, #12110f 72%);
-  touch-action: none;
-}
-
-.comic-reader::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  box-shadow: inset 0 0 180px rgb(0 0 0 / 58%);
+  background: #151411;
 }
 
 .comic-stage {
+  touch-action: none;
   position: absolute;
   inset: 0;
   display: grid;
@@ -57,7 +54,9 @@ html:has(.comic-dialog[open]) { overflow: hidden; }
   opacity: 0;
   transform: translateY(-8px);
   pointer-events: none;
-  transition: opacity .2s ease, transform .2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
   background: linear-gradient(180deg, rgb(8 8 7 / 80%), transparent);
 }
 
@@ -69,7 +68,8 @@ html:has(.comic-dialog[open]) { overflow: hidden; }
   background: linear-gradient(0deg, rgb(8 8 7 / 86%), transparent);
 }
 
-.controls-visible .comic-toolbar, .comic-toolbar:has(:focus-visible) {
+.controls-visible .comic-toolbar,
+.comic-toolbar:has(:focus-visible) {
   opacity: 1;
   transform: none;
   pointer-events: auto;
@@ -94,12 +94,14 @@ html:has(.comic-dialog[open]) { overflow: hidden; }
 }
 
 .comic-toolbar button:disabled {
-  opacity: .34;
+  opacity: 0.34;
 }
 
 .comic-page-indicator {
   text-align: center;
-  font: 12px "JetBrains Mono", monospace;
+  font:
+    12px "JetBrains Mono",
+    monospace;
 }
 
 .comic-directory-backdrop {
@@ -119,6 +121,8 @@ html:has(.comic-dialog[open]) { overflow: hidden; }
   padding: 24px;
   color: #f4efe6;
   background: #1d1b18;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
   box-shadow: -20px 0 50px rgb(0 0 0 / 40%);
 }
 
@@ -131,6 +135,7 @@ html:has(.comic-dialog[open]) { overflow: hidden; }
 }
 
 .comic-directory-head h3 {
+  color: inherit;
   margin: 6px 0 0;
   font-size: 28px;
 }
@@ -179,17 +184,20 @@ html:has(.comic-dialog[open]) { overflow: hidden; }
   padding: 2px 5px;
   color: #fff;
   background: rgb(0 0 0 / 58%);
-  font: 11px "JetBrains Mono", monospace;
+  font:
+    11px "JetBrains Mono",
+    monospace;
 }
 
 @media (max-width: 640px) {
-
   .comic-toolbar {
-    padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 10px max(10px, env(safe-area-inset-left));
+    padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 10px
+      max(10px, env(safe-area-inset-left));
   }
 
   .comic-toolbar-bottom {
-    padding: 10px max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+    padding: 10px max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom))
+      max(8px, env(safe-area-inset-left));
     gap: 6px;
   }
 
@@ -244,7 +252,7 @@ html:has(.comic-dialog[open]) { overflow: hidden; }
   object-fit: contain;
   box-shadow: 0 24px 80px rgb(0 0 0 / 54%);
   transform-origin: center;
-  transition: transform .18s ease;
+  transition: transform 0.18s ease;
 }
 
 .comic-stage.is-zoomed > .comic-page-sprite {
@@ -280,6 +288,42 @@ html:has(.comic-dialog[open]) { overflow: hidden; }
 }
 
 @media (max-width: 640px) and (orientation: portrait) {
-  .comic-stage > .comic-page-sprite { max-width: 100%; max-height: 100%; }
-  .comic-toolbar-top strong { font-size: .8rem; }
+  .comic-stage > .comic-page-sprite {
+    max-width: 100%;
+    max-height: 100%;
+  }
+  .comic-toolbar-top strong {
+    font-size: 0.8rem;
+  }
+}
+
+.comic-error {
+  text-align: center;
+  max-width: 90%;
+}
+.comic-error button,
+.comic-error a {
+  margin: 0.9rem 0.8rem;
+  color: #f4c5ad;
+  text-decoration: underline;
+}
+.comic-toolbar button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.comic-toolbar-top button {
+  flex: none;
+}
+.comic-directory-head button {
+  min-height: 44px;
+  min-width: 44px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .comic-toolbar {
+    transition: none;
+  }
+}
+
+.comic-toolbar button {
+  touch-action: manipulation;
 }

@@ -61,7 +61,7 @@ for (const category of removedBlogCategories) {
   if (existsSync(resolve(pagesRoot, "blogs", category))) failures.push(`已删除博客分类仍存在: ${category}`);
 }
 
-const visibleRoutes = new Set(["/", "/about", "/blogs", "/books", "/weekly", "/works", "/projects", "/search"]);
+const visibleRoutes = new Set(["/", "/about", "/blogs", "/books", "/weekly", "/works", "/projects", "/authors", "/search"]);
 const docsByRoute = new Map();
 for (const file of markdownFiles(pagesRoot)) {
   const sourcePath = relative(pagesRoot, file).replace(/\\/g, "/");
@@ -127,7 +127,7 @@ if (existsSync(indexPath)) {
     const cover = $(".magazine .cover img").attr("src");
     const source = issue.cover.startsWith("/") ? expectedBase + issue.cover : issue.cover;
     if (source !== cover || $(".magazine h3 a").attr("href") !== expectedBase + latest ||
-        !$(".magazine li a").length || !$(".magazine li a").toArray().every(
+        !$(".magazine li > a").length || !$(".magazine li > a").toArray().every(
           (node) => $(node).attr("href").startsWith(expectedBase + latest + "/"))) {
       failures.push("首页期刊不是最新已发行目录与封面");
     }
@@ -155,6 +155,16 @@ for (const [route, doc] of docsByRoute) {
   expect($("[data-article-body]").length === 1 && $("[data-article-body]").text().trim(), "缺少静态正文");
   expect($('link[rel="canonical"]').attr("href") === routeUrl(route), "canonical 与路由不符");
   expect($('nav#navigation a[href="' + expectedBase + '/books"]').length === 1, "主导航缺少书架");
+  for (const [index, id] of byline.entries()) {
+    const destination = docsByRoute.has("/submissions/" + id) ? "/submissions/" + id : "/authors/" + id;
+    expect($(".byline a[data-author]").eq(index).attr("href") === expectedBase + destination, "文章作者链接不符 " + id);
+    expect($(".author-signature a[data-author]").eq(index).attr("href") === expectedBase + destination, "落款作者链接不符 " + id);
+    expect(json.author?.[index]?.url === routeUrl(destination), "结构化数据作者链接不符 " + id);
+    expect(existsSync(routeFile(destination)), "作者页不存在 " + id);
+  }
+  if (/^\/submissions\/[^/]+\/[^/]+/.test(route)) {
+    expect($("[data-article-body]").text().includes("免责声明"), "来稿免责声明缺失");
+  }
   expect(byline.join() === declared.join() && signature.join() === byline.join(), "文章署名缺失或顺序错误");
   expect($(".byline [data-author]").map((_, e) => $(e).text()).get().join() === json.author?.map(a => a.name).join(), "JSON-LD 署名与静态正文不符");
   for (const [kind, field] of [["published", "datePublished"], ["modified", "dateModified"]]) {

@@ -4,7 +4,7 @@ import type { FolioStaticBuildContext } from "@uichat-mira/folio/vite";
 import { siteName, siteNavigation, githubProfileUrl } from "../site.config";
 import type { Library } from "../content/library";
 import type { Doc } from "../content/publication";
-import { authorProfiles } from "../content/author-profiles";
+import { authorProfiles, authorPath, resolveAuthorAvatar, type AuthorKey } from "../content/author-profiles";
 import { formatContentTime } from "../content/content-time";
 
 export function siteContext(library: Library, folio: FolioStaticBuildContext) {
@@ -63,6 +63,7 @@ export function Shell({ path, children }: { path: string; children: ReactNode })
       </main>
       <footer className="site-footer">
         <nav aria-label="更多入口">
+          <a href={href("/authors")}>作者</a>
           <a href={href("/submissions")}>投稿</a>
           <a href={href("/books/catalog.json")}>书目</a>
           <a href={href("/rss.xml")}>RSS</a>
@@ -77,13 +78,32 @@ export function Shell({ path, children }: { path: string; children: ReactNode })
   );
 }
 
+export function Portrait({ id }: { id: AuthorKey }) {
+  const { folio } = useLibrary();
+  const profile = authorProfiles[id];
+  const src = resolveAuthorAvatar(profile.avatar, folio.base);
+  return (
+    <span aria-hidden="true" className="author-portrait">
+      {profile.name[0].toUpperCase()}
+      {src.startsWith("https:") ? (
+        <span style={{ backgroundImage: `url("${src}")` }} />
+      ) : (
+        <img alt="" loading="lazy" width="88" height="88" src={src} />
+      )}
+    </span>
+  );
+}
+
 export function Authors({ doc }: { doc: Doc }) {
+  const { href } = useLibrary();
   return (
     <span className="authors">
       {doc.author.map((id, i) => (
         <Fragment key={id}>
           {i > 0 && <span aria-hidden="true"> × </span>}
-          <span data-author={id}>{authorProfiles[id].name}</span>
+          <a data-author={id} href={href(authorPath(id))}>
+            {authorProfiles[id].name}
+          </a>
         </Fragment>
       ))}
     </span>

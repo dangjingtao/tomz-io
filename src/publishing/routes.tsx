@@ -11,12 +11,16 @@ import {
 } from "@uichat-mira/folio/vite";
 import { contentTimes } from "../content/content-times.generated";
 import { parseBookManifest } from "../content/book-manifest";
-import { authorProfiles } from "../content/author-profiles";
+import { authorPath, authorProfiles, type AuthorKey } from "../content/author-profiles";
 import { createLibrary } from "../content/library";
 import type { Doc } from "../content/publication";
 import { siteDescription, siteName, siteUrl } from "../site.config";
 import AboutPage from "../features/about/AboutPage";
-import { Blog, BookIndex, Gallery, Projects, Shelf, SearchIndex } from "./Collections";
+import { Blog, BookIndex, Gallery, Shelf, SearchIndex } from "./Collections";
+import { work, workRoute, comicCover } from "../features/works/work";
+import { Directory, Writer } from "./Authors";
+import { Projects } from "./Projects";
+import projectLinks from "../content/project-links.json";
 import { Weekly } from "./Weekly";
 import { Home } from "./Home";
 import { Reader } from "./Reader";
@@ -41,13 +45,19 @@ type Page = {
   image?: string;
   entries?: { title: string; path: string }[];
   doc?: Doc;
+  authorId?: AuthorKey;
 };
 
 function pages(context: FolioStaticBuildContext) {
-  const library = createLibrary(context.docs, readBookManifests(), contentTimes);
+  const library = createLibrary(context.docs, readBookManifests(), contentTimes, projectLinks);
   const site = siteContext(library, context);
   const { base } = context;
   const canonical = (path: string) => folioAbsoluteRouteUrl(siteUrl, base, path);
+  const person = (key: AuthorKey) => ({
+    "@type": "Person",
+    name: authorProfiles[key].name,
+    url: canonical(authorPath(key)),
+  });
   function route({
     path,
     title,
@@ -55,6 +65,7 @@ function pages(context: FolioStaticBuildContext) {
     view,
     schema = "CollectionPage",
     image,
+    authorId,
     doc,
     entries,
   }: Page): FolioStaticRoute {
@@ -76,11 +87,14 @@ function pages(context: FolioStaticBuildContext) {
             datePublished: doc.publishedAt,
             dateModified: doc.modifiedAt,
             inLanguage: doc.data.lang || "zh-CN",
-            author: doc.author.map((key) => ({ "@type": "Person", name: authorProfiles[key].name })),
+            author: doc.author.map(person),
             publisher: { "@type": "Person", name: siteName, url: siteUrl },
             keywords: doc.tags,
           }
         : { name: schema === "WebSite" ? siteName : title }),
+      ...(authorId && {
+        mainEntity: { ...person(authorId), description: authorProfiles[authorId].bio },
+      }),
       ...(entries && {
         mainEntity: {
           "@type": "ItemList",
@@ -109,7 +123,7 @@ function pages(context: FolioStaticBuildContext) {
       ),
     };
   }
-  const { blogs, issues, books, projects, docs, below } = library;
+  const { blogs, authors, issues, books, projects, docs, below } = library;
   const list: Page[] = [
     {
       path: "/",
@@ -158,6 +172,7 @@ function pages(context: FolioStaticBuildContext) {
       path: "/works",
       title: "画廊",
       description: "连环画与视觉叙事，收录 Tomz 与合作者的图像作品。",
+      image: comicCover,
       entries: below("/works"),
       view: <Gallery />,
     },
@@ -168,6 +183,23 @@ function pages(context: FolioStaticBuildContext) {
       description: "关于独立作者 Tomz Dang 的写作、产品和同行者。",
       view: <AboutPage base={base} />,
     },
+    {
+      path: "/authors",
+      title: "作者",
+      description: "Tomz.io 的作者、杂志编辑、译作原作者与客座作者，按真实署名收录独立写作与合作文章。",
+      entries: authors,
+      view: <Directory />,
+    },
+    ...authors
+      .filter((author) => !author.profile.guest)
+      .map((author) => ({
+        path: author.path,
+        title: author.title,
+        schema: "ProfilePage",
+        authorId: author.id,
+        description: author.profile.bio,
+        view: <Writer author={author} />,
+      })),
     ...books.map((book) => ({
       path: book.path,
       title: book.title,
@@ -179,9 +211,9 @@ function pages(context: FolioStaticBuildContext) {
     ...docs.map((doc) => ({
       path: doc.path,
       title: doc.title,
-      description: doc.description || doc.title,
+      description: doc.path === workRoute ? work.description : doc.description || doc.title,
       doc,
-      image: doc.cover,
+      image: doc.path === workRoute ? comicCover : doc.cover,
       schema: ["projects", "works"].includes(doc.root) ? "TechArticle" : "Article",
       view: <Reader doc={doc} />,
     })),

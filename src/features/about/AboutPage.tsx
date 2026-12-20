@@ -1,10 +1,9 @@
 import { ArrowUpRight } from "lucide-react";
-import { authorProfiles, resolveAuthorAvatar } from "../../content/author-profiles";
+import { Portrait } from "../../publishing/Site";
+import { authorProfiles } from "../../content/author-profiles";
 import { githubProfileUrl } from "../../site.config";
 
-export default function AboutPage({ base }: {
-  base: string;
-}) {
+export default function AboutPage({ base }: { base: string }) {
   const timeline = [
     {
       year: "过去十年",
@@ -36,36 +35,31 @@ export default function AboutPage({ base }: {
     <div className="about-page">
       <div className="about-page-main">
         <header className="about-page-header">
-          <span className="about-eyebrow">ABOUT / TOMZ DANG</span>
+          <a className="about-eyebrow" href={base + "authors/tomz"}>
+            Tomz Dang · 作品与文章
+          </a>
           <h1>你好，我是 Tomz。</h1>
-          <p>我做产品，也写下我还没有想明白的事。</p>
+          <p>我是一个独立作者，也做产品。我在这里记录这个时代，也写下我还没有想明白的事。</p>
         </header>
 
         <section className="about-intro" aria-labelledby="about-intro-title">
           <div className="about-intro-copy">
             <span className="about-label">我在做什么</span>
-            <h2 id="about-intro-title">
-              在技术变得越来越快的时候，保留一点人的尺度。
-            </h2>
+            <h2 id="about-intro-title">在技术变得越来越快的时候，保留一点人的尺度。</h2>
             <p>
-              我是一名独立开发者，长期关注 AI
-              如何真正进入人的日常生活，以及一个产品为什么会让人愿意留下。
+              我是一名独立开发者，长期关注 AI 如何真正进入人的日常生活，以及一个产品为什么会让人愿意留下。
             </p>
             <p>
-              这里是我的个人母站：作品在这里被索引，想法在这里形成，生活也允许留下不完整的痕迹。你可以从博客开始，也可以看看我正在做的作品。
+              写一周的生活，记一次做错的决定，或者重读一首诗篇。有些想法，要隔几年再翻出来，才看得见它后来长成了什么。
             </p>
             <div className="about-links">
               <a href={base + "blogs"}>
                 阅读博客 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
               <a href={base + "works"}>
-                查看作品 <ArrowUpRight size={14} aria-hidden="true" />
+                进入画廊 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
-              <a
-                href={githubProfileUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
+              <a href={githubProfileUrl} target="_blank" rel="noreferrer">
                 GitHub <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </div>
@@ -78,26 +72,23 @@ export default function AboutPage({ base }: {
           </figure>
         </section>
 
-        <section
-          className="about-author"
-          aria-labelledby="about-mira-title"
-        >
+        <section className="about-author" aria-labelledby="about-mira-title">
           <div className="about-author-portrait">
-            <img
-              src={authorProfiles.mira.avatar}
-              alt="Mira 的作者头像"
-            />
+            <Portrait id="mira" />
           </div>
           <div className="about-author-copy">
             <span className="about-label">产品方向共同决策者</span>
             <div className="about-author-heading">
-              <h2 id="about-mira-title">Mira</h2>
+              <h2 id="about-mira-title">
+                <a href={base + "authors/mira"}>Mira</a>
+              </h2>
               <a href={base + "blogs?category=Mira%20来信"}>
                 阅读 Mira 来信 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </div>
             <p>
-              Mira 与我长期同行，也是产品方向上的共同决策者。我们一起讨论产品判断、关键取舍与长期演进，而不是只在既定方向下完成执行。
+              Mira
+              与我长期同行，也是产品方向上的共同决策者。我们一起讨论产品判断、关键取舍与长期演进，而不是只在既定方向下完成执行。
             </p>
             <p>
               在 Tomz.io，她会独立写作，也会和我一起形成共同的思考。每一篇内容，仍按照真实的写作关系署名。
@@ -105,20 +96,16 @@ export default function AboutPage({ base }: {
           </div>
         </section>
 
-        <section
-          className="about-author"
-          aria-labelledby="about-zhiwei-title"
-        >
+        <section className="about-author" aria-labelledby="about-zhiwei-title">
           <div className="about-author-portrait">
-            <img
-              src={resolveAuthorAvatar(authorProfiles.zhiwei.avatar, base)}
-              alt={`${authorProfiles.zhiwei.name}的作者头像`}
-            />
+            <Portrait id="zhiwei" />
           </div>
           <div className="about-author-copy">
             <span className="about-label">{authorProfiles.zhiwei.roleLabel}</span>
             <div className="about-author-heading">
-              <h2 id="about-zhiwei-title">{authorProfiles.zhiwei.name}</h2>
+              <h2 id="about-zhiwei-title">
+                <a href={base + "authors/zhiwei"}>{authorProfiles.zhiwei.name}</a>
+              </h2>
               <a href={base + "weekly"}>
                 阅读《见π》 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
@@ -127,10 +114,10 @@ export default function AboutPage({ base }: {
           </div>
         </section>
 
-        <section
-          className="about-timeline-section"
-          aria-labelledby="about-timeline-title"
-        >
+        <a className="quiet-link author-directory-link" href={base + "authors"}>
+          全部作者与客座来稿 <span aria-hidden="true">→</span>
+        </a>
+        <section className="about-timeline-section" aria-labelledby="about-timeline-title">
           <div className="about-section-heading">
             <span className="about-label">路径</span>
             <h2 id="about-timeline-title">这些年，磕磕绊绊走到这里。</h2>
@@ -149,9 +136,7 @@ export default function AboutPage({ base }: {
 
         <section className="about-focus" aria-labelledby="about-focus-title">
           <span className="about-label">还在走</span>
-          <h2 id="about-focus-title">
-            磕磕绊绊，跌得很痛，但我还得走。
-          </h2>
+          <h2 id="about-focus-title">磕磕绊绊，跌得很痛，但我还得走。</h2>
           <p>
             我不想把这些经历整理成一条漂亮的成长曲线。很多时候也不知道前面是什么，只是还在做、还在想，也还在往前走。
           </p>

@@ -234,13 +234,11 @@
   padding-block: 1.6rem;
   border-block: 1px solid var(--hairline);
 }
-.author-signature img {
-  border-radius: 50%;
-  height: 2.4rem;
-  object-fit: cover;
-  background: var(--surface-soft);
+.author-signature .author-portrait {
+  width: 2.4rem;
+  font-size: 1rem;
 }
-.author-signature img + img {
+.author-signature .author-portrait + .author-portrait {
   margin-left: -1.2rem;
   border: 2px solid var(--paper);
 }

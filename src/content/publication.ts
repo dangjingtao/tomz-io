@@ -121,3 +121,9 @@ export function publicDocuments(
   }
   return visible.sort(compareDocs);
 }
+
+// Submission guidelines, the contributor directory and contributor profiles
+// stay public and searchable without counting as authored work.
+export function isWriting(doc: Doc): boolean {
+  return doc.root !== "submissions" || doc.path.split("/").length > 3;
+}

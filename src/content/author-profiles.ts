@@ -1,10 +1,10 @@
-import { authorAvatarUrl, miraAvatarUrl } from '../site.config';
+import { authorAvatarUrl, miraAvatarUrl } from "../site.config";
 type AuthorProfile = {
   name: string;
   avatar: string;
   bio: string;
   roleLabel?: string;
-  accentClassName?: string;
+  guest?: boolean;
 };
 
 const profiles = {
@@ -12,14 +12,13 @@ const profiles = {
     name: "Tomz Dang",
     avatar: authorAvatarUrl,
     bio: "UIChat Mira 的创造者与维护者。记录真实的产品判断、工程取舍和一路踩过的坑。",
-    roleLabel: "CREATOR OF UICHAT MIRA",
+    roleLabel: "独立作者、开发者与产品设计师",
   },
   mira: {
     name: "Mira",
     avatar: miraAvatarUrl,
     bio: "AI 写作者，也是 UIChat Mira 的同行者。写技术、产品，以及人与 AI 之间尚未写完的故事。",
-    roleLabel: "A LETTER FROM MIRA",
-    accentClassName: "is-mira",
+    roleLabel: "AI 写作者 · 《见π》共同编辑",
   },
   zhiwei: {
     name: "知薇",
@@ -31,13 +30,14 @@ const profiles = {
     name: "Simon Willison",
     avatar: "https://github.com/simonw.png",
     bio: "开发者、Django 共同创建者与技术作者。此处收录其 2026 年闭幕演讲的中文译稿，原作及观点归 Simon Willison。",
-    roleLabel: "ORIGINAL AUTHOR · TRANSLATED TALK",
+    roleLabel: "译作原作者",
   },
   "t-zt": {
     name: "t-zt",
     avatar: "https://avatars.githubusercontent.com/u/194352280?v=4",
     bio: "Mira Mobile 的主要维护人，十八年前计协老会长。",
-    roleLabel: "GUEST CONTRIBUTOR",
+    roleLabel: "客座作者",
+    guest: true,
   },
 } satisfies Record<string, AuthorProfile>;
 
@@ -46,14 +46,14 @@ export const authorProfiles: Record<AuthorKey, AuthorProfile> = profiles;
 
 export function normalizeAuthorKey(value?: string): AuthorKey | undefined {
   const key = value?.trim().toLowerCase();
-  return key && Object.prototype.hasOwnProperty.call(authorProfiles, key)
-    ? (key as AuthorKey)
-    : undefined;
+  return key && Object.prototype.hasOwnProperty.call(authorProfiles, key) ? (key as AuthorKey) : undefined;
 }
 
 /** Local author assets follow the same deployment base as the page. */
 export function resolveAuthorAvatar(avatar: string, base: string): string {
-  return /^https?:\/\//i.test(avatar)
-    ? avatar
-    : `${base.replace(/\/$/, "")}/${avatar.replace(/^\/+/, "")}`;
+  return /^https?:\/\//i.test(avatar) ? avatar : `${base.replace(/\/$/, "")}/${avatar.replace(/^\/+/, "")}`;
+}
+
+export function authorPath(key: AuthorKey) {
+  return (authorProfiles[key].guest ? "/submissions/" : "/authors/") + key;
 }

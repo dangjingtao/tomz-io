@@ -17,7 +17,7 @@ import {
   type PageNumber,
   work,
 } from "./work";
-import { publishedManifest as manifest } from "./published-manifest";
+import manifest from "./published-manifest.json";
 
 type Props = {
   initialPage: number;
@@ -38,20 +38,40 @@ type PageImageProps = {
   className?: string;
   style?: CSSProperties;
   thumbnail?: boolean;
+  zoomed?: boolean;
 };
 
-function PageImage({ number, manifest, className = "", style, thumbnail = false }: PageImageProps) {
+function PageImage({
+  number,
+  manifest,
+  className = "",
+  style,
+  thumbnail = false,
+  zoomed = false,
+}: PageImageProps) {
+  const [failed, setFailed] = useState(false);
   const page = manifest.pages.find((candidate) => candidate.number === number);
   if (!page) return null;
   const source = pickComicSource(page.sources, thumbnail ? 320 : 960);
   if (!source) return null;
+  if (!thumbnail && failed)
+    return (
+      <div className="comic-error" role="status" onClick={(event) => event.stopPropagation()}>
+        <p>第 {number} 页暂时无法载入。</p>
+        <button type="button" onClick={() => setFailed(false)}>
+          重新加载
+        </button>
+        <a href={comicAssetUrl(page.sources.at(-1)!.src)}>查看原图</a>
+      </div>
+    );
   return (
     <img
+      onError={() => setFailed(true)}
       aria-label={`第 ${number} 页`}
       className={`comic-page-sprite ${className}`.trim()}
       src={comicAssetUrl(source.src)}
-      srcSet={comicSrcSet(page.sources)}
-      sizes={thumbnail ? "160px" : "(max-width: 900px) 100vw, 960px"}
+      srcSet={thumbnail ? undefined : comicSrcSet(page.sources)}
+      sizes={thumbnail ? undefined : zoomed ? "1500px" : "(max-width: 900px) 100vw, 960px"}
       width={source.width}
       height={source.height}
       loading={thumbnail ? "lazy" : "eager"}
@@ -78,6 +98,7 @@ export default function ComicReader({ initialPage, onClose }: Props) {
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const page = pageNumbers[index];
+  const directoryWasOpen = useRef(false);
   const directoryTrigger = useRef<HTMLButtonElement>(null);
   const directoryClose = useRef<HTMLButtonElement>(null);
 
@@ -109,7 +130,10 @@ export default function ComicReader({ initialPage, onClose }: Props) {
         return;
       }
       if (directoryOpen || event.ctrlKey || event.metaKey || event.altKey) return;
-      if (event.key === "ArrowLeft") {
+      if (event.key === "Home" || event.key === "End") {
+        event.preventDefault();
+        goToPage(event.key === "Home" ? 0 : pageNumbers.length - 1);
+      } else if (event.key === "ArrowLeft") {
         event.preventDefault();
         showPrevious();
       } else if (
@@ -131,7 +155,8 @@ export default function ComicReader({ initialPage, onClose }: Props) {
   useEffect(() => {
     revealControls();
     if (directoryOpen) directoryClose.current?.focus();
-    else if (document.activeElement === document.body) directoryTrigger.current?.focus();
+    else if (directoryWasOpen.current) directoryTrigger.current?.focus();
+    directoryWasOpen.current = directoryOpen;
     return clearHideTimer;
   }, [directoryOpen]);
 
@@ -232,9 +257,12 @@ export default function ComicReader({ initialPage, onClose }: Props) {
   function handlePointerMove(event: ReactPointerEvent<HTMLDivElement>) {
     const drag = dragRef.current;
     if (!drag || drag.pointerId !== event.pointerId) return;
+    const image = event.currentTarget.querySelector("img");
+    if (!image) return;
+    const clamp = (distance: number, edge: number) => Math.min(edge, Math.max(-edge, distance));
     setPan({
-      x: drag.originX + event.clientX - drag.startX,
-      y: drag.originY + event.clientY - drag.startY,
+      x: clamp(drag.originX + event.clientX - drag.startX, (image.clientWidth * (zoom - 1)) / 2),
+      y: clamp(drag.originY + event.clientY - drag.startY, (image.clientHeight * (zoom - 1)) / 2),
     });
   }
 
@@ -273,7 +301,7 @@ export default function ComicReader({ initialPage, onClose }: Props) {
   return (
     <div
       ref={rootRef}
-      className={`comic-reader${controlsVisible || directoryOpen ? " controls-visible" : ""}`}
+      className={`comic-reader${controlsVisible || directoryOpen || zoom > 1 ? " controls-visible" : ""}`}
       onPointerMove={handleReaderPointerMove}
     >
       <div
@@ -289,6 +317,8 @@ export default function ComicReader({ initialPage, onClose }: Props) {
         onDoubleClick={() => (zoom > 1 ? resetZoom() : setZoom(2))}
       >
         <PageImage
+          key={page}
+          zoomed={zoom > 1}
           number={page}
           manifest={manifest}
           style={{ transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})` }}
@@ -349,7 +379,6 @@ export default function ComicReader({ initialPage, onClose }: Props) {
           >
             <div className="comic-directory-head">
               <div>
-                <span>PAGE DIRECTORY</span>
                 <h3>页码目录</h3>
               </div>
               <button ref={directoryClose} type="button" onClick={() => setDirectoryOpen(false)}>
@@ -362,6 +391,8 @@ export default function ComicReader({ initialPage, onClose }: Props) {
                   className={`${entry.index === index ? "active" : ""}${entry.missing ? " missing" : ""}`}
                   type="button"
                   key={entry.number}
+                  aria-label={`第 ${entry.number} 页`}
+                  aria-current={entry.index === index ? "page" : undefined}
                   disabled={entry.missing}
                   onClick={() => {
                     if (entry.index < 0) return;

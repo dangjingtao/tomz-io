@@ -456,8 +456,78 @@ main > section + section,
 .issue h3 {
   font-size: clamp(1.65rem, 3.5vw, 2.25rem);
 }
-.gallery img {
+.project {
+  max-width: var(--measure);
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--hairline);
+  margin-inline: auto;
+}
+.project h2 {
+  font-size: clamp(1.45rem, 1.08rem + 1vw, 1.9rem);
+}
+.project h2 + .metadata {
+  margin-block: 0.68rem 1.2rem;
+}
+.project-links {
+  margin-top: 1.25rem;
+}
+.project-links summary,
+.project-sites {
+  color: var(--accent);
+  font-size: 0.94rem;
+}
+.project-links summary {
+  width: fit-content;
+  padding-block: 0.35rem;
+}
+.project-sites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+  margin-bottom: 0.72rem;
+}
+.project-links ol {
+  list-style: none;
+  margin-top: 0.4rem;
+  padding-left: 1rem;
+  border-left: 1px solid var(--hairline);
+}
+.project-links li + li {
+  margin-top: 0.95rem;
+}
+.project-links li a {
+  font-size: 1.05rem;
+}
+.project-links .metadata {
+  margin-top: 0.16rem;
+}
+.gallery img,
+.comic-cover {
   margin: auto auto 1.8rem;
+}
+.comic-cover {
+  width: 100%;
+}
+.comic-cover.thumbnail {
+  width: auto;
+}
+.gallery .metadata {
+  margin-block: 0.6rem 0.8rem;
+}
+.gallery p {
+  max-width: 32em;
+}
+.gallery + .gallery {
+  margin-top: var(--space);
+}
+.gallery h2 span {
+  font: 1.25rem var(--font-sans);
+  color: var(--accent);
+}
+.experimental-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.1rem;
 }
 .about-page-main,
 .reader {
@@ -471,7 +541,7 @@ main > section + section,
   grid-template-columns: 5rem 1fr;
   align-items: start;
 }
-.about-author-portrait img {
+.about-author-portrait .author-portrait {
   width: 100%;
   aspect-ratio: 1;
   border-radius: 50%;
@@ -576,4 +646,69 @@ input[type="search"] {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+.authors a:hover,
+.authors a:focus-visible,
+.portrait-link:hover h2 {
+  color: var(--accent);
+}
+.authors-directory {
+  list-style: none;
+  padding: 0;
+}
+.authors-directory li {
+  padding-block: 2rem;
+  border-bottom: 1px solid var(--hairline);
+}
+.author-directory-link {
+  display: inline-block;
+  margin-block: 2rem;
+}
+.portrait-link {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3.8vw, 2rem);
+}
+.portrait-link .quiet-link {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.portrait-link p {
+  color: var(--muted);
+  font-size: 0.94rem;
+  margin-top: 0.45rem;
+}
+.author-portrait {
+  width: clamp(3.2rem, 11vw, 5.5rem);
+  flex-shrink: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  font: 500 clamp(1.4rem, 4vw, 2.25rem) var(--font-serif);
+  color: var(--accent);
+  background: var(--surface-soft);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.author-portrait > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-size: cover;
+  background-position: center;
+}
+.author-works {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--ink);
+  font-size: 1.5rem;
+}
+.author-head .kicker {
+  margin-bottom: 2.2rem;
+}
+.author-head > p {
+  max-width: 40em;
 }

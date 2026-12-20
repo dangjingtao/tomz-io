@@ -1,0 +1,21 @@
+{
+  "/projects/uichat-mira": {
+    "website": "https://mira.tomz.io/",
+    "writing": [
+      "/blogs/developer-life/week-nineteen-teardown",
+      "/blogs/developer-life/week-eighteen-tear-down-and-speak-up",
+      "/blogs/shared-thinking/august-development-retrospective"
+    ]
+  },
+  "/projects/uichat-mira-mobile": {
+    "website": "https://mira.tomz.io/mira/mobile/",
+    "writing": [
+      "/blogs/shared-thinking/august-development-retrospective",
+      "/blogs/shared-thinking/opc-ai-engineering-control-plane"
+    ]
+  },
+  "/projects/uichat": {
+    "website": "https://uichat.tomz.io/",
+    "writing": ["/blogs/developer-life/cant-catch-people-if-you-fall-behind"]
+  }
+}

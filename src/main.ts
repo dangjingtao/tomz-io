@@ -44,6 +44,19 @@ if (pwaDisabled || isWeChatBrowser(navigator.userAgent)) {
   else setTimeout(register, 0);
 }
 
+const artwork = document.querySelector<HTMLImageElement>("[data-comic-cover]");
+if (artwork) {
+  // Use the historic local thumbnail when the independent R2 host is unavailable.
+  const fallback = () => {
+    artwork.removeAttribute("srcset");
+    artwork.removeAttribute("sizes");
+    artwork.alt = "《余光·上》实验版封面缩略图";
+    artwork.classList.add("thumbnail");
+  };
+  if (artwork.complete && !artwork.naturalWidth) fallback();
+  else artwork.addEventListener("error", fallback, { once: true });
+}
+
 const comic = document.querySelector<HTMLButtonElement>("[data-comic]");
 if (comic && "HTMLDialogElement" in window) {
   comic.hidden = false;

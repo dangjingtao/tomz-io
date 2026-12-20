@@ -55,6 +55,8 @@ export async function browserFixture(
 }
 
 export async function assertLayout(page) {
+  await page.waitForLoadState("load");
+  await page.evaluate(() => document.fonts.ready);
   const { width, overflow, columns } = await page.evaluate(() => {
     const root = document.documentElement;
     const columns = [

@@ -4,14 +4,14 @@ import { extractHeadings } from "@uichat-mira/folio";
 import { ComicLaunch } from "../features/works/ComicLaunch";
 import { workRoute } from "../features/works/work";
 import { Share2 } from "lucide-react";
-import { authorProfiles, resolveAuthorAvatar } from "../content/author-profiles";
 import type { Doc } from "../content/publication";
 import { isWeeklyIssueIndexDoc, weeklyIssuePath } from "../features/weekly/weekly-utils";
 import { normalizeBookArticleSource } from "../features/bookshelf/book-reader-source";
 import { renderMarkdown } from "../utils/markdown";
+import { ProjectLinks, ProjectReferences } from "./Projects";
 import { IssueDirectory } from "./Weekly";
 import { relatedWriting } from "../content/topics";
-import { Authors, DateLine, useLibrary } from "./Site";
+import { Authors, Portrait, DateLine, useLibrary } from "./Site";
 
 function trailFor(doc: Doc, site: ReturnType<typeof useLibrary>) {
   if (doc.root === "weekly") {
@@ -100,9 +100,12 @@ export function Reader({ doc }: { doc: Doc }) {
             <span>分享</span>
           </button>
         </div>
-        {cover && <img {...dimensions(cover)} className="opening-image" src={href(cover)} alt={doc.title} />}
+        {cover && doc.path !== workRoute && (
+          <img {...dimensions(cover)} className="opening-image" src={href(cover)} alt={doc.title} />
+        )}
       </header>
-      {doc.path === workRoute && <ComicLaunch />}
+      {doc.root === "projects" && <ProjectLinks doc={doc} />}
+      {doc.path === workRoute && <ComicLaunch fallback={href(doc.cover!)} />}
       {issueIndex && <IssueDirectory issue={doc} />}
       {volumes.map((book) => (
         <details className="outline volume" key={book.id}>
@@ -140,14 +143,7 @@ export function Reader({ doc }: { doc: Doc }) {
         )}
         <div className="author-signature">
           {doc.author.map((id) => (
-            <img
-              key={id}
-              src={resolveAuthorAvatar(authorProfiles[id].avatar, folio.base)}
-              alt=""
-              width="38"
-              height="38"
-              loading="lazy"
-            />
+            <Portrait key={id} id={id} />
           ))}
           <Authors doc={doc} />
           {doc.commitUrl && <a href={doc.commitUrl}>原始版本</a>}
@@ -155,6 +151,7 @@ export function Reader({ doc }: { doc: Doc }) {
             订阅更新
           </a>
         </div>
+        <ProjectReferences doc={doc} />
         {related.length > 0 && (
           <section className="related-writing">
             <h2>延伸阅读</h2>

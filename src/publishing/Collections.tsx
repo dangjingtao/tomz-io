@@ -1,5 +1,6 @@
+import { ComicCover } from "../features/works/ComicLaunch";
+import { work, workRoute } from "../features/works/work";
 import { dimensions } from "./images";
-import { compareDocs } from "../content/publication";
 import type { Book } from "../content/bookshelf";
 import { EntryList, Authors, DateLine, Heading, useLibrary } from "./Site";
 
@@ -120,26 +121,6 @@ export function BookIndex({ book }: { book: Book }) {
   );
 }
 
-export function Projects() {
-  const { projects, href, below } = useLibrary();
-  return (
-    <>
-      <header className="collection-head">
-        <h1>项目</h1>
-      </header>
-      {projects.sort(compareDocs).map((doc) => (
-        <section className="project" key={doc.path}>
-          <h2>
-            <a href={href(doc.path)}>{doc.title}</a>
-          </h2>
-          <p>{doc.description}</p>
-          <EntryList compact entries={below(doc.path)} />
-        </section>
-      ))}
-    </>
-  );
-}
-
 export function Gallery() {
   const { below, href } = useLibrary();
   return (
@@ -150,10 +131,22 @@ export function Gallery() {
       {below("/works").map((doc) => (
         <article className="gallery" key={doc.path}>
           <a href={href(doc.path)}>
-            {doc.cover && <img {...dimensions(doc.cover)} src={href(doc.cover)} alt={doc.title} />}
-            <h2>{doc.title}</h2>
+            {doc.cover &&
+              (doc.path === workRoute ? (
+                <ComicCover fallback={href(doc.cover)} />
+              ) : (
+                <img {...dimensions(doc.cover)} src={href(doc.cover)} alt={doc.title} />
+              ))}
+            <h2>
+              {doc.title} <span aria-hidden="true">→</span>
+            </h2>
           </a>
-          <Authors doc={doc} />
+          <div className="metadata">
+            <Authors doc={doc} />
+            <span>{doc.group}</span>
+            {doc.path === workRoute && <span>上册 · {work.availablePages} 页</span>}
+          </div>
+          <p>{doc.path === workRoute ? work.description : doc.description}</p>
         </article>
       ))}
     </>
