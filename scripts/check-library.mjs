@@ -24,7 +24,7 @@ await browserFixture(async ({ tab, open, mount, address }) => {
   await page.waitForSelector('[data-category="共同思考"][aria-current]');
   await assertLayout(page);
   assert.equal(await page.locator('[data-group]:visible:not([data-group="共同思考"])').count(), 0);
-  await follow(page.locator('.entry-title a[href$="/matter-awakens"]'));
+  await follow(page.locator('.entry-title a[href$="/matter-awakens/"]'));
   assert.equal(await byline(page), "Tomz Dang × Mira");
   assert.equal(await text(page.locator(".author-signature .authors")), await byline(page));
   assert.equal(await page.locator(".author-signature .subscribe").getAttribute("href"), mount + "/rss.xml");
@@ -85,7 +85,7 @@ await browserFixture(async ({ tab, open, mount, address }) => {
   assert.match(await text(toc.locator("h2").nth(1)), /当智能变得便宜/);
   await links.last().scrollIntoViewIfNeeded();
   await assertLayout(page);
-  const guest = toc.locator('li:has(a[href$="/ai-startup-in-77-hours"])');
+  const guest = toc.locator('li:has(a[href$="/ai-startup-in-77-hours/"])');
   assert.equal(await text(guest.locator(".authors")), "知薇");
   await follow(guest.locator(":scope > a"));
   assert.equal(await byline(page), "知薇");
@@ -114,7 +114,7 @@ await browserFixture(async ({ tab, open, mount, address }) => {
     const book = catalog.books.find((b) => b.id === id);
     if (id === "qishu" && !book) continue;
     await open(page, "/books/");
-    await follow(page.locator(`.book h2 a[href$="/books/${id}"]`));
+    await follow(page.locator(`.book h2 a[href$="/books/${id}/"]`));
     await assertLayout(page);
     const targets = book.entries.map((entry) => mount + new URL(entry.url).pathname.replace(/\/$/, ""));
     assert(targets.length >= 3);
@@ -158,6 +158,12 @@ await browserFixture(async ({ tab, open, mount, address }) => {
   }
   await page.close();
   const paper = await tab(768, { javaScriptEnabled: false });
+  const original = "/blogs/developer-life/week-fourteen-power-outage";
+  await open(paper, original + "/");
+  for (const target of [original + "-en/", original + "/"]) {
+    await paper.locator(`[data-article-body] a[href="${mount}${target}"]`).click();
+    assert.equal(paper.url(), address(target));
+  }
   await open(paper, "/weekly/014/");
   await paper.locator("#issue-contents").click();
   await paper.locator(".issue-directory li > a").last().click();
@@ -168,5 +174,5 @@ await browserFixture(async ({ tab, open, mount, address }) => {
   await paper.locator(".volume li a").last().click();
   assert.match(current(paper), /\/blogs\/shared-thinking\/opc-ai-engineering-control-plane/);
   await paper.close();
-  console.log("No JS: 014 last page and collected blog navigation passed");
+  console.log("No JS: bilingual links, 014 last page and collected blog navigation passed");
 });

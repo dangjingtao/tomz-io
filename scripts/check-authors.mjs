@@ -18,7 +18,7 @@ for (const loc of catalog("loc").toArray()) {
   for (const [i, link] of links.entries()) {
     const id = $(link).attr("data-author");
     const profile = $(link).attr("href");
-    assert.equal(json.author[i].url, "https://tomz.io" + profile + "/");
+    assert.equal(json.author[i].url, "https://tomz.io" + profile);
     assert.equal(json.author[i].name, $(link).text());
     if (!expected.has(id)) expected.set(id, new Set());
     expected.get(id).add(mount + path);
@@ -28,8 +28,8 @@ for (const loc of catalog("loc").toArray()) {
 await browserFixture(async ({ tab, open }) => {
   const page = await tab(390, { javaScriptEnabled: false });
   await open(page, "/");
-  assert.equal(await page.locator("#navigation a[href$='/authors']").count(), 0);
-  await page.locator(".site-footer a[href$='/authors']").click();
+  assert.equal(await page.locator("#navigation a[href$='/authors/']").count(), 0);
+  await page.locator(".site-footer a[href$='/authors/']").click();
   await assertLayout(page);
   const profiles = await page
     .locator(".authors-directory li > a")
@@ -38,9 +38,9 @@ await browserFixture(async ({ tab, open }) => {
   for (const [id, paths] of expected) {
     const guest = id === "t-zt";
     const target = (guest ? "/submissions/" : "/authors/") + id;
-    assert(profiles.includes(mount + target));
+    assert(profiles.includes(mount + target + "/"));
     await open(page, "/authors/");
-    await page.locator(`.authors-directory a[href$="${target}"]`).click();
+    await page.locator(`.authors-directory a[href$="${target}/"]`).click();
     await assertLayout(page);
     const selector = guest ? '.markdown a[href*="/submissions/t-zt/"]' : ".entry-title a";
     const entries = await page
@@ -70,7 +70,7 @@ await browserFixture(async ({ tab, open }) => {
   await open(page, "/about/");
   assert.match(await page.locator(".about-page-header").innerText(), /独立作者/);
   for (const id of ["tomz", "mira", "zhiwei"])
-    assert(await page.locator(`main a[href$="/authors/${id}"]`).count());
+    assert(await page.locator(`main a[href$="/authors/${id}/"]`).count());
   await assertLayout(page);
   await page.close();
   console.log("Footer → directory, guest disclaimer, Zhiwei byline and About passed");

@@ -1,10 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
-import { Portrait } from "../../publishing/Site";
+import { Portrait, useLibrary } from "../../publishing/Site";
 import { dimensions } from "../../publishing/images";
 import { authorProfiles } from "../../content/author-profiles";
 import { githubProfileUrl } from "../../site.config";
 
 export default function AboutPage({ base }: { base: string }) {
+  const { href } = useLibrary();
   const timeline = [
     {
       year: "过去十年",
@@ -36,7 +37,7 @@ export default function AboutPage({ base }: { base: string }) {
     <div className="about-page">
       <div className="about-page-main">
         <header className="about-page-header">
-          <a className="about-eyebrow" href={base + "authors/tomz"}>
+          <a className="about-eyebrow" href={href("/authors/tomz")}>
             Tomz Dang · 作品与文章
           </a>
           <h1>你好，我是 Tomz。</h1>
@@ -54,10 +55,10 @@ export default function AboutPage({ base }: { base: string }) {
               写一周的生活，记一次做错的决定，或者重读一首诗篇。有些想法，要隔几年再翻出来，才看得见它后来长成了什么。
             </p>
             <div className="about-links">
-              <a href={base + "blogs"}>
+              <a href={href("/blogs")}>
                 阅读博客 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
-              <a href={base + "works"}>
+              <a href={href("/works")}>
                 进入画廊 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
               <a href={githubProfileUrl} target="_blank" rel="noreferrer">
@@ -82,9 +83,9 @@ export default function AboutPage({ base }: { base: string }) {
             <span className="about-label">产品方向共同决策者</span>
             <div className="about-author-heading">
               <h2 id="about-mira-title">
-                <a href={base + "authors/mira"}>Mira</a>
+                <a href={href("/authors/mira")}>Mira</a>
               </h2>
-              <a href={base + "blogs?category=Mira%20来信"}>
+              <a href={href("/blogs?category=Mira%20来信")}>
                 阅读 Mira 来信 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </div>
@@ -106,9 +107,9 @@ export default function AboutPage({ base }: { base: string }) {
             <span className="about-label">{authorProfiles.zhiwei.roleLabel}</span>
             <div className="about-author-heading">
               <h2 id="about-zhiwei-title">
-                <a href={base + "authors/zhiwei"}>{authorProfiles.zhiwei.name}</a>
+                <a href={href("/authors/zhiwei")}>{authorProfiles.zhiwei.name}</a>
               </h2>
-              <a href={base + "weekly"}>
+              <a href={href("/weekly")}>
                 阅读《见π》 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </div>
@@ -116,7 +117,7 @@ export default function AboutPage({ base }: { base: string }) {
           </div>
         </section>
 
-        <a className="quiet-link author-directory-link" href={base + "authors"}>
+        <a className="quiet-link author-directory-link" href={href("/authors")}>
           全部作者与客座来稿 <span aria-hidden="true">→</span>
         </a>
         <section className="about-timeline-section" aria-labelledby="about-timeline-title">

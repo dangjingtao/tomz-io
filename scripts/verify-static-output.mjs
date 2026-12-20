@@ -40,7 +40,7 @@ if (existsSync(aboutFile)) {
       !aboutHtml.includes(`<link rel="canonical" href="${routeUrl("/about")}">`) ||
       !aboutHtml.includes("知薇") ||
       !aboutHtml.includes(`src="${expectedBase}/zhiwei-avatar.webp"`) ||
-      !aboutHtml.includes(`href="${expectedBase}/weekly"`)) {
+      !aboutHtml.includes(`href="${expectedBase}/weekly/"`)) {
     failures.push("/about: 静态正文、作者图像或内部链接缺失");
   }
 }
@@ -85,7 +85,7 @@ if (existsSync(indexPath)) {
   if (issue) {
     const cover = $(".magazine .cover img").attr("src");
     const source = issue.cover.startsWith("/") ? expectedBase + issue.cover : issue.cover;
-    if (source !== cover || $(".magazine h3 a").attr("href") !== expectedBase + latest ||
+    if (source !== cover || $(".magazine h3 a").attr("href") !== expectedBase + latest + "/" ||
         !$(".magazine li > a").length || !$(".magazine li > a").toArray().every(
           (node) => $(node).attr("href").startsWith(expectedBase + latest + "/"))) {
       failures.push("首页期刊不是最新已发行目录与封面");
@@ -113,11 +113,11 @@ for (const [route, doc] of docsByRoute) {
   expect($("main h1").length === 1 && $("main h1").text().trim() === doc.title, "静态标题不唯一或与原文不符");
   expect($("[data-article-body]").length === 1 && $("[data-article-body]").text().trim(), "缺少静态正文");
   expect($('link[rel="canonical"]').attr("href") === routeUrl(route), "canonical 与路由不符");
-  expect($('nav#navigation a[href="' + expectedBase + '/books"]').length === 1, "主导航缺少书架");
+  expect($('nav#navigation a[href="' + expectedBase + '/books/"]').length === 1, "主导航缺少书架");
   for (const [index, id] of byline.entries()) {
     const destination = docsByRoute.has("/submissions/" + id) ? "/submissions/" + id : "/authors/" + id;
-    expect($(".byline a[data-author]").eq(index).attr("href") === expectedBase + destination, "文章作者链接不符 " + id);
-    expect($(".author-signature a[data-author]").eq(index).attr("href") === expectedBase + destination, "落款作者链接不符 " + id);
+    expect($(".byline a[data-author]").eq(index).attr("href") === expectedBase + destination + "/", "文章作者链接不符 " + id);
+    expect($(".author-signature a[data-author]").eq(index).attr("href") === expectedBase + destination + "/", "落款作者链接不符 " + id);
     expect(json.author?.[index]?.url === routeUrl(destination), "结构化数据作者链接不符 " + id);
     expect(existsSync(routeFile(destination)), "作者页不存在 " + id);
   }

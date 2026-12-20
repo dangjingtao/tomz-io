@@ -42,7 +42,6 @@ type Page = {
 
 function pages(context: FolioStaticBuildContext) {
   const library = createLibrary(context.docs, readBookManifests(), contentTimes, projectLinks);
-  const site = siteContext(library, context);
   const { base } = context;
   const canonical = (path: string) => folioAbsoluteRouteUrl(siteUrl, base, path);
   const person = (key: AuthorKey) => ({
@@ -255,6 +254,7 @@ function pages(context: FolioStaticBuildContext) {
   ];
   const index = new Map(list.map((page) => [page.path, page]));
   if (index.size !== list.length) throw Error("Duplicate publication route");
+  const site = siteContext(library, context, index);
   const missing: Page = {
     path: "/404",
     title: "页面不存在",

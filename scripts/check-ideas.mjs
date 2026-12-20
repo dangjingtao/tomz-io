@@ -28,7 +28,7 @@ await browserFixture(async ({ tab, open, mount, address }) => {
   const footer = page.locator("[data-related-idea]");
   assert.equal(await footer.getAttribute("data-related-idea"), "byline");
   assert.match(await text(footer), /AI 推断/);
-  assert.equal(await footer.locator("nav a").first().getAttribute("href"), mount + story);
+  assert.equal(await footer.locator("nav a").first().getAttribute("href"), mount + story + "/");
   assert(
     !resources.some(
       (url) => url.includes("/ideas.css") || url.includes("/sky-") || url.includes("ideas.json"),

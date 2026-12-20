@@ -22,8 +22,9 @@ export function renderMarkdown(
     for (const attr of ["href", "src", "poster"]) {
       $("[" + attr + "]").each((_, node) => {
         const url = $(node).attr(attr)!;
-        if (/^\/(?!\/)/.test(url))
-          $(node).attr(attr, attr === "href" && href ? href(url) : base + url.slice(1));
+        const local = /^\/(?!\/)/.test(url);
+        if (attr === "href" && href && (local || /^https?:\/\//.test(url))) $(node).attr(attr, href(url));
+        else if (local) $(node).attr(attr, base + url.slice(1));
       });
     }
   }

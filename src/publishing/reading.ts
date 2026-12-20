@@ -28,7 +28,7 @@ export function readingEdition(byPath: Map<string, Doc>, base: string, href: (pa
       const doc = byPath.get(path);
       if (!doc || !isWriting(doc)) return;
       if (!evidence.has(path)) {
-        evidence.set(path, ideaSource(text(doc).html, doc.title, path, siteUrl + href(path) + "/"));
+        evidence.set(path, ideaSource(text(doc).html, doc.title, path, siteUrl + href(path)));
       }
       return evidence.get(path);
     });

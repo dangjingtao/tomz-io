@@ -9,7 +9,7 @@ export function checkIdeas(base) {
   const evidence = new Map();
   const recommendations = new Map();
   const work = new Set();
-  const local = (path) => base + path.slice(1);
+  const local = (path) => base + path.slice(1) + "/";
   function inspect($, path, url) {
     if (path === "/ideas") {
       chart = $;

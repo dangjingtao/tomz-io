@@ -1,6 +1,6 @@
 import { createContext, Fragment, useContext, type ReactNode } from "react";
 import { Menu, Moon, Search, Sun, X } from "lucide-react";
-import type { FolioStaticBuildContext } from "@uichat-mira/folio/vite";
+import { folioAbsoluteRouteUrl, type FolioStaticBuildContext } from "@uichat-mira/folio/vite";
 import { siteName, siteNavigation, githubProfileUrl, siteUrl, externalBookReferences } from "../site.config";
 import type { Library } from "../content/library";
 import type { Doc } from "../content/publication";
@@ -8,19 +8,24 @@ import { authorProfiles, authorPath, resolveAuthorAvatar, type AuthorKey } from 
 import { readingEdition } from "./reading";
 import { formatContentTime, siteDate } from "../content/content-time";
 
-export function siteContext(library: Library, folio: FolioStaticBuildContext) {
+export function siteContext(
+  library: Library,
+  folio: FolioStaticBuildContext,
+  pages: ReadonlyMap<string, unknown>,
+) {
   const href = (path: string) => {
-    if (/^(?:https?:|mailto:|#|\/\/)/.test(path)) return path;
-    // The public originals also exist when preview builds omit an external
-    // book. Never redirect unknown or unpublished local routes to production.
-    const key = path.split(/[?#]/)[0].replace(/\/$/, "");
-    if (
-      externalBookReferences.has(key) &&
-      !library.byPath.has(key) &&
-      !library.books.some((book) => book.path === key)
-    ) {
-      return siteUrl + key + "/" + path.slice(path.split(/[?#]/)[0].length);
-    }
+    const local = path.startsWith(siteUrl + "/") ? path.slice(siteUrl.length) : path;
+    if (/^(?:https?:|mailto:|#|\/\/)/.test(local)) return path;
+    // Static directories have a trailing slash. Match known pages before
+    // appending the query/fragment, leaving assets and legacy aliases alone.
+    const raw = local.split(/[?#]/, 1)[0];
+    const key = raw.replace(/\/$/, "") || "/";
+    const suffix = local.slice(raw.length);
+    if (pages.has(key)) return folioAbsoluteRouteUrl("", folio.base, key) + suffix;
+    if (local !== path) return path;
+    // An edition may omit the external book. Only its known references may
+    // fall back to the public originals.
+    if (externalBookReferences.has(key)) return folioAbsoluteRouteUrl(siteUrl, "/", key) + suffix;
     return folio.base + path.replace(/^\/+/, "");
   };
   return { ...library, folio, href, ...readingEdition(library.byPath, folio.base, href) };

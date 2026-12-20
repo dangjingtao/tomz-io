@@ -59,7 +59,7 @@ await browserFixture(async ({ browser, tab, open, address }) => {
   const paper = await tab(390, { javaScriptEnabled: false });
   await open(paper, "/");
   await paper.locator("#navigation a").first().click();
-  await paper.locator(`.entry-list a[href$="matter-awakens"]`).first().click();
+  await paper.locator(`.entry-list a[href$="matter-awakens/"]`).first().click();
   assert((await paper.locator("[data-article-body]").textContent()).includes("物质"));
   await paper.locator(".outline summary").click();
   await paper.locator(".folio-toc a").first().click();

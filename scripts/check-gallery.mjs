@@ -34,20 +34,20 @@ await browserFixture(async ({ tab, open, mount }) => {
   assert.equal(await page.locator(".project .project-sites").count(), 4);
   assert.equal(await page.locator('.project-sites a[href^="https://github.com/"]').count(), 4);
   assert.equal(await page.locator('.project-sites a[href^="https://mira.tomz.io/"]').count(), 2);
-  await page.locator('.project h2 a[href$="/projects/com-design"]').click();
+  await page.locator('.project h2 a[href$="/projects/com-design/"]').click();
   assert.equal(await page.locator(".byline .authors").innerText(), "Tomz Dang");
   await page.locator(".project-links summary").click();
   await page.locator(".project-links li > a").first().click();
   assert.match(page.url(), /repeated-operations-as-product-capability/);
   assert.equal(await page.locator(".byline .authors").innerText(), "Tomz Dang");
   await page.locator(".return-link").click();
-  assert.equal(new URL(page.url()).pathname, mount + "/projects/com-design");
+  assert.equal(new URL(page.url()).pathname, mount + "/projects/com-design/");
   await open(page, "/projects/uichat-mira-mobile/");
   await page.locator(".project-links summary").click();
-  await page.locator('.project-links li > a[href$="/august-development-retrospective"]').click();
+  await page.locator('.project-links li > a[href$="/august-development-retrospective/"]').click();
   assert.equal(await page.locator(".project-sources a").count(), 2);
-  await page.locator('.project-sources a[href$="/uichat-mira"]').click();
-  assert.equal(new URL(page.url()).pathname, mount + "/projects/uichat-mira");
+  await page.locator('.project-sources a[href$="/uichat-mira/"]').click();
+  assert.equal(new URL(page.url()).pathname, mount + "/projects/uichat-mira/");
   await page.close();
   console.log("Projects → native note → project and project → shared blog → another project passed");
 

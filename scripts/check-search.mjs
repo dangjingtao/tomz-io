@@ -114,7 +114,7 @@ await browserFixture(async ({ tab, open, address, mount }) => {
   assert(topics.includes("Agent") && !topics.includes("智能体"));
   assert.equal(
     (await phone.locator(".topic-row[open] a").evaluateAll((all) => all.map((el) => el.pathname))).filter(
-      (href) => href === mount + knuth,
+      (href) => href === mount + knuth + "/",
     ).length,
     1,
   );
@@ -128,14 +128,14 @@ await browserFixture(async ({ tab, open, address, mount }) => {
   const plain = await tab(390, { javaScriptEnabled: false });
   await open(plain, "/search/");
   assert(!(await plain.locator("[data-search]").isVisible()));
-  await plain.locator('.explore-head a[href$="/archive"]').click();
+  await plain.locator('.explore-head a[href$="/archive/"]').click();
   await plain.locator(".archive-month").first().waitFor();
   const archive = await plain
     .locator(".archive-month li>a")
     .evaluateAll((els) => els.map((el) => el.pathname));
   assert.equal(archive.length, new Set(archive).size);
-  assert(archive.includes(mount + knuth));
-  assert(archive.every((path) => routes.includes(path)));
+  assert(archive.includes(mount + knuth + "/"));
+  assert(archive.every((path) => path.endsWith("/") && routes.includes(path.slice(0, -1))));
   await plain.locator('.calendar a[href^="#month"]').first().click();
   await assertLayout(plain);
   await plain.locator(".archive-month li>a").first().click();

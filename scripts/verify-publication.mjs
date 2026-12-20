@@ -156,9 +156,15 @@ for (const { url, lastmod, notFound } of all) {
   }
   for (const node of $("a[href]")) {
     const href = $(node).attr("href");
+    if (href?.startsWith(site + "/")) {
+      const local = at(new URL(href).pathname.replace(/\/?$/, "/"));
+      assert(!urls.has(local), url + " bypasses the current edition: " + href);
+    }
     if (!href || /^(https?:|mailto:|tel:|\/\/)/i.test(href)) continue;
     const target = new URL(href, url);
     assert(target.origin === site && target.pathname.startsWith(base), url + " → " + href);
+    if (!target.pathname.endsWith("/") && urls.has(site + target.pathname + "/"))
+      assert.fail(url + " links to a redirect instead of its canonical directory: " + href);
     links.push({ source: url, path: strip(target.pathname), hash: decodeURIComponent(target.hash.slice(1)) });
   }
   if ($("[data-article-body], .book-presentation, .author-head, .about-page-main").length) indexed.add(url);
@@ -170,7 +176,7 @@ for (const { url, lastmod, notFound } of all) {
     const imported = books.some((book) => book.id === "qishu");
     for (const remote of policy.externalBookReferences) {
       assert(
-        refs.includes(imported ? base + remote.slice(1) : site + remote + "/"),
+        refs.includes(imported ? base + remote.slice(1) + "/" : site + remote + "/"),
         "Missing external book entry " + remote,
       );
     }
