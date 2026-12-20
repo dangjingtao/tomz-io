@@ -25,23 +25,23 @@ Tomz.io 是个人主站和长期出版空间，不是单一博客模板。
 
 本仓库原生源内容位于 `src/pages/`。外部项目 Book 是例外：其内容真相保留在项目仓库，tomz.io 只在 CI 工作区按精确 commit SHA 临时导入，导入结果不提交回本仓库。
 
-MiraDocs Vite 插件读取 Markdown 后，运行时数据主要经过：
+Folio Vite 插件读取 Markdown 后，静态构建与开发服务器使用同一条出版链。
 
 ~~~text
 src/pages/**
   ↓
-@uichat-mira/docs
+@uichat-mira/folio
   ↓
-src/content/mira-docs-adapter.ts
+src/content/publication.ts
   ↓
-site model / feature pages / bookshelf
+src/content/library.ts / bookshelf.ts
   ↓
-React 页面
+src/publishing/routes.tsx → Folio staticRoutes → 每个地址的完整 HTML
 ~~~
 
 适配层统一 route / root / directory、作者字段、Tag canonicalization、Book 归属、内容时间、headings 与 merged content。不要在不同页面组件重新发明一套内容解析逻辑。
 
-顶部公开导航由 `src/site.config.ts` 的 `siteNavigation` 提供单一真相源；运行时 Header、MiraDocs 静态页面以及 Vite 生成的静态首页 / 书架都消费同一配置，不应再维护平行导航数组。
+顶部公开导航由 `src/site.config.ts` 的 `siteNavigation` 提供。`src/publishing/Site.tsx` 为所有页面渲染同一份导航。开发服务器通过 `virtual:folio/content` 读取内容，生产浏览器只加载交互增强，正文与导航不依赖脚本。
 
 ## 3. 六个内容根
 
@@ -77,11 +77,11 @@ src/pages/books/<book-id>/
 └── *.md
 ~~~
 
-`src/content/bookshelf.ts` 通过 `import.meta.glob` 读取 manifest；新增公开书籍不应要求在 React 维护固定书单。
+`readBookManifests` 在构建期读取 YAML，`src/content/bookshelf.ts` 检查章节归属与目录顺序。新增公开书籍无需在 React 中维护书单。
 
 ### works
 
-作品保持独立根。连环画相关还有独立素材检查、构建与 R2 发布 pipeline；它与通用正文媒体链分开维护。
+画廊保留独立的 `/works` 路由。连环画相关还有独立素材检查、构建与 R2 发布 pipeline；它与通用正文媒体链分开维护。
 
 ### External Book
 
@@ -96,7 +96,7 @@ scripts/import-external-book.mjs
         ↓
 CI workspace: src/pages/books/<book-id>/**
         ↓
-现有 MiraDocs / Bookshelf / static SEO
+现有 Folio / Bookshelf / static SEO
 ~~~
 
 边界：
@@ -125,9 +125,9 @@ src/content/content-times.generated.ts
 .mira-cache/content-times.json
 ~~~
 
-运行时通过 `src/content/content-time.ts` 读取派生结果。
+构建时 `src/content/publication.ts` 把派生时间与 Folio 文稿合并。
 
-静态构建完成后，`scripts/apply-content-times-to-static.mjs` 把同一套时间写回可见 HTML / JSON-LD / sitemap 等静态输出。blogs、submissions 与 weekly 统一按文章元数据处理。
+`src/publishing/Reader.tsx` 直接输出可见时间。`routes.tsx` 使用同一数据生成 JSON-LD 和 sitemap lastmod。blogs、submissions 与 weekly 统一按文章元数据处理。
 
 正式语义：
 
@@ -205,7 +205,7 @@ GITHUB_TOKEN
 
 ~~~text
 generate:content-times
-→ verify:mira-docs
+→ verify:folio
 → generate:home-recent
 → generate:home-focus
 → tsc -b
@@ -216,8 +216,10 @@ Root production build：
 ~~~text
 prepare:site
 → vite build
-→ apply-content-times-to-static
 → generate:rss
+→ generate:book-catalog
+→ generate:json-feed
+→ generate:feed-discovery
 ~~~
 
 GitHub Pages build：
@@ -225,8 +227,10 @@ GitHub Pages build：
 ~~~text
 prepare:site
 → vite build --mode github-pages
-→ apply-content-times-to-static
 → generate:rss
+→ generate:book-catalog
+→ generate:json-feed
+→ generate:feed-discovery
 ~~~
 
 两种模式共享内容、静态 SEO 与 RSS 逻辑，主要差别是 base：
@@ -239,9 +243,8 @@ prepare:site
 主要入口：
 
 ~~~text
-mira-docs-static.ts
+src/publishing/routes.tsx
 vite.config.ts
-scripts/apply-content-times-to-static.mjs
 scripts/generate-rss.mjs
 scripts/verify-rss.mjs
 ~~~
@@ -273,9 +276,9 @@ RSS 不维护第二套文章清单，而是从最终静态 HTML 中的 canonical
 
 ## 9. PWA
 
-`vite-plugin-pwa` 提供 Web App Manifest、app icons、Service Worker、旧 cache 清理与更新可用事件。
+`@uichat-mira/folio/pwa` 基于 `vite-plugin-pwa` 生成 manifest、Service Worker 与 `folio-version.json`。预缓存限于站点入口、图标和版本，所有 HTML 导航与重定向由源站处理。
 
-`src/main.tsx` 注册 Service Worker；UI 监听 `mira:pwa-update-available` 提示用户刷新。
+`src/main.ts` 在空闲时加载 `src/client/pwa.tsx`，通过 `FolioPwaUpdatePrompt` 提示读者选择更新时间。微信内和显式关闭 PWA 的构建清理本作用域的旧注册。
 
 修改 PWA 时必须注意旧 HTML shell 引用已被清理的 hashed assets 这一类发布风险。
 
@@ -345,7 +348,7 @@ wrangler pages deploy dist --project-name=tomz-io --branch=preview/<当前 Git �
 - Cloudflare Pages Preview 还会默认附加 `X-Robots-Tag: noindex`；
 - Preview 只做媒体扫描，不上传 R2，也不改写正文源文件；
 - workflow concurrency 按分支隔离；一个分支的新提交只会取消该分支自己的旧 Preview 构建；
-- 部署产物保留 `preview-source-sha.txt` / `preview-source-branch.txt`，workflow 会从 branch alias 实际回读 SHA，并验证 Cloudflare Preview 的 `X-Robots-Tag: noindex` 后才算成功。
+- 部署产物保留 `preview-source-sha.txt` / `preview-source-branch.txt`，workflow 会从 Wrangler 实际返回的本次固定预览地址回读 SHA，并验证 Cloudflare Preview 的 `X-Robots-Tag: noindex` 后才算成功。
 
 `.github/workflows/pages-preview.yml` 不再发布 `gh-pages`。它只提供手工 GitHub Pages base / 静态输出兼容性验证；PR 的 `Verify Site` 仍会自动执行 GitHub Pages 构建与静态校验，防止 `/tomz-io/` 构建能力在后续修改中退化。
 
@@ -398,7 +401,7 @@ unit tests
 → external book importer tests
 → production external book import
 → media production scan（不上传、不改源码）
-→ MiraDocs parse / route uniqueness
+→ Folio parse / route uniqueness
 → root build
 → root static output
 → GitHub Pages build

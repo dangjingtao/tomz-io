@@ -1,15 +1,12 @@
 import "./emergence-life.css";
 
 const selector = "[data-emergence-life-game]";
-const mounted = new Map<HTMLElement, () => void>();
 
 function readColor(root: HTMLElement, name: string, fallback: string) {
   return getComputedStyle(root).getPropertyValue(name).trim() || fallback;
 }
 
 function mountLifeGame(root: HTMLElement) {
-  if (mounted.has(root)) return;
-
   const canvasNode = root.querySelector<HTMLCanvasElement>("canvas");
   const generationElement = root.querySelector<HTMLElement>(
     "[data-emergence-life-generation]",
@@ -32,7 +29,6 @@ function mountLifeGame(root: HTMLElement) {
   let generation = 1;
   let timer: number | undefined;
   let visible = true;
-  let disposed = false;
   let pauseUntil = 0;
 
   function updateGeneration() {
@@ -146,7 +142,7 @@ function mountLifeGame(root: HTMLElement) {
 
   function schedule(delay = stepMs) {
     window.clearTimeout(timer);
-    if (disposed || !visible || reducedMotion.matches) return;
+    if (!visible || reducedMotion.matches) return;
 
     timer = window.setTimeout(() => {
       if (Date.now() < pauseUntil) {
@@ -157,7 +153,6 @@ function mountLifeGame(root: HTMLElement) {
       const living = step();
       if (living === 0 || generation > 96) {
         timer = window.setTimeout(() => {
-          if (disposed) return;
           seedGlider();
           schedule();
         }, 1100);
@@ -209,45 +204,7 @@ function mountLifeGame(root: HTMLElement) {
   seedGlider();
   resize();
   schedule();
-
-  mounted.set(root, () => {
-    disposed = true;
-    window.clearTimeout(timer);
-    resizeObserver.disconnect();
-    intersectionObserver.disconnect();
-    themeObserver.disconnect();
-    canvas.removeEventListener("pointerdown", toggleCell);
-    reducedMotion.removeEventListener?.("change", handleReducedMotionChange);
-  });
 }
 
-function scan() {
-  mounted.forEach((cleanup, root) => {
-    if (document.contains(root)) return;
-    cleanup();
-    mounted.delete(root);
-  });
-
-  document
-    .querySelectorAll<HTMLElement>(selector)
-    .forEach((root) => mountLifeGame(root));
-}
-
-let scanQueued = false;
-function queueScan() {
-  if (scanQueued) return;
-  scanQueued = true;
-  window.requestAnimationFrame(() => {
-    scanQueued = false;
-    scan();
-  });
-}
-
-const observer = new MutationObserver(queueScan);
-observer.observe(document.documentElement, { childList: true, subtree: true });
-
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", scan, { once: true });
-} else {
-  scan();
-}
+// Static pages never replace the article shell during navigation.
+document.querySelectorAll<HTMLElement>(selector).forEach(mountLifeGame);

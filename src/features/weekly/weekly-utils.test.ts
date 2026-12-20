@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Doc } from "../../content/publication-data";
+import type { Doc } from "../../content/publication";
 import {
   weeklyDateLabel,
   weeklyDisplayTitle,

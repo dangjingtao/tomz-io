@@ -14,6 +14,33 @@ const read = (file) => readFileSync(file, "utf8");
 const site = "https://tomz.io";
 const stripBase = (value) => value?.replace(/^https:\/\/tomz\.io\/tomz-io\//, site + "/");
 
+function comparableBody($) {
+  const body = $("[data-article-body], .markdown").first().clone();
+  // Retain all actual code, excluding Folio's generated language label only.
+  body.find(".author-signature, .page-nav, .md-anchor, .folio-code-frame > figcaption.folio-code-frame__header, script, style").remove();
+  return body;
+}
+
+function verifyRestorations(changes, file) {
+  // Explicit migration evidence only. Require BOTH exact fingerprints, the
+  // source headings, and recovery of the old digest by removing just those H2s.
+  const records = JSON.parse(read(file));
+  assert.deepEqual(changes, records.map(({ path, before, after }) => [path, before, after]));
+  for (const { path, source, headings, before } of records) {
+    const lines = read(source).split(/\r?\n/);
+    for (const text of headings) assert(lines.includes("# " + text), text);
+    for (const dist of [values.root, values.pages]) {
+      const $ = load(read(join(dist, path, "index.html")));
+      const body = comparableBody($);
+      const restored = body.find("h2").filter((_, el) => headings.includes(plain($(el).text())));
+      assert.deepEqual(restored.map((_, el) => plain($(el).text())).get(), headings);
+      restored.remove();
+      assert.equal(digest(plain(body.text())), before, path);
+    }
+    console.log("Verified original headings restored with identical surrounding text", path, headings.length);
+  }
+}
+
 function scan(dist, base) {
   const file = (path) => read(join(dist, path));
   const sitemap = load(file("sitemap.xml"), { xml: true });
@@ -31,9 +58,7 @@ function scan(dist, base) {
     if (path !== "/404.html") assert.equal(canonical.attr("href"), site + base + path);
     const data = jsonLdObjects(html, { strict: true })[0] ?? {};
     const published = data.datePublished;
-    const body = $("[data-article-body], .markdown").first().clone();
-    body.find(".author-signature, .page-nav, .md-anchor, .folio-anchor, [data-permalink], script, style").remove();
-    const text = plain(body.text());
+    const text = plain(comparableBody($).text());
     const fields = [stripBase(canonical.attr("href")), data["@type"], $("title").text(),
       authorNames(data.author), published, published ? (published.includes("T") ? "datetime" : "date") : null,
       data.dateModified, lastmod, text ? digest(text) : null,
@@ -79,10 +104,10 @@ function difference(columns, before, after) {
 
 const { values } = parseArgs({ options: {
   root: { type: "string" }, pages: { type: "string" }, sha: { type: "string" },
-  output: { type: "string" }, compare: { type: "string" }, external: { type: "string" }, test: { type: "boolean" },
+  restorations: { type: "string" }, output: { type: "string" }, compare: { type: "string" }, external: { type: "string" }, test: { type: "boolean" },
 } });
 assert(values.root && values.pages && values.output && /^[0-9a-f]{40}$/.test(values.sha),
-  "Pass --root DIR --pages DIR --sha COMMIT --output FILE [--compare BASELINE] [--test]");
+  "Pass --root DIR --pages DIR --sha COMMIT --output FILE [--compare BASELINE] [--test] [--restorations PATH]");
 const { columns, rows, resources, redirects } = scan(values.root, "");
 const pages = scan(values.pages, "/tomz-io");
 assert.deepEqual(redirects, pages.redirects);
@@ -119,6 +144,10 @@ if (values.compare) {
   writeFileSync(values.output + ".diff.json", JSON.stringify(diff, null, 2) + "\n");
   console.log({ added: diff.added.length, removed: diff.removed.length, missingRedirects: diff.missingRedirects.length,
     changed: Object.fromEntries(Object.entries(diff.changed).map(([key, list]) => [key, list.length])) });
-  const immutable = ["canonical", "authors", "published", "precision", "modified", "textSHA256"];
-  if (diff.removed.length || diff.missingRedirects.length || immutable.some((key) => diff.changed[key])) process.exitCode = 1;
+  const immutable = ["canonical", "authors", "published", "precision", "modified"];
+  if (values.restorations) verifyRestorations(diff.changed.textSHA256, values.restorations);
+  else immutable.push("textSHA256");
+  const shifted = (diff.changed.lastmod ?? []).filter(([, a, b]) => a && Date.parse(a) !== Date.parse(b));
+  if (shifted.length) console.error("Changed lastmod instants", shifted);
+  if (shifted.length || diff.removed.length || diff.missingRedirects.length || immutable.some((key) => diff.changed[key])) process.exitCode = 1;
 }

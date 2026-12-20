@@ -1,11 +1,8 @@
+import { publishedManifest } from "./published-manifest";
 export const workRoute = "/works/yuguang-vol-1";
 export const progressKey = "mira:works:yuguang-vol-1:progress";
 export const comicAssetRoot = "https://assets.tomz.io/mira/comics/yuguang-vol-1/current/";
-export const manifestAssetUrl = `${comicAssetRoot}manifest.json`;
-export const coverFallbackUrl = `${import.meta.env.BASE_URL}works-data/yuguang-vol-1/cover.webp`;
-
-export const pageNumbers = Array.from({ length: 32 }, (_, index) => index + 1);
-
+export const pageNumbers = publishedManifest.pages.map((page) => page.number);
 export type PageNumber = number;
 export type ComicSource = {
   width: number;
@@ -46,16 +43,9 @@ export type ComicManifest = {
 };
 
 export const work = {
-  id: "yuguang-vol-1",
-  title: "余光·上",
-  subtitle: "第一次讲话",
-  authors: "Tomz Dang × Mira",
-  edition: "upper-final-2026-08-03",
-  status: "正式发行",
-  description:
-    "男人第一次走进那家小店。上册收录封面与 32 页正文，以他的目光讲述第一次讲话之前与之后。",
-  missingPages: [] as const,
-  pageCount: pageNumbers.length,
+  ...publishedManifest,
+  description: "男人第一次走进那家小店。上册收录封面与 32 页正文，以他的目光讲述第一次讲话之前与之后。",
+  pageCount: publishedManifest.expectedPages,
 };
 
 export function comicAssetUrl(path: string) {
@@ -76,6 +66,10 @@ export function comicSrcSet(sources: ComicSource[]) {
 
 export function readSavedPage() {
   if (typeof window === "undefined") return 1;
-  const saved = Number(window.localStorage.getItem(progressKey));
-  return pageNumbers.includes(saved) ? saved : 1;
+  try {
+    const saved = Number(window.localStorage.getItem(progressKey));
+    return pageNumbers.includes(saved) ? saved : 1;
+  } catch {
+    return 1;
+  }
 }

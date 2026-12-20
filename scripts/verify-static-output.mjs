@@ -1,6 +1,8 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { basename, dirname, relative, resolve } from "node:path";
+import { relative, resolve } from "node:path";
 import { parseFolioDoc } from "@uichat-mira/folio";
+import { load } from "cheerio";
+import { parseBookManifest } from "../src/content/book-manifest.ts";
 import policy from "../site-policy.json" with { type: "json" };
 
 const root = process.cwd();
@@ -41,46 +43,14 @@ function routeUrl(route) {
   return `${siteUrl}${expectedBase}${route === "/" ? "/" : `${route}/`}`;
 }
 
-function parseBookManifest(path) {
-  const values = new Map();
-  for (const rawLine of readFileSync(path, "utf8").split(/\r?\n/)) {
-    const line = rawLine.trim();
-    if (!line || line.startsWith("#")) continue;
-    const separator = line.indexOf(":");
-    if (separator <= 0) continue;
-    const key = line.slice(0, separator).trim();
-    let value = line.slice(separator + 1).trim();
-    if (
-      (value.startsWith('"') && value.endsWith('"')) ||
-      (value.startsWith("'") && value.endsWith("'"))
-    ) {
-      value = value.slice(1, -1);
-    }
-    values.set(key, value);
-  }
-  const id = values.get("id") || "";
-  const expectedId = basename(dirname(path));
-  if (id && id !== expectedId) {
-    throw new Error(
-      `Invalid book manifest ${path}: id "${id}" must match directory "${expectedId}".`,
-    );
-  }
-
-  return {
-    id,
-    title: values.get("title") || "",
-    legacyPrefix: values.get("legacyPrefix") || "",
-  };
-}
-
 function bookManifests() {
   if (!existsSync(booksRoot)) return [];
   return readdirSync(booksRoot, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => resolve(booksRoot, entry.name, "_book.yml"))
     .filter(existsSync)
-    .map(parseBookManifest)
-    .filter((book) => book.id && book.title);
+    .map((path) => parseBookManifest(readFileSync(path, "utf8"), path))
+    .filter((book) => !["draft", "archived"].includes(book.status));
 }
 
 const failures = [];
@@ -91,7 +61,7 @@ for (const category of removedBlogCategories) {
   if (existsSync(resolve(pagesRoot, "blogs", category))) failures.push(`已删除博客分类仍存在: ${category}`);
 }
 
-const visibleRoutes = new Set(["/", "/about"]);
+const visibleRoutes = new Set(["/", "/about", "/blogs", "/books", "/weekly", "/works", "/projects", "/search"]);
 const docsByRoute = new Map();
 for (const file of markdownFiles(pagesRoot)) {
   const sourcePath = relative(pagesRoot, file).replace(/\\/g, "/");
@@ -149,39 +119,31 @@ if (existsSync(notFoundPath)) {
   if (!html.includes('content="noindex,nofollow"')) failures.push("404 页面没有 noindex,nofollow");
 }
 
-const blogEntry = [...docsByRoute.entries()].find(([route]) => route.startsWith("/blogs/"));
-if (blogEntry) {
-  const [route, doc] = blogEntry;
-  const file = routeFile(route);
-  if (existsSync(file)) {
-    const html = readFileSync(file, "utf8");
-    if (!html.includes('class="article-header"')) failures.push(`博客静态页缺少文章头: ${route}`);
-    if (!html.includes("post-meta post-meta-article")) failures.push(`博客静态页缺少作者、日期和分类信息: ${route}`);
-    if (!html.includes("author-signature")) failures.push(`博客静态页缺少作者署名区: ${route}`);
-    if (!html.includes('class="top-nav docs-header seo-static-header"')) failures.push(`博客静态页缺少站点导航: ${route}`);
-    if (doc.date && !html.includes(String(doc.date))) failures.push(`博客静态页缺少发布日期: ${route}`);
-    if (doc.group && !html.includes(String(doc.group))) failures.push(`博客静态页缺少文章分类: ${route}`);
-  }
-}
-
-const projectEntries = [...docsByRoute.entries()].filter(([route]) =>
-  route.startsWith("/projects/"),
-);
-for (const [route, doc] of projectEntries) {
+for (const [route, doc] of docsByRoute) {
   const file = routeFile(route);
   if (!existsSync(file)) continue;
-  const html = readFileSync(file, "utf8");
-  if (!html.includes(`<link rel="canonical" href="${routeUrl(route)}">`)) {
-    failures.push(`项目页 canonical 错误: ${route}`);
+  const $ = load(readFileSync(file, "utf8"));
+  const expect = (value, why) => { if (!value) failures.push(`${route}: ${why}`); };
+  const byline = $(".byline [data-author]").map((_, e) => $(e).attr("data-author")).get();
+  const signature = $(".author-signature [data-author]").map((_, e) => $(e).attr("data-author")).get();
+  const declared = Array.isArray(doc.data.author) ? doc.data.author : String(doc.data.author).split(/\s*[|,，]\s*/);
+  const json = JSON.parse($('script[type="application/ld+json"]').first().text());
+  expect($("main h1").length === 1 && $("main h1").text().trim() === doc.title, "静态标题不唯一或与原文不符");
+  expect($("[data-article-body]").length === 1 && $("[data-article-body]").text().trim(), "缺少静态正文");
+  expect($('link[rel="canonical"]').attr("href") === routeUrl(route), "canonical 与路由不符");
+  expect($('nav#navigation a[href="' + expectedBase + '/books"]').length === 1, "主导航缺少书架");
+  expect(byline.join() === declared.join() && signature.join() === byline.join(), "文章署名缺失或顺序错误");
+  expect($(".byline [data-author]").map((_, e) => $(e).text()).get().join() === json.author?.map(a => a.name).join(), "JSON-LD 署名与静态正文不符");
+  for (const [kind, field] of [["published", "datePublished"], ["modified", "dateModified"]]) {
+    const time = $('.article-header time[data-content-time="' + kind + '"]');
+    expect(time.text() && time.attr("datetime") === json[field], "时间字段缺失或不一致 " + field);
   }
-  if (!html.includes(`<h1>${doc.title}</h1>`)) {
-    failures.push(`项目页标题与元数据不一致: ${route}`);
+  if (route.startsWith("/blogs/")) {
+    expect(!doc.group || $(".article-header").text().includes(doc.group), "博客文章分类缺失");
   }
-  if (!html.includes('"author":[{"@type":"Person","name":"Tomz Dang"}]')) {
-    failures.push(`项目页 JSON-LD 作者不是 Tomz: ${route}`);
-  }
-  if (existsSync(routeFile(`${route}/index`))) {
-    failures.push(`项目页生成了冗余 index 路由: ${route}/index`);
+  if (route.startsWith("/projects/")) {
+    expect(byline.join() === "tomz" && json.author[0].name === "Tomz Dang", "项目署名错误");
+    expect(!existsSync(routeFile(route + "/index")), "生成了冗余 index 路由");
   }
 }
 
@@ -290,8 +252,14 @@ if (pwaDisabled) {
   }
 } else if (existsSync(serviceWorkerPath)) {
   const serviceWorker = readFileSync(serviceWorkerPath, "utf8");
-  if (!serviceWorker.includes("about\\/origin")) {
-    failures.push("PWA navigation fallback 未排除 /about/origin，旧域 301 可能被 Service Worker 吞掉");
+  // An MPA worker must let the origin resolve every navigation, including
+  // /about/origin and the legacy article redirects. No HTML fallback at all.
+  if (/NavigationRoute|createHandlerBoundToURL|url:["'][^"'?]+\.html|assets\/optional\//.test(serviceWorker)) {
+    failures.push("PWA 不能接管页面导航，预缓存 HTML 或下载按需资源");
+  }
+  const version = JSON.parse(readFileSync(resolve(distRoot, "folio-version.json"), "utf8"));
+  if (!version.version || !serviceWorker.includes(version.version) || !serviceWorker.includes("SKIP_WAITING")) {
+    failures.push("PWA 缺少静态内容版本或更新机制");
   }
 }
 
@@ -316,9 +284,9 @@ for (const route of [
 }
 
 if (failures.length) {
-  console.error("Homepage V1 / Bookshelf V2 静态产物检查失败：");
+  console.error("Folio 静态产物检查失败：");
   for (const failure of failures) console.error(`- ${failure}`);
   process.exit(1);
 }
 
-console.log(`Homepage V1 / Bookshelf V2 static output passed: ${visibleRoutes.size} content routes; ${books.length} books; migration SEO and redirects verified.`);
+console.log(`Folio static output passed: ${visibleRoutes.size} content routes; ${books.length} books; migration SEO and redirects verified.`);

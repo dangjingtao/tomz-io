@@ -107,7 +107,7 @@ legacyPrefix: /blogs/agent-learning
 
 ## 5. Book Entry
 
-条目仍然使用 MiraDocs Markdown frontmatter。
+条目仍然使用 Folio Markdown frontmatter。
 
 实际时间字段遵循全站规则，而不是旧方案里的 datePublished / dateModified 手工维护方式。
 

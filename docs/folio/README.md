@@ -36,7 +36,8 @@ cp -a dist ../pages
 
 ```sh
 node scripts/audit-publication.mjs --root ../root --pages ../pages --sha "$(git rev-parse HEAD)" \
-  --output ../comparison.json --compare docs/folio/baseline.json --test
+  --output ../comparison.json --compare docs/folio/baseline.json --test \
+  --restorations docs/folio/restored-headings.json
 CHROMIUM=/usr/bin/chromium node scripts/measure-reader.mjs ../root
 ```
 
@@ -51,3 +52,14 @@ npm 正式版 `@uichat-mira/folio@0.5.0` 与 `vite-plugin-pwa@2.0.0` 冻结安�
 两篇开发者生活旧文 `electricity-and-token-wont-wait`、`hidden-in-unfinished-things` 的 writingMode 标记协作，但 author 和 writtenBy 一致指向 Tomz。按 AUTHORSHIP 优先级归一对外显示，不改动原稿。保留审核关系，禁止未知作者降级成 Tomz。
 
 `verify:mira-docs` 只作既有 PR workflow 的命令转发，实际只执行 `verify:folio`。按本次仅修改分支预览流程的边界，等该 PR workflow 允许更名后即能删掉命令转发。旧包和虚拟模块均已解除。下一步清理静态模板的重复归属判断、时间后处理与两套页面输出。
+
+## 第三阶段 · 静态出版与排版（#235、#236）
+
+Folio 的 `staticRoutes` 负责逐页输出，开发环境用 `virtual:folio/content` 调用同一套 React 视图。每个地址的 HTML 含完整正文、署名、日期、目录和上下篇。共享页面在 `src/publishing/`，配色、字阶、键盘焦点与阅读行宽在 `src/styles.css`、`src/markdown.css`。浏览器只增强菜单、主题、分享等交互。图解和画册阅读器按需加载。删除了旧 SPA、整站内容 bundle、二次写入 Git 时间的脚本和退役样式。清退 Tailwind、Three.js 等不再使用的直接依赖。
+
+- 双路径独立构建和静态校验通过。各有 259 个 sitemap 地址、246 篇正文、138 条重定向。新增搜索入口，旧 URL、canonical、署名顺序、发布时间与精度、修改时间零丢失。lastmod 转 UTC 的 246 处均对比到同一时刻。240 条 RSS、100 条 JSON Feed、5 本书与 68 个原生章节、3 个订阅资源通过合同检查。第三阶段先给出可用的标题和作者检索，全文索引见 #244。
+- 代码围栏由 Folio 增加了语言标题。指纹仅排除生成的代码标题，不排除代码块。对旧构建复算，原基线不变。唯一区别在 `/books/agent/reflection-is-calibration-not-self-doubt/`。旧静态页丢掉了原稿第 196、482、549、673 行的大标题。新版按书籍阅读规则恢复为 H2。比对器保留差异，要求前后两份精确指纹、四行原稿和两套 HTML 的四个 H2 全部匹配，移除这四个标题后的指纹还必须等于原基线。没有改稿。
+- 旧 UI 的源码字符串测试随旧模板退出。新检查直接读取每篇构建结果的正文、唯一标题、作者次序、JSON-LD、时间、导航、canonical。此阶段单测 26 + 18。开发服务器实测首页、文章、014、关于页面及未知地址的 404 内容。
+- 两种 base 分别运行 `node scripts/check-reader.mjs <dist>`。子路径前置 `EXPECTED_BASE=tomz-io`。Chromium 156 在 390、768、1440 像素逐一验证 7 个代表入口，含中英长标题、代码、无图、共同署名、深色模式跨页保持、键盘跳转、菜单退出、无横向溢出。脚本禁用后仍能从首页到博客、正文、目录锚点，并从真实 404 返回首页。该测试不代替 DSH。
+- `node scripts/check-pwa.mjs <上一版 dist> <新版 dist>` 在同一作用域切换两套实际构建，校验阅读不中断、新版本生效、旧 HTML 缓存清理和导航回源。旧 SPA 已发布的客户端使用 autoUpdate，无法显示等待提示。升级时需要关闭同域所有旧标签后重开。Folio 版本间由读者确认更新，两种 base 都要求切换到新版本号。本站不承诺所有文章可离线缓存。
+- 这一阶段去掉了对所有分享图硬填 PNG 420 × 420 的旧逻辑。图像探测、出版物摘要及最终 SEO 差异集中在 #245 核验。

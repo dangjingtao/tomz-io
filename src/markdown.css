@@ -1,52 +1,328 @@
-/* Markdown content styles shared by documentation and rendered articles.
-   Layout contract: Markdown content may wrap when needed, but must not widen the page. */
-.markdown{min-width:0;max-width:100%;font-size:15px;line-height:1.86;overflow-wrap:anywhere}
-.markdown h1{margin:40px 0 18px;font:500 clamp(38px,5vw,54px)/1.15 var(--font-display);letter-spacing:-.04em}
-.markdown h2{margin:48px 0 14px;padding-top:13px;border-top:1px solid var(--hairline);font:500 26px/1.2 var(--font-display)}
-.markdown h3{margin:28px 0 8px;font-size:17px}
-.markdown p,.markdown li{max-width:none;color:var(--body-c)}
-.markdown a{color:var(--primary-active);text-decoration:underline;text-underline-offset:3px}
-.markdown blockquote{margin:26px 0;padding:17px 21px;border-left:3px solid var(--primary);border-radius:0 var(--r-md) var(--r-md) 0;background:rgba(204,120,92,.1)}
-.markdown blockquote p{margin:0;color:var(--ink);font:500 16px var(--font-display)}
-.markdown code{font:12px var(--font-mono);background:var(--surface-card);padding:2px 6px;border-radius:4px}
-.markdown pre{margin:16px 0 24px;padding:18px 20px;background:var(--surface-dark);color:var(--on-dark-soft);border-radius:var(--r-lg);overflow-x:auto;font:13px/1.7 var(--font-mono)}
-.markdown pre code{padding:0;background:none;color:#eee8df}
-.markdown pre code.hljs{display:block;padding:0;background:transparent;color:#e8e4dc}
-.markdown pre .hljs-comment,.markdown pre .hljs-quote{color:#7f8b86;font-style:italic}
-.markdown pre .hljs-keyword,.markdown pre .hljs-selector-tag,.markdown pre .hljs-literal{color:#72d8c1}
-.markdown pre .hljs-title,.markdown pre .hljs-title.function_,.markdown pre .hljs-section{color:#f0b58a}
-.markdown pre .hljs-string,.markdown pre .hljs-attr,.markdown pre .hljs-template-variable{color:#e7c27d}
-.markdown pre .hljs-number,.markdown pre .hljs-variable,.markdown pre .hljs-symbol{color:#9fc4f2}
-.markdown pre .hljs-built_in,.markdown pre .hljs-type{color:#d8a8e8}
-.markdown pre .hljs-meta,.markdown pre .hljs-punctuation{color:#a9aaa5}
-.markdown table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0 24px}
-.markdown th,.markdown td{min-width:0;text-align:left;padding:10px 14px;border-bottom:1px solid var(--hairline);vertical-align:top;overflow-wrap:anywhere}
-.markdown th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
-.md-custom-block{margin:22px 0;padding:15px 18px;border:1px solid color-mix(in srgb,var(--accent-teal) 35%,transparent);border-radius:var(--r-md);background:color-mix(in srgb,var(--accent-teal) 8%,transparent)}
-.md-custom-block p{margin-top:6px}
-.md-anchor{margin-left:8px;color:transparent!important;text-decoration:none!important;font:13px var(--font-mono)}
-.markdown h2:hover .md-anchor,.markdown h3:hover .md-anchor{color:var(--primary)!important}
-.blog-markdown h3{font-family:var(--font-sans);font-weight:600;font-size:17px;margin:28px 0 8px}
-.blog-markdown p{max-width:none}
-.blog-markdown img{display:block;width:100%;max-width:100%;height:auto}
-.blog-markdown blockquote{margin:28px 0;padding-left:20px;border-left:3px solid var(--primary);font-family:var(--font-display);font-size:21px;font-style:italic;color:var(--ink);max-width:56ch;background:none;border-radius:0}
-.blog-markdown .md-custom-block{background:var(--surface-soft);border-left:3px solid var(--accent-teal);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:14px 18px}
-.blog-markdown pre{padding:20px 22px;margin:20px 0 28px}
-.markdown-mermaid{width:100%;margin:24px 0;overflow-x:auto}
-.markdown-mermaid svg{display:block;max-width:100%;height:auto;margin:0 auto}
-.visual-html-frame{margin:32px -24px 48px;border:1px solid var(--hairline);border-radius:var(--r-lg);background:var(--surface-card);overflow:hidden}
-.visual-html-frame iframe{display:block;width:100%;height:clamp(720px,80vh,980px);border:0;background:var(--canvas)}
-
-@media(max-width:820px){
-  .markdown table{table-layout:fixed}
-  .visual-html-frame{margin-right:-8px;margin-left:-8px;border-radius:var(--r-md)}
-  .visual-html-frame iframe{height:760px}
+/* Keep the reading measure independent of the masthead and discovery pages. */
+.article-header .kicker,
+.collection-head > .kicker {
+  display: block;
+  margin-bottom: 1.25rem;
+}
+.kicker span {
+  color: var(--muted);
+}
+.lede {
+  max-width: none;
+}
+.byline {
+  margin-top: 1.5rem;
+}
+.byline .authors,
+.author-signature .authors {
+  color: var(--ink);
+}
+.byline button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+}
+.opening-image {
+  margin: 2.5rem auto 0;
+}
+.outline {
+  margin: 2rem 0;
+  padding-block: 0.9rem;
+  color: var(--muted);
+  border-block: 1px solid var(--hairline);
+  font-size: 0.91rem;
+}
+.outline summary {
+  color: var(--accent);
+  width: fit-content;
+}
+.folio-toc h2 {
+  display: none;
+}
+.folio-toc ul,
+.folio-toc ol {
+  list-style: none;
+  padding-left: 1.15rem;
+}
+.folio-toc a {
+  display: inline-block;
+  padding-block: 0.27rem;
+}
+.folio-toc__content {
+  margin-block: 0.75rem;
+}
+.markdown {
+  font-size: var(--body-size);
+  line-height: 1.98;
+}
+.markdown > * + *,
+.markdown :where(blockquote, li, details) > * + * {
+  margin-top: 1.45em;
+}
+.markdown > :first-child {
+  margin-top: 0;
+}
+.markdown :where(h2, h3, h4) {
+  margin-block: 2.2em 0.85em;
+  line-height: 1.52;
+}
+.markdown :where(h2, h3, h4) + * {
+  margin-top: 0;
+}
+.markdown h2 {
+  font-size: 1.52em;
+}
+.markdown h3 {
+  font-size: 1.24em;
+}
+.markdown h4 {
+  font-size: 1.12em;
+}
+.markdown strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.markdown a:not(.md-anchor) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 44%, transparent);
+}
+.markdown a:hover {
+  text-decoration-color: currentColor;
+}
+.md-anchor {
+  padding-inline: 0.32em;
+  font: 400 0.8em var(--font-sans);
+  color: var(--accent);
+  opacity: 0;
+}
+.markdown :where(h2, h3, h4):hover .md-anchor,
+.md-anchor:focus-visible {
+  opacity: 1;
+}
+.markdown :target {
+  text-decoration: underline var(--clay) 2px;
+  text-underline-offset: 0.28em;
+}
+.markdown ul,
+.markdown ol {
+  padding-left: 1.6em;
+}
+.markdown li + li {
+  margin-top: 0.5em;
+}
+.markdown li > :is(ul, ol) {
+  margin-block: 0.45em;
+}
+.markdown li::marker {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.markdown blockquote {
+  padding-inline: 1.25em 0.45em;
+  margin-block: 2.05em;
+  color: var(--muted);
+  font-family: var(--font-serif);
+  border-left: 2px solid var(--clay);
+}
+.markdown hr {
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  margin-block: 3em;
+}
+.markdown img,
+.markdown video,
+.markdown iframe {
+  margin-inline: auto;
+}
+.markdown :where(p, figure):has(> img:only-child) {
+  margin-block: 2.1em;
+}
+.markdown iframe {
+  border: none;
+  display: block;
+}
+.markdown table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9em;
+  line-height: 1.75;
+}
+.markdown th,
+.markdown td {
+  border-bottom: 1px solid var(--hairline);
+  text-align: left;
+  padding: 0.85em 1em;
+  min-width: 6em;
+}
+.markdown th {
+  color: var(--ink);
+  background: var(--surface-soft);
+}
+.markdown code,
+.markdown kbd {
+  font: 400 0.84em/1.7 var(--font-mono);
+  tab-size: 2;
+}
+.markdown :not(pre) > code,
+.markdown kbd {
+  padding: 0.15em 0.33em;
+  background: var(--surface-soft);
+  border-radius: 0.22em;
+}
+.markdown pre {
+  white-space: pre;
+  overflow: auto;
+  padding: 1.25rem;
+  margin-block: 1.65rem;
+  background: var(--surface-soft);
+  line-height: 1.52;
+}
+.folio-code-frame {
+  margin-block: 2rem;
+}
+.folio-code-frame pre {
+  margin-block: 0;
+}
+.folio-code-frame__header {
+  padding: 0.6rem 1.25rem;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--muted);
+  background: var(--surface-soft);
+  font: 0.75rem/1.7 var(--font-mono);
+}
+.hljs-comment,
+.hljs-quote {
+  color: var(--muted);
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-literal,
+.hljs-selector-tag,
+.hljs-title,
+.hljs-attr {
+  color: var(--accent);
+}
+.hljs-string,
+.hljs-meta,
+.hljs-number,
+.hljs-regexp {
+  color: #376253;
+}
+.dark :is(.hljs-string, .hljs-meta, .hljs-number, .hljs-regexp) {
+  color: #a4cbb7;
+}
+.markdown-mermaid {
+  margin-block: 2rem;
+  overflow: auto;
+}
+.markdown-mermaid svg {
+  display: block;
+  margin-inline: auto;
+}
+.reader-footer {
+  margin-top: var(--space);
+}
+.author-signature {
+  gap: 0.7rem;
+  font-size: var(--small);
+  color: var(--muted);
+  padding-block: 1.6rem;
+  border-block: 1px solid var(--hairline);
+}
+.author-signature img {
+  border-radius: 50%;
+  height: 2.4rem;
+  object-fit: cover;
+  background: var(--surface-soft);
+}
+.author-signature img + img {
+  margin-left: -1.2rem;
+  border: 2px solid var(--paper);
+}
+.author-signature .subscribe {
+  margin-left: auto;
+}
+.folio-page-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-block: 2rem;
+}
+.folio-page-nav a {
+  line-height: 1.65;
+}
+.folio-page-nav__next {
+  text-align: right;
+}
+.folio-page-nav span {
+  font-size: var(--small);
+  color: var(--muted);
+}
+.folio-page-nav strong {
+  margin-top: 0.4rem;
+  font: 600 1.1rem/1.6 var(--font-serif);
+  display: block;
+}
+.return-link {
+  display: block;
+  width: fit-content;
+  margin-block: 2rem;
+}
+@media (max-width: 37rem) {
+  .byline .authors {
+    width: 100%;
+  }
+  .byline time {
+    flex-basis: 100%;
+  }
+  .byline {
+    gap: 0.1rem 0.9rem;
+  }
+  .folio-page-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .folio-page-nav > span {
+    display: none;
+  }
+  .folio-page-nav__next {
+    text-align: left;
+  }
+  .markdown blockquote {
+    padding-left: 1em;
+  }
+  .md-anchor {
+    opacity: 0.78;
+  }
 }
 
-/* Reproduces the original Mira roadshow iframe presentation on Tomz.io. */
-.visual-html-frame.cyber-roadshow-embed{border:0;border-radius:0;background:#121211;margin-bottom:28px}
-.visual-html-frame.cyber-roadshow-embed iframe{height:clamp(790px,70vw,940px);background:#121211}
-@media(max-width:700px){
-  .visual-html-frame.cyber-roadshow-embed{margin-right:-8px;margin-left:-8px;border-radius:0}
-  .visual-html-frame.cyber-roadshow-embed iframe{height:1015px}
+.comic-launch {
+  margin-top: 2rem;
+}
+.comic-launch button {
+  padding: 0.7em 1.3em;
+  margin-block: 1.55rem;
+  color: var(--paper);
+  background: var(--accent);
+}
+.comic-launch nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(3rem, 1fr));
+  padding-block: 1rem;
+}
+.comic-launch a {
+  text-align: center;
+  padding: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+.comic-launch h2 {
+  margin-block: 3rem 1rem;
+  font-size: 1.35rem;
 }

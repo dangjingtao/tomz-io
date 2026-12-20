@@ -1,0 +1,223 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import type { ReactNode } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import {
+  folioAbsoluteAssetUrl,
+  folioAbsoluteRouteUrl,
+  type FolioStaticBuildContext,
+  type FolioStaticBuildOptions,
+  type FolioStaticRoute,
+} from "@uichat-mira/folio/vite";
+import { contentTimes } from "../content/content-times.generated";
+import { parseBookManifest } from "../content/book-manifest";
+import { authorProfiles } from "../content/author-profiles";
+import { createLibrary } from "../content/library";
+import type { Doc } from "../content/publication";
+import { siteDescription, siteName, siteUrl } from "../site.config";
+import AboutPage from "../features/about/AboutPage";
+import { Blog, BookIndex, Gallery, Home, Projects, Shelf, Weekly, SearchIndex } from "./Collections";
+import { Reader } from "./Reader";
+import { Publication, Shell, siteContext } from "./Site";
+
+export function readBookManifests() {
+  const root = "src/pages/books";
+  return readdirSync(root, { withFileTypes: true })
+    .filter((dir) => dir.isDirectory())
+    .map((dir) => {
+      const path = join(root, dir.name, "_book.yml");
+      return parseBookManifest(readFileSync(path, "utf8"), path);
+    });
+}
+
+type Page = {
+  path: string;
+  title: string;
+  description: string;
+  view: ReactNode;
+  schema?: string;
+  image?: string;
+  entries?: { title: string; path: string }[];
+  doc?: Doc;
+};
+
+function pages(context: FolioStaticBuildContext) {
+  const library = createLibrary(context.docs, readBookManifests(), contentTimes);
+  const site = siteContext(library, context);
+  const { base } = context;
+  const canonical = (path: string) => folioAbsoluteRouteUrl(siteUrl, base, path);
+  function route({
+    path,
+    title,
+    description,
+    view,
+    schema = "CollectionPage",
+    image,
+    doc,
+    entries,
+  }: Page): FolioStaticRoute {
+    const url = canonical(path);
+    const socialImage = image || (doc && "tomz-avatar.png");
+    const jsonLd = {
+      "@context": "https://schema.org",
+      "@type": schema,
+      url,
+      description,
+      ...(socialImage && {
+        image: /^https?:\/\//.test(socialImage)
+          ? socialImage
+          : folioAbsoluteAssetUrl(siteUrl, base, socialImage),
+      }),
+      ...(doc
+        ? {
+            headline: title,
+            datePublished: doc.publishedAt,
+            dateModified: doc.modifiedAt,
+            inLanguage: doc.data.lang || "zh-CN",
+            author: doc.author.map((key) => ({ "@type": "Person", name: authorProfiles[key].name })),
+            publisher: { "@type": "Person", name: siteName, url: siteUrl },
+            keywords: doc.tags,
+          }
+        : { name: schema === "WebSite" ? siteName : title }),
+      ...(entries && {
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: entries.map((entry, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: entry.title,
+            url: canonical(entry.path),
+          })),
+        },
+      }),
+    };
+    return {
+      path,
+      title,
+      description,
+      jsonLd,
+      type: doc ? "article" : "website",
+      image,
+      doc,
+      lastmod: doc?.modifiedAt,
+      body: renderToStaticMarkup(
+        <Publication.Provider value={site}>
+          <Shell path={path}>{view}</Shell>
+        </Publication.Provider>,
+      ),
+    };
+  }
+  const { blogs, issues, books, projects, docs, below } = library;
+  const list: Page[] = [
+    {
+      path: "/",
+      title: "独立开发与产品设计",
+      description: siteDescription,
+      schema: "WebSite",
+      view: <Home />,
+    },
+    {
+      path: "/search",
+      title: "搜索",
+      description: "按标题、作者与关键词查找站内的公开文章。",
+      schema: "SearchResultsPage",
+      view: <SearchIndex />,
+    },
+    {
+      path: "/blogs",
+      title: "博客",
+      description: "Tomz 与朋友的日常写作、开发者生活、Mira 来信和共同思考。",
+      entries: blogs,
+      view: <Blog />,
+    },
+    {
+      path: "/weekly",
+      title: "见π",
+      description: "《见π》历期杂志，从科技、历史与日常生活里，辨认变化最初的迹象。",
+      image: issues[0]?.cover,
+      entries: issues,
+      view: <Weekly />,
+    },
+    {
+      path: "/books",
+      title: "书架",
+      description: "专题写作、阅读札记和小说，一本本持续生长的书。",
+      entries: books,
+      view: <Shelf />,
+    },
+    {
+      path: "/projects",
+      title: "项目",
+      description: "独立开发的产品与实验，记录设计判断、工程取舍和创造过程。",
+      entries: projects,
+      view: <Projects />,
+    },
+    {
+      path: "/works",
+      title: "画廊",
+      description: "连环画与视觉叙事，收录 Tomz 与合作者的图像作品。",
+      entries: below("/works"),
+      view: <Gallery />,
+    },
+    {
+      path: "/about",
+      title: "关于 Tomz Dang",
+      schema: "AboutPage",
+      description: "关于独立作者 Tomz Dang 的写作、产品和同行者。",
+      view: <AboutPage base={base} />,
+    },
+    ...books.map((book) => ({
+      path: book.path,
+      title: book.title,
+      description: book.description,
+      image: book.cover,
+      entries: book.chapters,
+      view: <BookIndex book={book} />,
+    })),
+    ...docs.map((doc) => ({
+      path: doc.path,
+      title: doc.title,
+      description: doc.description || doc.title,
+      doc,
+      image: doc.cover,
+      schema: ["projects", "works"].includes(doc.root) ? "TechArticle" : "Article",
+      view: <Reader doc={doc} />,
+    })),
+  ];
+  const index = new Map(list.map((page) => [page.path, page]));
+  if (index.size !== list.length) throw Error("Duplicate publication route");
+  const missing: Page = {
+    path: "/404",
+    title: "页面不存在",
+    schema: "WebPage",
+    description: "没有找到这个地址。",
+    view: (
+      <section className="collection-head">
+        <h1>这一页不在书架上</h1>
+        <p>地址可能有误，或页面已经迁移。</p>
+        <a href={base}>返回首页</a>
+      </section>
+    ),
+  };
+  return { list, index, missing, route };
+}
+
+export const staticOptions: FolioStaticBuildOptions = {
+  siteName,
+  locale: "zh_CN",
+  defaultImage: "tomz-avatar.png",
+  twitterCard: "summary_large_image",
+  routes(context) {
+    const { list, route } = pages(context);
+    return list.map(route);
+  },
+  notFound(context) {
+    const { missing, route } = pages(context);
+    return { ...route(missing), robots: "noindex,nofollow" };
+  },
+};
+
+export function developmentRoute(context: FolioStaticBuildContext, path: string) {
+  const { index, missing, route } = pages(context);
+  return route(index.get(path) ?? missing);
+}

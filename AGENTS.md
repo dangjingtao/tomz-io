@@ -32,7 +32,7 @@ docs/CONTENT_ARCHITECTURE.md 负责 Group、Tag、Book、Tag canonicalization、
 
 ## 1. 当前项目事实
 
-- 技术栈：Vite + React + TypeScript + MiraDocs。
+- 技术栈：Vite + React + TypeScript + Folio。
 - 生产站点：https://tomz.io
 - 生产宿主：Cloudflare Pages。
 - GitHub Pages 模式保留用于兼容性 / 静态输出验证，不是当前生产宿主。
@@ -56,7 +56,7 @@ docs/CONTENT_ARCHITECTURE.md 负责 Group、Tag、Book、Tag canonicalization、
 - pnpm run generate:rss
 - pnpm run media:test
 - pnpm run media:prepare
-- pnpm run verify:mira-docs
+- pnpm run verify:folio
 - pnpm run verify:content-times
 - pnpm run build
 - pnpm run build:github-pages
@@ -153,7 +153,7 @@ docs/CONTENT_ARCHITECTURE.md 负责 Group、Tag、Book、Tag canonicalization、
 
 ~~~bash
 pnpm test
-pnpm run verify:mira-docs
+pnpm run verify:folio
 pnpm run build
 ~~~
 

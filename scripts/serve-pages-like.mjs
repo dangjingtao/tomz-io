@@ -16,6 +16,9 @@ const contentTypes = {
   ".svg": "image/svg+xml",
   ".txt": "text/plain; charset=utf-8",
   ".webp": "image/webp",
+  ".woff2": "font/woff2",
+  ".webmanifest": "application/manifest+json",
+  ".wasm": "application/wasm",
   ".xml": "application/xml; charset=utf-8",
 };
 

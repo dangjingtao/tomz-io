@@ -1,43 +1,38 @@
-import { allDocs, compareDocs, type Doc } from "./publication-data";
-import { parseBookManifest, type BookManifest } from "./book-manifest";
-import { contentTimeSortValue } from "./content-time";
+import type { BookManifest } from "./book-manifest";
+import { compareDocs, type Doc } from "./publication";
 
-const rawManifests = import.meta.glob("../pages/books/*/_book.yml", {
-  eager: true,
-  query: "?raw",
-  import: "default",
-}) as Record<string, string>;
+export type Book = BookManifest & { path: string; chapters: Doc[] };
 
-export const books: BookManifest[] = Object.entries(rawManifests)
-  .map(([path, source]) => parseBookManifest(source, path))
-  .filter((book) => book.status !== "archived" && book.status !== "draft")
-  .sort((left, right) => left.order - right.order || left.title.localeCompare(right.title));
-
-export function getBook(bookId: string): BookManifest | undefined {
-  return books.find((book) => book.id === bookId);
-}
-
-export function bookIdForDoc(doc: Doc): string | undefined {
-  if (doc.root !== "books") return undefined;
-  return doc.directory.split("/").filter(Boolean)[0];
-}
-
-export function bookEntries(bookId: string): Doc[] {
-  return allDocs
-    .filter((doc) => bookIdForDoc(doc) === bookId)
-    .sort(compareDocs);
-}
-
-export function getBookEntry(bookId: string, entrySlug: string): Doc | undefined {
-  const expectedPath = `/books/${bookId}/${entrySlug}`;
-  return bookEntries(bookId).find((doc) => doc.path === expectedPath);
-}
-
-export function latestBookEntry(bookId: string): Doc | undefined {
-  return [...bookEntries(bookId)].sort((left, right) => {
-    const timeCompare =
-      contentTimeSortValue(right.publishedAt || right.date) -
-      contentTimeSortValue(left.publishedAt || left.date);
-    return timeCompare || right.order - left.order || left.path.localeCompare(right.path);
-  })[0];
+export function buildBooks(manifests: BookManifest[], docs: Doc[]): Book[] {
+  const routes = new Map(docs.map((doc) => [doc.path, doc]));
+  const manifestsById = new Set(manifests.map((m) => m.id));
+  for (const doc of docs) {
+    if (doc.root === "books" && (!doc.book || !manifestsById.has(doc.book))) {
+      throw Error(`${doc.sourcePath}: missing _book.yml`);
+    }
+  }
+  return manifests
+    .filter((book) => book.status !== "draft" && book.status !== "archived")
+    .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id))
+    .map((book) => {
+      const path = "/books/" + book.id;
+      const native = docs.filter((d) => d.path.startsWith(path + "/")).sort(compareDocs);
+      const seen = new Set<string>();
+      const chapters =
+        book.entries?.map((url, i) => {
+          const key = url.replace(/\/$/, "");
+          const doc = routes.get(key);
+          const location = `books/${book.id}/_book.yml entries[${i}]`;
+          if (!doc || (doc.root !== "blogs" && !native.includes(doc))) {
+            throw Error(`${location}: missing or out-of-scope article ${url}`);
+          }
+          if (seen.has(key)) throw Error(`${location}: duplicate entry ${url}`);
+          seen.add(key);
+          return doc;
+        }) ?? native;
+      for (const entry of native) {
+        if (!chapters.includes(entry)) throw Error(`${path}/_book.yml: missing native chapter ${entry.path}`);
+      }
+      return { ...book, path, chapters };
+    });
 }

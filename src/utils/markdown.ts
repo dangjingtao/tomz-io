@@ -1,9 +1,25 @@
 import { renderFolioMarkdown } from "@uichat-mira/folio";
+import { load } from "cheerio";
 
-// Only repository-reviewed content is accepted. Folio intentionally retains
-// raw HTML, embeds and fenced Mermaid source in the static document.
+// Only repository-reviewed content is accepted. Folio renders headings,
+// fenced code and raw embeds. Rebase real attributes in the resulting DOM,
+// never strings in code examples, captions or Mermaid source.
 export function renderMarkdown(source: string, base = "/"): string {
   const html = renderFolioMarkdown(source, { removeH1: true });
-  if (base === "/") return html;
-  return html.replace(/(\s(?:href|src|poster)=["'])\/(?!\/)/gi, (_, prefix) => prefix + base);
+  if (!/<(?:a|img|video|audio|source|iframe)\b/i.test(html)) return html;
+  const $ = load(html, null, false);
+  if (base !== "/") {
+    for (const attr of ["href", "src", "poster"]) {
+      $("[" + attr + "]").each((_, node) => {
+        const url = $(node).attr(attr)!;
+        if (/^\/(?!\/)/.test(url)) $(node).attr(attr, base + url.slice(1));
+      });
+    }
+  }
+  $("img").each((i, node) => {
+    const image = $(node);
+    if (i > 0 && !image.attr("loading")) image.attr("loading", "lazy");
+    if (!image.attr("decoding")) image.attr("decoding", "async");
+  });
+  return $.html();
 }

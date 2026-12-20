@@ -15,18 +15,25 @@ function jsonLd(html) {
   return blocks;
 }
 
-function publicUrl(value, prefix) {
+// Both build targets publish one subscription contract on tomz.io.
+function subscriptionUrl(value) {
   const url = new URL(value, SITE);
+  if (url.origin === SITE) url.pathname = url.pathname.replace(/^\/tomz-io\//, "/");
+  return url;
+}
+
+function publicUrl(value, prefix) {
+  const url = subscriptionUrl(value);
   if (url.origin !== SITE || !url.pathname.startsWith(prefix)
       || url.username || url.password || url.search || url.hash) {
     throw new Error(`Book catalog contains invalid canonical URL: ${value}`);
   }
-  return url.toString();
+  return url.toString().replace(/\/$/, "");
 }
 
 function coverUrl(value) {
   if (!value) return null;
-  const url = new URL(value, SITE);
+  const url = subscriptionUrl(value);
   // Book Manifest permits any HTTPS cover publisher; don't narrow that contract.
   if (url.protocol !== "https:" || url.username || url.password) {
     throw new Error(`Book catalog contains an invalid cover URL: ${value}`);

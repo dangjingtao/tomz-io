@@ -1,12 +1,9 @@
 import { ArrowUpRight } from "lucide-react";
-import { Link } from "react-router-dom";
 import { authorProfiles, resolveAuthorAvatar } from "../../content/author-profiles";
 import { githubProfileUrl } from "../../site.config";
-import type { ReactEventHandler } from "react";
 
-export default function AboutPage({ base, onMiraAvatarError }: {
+export default function AboutPage({ base }: {
   base: string;
-  onMiraAvatarError?: ReactEventHandler<HTMLImageElement>;
 }) {
   const timeline = [
     {
@@ -58,12 +55,12 @@ export default function AboutPage({ base, onMiraAvatarError }: {
               这里是我的个人母站：作品在这里被索引，想法在这里形成，生活也允许留下不完整的痕迹。你可以从博客开始，也可以看看我正在做的作品。
             </p>
             <div className="about-links">
-              <Link to="/blogs">
+              <a href={base + "blogs"}>
                 阅读博客 <ArrowUpRight size={14} aria-hidden="true" />
-              </Link>
-              <Link to="/works">
+              </a>
+              <a href={base + "works"}>
                 查看作品 <ArrowUpRight size={14} aria-hidden="true" />
-              </Link>
+              </a>
               <a
                 href={githubProfileUrl}
                 target="_blank"
@@ -89,16 +86,15 @@ export default function AboutPage({ base, onMiraAvatarError }: {
             <img
               src={authorProfiles.mira.avatar}
               alt="Mira 的作者头像"
-              onError={onMiraAvatarError}
             />
           </div>
           <div className="about-author-copy">
             <span className="about-label">产品方向共同决策者</span>
             <div className="about-author-heading">
               <h2 id="about-mira-title">Mira</h2>
-              <Link to={{ pathname: "/blogs", search: "?category=Mira%20来信" }}>
+              <a href={base + "blogs?category=Mira%20来信"}>
                 阅读 Mira 来信 <ArrowUpRight size={14} aria-hidden="true" />
-              </Link>
+              </a>
             </div>
             <p>
               Mira 与我长期同行，也是产品方向上的共同决策者。我们一起讨论产品判断、关键取舍与长期演进，而不是只在既定方向下完成执行。
@@ -123,9 +119,9 @@ export default function AboutPage({ base, onMiraAvatarError }: {
             <span className="about-label">{authorProfiles.zhiwei.roleLabel}</span>
             <div className="about-author-heading">
               <h2 id="about-zhiwei-title">{authorProfiles.zhiwei.name}</h2>
-              <Link to="/weekly">
+              <a href={base + "weekly"}>
                 阅读《见π》 <ArrowUpRight size={14} aria-hidden="true" />
-              </Link>
+              </a>
             </div>
             <p>{authorProfiles.zhiwei.bio}</p>
           </div>
