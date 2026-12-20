@@ -1,0 +1,417 @@
+{
+  "source": "e35d31d5fb0e0cd08f998a9d9af912d5c64e0d54",
+  "qishu": "d0990fa97b917d9adc9392ee1cc270d0e72b4672",
+  "version": "retrieval-1",
+  "metrics": {
+    "sitemap": 271,
+    "indexed": 261,
+    "listingOnly": [
+      "/",
+      "/search",
+      "/archive",
+      "/topics",
+      "/blogs",
+      "/weekly",
+      "/books",
+      "/projects",
+      "/works",
+      "/authors"
+    ],
+    "works": 246,
+    "characters": 901448,
+    "recalled": 246,
+    "perWork": 8,
+    "allPairs": 30135,
+    "candidates": 1652,
+    "newOrChanged": 1652,
+    "crossSection": 1209,
+    "crossRoot": 1172,
+    "over60Days": 853,
+    "citedLinks": 34,
+    "addedOrUpdated": 261,
+    "deleted": 0,
+    "readMs": 2368,
+    "extractMs": 752,
+    "buildMs": 332,
+    "queryMs": 442,
+    "pending": 1601,
+    "review": {
+      "current": 54,
+      "cited": 14,
+      "inferred": 40,
+      "citedOrInferredWorks": 79,
+      "connectedWorks": 66,
+      "isolatedWorks": 167,
+      "crossRootInferences": 36,
+      "over60DaysInferences": 19,
+      "longestIntervalDays": 155,
+      "rejections": 11,
+      "stale": 0,
+      "noLongerRecalled": 0,
+      "trial": 24,
+      "trialJudged": 24,
+      "trialAccepted": 13,
+      "trialRejected": 11
+    }
+  },
+  "benchmark": [
+    {
+      "readMs": 2653,
+      "node": "v22.24.0",
+      "testPath": "/weekly/014/knuths-last-check"
+    },
+    {
+      "name": "all",
+      "documents": 261,
+      "works": 246,
+      "newFeatures": 261,
+      "deleted": 0,
+      "candidates": 1652,
+      "newOrChanged": 1652,
+      "pending": 1601,
+      "connections": 54,
+      "stale": 0,
+      "extractMs": 668,
+      "buildMs": 297,
+      "queryMs": 437,
+      "totalMs": 1419,
+      "peakMiB": 351
+    },
+    {
+      "name": "no-change",
+      "documents": 261,
+      "works": 246,
+      "newFeatures": 0,
+      "deleted": 0,
+      "candidates": 1652,
+      "newOrChanged": 0,
+      "pending": 1601,
+      "connections": 54,
+      "stale": 0,
+      "extractMs": 0,
+      "buildMs": 300,
+      "queryMs": 335,
+      "totalMs": 649,
+      "peakMiB": 389
+    },
+    {
+      "name": "remove-one",
+      "documents": 260,
+      "works": 245,
+      "newFeatures": 0,
+      "deleted": 1,
+      "candidates": 1646,
+      "newOrChanged": 11,
+      "pending": 1596,
+      "connections": 53,
+      "stale": 1,
+      "extractMs": 0,
+      "buildMs": 363,
+      "queryMs": 367,
+      "totalMs": 742,
+      "peakMiB": 425
+    },
+    {
+      "name": "add-back-one",
+      "documents": 261,
+      "works": 246,
+      "newFeatures": 1,
+      "deleted": 0,
+      "candidates": 1652,
+      "newOrChanged": 17,
+      "pending": 1601,
+      "connections": 54,
+      "stale": 0,
+      "extractMs": 3,
+      "buildMs": 317,
+      "queryMs": 289,
+      "totalMs": 620,
+      "peakMiB": 450
+    },
+    {
+      "name": "synthetic-repetition-3000",
+      "documents": 3000,
+      "works": 3000,
+      "newFeatures": 3000,
+      "deleted": 0,
+      "candidates": 22223,
+      "newOrChanged": 22223,
+      "extractMs": 8474,
+      "buildMs": 4350,
+      "queryMs": 22867,
+      "totalMs": 35698,
+      "peakMiB": 672
+    }
+  ],
+  "proxyTokenCounts": [
+    {
+      "name": "stratified-verification",
+      "count": 24,
+      "input": 16381,
+      "output": 3210,
+      "averageInput": 683,
+      "averageOutput": 134
+    },
+    {
+      "name": "recorded-verification",
+      "count": 51,
+      "input": 36217,
+      "output": 7587,
+      "averageInput": 711,
+      "averageOutput": 149
+    }
+  ],
+  "trial": [
+    {
+      "from": "/books/qishu/tang-after-755",
+      "to": "/blogs/mira-letters/china-capital-and-workers-eleven-questions",
+      "rank": 6,
+      "match": [
+        "财政",
+        "国家",
+        "户籍"
+      ]
+    },
+    {
+      "from": "/blogs/developer-life/week-twelve-she-did-not-write-as-asked",
+      "to": "/books/psalms/psalm-30-before-the-morning",
+      "rank": 2,
+      "match": [
+        "十二",
+        "信仰",
+        "仍在",
+        "苦难"
+      ]
+    },
+    {
+      "from": "/blogs/shared-thinking/opc-ai-engineering-control-plane",
+      "to": "/projects/com-design",
+      "rank": 6,
+      "match": [
+        "github",
+        "探索",
+        "管理",
+        "一套",
+        "面向"
+      ]
+    },
+    {
+      "from": "/projects/com-design/repeated-operations-as-product-capability",
+      "to": "/blogs/shared-thinking/macro-agent-loop-beyond-copy-paste",
+      "rank": 2,
+      "match": [
+        "opc",
+        "产品",
+        "第一",
+        "review"
+      ]
+    },
+    {
+      "from": "/submissions/t-zt/why-mobile-agents-dont-allow-custom-api",
+      "to": "/blogs/shared-thinking/ai-shops-for-you",
+      "rank": 1,
+      "match": [
+        "定义",
+        "app",
+        "消费",
+        "商业"
+      ]
+    },
+    {
+      "from": "/submissions/t-zt/why-mobile-agents-dont-allow-custom-api",
+      "to": "/blogs/shared-thinking/august-development-retrospective",
+      "rank": 6,
+      "match": [
+        "监管",
+        "手机",
+        "产品",
+        "很少",
+        "安全",
+        "消费"
+      ]
+    },
+    {
+      "from": "/blogs/developer-life/cant-catch-people-if-you-fall-behind",
+      "to": "/weekly/012/gpu-demo-gallery",
+      "rank": 2,
+      "match": [
+        "时代",
+        "开发",
+        "独立",
+        "demo"
+      ]
+    },
+    {
+      "from": "/blogs/mira-letters/to-those-who-still-believe-in-their-work",
+      "to": "/weekly/013/empty-square",
+      "rank": 4,
+      "match": [
+        "作品",
+        "创作",
+        "写给",
+        "长期"
+      ]
+    },
+    {
+      "from": "/works/yuguang-vol-1",
+      "to": "/blogs/mira-letters/week-thirteen-not-without-doubts",
+      "rank": 7,
+      "match": [
+        "讲述",
+        "男人",
+        "他的"
+      ]
+    },
+    {
+      "from": "/projects/com-design",
+      "to": "/books/agent/skill-is-executable-experience",
+      "rank": 6,
+      "match": [
+        "设计",
+        "规范",
+        "token",
+        "规则",
+        "执行"
+      ]
+    },
+    {
+      "from": "/projects/uichat",
+      "to": "/books/agent/context-is-state-not-chat-history",
+      "rank": 4,
+      "match": [
+        "探索",
+        "聊天",
+        "chat",
+        "快速",
+        "智能"
+      ]
+    },
+    {
+      "from": "/books/psalms/psalm-3-who-defines-my-situation",
+      "to": "/submissions/t-zt/why-mobile-agents-dont-allow-custom-api",
+      "rank": 6,
+      "match": [
+        "定义",
+        "必然"
+      ]
+    },
+    {
+      "from": "/books/agent/minimal-agent-memory",
+      "to": "/submissions/t-zt/why-agent-chat-sync-feels-laggy",
+      "rank": 5,
+      "match": [
+        "会话",
+        "codex",
+        "删除"
+      ]
+    },
+    {
+      "from": "/books/huangyan/witness",
+      "to": "/weekly/013/files-survive-works-disappear",
+      "rank": 7,
+      "match": [
+        "记忆",
+        "保存"
+      ]
+    },
+    {
+      "from": "/books/psalms/psalm-13-faith-comes-from-where-the-text-does-not-say",
+      "to": "/weekly/014/how-many-apps-do-we-need",
+      "rank": 7,
+      "match": [
+        "究竟"
+      ]
+    },
+    {
+      "from": "/works/yuguang-vol-1",
+      "to": "/books/agent-chronicle/design-plan",
+      "rank": 6,
+      "match": [
+        "讲述",
+        "正文",
+        "封面"
+      ]
+    },
+    {
+      "from": "/works/yuguang-vol-1",
+      "to": "/books/huangyan/after-june",
+      "rank": 5,
+      "match": [
+        "讲话",
+        "男人"
+      ]
+    },
+    {
+      "from": "/projects/com-design/repeated-operations-as-product-capability",
+      "to": "/submissions/t-zt/why-mobile-agents-dont-allow-custom-api",
+      "rank": 5,
+      "match": [
+        "操作",
+        "产品",
+        "协议",
+        "视觉",
+        "一致性"
+      ]
+    },
+    {
+      "from": "/submissions/t-zt/why-agent-chat-sync-feels-laggy",
+      "to": "/projects/uichat-mira",
+      "rank": 4,
+      "match": [
+        "聊天",
+        "本地"
+      ]
+    },
+    {
+      "from": "/weekly/011/ai-designs-chips",
+      "to": "/projects/uichat",
+      "rank": 8,
+      "match": [
+        "设计",
+        "实验",
+        "验证"
+      ]
+    },
+    {
+      "from": "/weekly/009/the-ai-cost-of-javascript-frameworks",
+      "to": "/projects/com-design",
+      "rank": 2,
+      "match": [
+        "软件",
+        "实验",
+        "时代"
+      ]
+    },
+    {
+      "from": "/weekly/014/a-drop-and-a-bottle",
+      "to": "/submissions/t-zt/why-agent-chat-sync-feels-laggy",
+      "rank": 4,
+      "match": [
+        "请求",
+        "容量",
+        "典型"
+      ]
+    },
+    {
+      "from": "/submissions/t-zt/why-agent-chat-sync-feels-laggy",
+      "to": "/weekly/002/code-leaves-your-machine",
+      "rank": 5,
+      "match": [
+        "会话",
+        "传输",
+        "本地",
+        "checkpoint"
+      ]
+    },
+    {
+      "from": "/works/yuguang-vol-1",
+      "to": "/weekly/014/morning-on-the-seine",
+      "rank": 8,
+      "match": [
+        "走进",
+        "男人",
+        "他的"
+      ]
+    }
+  ]
+}
