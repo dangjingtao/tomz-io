@@ -13,6 +13,7 @@ function ExploreHead({ title, children }: { title: string; children?: React.Reac
           ["搜索", "/search/"],
           ["时间归档", "/archive"],
           ["主题索引", "/topics"],
+          ["思想星图", "/ideas/"],
         ].map(
           ([name, path]) =>
             name !== title && (

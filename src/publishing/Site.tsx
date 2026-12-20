@@ -5,6 +5,7 @@ import { siteName, siteNavigation, githubProfileUrl, siteUrl, externalBookRefere
 import type { Library } from "../content/library";
 import type { Doc } from "../content/publication";
 import { authorProfiles, authorPath, resolveAuthorAvatar, type AuthorKey } from "../content/author-profiles";
+import { readingEdition } from "./reading";
 import { formatContentTime, siteDate } from "../content/content-time";
 
 export function siteContext(library: Library, folio: FolioStaticBuildContext) {
@@ -22,7 +23,7 @@ export function siteContext(library: Library, folio: FolioStaticBuildContext) {
     }
     return folio.base + path.replace(/^\/+/, "");
   };
-  return { ...library, folio, href };
+  return { ...library, folio, href, ...readingEdition(library.byPath, folio.base, href) };
 }
 
 export const Publication = createContext<ReturnType<typeof siteContext> | null>(null);
@@ -77,6 +78,7 @@ export function Shell({ path, children }: { path: string; children: ReactNode })
         <nav aria-label="更多入口">
           <a href={href("/archive")}>归档</a>
           <a href={href("/topics")}>主题</a>
+          <a href={href("/ideas/")}>星图</a>
           <a href={href("/authors")}>作者</a>
           <a href={href("/submissions")}>投稿</a>
           <a href={href("/books/catalog.json")}>书目</a>

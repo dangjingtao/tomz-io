@@ -28,6 +28,11 @@ export function AncientTree() {
         ))}
       </svg>
       <button hidden data-stars="" aria-label="连接树梢的星辰" aria-pressed="false" />
+      <figcaption>
+        <a href={href("/ideas/")}>
+          思想星图 <span aria-hidden="true">↗</span>
+        </a>
+      </figcaption>
     </figure>
   );
 }

@@ -264,6 +264,8 @@ Folio 0.5 的图片类型和尺寸选项是站点级配置。`src/publishing/sha
 
 `src/content/visibility.ts` 统一过滤未发行内容。搜索索引只处理正式输出的 sitemap 与规范页。Pagefind 按查询读取分片，主题索引使用 Folio 标签归档。`/archive/` 与 `/topics/` 使用普通链接和原生折叠区，关闭浏览器脚本仍能找到正文。
 
+思想星图的离线索引只读取同一公开出版物，脚本在 `scripts/ideas/`。`src/content/ideas.json` 保存有双边原句和来源指纹的判断，`src/publishing/reading.ts` 在同一篇 Folio 渲染稿上核对证据，未导入或改动过的作品不沿用旧关系。`/ideas/` 的排布在构建时完成。该页提供静态引文、邻居和全景。维护方法和成本口径见[思想关联实验](folio/IDEAS.md)。
+
 《见π》期号索引的封面已经由本期 Markdown frontmatter `cover` 声明，并投影到最终静态页面的 Article JSON-LD `image`。JSON Feed 1.1 的期号条目应从**最终发布的 Article.image** 输出标准 `items[].image`，不得解析正文第一张图片或按期号猜路径；存在期号但未声明真实封面、或最终静态页面缺失有效封面时构建失败。普通文章不得被附加虚构的期号封面；媒体管线将本地图片改为 R2 URL 时，以最终静态产物为准。
 
 公开书架元数据订阅的只读 JSON 派生输出详见 [Book catalog subscription](BOOK_CATALOG_SUBSCRIPTION.md)。它从已有书架 CollectionPage / ItemList 静态输出生成，不复制原始书籍正文；现有 RSS 仍负责 Article 篇章更新。

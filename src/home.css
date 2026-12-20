@@ -178,3 +178,29 @@
     width: min(76%, 16rem);
   }
 }
+
+.ancient-tree figcaption {
+  position: absolute;
+  right: 3%;
+  bottom: 0;
+  color: var(--muted);
+  font: 500 0.94rem/1.6 var(--font-serif);
+  letter-spacing: .08em;
+}
+.ancient-tree figcaption a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  min-height: 44px;
+}
+.ancient-tree figcaption span {
+  font-family: var(--font-sans);
+  color: var(--accent);
+}
+@media (max-width: 32rem) {
+  .ancient-tree figcaption {
+    font-size: .86rem;
+    right: 0;
+    bottom: -.8rem;
+  }
+}

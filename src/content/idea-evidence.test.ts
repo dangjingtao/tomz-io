@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ideaSource } from "../publishing/idea-source";
-import { currentIdeas, type Snapshot } from "./idea-evidence";
+import { currentIdeas, mergeIdeas, pairKey, type Snapshot } from "./idea-evidence";
 
 const from = "/blogs/essay";
 const to = "/projects/tool";
@@ -53,6 +53,7 @@ describe("public passage evidence", () => {
     const candidate = saved.relations[0];
     if (candidate.kind !== "inference") throw Error();
     const run = (row: Snapshot["relations"][number]) => currentIdeas({ ...saved, relations: [row] }, view());
+    expect(() => run({ ...candidate, id: undefined as unknown as string })).toThrow("Invalid");
     expect(() => run({ ...candidate, target: "牧场" })).toThrow("verbatim");
     expect(() => run({ ...candidate, reason: " " })).toThrow("Unexplained");
     expect(() => run({ ...candidate, kind: "citation" })).toThrow("Missing citation");
@@ -71,5 +72,34 @@ describe("public passage evidence", () => {
     expect(currentIdeas({ ...data, relations: [relation] }, view(linked)).current).toHaveLength(1);
     const external = evidence(from, `<p><a href="https://example.com${to}">清晨的风。</a></p>`);
     expect(external.links).toHaveLength(0);
+  });
+});
+
+describe("batch updates", () => {
+  const echoed = new Set([pairKey(from, to)]);
+  it("can apply the same public result twice and preserves work URLs", () => {
+    const next = mergeIdeas(saved, saved, view(), echoed);
+    expect(next).toEqual(saved);
+    const replace: Snapshot = { ...saved, relations: [{ ...saved.relations[0], id: "different" }] };
+    expect(() => mergeIdeas(saved, replace, view(), echoed)).toThrow("permalink");
+    expect(() => mergeIdeas(saved, saved, view(), new Set())).toThrow("Outside recall");
+    expect(() => mergeIdeas(saved, saved, () => undefined, echoed)).toThrow("outdated");
+  });
+  it("revokes all old conclusions touching a changed work, without dropping an unimported book", () => {
+    const third = "/books/guest";
+    const old: Snapshot = {
+      version: 1,
+      sources: { ...saved.sources, [third]: "not-present" },
+      relations: [
+        ...saved.relations,
+        { ...saved.relations[0], id: "left", to: third },
+        { ...saved.relations[0], id: "right", from: third },
+      ],
+    };
+    const changed = evidence(from, "<p>清晨的风。文章已经改过。</p>");
+    const batch = { ...saved, sources: { ...saved.sources, [from]: changed.sourceHash } };
+    const next = mergeIdeas(old, batch, view(changed), echoed);
+    expect(next.relations.map((row) => row.id)).toEqual(["spring", "right"]);
+    expect(currentIdeas(next, view(changed)).stale).toEqual([{ id: "right", reason: "unavailable" }]);
   });
 });

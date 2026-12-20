@@ -10,6 +10,7 @@ import "./client/menu";
 import { isWeChatBrowser, unregisterSitePwa } from "./utils/wechat-pwa";
 
 if (document.querySelector("[data-search]")) void import("./client/search");
+if (document.querySelector("[data-sky]")) void import("./client/sky");
 if (document.querySelector("[data-stars]")) void import("./client/tree");
 if (document.querySelector("[data-mermaid]")) void import("./client/diagrams");
 if (document.querySelector("[data-emergence-life-game]")) void import("./features/bookshelf/emergence-life");

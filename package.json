@@ -35,7 +35,8 @@
     "check:reader": "node scripts/check-reader.mjs",
     "generate:search": "node scripts/generate-search.mjs",
     "ideas:index": "node scripts/ideas/experiment.mjs",
-    "ideas:benchmark": "node scripts/ideas/benchmark.mjs"
+    "ideas:benchmark": "node scripts/ideas/benchmark.mjs",
+    "ideas:update": "node scripts/ideas/update.mjs"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.2.11",
@@ -50,11 +51,13 @@
     "workbox-window": "^7.4.1"
   },
   "devDependencies": {
+    "@types/d3-force": "3.0.10",
     "@types/node": "^26.1.1",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",
     "@vitejs/plugin-react": "^5.0.4",
     "cheerio": "1.2.0",
+    "d3-force": "3.0.0",
     "minisearch": "7.2.0",
     "pagefind": "1.6.0",
     "playwright-core": "1.66.1",

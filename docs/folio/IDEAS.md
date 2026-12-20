@@ -83,3 +83,29 @@ pnpm run ideas:benchmark dist --scale
 npm install --prefix .mira-cache/measure --ignore-scripts --no-save js-tiktoken@1.0.21
 NODE_PATH="$PWD/.mira-cache/measure/node_modules" node scripts/ideas/usage.mjs .mira-cache/ideas
 ```
+
+## 将已核对的关联带进书馆
+
+阅读入口为 `/ideas/`。古树下的题签、探索导航和页脚都有直达链接。虚线表示 AI 推断，实线表示原文引用。星点指作品，光芒较长的星点有多个邻居，五个题名指向相应的并读目录。选择星点后从该作品出发，文中实际引入链接的短段落、另一篇的引文以及原始出处均可查阅。没有连线的篇目单列。点文章末尾的“对照原文”可直接进入某一对，永久链接的形式为 `/ideas/#read-byline`。
+
+### 已有内容如何保持可读
+
+- 静态出版和开发入口在同一份 Folio 渲染结果上取证。每次构建都从标题、正文和文内链接计算指纹。只要一端缺失或这些事实改变，旧关系先退出页面。用同一地址恢复同一版本后可以恢复原关系。作者、日期、正文地址始终取自当前出版物。更改摘要、标签等检索信息会影响召回，不会代替原文证据。
+- 已提交快照只含来源指纹、路径、短引文与判断。普通构建和读者都不调用模型。原文引用要有真实的正文锚点和目标，反向链接也不能当作 AI 发现。两边不能自指、不能重复，同一链接不能改指另一对作品。写作发生变化时宁可收起过期关系。
+- D3 仅在出版工序中计算宽、窄两张图的坐标。最多显示 84 个点、110 条线，按五条线索轮流取样。达到上限时提示读者，完整文字目录和局部索引仍保留。星点与引文是普通 HTML 链接，附加的方向键、聚焦、高亮与失效片段提示只在星图页加载。键盘可跳到文字版，或在星点上按方向键、Home、End 和 Enter。禁用脚本时可依序使用链接与 `details`。
+
+### 继续一批判断
+
+按上文运行索引，只取 `queue.json` 内仍待判断的对。`delta.json` 用来优先看本批变化。用同一公开版本的 `documents.json` 查双边上下文，模型应明确写出哪一句话支持联系、哪部分是它自己的理解。不能解释的就不发。不强制逐条人工点选。没有模型授权时可只重建和校验已有记录。
+
+离线判断包采用[已提交快照](../../src/content/ideas.json)的子集格式。`version` 为 1，`sources` 只需提供本次涉及的原路径及其 `sourceHash`。`relations` 的每项保留 `id`、`theme`、`from`、`to`、`source`、`target` 和 `kind`。`inference` 另需 `title` 和 `reason`。`citation` 的 `source` 必须是 `citations.json` 中那条实际内链的原文字样。两端必须来自同一次公开构建，不能让模型自己编造指纹。批量工具校验的是出处、文本和结构，不能代替对观点的理解。
+
+```sh
+pnpm run ideas:update dist .mira-cache/ideas/batch.json
+pnpm run ideas:update dist .mira-cache/ideas/batch.json --apply
+pnpm run build
+pnpm run verify:static-output
+node scripts/check-ideas.mjs dist
+```
+
+默认只检查，`--apply` 通过后才整体写入本站快照。新判断覆盖编辑过的同一篇时，旧指纹牵连的其他关系一并撤下，等待重判。未导入的其他书不会因此被清空。已在独立完整目录用本次 54 条结果回放，输出逐字节相同。还测试了伪造原句、漏写理由、错指链接、重复、更新一侧与缺失外部书。手机和桌面的交互测试分别覆盖两种书目和两种站点路径。

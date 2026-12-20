@@ -22,6 +22,7 @@ import { Directory, Writer } from "./Authors";
 import { Projects } from "./Projects";
 import projectLinks from "../content/project-links.json";
 import { Weekly } from "./Weekly";
+import { Ideas } from "./Ideas";
 import { Home } from "./Home";
 import { Reader } from "./Reader";
 import { Publication, Shell, siteContext } from "./Site";
@@ -150,6 +151,13 @@ function pages(context: FolioStaticBuildContext) {
       description: "按年、月和原始发表日浏览博客、期刊、书籍章节、项目、画廊和来稿。",
       updatedFrom: docs,
       view: <Archive />,
+    },
+    {
+      path: "/ideas",
+      title: "思想星图",
+      description: "沿着创造、自由、时间、记忆与判断，在随笔、杂志、书和项目之间阅读。对照原文引用和 AI 提出的联系。",
+      updatedFrom: docs,
+      view: <Ideas />,
     },
     {
       path: "/topics",

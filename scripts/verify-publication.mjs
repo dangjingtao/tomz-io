@@ -4,6 +4,7 @@ import { join, resolve } from "node:path";
 import { load } from "cheerio";
 import sharp from "sharp";
 import remote from "../src/content/remote-covers.json" with { type: "json" };
+import { checkIdeas } from "./ideas/verify.mjs";
 import policy from "../site-policy.json" with { type: "json" };
 
 // Audit the final bytes independently of the React components and the
@@ -17,6 +18,7 @@ const pages = xml("url")
   .get();
 const base = new URL(pages[0].url).pathname;
 assert(["/", "/tomz-io/"].includes(base));
+const ideas=checkIdeas(base);
 const at = (path) => site + base + path.replace(/^\//, "");
 const strip = (path) => "/" + path.slice(base.length).replace(/\/$/, "");
 const urls = new Set(pages.map((page) => page.url));
@@ -87,6 +89,7 @@ const collections = new Set([
   "/books",
   "/topics",
   "/archive",
+  "/ideas",
 ]);
 const titles = new Set(),
   descriptions = new Set();
@@ -147,6 +150,7 @@ for (const { url, lastmod, notFound } of all) {
     links.push({ source: url, path: strip(target.pathname), hash: decodeURIComponent(target.hash.slice(1)) });
   }
   if ($("[data-article-body], .book-presentation, .author-head, .about-page-main").length) indexed.add(url);
+  ideas.inspect($,path,url);
   if (path === "/weekly/003") {
     const refs = $("[data-article-body] a")
       .toArray()
@@ -229,6 +233,7 @@ for (const { url, lastmod, notFound } of all) {
     if (jsonItem) assert.equal(jsonItem.content_text, description, url);
   }
 }
+ideas.verify();
 assert.equal(articles, items.size);
 assert.equal(titles.size, collections.size);
 assert.equal(JSON.parse(read("pagefind/pagefind-entry.json")).languages.zh.page_count, indexed.size);

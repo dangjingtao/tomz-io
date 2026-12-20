@@ -1,0 +1,387 @@
+/* A pair of layouts, both composed at build time. Only the map loads this stylesheet. */
+.ideas #sky {
+  margin: clamp(2.8rem, 6.5vw, 5.6rem) auto 1.8rem;
+  text-align: center;
+}
+.ideas h1 {
+  letter-spacing: 0.12em;
+  text-indent: 0.12em;
+}
+.ideas #sky nav,
+.ideas #readings nav {
+  font-size: var(--small);
+  color: var(--muted);
+  margin-top: 1.3rem;
+  display: flex;
+  gap: 0.5rem clamp(1rem, 4vw, 2rem);
+  flex-wrap: wrap;
+  align-items: center;
+}
+.ideas #sky nav {
+  justify-content: center;
+}
+.ideas #sky nav span::before {
+  display: inline-block;
+  content: "";
+  width: 1.6em;
+  border-top: 1px dashed var(--accent);
+  vertical-align: middle;
+  margin-right: 0.48em;
+}
+.ideas #sky nav span + span::before {
+  border-top-style: solid;
+  border-color: var(--body);
+}
+.celestial {
+  position: relative;
+  margin: 0 auto;
+}
+.celestial-map {
+  position: relative;
+  aspect-ratio: 830/415;
+  isolation: isolate;
+}
+.celestial-map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.narrow-sky {
+  display: none;
+}
+.celestial-map line {
+  stroke: var(--body);
+  stroke-width: 1.15;
+  opacity: 0.78;
+}
+.celestial-map .inference {
+  stroke: var(--accent);
+  stroke-dasharray: 3 3.6;
+  stroke-linecap: round;
+}
+.celestial-map a {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+}
+.sky-theme {
+  min-height: 2.4rem;
+  min-width: 2.45em;
+  font: 600 clamp(1.12rem, 2.7vw, 1.48rem)/1.5 var(--font-serif);
+  letter-spacing: 0.12em;
+  text-indent: 0.12em;
+  background: var(--paper);
+  color: var(--ink);
+}
+[data-star] {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: var(--clay);
+}
+[data-star] span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+  outline: 3px solid var(--paper);
+}
+[data-star].bright {
+  color: var(--accent);
+}
+[data-star].bright span {
+  width: 18px;
+  height: 18px;
+  clip-path: polygon(
+    50% 0,
+    58% 32%,
+    68% 42%,
+    100% 50%,
+    68% 58%,
+    58% 68%,
+    50% 100%,
+    42% 68%,
+    32% 58%,
+    0 50%,
+    32% 42%,
+    42% 32%
+  );
+}
+.celestial-map line,
+[data-star] span {
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+.examining line:not(.on) {
+  opacity: 0.18;
+}
+.examining [data-star]:not(.on) span {
+  opacity: 0.5;
+}
+.celestial-map line.on {
+  opacity: 1;
+  stroke-width: 1.8;
+}
+[data-star].on span {
+  transform: scale(1.32);
+}
+[data-star]:is(:hover, :focus-visible) {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+.celestial figcaption {
+  min-height: 3.4rem;
+  margin-block: 1.1rem 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.celestial figcaption span {
+  display: block;
+}
+.celestial.examining figcaption {
+  color: var(--ink);
+}
+.ideas #readings,
+.ideas .nearby {
+  max-width: var(--measure);
+  margin: 3rem auto 0;
+  padding-block: 2.4rem 1rem;
+  border-top: 1px solid var(--hairline);
+}
+.ideas .nearby:not(:target) {
+  display: none;
+}
+.nearby h2 {
+  max-width: 85%;
+}
+.nearby p,
+.ideas #readings > p,
+#unconnected p {
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+.nearby ol {
+  margin-top: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.nearby li {
+  padding-block: 0.8rem;
+}
+.nearby .partner {
+  font: 600 1.12rem/1.7 var(--font-serif);
+}
+.nearby li div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.8rem;
+  color: var(--accent);
+  font-size: 0.88rem;
+}
+.ideas .sky-back,
+.ideas .permalink,
+.ideas .branch {
+  color: var(--muted);
+  font: 400 var(--small)/1.8 var(--font-sans);
+}
+.nearby .sky-back,
+.trail .sky-back {
+  float: right;
+}
+.ideas :is(.nearby, #readings) a:hover {
+  text-decoration: underline;
+  color: var(--accent);
+}
+.ideas #readings nav {
+  margin-top: 0.65rem;
+  color: var(--accent);
+  font-size: 1rem;
+}
+.ideas #readings nav a {
+  padding-block: 0.42rem;
+}
+.ideas .trail {
+  margin-block: 4rem;
+}
+.ideas .trail h2 {
+  color: var(--accent);
+  font-size: 1.55rem;
+  margin-bottom: 1.05rem;
+  letter-spacing: 0.08em;
+}
+.thread {
+  border-top: 1px solid var(--hairline);
+}
+.thread:last-child {
+  border-bottom: 1px solid var(--hairline);
+}
+.thread summary {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem 1.4rem;
+  padding-block: 1.15rem;
+  list-style: none;
+}
+.thread summary::-webkit-details-marker {
+  display: none;
+}
+.thread summary::after {
+  content: "+";
+  color: var(--accent);
+  margin-left: auto;
+  font: 400 1.1rem/1 var(--font-sans);
+}
+.thread[open] summary::after {
+  content: "−";
+}
+.thread summary span {
+  color: var(--muted);
+  flex: none;
+  font-size: 0.8rem;
+  min-width: 4.2em;
+}
+.thread summary strong {
+  font: 600 1.13rem/1.6 var(--font-serif);
+}
+.thread[open] summary strong {
+  color: var(--accent);
+}
+.thread > div {
+  margin: 0 2rem 1.9rem 4.8rem;
+  scroll-margin-top: 5rem;
+}
+.thread > div p {
+  line-height: 1.9;
+}
+.thread figure {
+  margin-top: 1.4rem;
+  border-left: 1px solid var(--clay);
+  padding-left: 1.3rem;
+}
+.thread blockquote {
+  font: 500 1.09rem/1.8 var(--font-serif);
+  color: var(--ink);
+}
+.thread figcaption {
+  margin-top: 0.65rem;
+  font-size: var(--small);
+  color: var(--accent);
+}
+.thread figcaption > span {
+  display: block;
+  color: var(--muted);
+}
+.thread .permalink {
+  display: inline-block;
+  margin-top: 1.5rem;
+}
+#unconnected {
+  margin-block: 2.8rem 1.5rem;
+}
+#unconnected summary {
+  font: 600 1.22rem/1.6 var(--font-serif);
+}
+#unconnected ul {
+  padding: 0;
+  list-style: none;
+  margin-top: 1.3rem;
+}
+#unconnected li {
+  border-top: 1px solid var(--hairline);
+  padding-block: 0.8rem;
+}
+@media (max-width: 46rem) {
+  .celestial {
+    max-width: 25rem;
+  }
+  .celestial-map {
+    aspect-ratio: 340/492;
+  }
+  .narrow-sky {
+    display: block;
+  }
+  .wide-sky {
+    display: none;
+  }
+  .celestial-map a {
+    left: var(--mx);
+    top: var(--my);
+  }
+  [data-star] {
+    width: 24px;
+    height: 24px;
+  }
+  .sky-theme {
+    font-size: 1.04rem;
+    min-height: 2.05rem;
+    min-width: 2.22em;
+  }
+  .ideas #readings,
+  .ideas .nearby {
+    margin-top: 1.4rem;
+  }
+  .thread summary {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.15rem 0.5rem;
+  }
+  .thread summary span {
+    grid-column: 1;
+  }
+  .thread summary strong {
+    grid-column: 1;
+    font-size: 1.07rem;
+  }
+  .thread summary::after {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .thread > div {
+    margin-inline: 0;
+  }
+  .thread figure {
+    padding-left: 1rem;
+  }
+}
+@media (max-width: 23rem) {
+  .celestial {
+    width: calc(100% + 24px);
+    margin-inline: -12px;
+  }
+}
+@media print {
+  .nearby,
+  .sky-back,
+  .permalink {
+    display: none;
+  }
+  .thread::details-content {
+    content-visibility: visible;
+  }
+}
+
+/* A deep link focuses the whole passage for assistive technology.
+   Indicate its heading, leaving keyboard outlines on the actual controls. */
+.nearby:target:focus,
+[data-pair]:target:focus {
+  outline: none;
+}
+.nearby:target,
+.thread:has([data-pair]:target) {
+  border-top-color: var(--accent);
+}
+.nearby:target h2,
+.thread:has([data-pair]:target) summary strong {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  text-decoration-color: var(--clay);
+}

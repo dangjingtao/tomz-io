@@ -174,7 +174,7 @@ export default defineConfig(({ mode, command }) => {
         includeAssets: ["favicon-32x32.png", "apple-touch-icon.png"],
         workbox: {
           // Keep the on-demand readers, diagrams and search out of precache.
-          globIgnores: ["assets/optional/**"],
+          globIgnores: ["assets/optional/**", "brand/ideas.css"],
         },
       }),
       bookshelfRedirects(),

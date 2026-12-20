@@ -6,8 +6,8 @@ import { workRoute } from "../features/works/work";
 import { Share2 } from "lucide-react";
 import type { Doc } from "../content/publication";
 import { isWeeklyIssueIndexDoc, weeklyIssuePath } from "../features/weekly/weekly-utils";
-import { normalizeBookArticleSource } from "../features/bookshelf/book-reader-source";
-import { renderMarkdown } from "../utils/markdown";
+import { partner } from "./constellations";
+import { ReadingThread } from "./Ideas";
 import { ProjectLinks, ProjectReferences } from "./Projects";
 import { IssueDirectory } from "./Weekly";
 import { relatedWriting } from "../content/topics";
@@ -49,9 +49,17 @@ export function Reader({ doc }: { doc: Doc }) {
   const trail = trailFor(doc, site);
   const index = trail.entries.indexOf(doc);
   const volumes = site.books.filter((book) => book.chapters.includes(doc));
+  const star = site.ideas().stars.get(doc.path);
+  const nearest = star?.lines[0];
+  const linked = nearest ? site.byPath.get(partner(nearest, doc.path)) : undefined;
   const related =
     doc.root === "blogs"
-      ? relatedWriting(doc, site.topics, [trail.entries[index - 1], trail.entries[index + 1]], site.blogs)
+      ? relatedWriting(
+          doc,
+          site.topics,
+          [trail.entries[index - 1], trail.entries[index + 1], linked],
+          site.blogs,
+        )
       : [];
   const pageNav =
     index === -1
@@ -60,13 +68,12 @@ export function Reader({ doc }: { doc: Doc }) {
           ariaLabel: trail.title + " · 连续阅读",
           pageNeighbors: { previous: trail.entries[index - 1], next: trail.entries[index + 1] },
         });
-  const source = doc.root === "books" ? normalizeBookArticleSource(doc.body, doc.title) : doc.body;
+  const { source, html } = site.text(doc);
   const headings = (source === doc.body ? doc.headings : extractHeadings(source)).filter(
     (h) => h.depth === 2 || (doc.root === "weekly" && h.depth === 3),
   );
   const issueIndex = isWeeklyIssueIndexDoc(doc);
   const toc = issueIndex ? "" : renderFolioStaticToc(headings, { title: "本页目录" });
-  const html = renderMarkdown(source, folio.base, dimensions, href);
   const cover = doc.cover && !html.includes(`src="${href(doc.cover)}"`) ? doc.cover : undefined;
   return (
     <article
@@ -156,6 +163,7 @@ export function Reader({ doc }: { doc: Doc }) {
           </a>
         </div>
         <ProjectReferences doc={doc} />
+        {star && nearest && linked && <ReadingThread star={star} line={nearest} next={linked} />}
         {related.length > 0 && (
           <section className="related-writing">
             <h2>延伸阅读</h2>

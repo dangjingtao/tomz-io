@@ -39,6 +39,9 @@ importers:
         specifier: ^7.4.1
         version: 7.4.1
     devDependencies:
+      '@types/d3-force':
+        specifier: 3.0.10
+        version: 3.0.10
       '@types/node':
         specifier: ^26.1.1
         version: 26.1.1
@@ -54,6 +57,9 @@ importers:
       cheerio:
         specifier: 1.2.0
         version: 1.2.0
+      d3-force:
+        specifier: 3.0.0
+        version: 3.0.0
       minisearch:
         specifier: 7.2.0
         version: 7.2.0

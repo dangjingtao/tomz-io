@@ -431,3 +431,39 @@
   width: auto;
   margin-inline: auto;
 }
+
+.idea-in-reader {
+  padding-block: 2.2rem;
+  border-bottom: 1px solid var(--hairline);
+}
+.idea-in-reader > div,
+.idea-in-reader nav {
+  display: flex;
+  justify-content: space-between;
+  gap: .55rem 2.2rem;
+  align-items: baseline;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: var(--small);
+}
+.idea-in-reader h2 {
+  margin-top: .65rem;
+  font-size: 1.45rem;
+}
+.idea-in-reader blockquote {
+  padding-left: 1rem;
+  border-left: 1px solid var(--clay);
+  font-family: var(--font-serif);
+}
+.idea-in-reader blockquote,
+.idea-in-reader p {
+  margin-block: .75rem 1rem;
+  max-width: 38em;
+}
+.idea-in-reader nav a:first-child {
+  font: 600 1.07rem/1.8 var(--font-serif);
+  color: var(--accent);
+}
+.idea-in-reader nav a:hover {
+  text-decoration: underline;
+}
