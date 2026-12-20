@@ -4,20 +4,21 @@ import { contentTimeSortValue, latestModifiedAt, type ResolvedContentTime } from
 import { normalizeSiteTags } from "./tag-taxonomy";
 
 export type { AuthorKey } from "./author-profiles";
-export type Doc = FolioDoc & ResolvedContentTime & {
-  root: string;
-  directory: string;
-  author: AuthorKey[];
-  writtenBy: AuthorKey[];
-  writingMode: "authored" | "co-authored";
-  reviewedBy?: AuthorKey;
-  commitUrl?: string;
-  issue?: number;
-  readTime?: string;
-  lead?: string;
-  nav?: string;
-  book?: string;
-};
+export type Doc = FolioDoc &
+  ResolvedContentTime & {
+    root: string;
+    directory: string;
+    author: AuthorKey[];
+    writtenBy: AuthorKey[];
+    writingMode: "authored" | "co-authored";
+    reviewedBy?: AuthorKey;
+    commitUrl?: string;
+    issue?: number;
+    readTime?: string;
+    lead?: string;
+    nav?: string;
+    book?: string;
+  };
 
 function string(value: unknown) {
   return typeof value === "string" && value.trim() ? value.trim() : undefined;
@@ -71,12 +72,15 @@ export function compareDocs(a: Doc, b: Doc): number {
 }
 
 export function compareBlogDocs(a: Doc, b: Doc): number {
-  return contentTimeSortValue(b.publishedAt || b.date) - contentTimeSortValue(a.publishedAt || a.date)
-    || b.order - a.order || a.path.localeCompare(b.path);
+  return (
+    contentTimeSortValue(b.publishedAt || b.date) - contentTimeSortValue(a.publishedAt || a.date) ||
+    b.order - a.order ||
+    a.path.localeCompare(b.path)
+  );
 }
 
 export function compareWeeklyDocs(a: Doc, b: Doc): number {
-  return (b.issue ?? b.order) - (a.issue ?? a.order) || compareBlogDocs(a, b);
+  return Number(b.path.split("/")[2]) - Number(a.path.split("/")[2]) || compareBlogDocs(a, b);
 }
 
 export function publicDocuments(
@@ -86,7 +90,9 @@ export function publicDocuments(
   const drafts = input.filter((d) => d.status === "draft" || d.data.draft === true);
   const unpublishedIssues = drafts.filter((d) => /^\/weekly\/\d+$/.test(d.path));
   const docs = input
-    .filter((d) => !drafts.includes(d) && !unpublishedIssues.some((issue) => d.path.startsWith(issue.path + "/")))
+    .filter(
+      (d) => !drafts.includes(d) && !unpublishedIssues.some((issue) => d.path.startsWith(issue.path + "/")),
+    )
     .map((d) => adapt(d, times[d.sourcePath] ?? {}));
   const groups = new Map<string, Doc[]>();
   const visible: Doc[] = [];
@@ -102,9 +108,14 @@ export function publicDocuments(
   for (const [key, group] of groups) {
     const indexes = group.filter((d) => String(d.data.mergeIndex) === "true");
     if (indexes.length !== 1) throw Error(`merge ${key}: expected exactly one mergeIndex`);
-    const body = group.sort(compareDocs).map((d) => d.body).join("\n\n");
+    const body = group
+      .sort(compareDocs)
+      .map((d) => d.body)
+      .join("\n\n");
     visible.push({
-      ...indexes[0], body, headings: extractHeadings(body),
+      ...indexes[0],
+      body,
+      headings: extractHeadings(body),
       modifiedAt: latestModifiedAt(group.map((d) => d.modifiedAt)),
     });
   }

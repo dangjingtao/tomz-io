@@ -1,4 +1,5 @@
 import { selectFolioCollectionDocs, type FolioDoc } from "@uichat-mira/folio";
+import { topicIndex } from "./topics";
 import { buildBooks } from "./bookshelf";
 import type { BookManifest } from "./book-manifest";
 import type { ResolvedContentTime } from "./content-time";
@@ -23,13 +24,14 @@ export function createLibrary(
     byPath.set(doc.path, doc);
   }
   const below = (path: string) => selectFolioCollectionDocs(docs, path).map((d) => byPath.get(d.path)!);
+  const topics = topicIndex(docs);
   const blogs = below("/blogs").sort(compareBlogDocs);
   const issues = docs.filter(isWeeklyIssueIndexDoc).sort(compareWeeklyDocs);
   const contents = new Map(issues.map((issue) => [issue.path, issueContents(issue, below(issue.path))]));
   const writing = selectRecentWriting(blogs);
   const projects = below("/projects").filter((doc) => /^\/projects\/[^/]+$/.test(doc.path));
   const books = buildBooks(manifests, docs);
-  return { docs, byPath, blogs, writing, issues, contents, projects, books, below };
+  return { docs, byPath, blogs, writing, issues, contents, projects, books, below, topics };
 }
 
 // Keep an uninterrupted sequence of new posts plus the newest essay from

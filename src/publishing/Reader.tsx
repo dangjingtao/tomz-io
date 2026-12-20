@@ -1,3 +1,4 @@
+import { dimensions } from "./images";
 import { renderFolioStaticPageNav, renderFolioStaticToc } from "@uichat-mira/folio/vite";
 import { extractHeadings } from "@uichat-mira/folio";
 import { ComicLaunch } from "../features/works/ComicLaunch";
@@ -8,14 +9,17 @@ import type { Doc } from "../content/publication";
 import { isWeeklyIssueIndexDoc, weeklyIssuePath } from "../features/weekly/weekly-utils";
 import { normalizeBookArticleSource } from "../features/bookshelf/book-reader-source";
 import { renderMarkdown } from "../utils/markdown";
+import { IssueDirectory } from "./Weekly";
+import { relatedWriting } from "../content/topics";
 import { Authors, DateLine, useLibrary } from "./Site";
 
 function trailFor(doc: Doc, site: ReturnType<typeof useLibrary>) {
   if (doc.root === "weekly") {
     const issue = site.byPath.get(weeklyIssuePath(doc));
     if (!issue) throw Error(`${doc.sourcePath}: missing issue ${weeklyIssuePath(doc)}`);
-    if (isWeeklyIssueIndexDoc(doc)) return { path: "/weekly", title: "见π · 历期", entries: site.issues };
-    return { path: issue.path, title: issue.title, entries: site.below(issue.path) };
+    if (isWeeklyIssueIndexDoc(doc))
+      return { path: "/weekly", title: "见π · 历期", entries: [...site.issues].reverse() };
+    return { path: issue.path, title: issue.title, entries: site.contents.get(issue.path)!.entries };
   }
   const book = site.books.find((book) => book.chapters.includes(doc));
   if (book) return { path: book.path, title: book.title, entries: book.chapters };
@@ -44,6 +48,11 @@ export function Reader({ doc }: { doc: Doc }) {
   const { href, folio } = site;
   const trail = trailFor(doc, site);
   const index = trail.entries.indexOf(doc);
+  const volumes = site.books.filter((book) => book.chapters.includes(doc));
+  const related =
+    doc.root === "blogs"
+      ? relatedWriting(doc, site.topics, [trail.entries[index - 1], trail.entries[index + 1]], site.blogs)
+      : [];
   const pageNav =
     index === -1
       ? ""
@@ -55,16 +64,29 @@ export function Reader({ doc }: { doc: Doc }) {
   const headings = (source === doc.body ? doc.headings : extractHeadings(source)).filter(
     (h) => h.depth === 2 || (doc.root === "weekly" && h.depth === 3),
   );
-  const toc = renderFolioStaticToc(headings, { title: "本页目录" });
-  const html = renderMarkdown(source, folio.base);
+  const issueIndex = isWeeklyIssueIndexDoc(doc);
+  const toc = issueIndex ? "" : renderFolioStaticToc(headings, { title: "本页目录" });
+  const html = renderMarkdown(source, folio.base, dimensions);
   const cover = doc.cover && !html.includes(`src="${href(doc.cover)}"`) ? doc.cover : undefined;
   return (
-    <article className={`reader ${doc.root}-reader`} lang={doc.data.lang === "en" ? "en" : undefined}>
+    <article
+      className={`reader ${doc.root}-reader${issueIndex ? " issue-reader" : ""}`}
+      lang={doc.data.lang === "en" ? "en" : undefined}
+    >
       <header className="article-header">
         {trail.path !== doc.path && (
           <div className="kicker">
             <a href={href(trail.path)}>← {trail.title}</a>
-            {doc.group !== trail.title && <span>　/　{doc.group}</span>}
+            {doc.root !== "weekly" && doc.group !== trail.title && (
+              <span>
+                　/　
+                {doc.root === "blogs" ? (
+                  <a href={href("/blogs/?category=" + encodeURIComponent(doc.group))}>{doc.group}</a>
+                ) : (
+                  doc.group
+                )}
+              </span>
+            )}
           </div>
         )}
         <h1>{doc.title}</h1>
@@ -78,9 +100,29 @@ export function Reader({ doc }: { doc: Doc }) {
             <span>分享</span>
           </button>
         </div>
-        {cover && <img className="opening-image" src={href(cover)} alt={doc.title} />}
+        {cover && <img {...dimensions(cover)} className="opening-image" src={href(cover)} alt={doc.title} />}
       </header>
       {doc.path === workRoute && <ComicLaunch />}
+      {issueIndex && <IssueDirectory issue={doc} />}
+      {volumes.map((book) => (
+        <details className="outline volume" key={book.id}>
+          <summary>
+            {book.title}　·　第 {book.chapters.indexOf(doc) + 1} / {book.chapters.length} 篇
+          </summary>
+          <nav aria-label={book.title + " · 全书目录"}>
+            <a href={href(book.path)}>全书目录</a>
+            <ol>
+              {book.chapters.map((entry) => (
+                <li key={entry.path}>
+                  <a href={href(entry.path)} aria-current={doc === entry ? "page" : undefined}>
+                    {entry.title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </details>
+      ))}
       {toc && (
         <details className="outline">
           <summary>本页目录</summary>
@@ -89,6 +131,13 @@ export function Reader({ doc }: { doc: Doc }) {
       )}
       <div className="markdown" data-article-body="" dangerouslySetInnerHTML={{ __html: html }} />
       <footer className="reader-footer">
+        {doc.tags.length > 0 && (
+          <ul className="subjects" aria-label="文章主题">
+            {doc.tags.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+        )}
         <div className="author-signature">
           {doc.author.map((id) => (
             <img
@@ -106,8 +155,28 @@ export function Reader({ doc }: { doc: Doc }) {
             订阅更新
           </a>
         </div>
+        {related.length > 0 && (
+          <section className="related-writing">
+            <h2>延伸阅读</h2>
+            <ul>
+              {related.map(({ entry, labels }) => (
+                <li key={entry.path}>
+                  <a href={href(entry.path)}>{entry.title}</a>
+                  <span>
+                    {labels.length
+                      ? "共同主题 · " + labels.slice(0, 2).join("、")
+                      : "同一作者与栏目 · " + entry.group}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         {pageNav && <div dangerouslySetInnerHTML={{ __html: pageNav }} />}
-        <a className="return-link" href={href(trail.path)}>
+        <a
+          className="return-link"
+          href={href(doc.root === "weekly" && !issueIndex ? trail.path + "#issue-contents" : trail.path)}
+        >
           返回{trail.title}
         </a>
       </footer>

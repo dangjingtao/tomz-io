@@ -53,12 +53,12 @@ await browserFixture(async ({ tab, open, mount }) => {
     }
     assert(await page.locator(".home-writing [data-author='mira']").count());
     assert(await page.locator(".home-writing [data-author='tomz']").count());
-    assert.equal(await page.locator(".home-magazine li").count(), 3);
+    assert.equal(await page.locator(".magazine li").count(), 3);
     for (const summary of await page.locator(".colophon summary").all()) {
       await summary.click();
       assert((await page.locator(".colophon details[open]").last().innerText()).includes("整理"));
     }
-    await page.locator(".home-magazine h3 a").click();
+    await page.locator(".magazine h3 a").click();
     assert(
       await page
         .locator("h1")
@@ -76,7 +76,7 @@ await browserFixture(async ({ tab, open, mount }) => {
     await paper.locator(".home-writing h3 a").evaluateAll((nodes) => nodes.map((a) => a.pathname)),
     links,
   );
-  await paper.locator(".home-magazine ol a").first().click();
+  await paper.locator(".magazine ol a").first().click();
   assert(await paper.locator("[data-article-body]").isVisible());
   console.log("No JS: real artwork, same published writing, feature → article passed");
 });

@@ -1,0 +1,14 @@
+id: opc
+title: OPC 探索
+description: 从一周的工作日常，到给 AI 分配工作、评审代码、决定放行。Tomz 和 Mira 一起追问，一个人能把哪些事交给 AI，又有哪些判断必须自己做？
+cover: /books/covers/opc.webp
+category: 独立创造
+kind: collection
+order: 18
+status: active
+entries:
+  - /blogs/shared-thinking/one-person-company-not-do-everything
+  - /blogs/shared-thinking/mira-forge-local-ai-orchestrator
+  - /blogs/shared-thinking/macro-agent-loop-beyond-copy-paste
+  - /blogs/shared-thinking/opc-atmosphere-not-only-women
+  - /blogs/shared-thinking/opc-ai-engineering-control-plane

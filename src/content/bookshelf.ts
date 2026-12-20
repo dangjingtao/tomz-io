@@ -6,9 +6,13 @@ export type Book = BookManifest & { path: string; chapters: Doc[] };
 export function buildBooks(manifests: BookManifest[], docs: Doc[]): Book[] {
   const routes = new Map(docs.map((doc) => [doc.path, doc]));
   const manifestsById = new Set(manifests.map((m) => m.id));
+  if (manifestsById.size !== manifests.length) throw Error("Duplicate book id in _book.yml");
   for (const doc of docs) {
     if (doc.root === "books" && (!doc.book || !manifestsById.has(doc.book))) {
       throw Error(`${doc.sourcePath}: missing _book.yml`);
+    }
+    if (doc.root === "books" && !doc.path.startsWith(`/books/${doc.book}/`)) {
+      throw Error(`${doc.sourcePath}: book must match _book.yml in its own directory`);
     }
   }
   return manifests

@@ -124,10 +124,10 @@ if (existsSync(indexPath)) {
     .sort((a,b) => Number(b.split("/").at(-1)) - Number(a.split("/").at(-1)))[0];
   const issue = docsByRoute.get(latest);
   if (issue) {
-    const cover = $(".home-magazine .cover img").attr("src");
+    const cover = $(".magazine .cover img").attr("src");
     const source = issue.cover.startsWith("/") ? expectedBase + issue.cover : issue.cover;
-    if (source !== cover || $(".home-magazine h3 a").attr("href") !== expectedBase + latest ||
-        !$(".home-magazine li a").length || !$(".home-magazine li a").toArray().every(
+    if (source !== cover || $(".magazine h3 a").attr("href") !== expectedBase + latest ||
+        !$(".magazine li a").length || !$(".magazine li a").toArray().every(
           (node) => $(node).attr("href").startsWith(expectedBase + latest + "/"))) {
       failures.push("首页期刊不是最新已发行目录与封面");
     }

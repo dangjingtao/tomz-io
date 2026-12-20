@@ -55,6 +55,15 @@ if (categories.length) {
   });
 }
 
+const directory = document.querySelector<HTMLDetailsElement>(".issue-directory");
+if (directory) {
+  const showContents = () => {
+    if (location.hash === "#issue-contents") directory.open = true;
+  };
+  showContents();
+  window.addEventListener("hashchange", showContents);
+}
+
 const share = document.querySelector<HTMLButtonElement>("[data-share]");
 if (share) {
   share.hidden = false;

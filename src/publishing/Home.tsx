@@ -1,9 +1,9 @@
 import { homeIntro } from "../site.config";
 import { homeRecentSnapshot, type HomeRecentItem } from "../content/home-recent.generated";
 import { homeFocusSnapshot } from "../content/home-focus.generated";
-import { weeklyDisplayTitle, weeklyIssueNumber } from "../features/weekly/weekly-utils";
+import { Magazine } from "./Weekly";
 import { AncientTree } from "./AncientTree";
-import { Authors, DateLine, EntryList, Heading, useLibrary } from "./Site";
+import { EntryList, Heading, useLibrary } from "./Site";
 
 export function Frontispiece() {
   return (
@@ -20,51 +20,6 @@ export function Frontispiece() {
       </div>
       <AncientTree />
     </header>
-  );
-}
-
-function Magazine() {
-  const { issues, href, contents } = useLibrary();
-  const latest = issues[0];
-  if (!latest) return null;
-  const number = String(weeklyIssueNumber(latest)).padStart(3, "0");
-  return (
-    <section className="home-magazine">
-      <Heading title="见π" more="历期杂志" to="/weekly" />
-      <article>
-        {latest.cover && (
-          <a className="cover" href={href(latest.path)}>
-            <img
-              loading="lazy"
-              width="1086"
-              height="1448"
-              src={href(latest.cover)}
-              alt={"《见π》" + number + " 期封面"}
-            />
-          </a>
-        )}
-        <div>
-          <p className="kicker">
-            第 {number} 期　·　
-            <DateLine doc={latest} />
-          </p>
-          <h3>
-            <a href={href(latest.path)}>{weeklyDisplayTitle(latest)}</a>
-          </h3>
-          <p className="magazine-lead">{latest.lead || latest.description}</p>
-          <ol aria-label="本期选读">
-            {contents.get(latest.path)!.featured.map((article) => (
-              <li key={article.path}>
-                <a href={href(article.path)}>{article.title}</a> <Authors doc={article} />
-              </li>
-            ))}
-          </ol>
-          <a className="quiet-link" href={href(latest.path)}>
-            阅读本期 <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </article>
-    </section>
   );
 }
 

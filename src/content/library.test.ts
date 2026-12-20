@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { parseFolioDoc } from "@uichat-mira/folio";
 import { createLibrary, selectRecentWriting } from "./library";
+import { parseBookManifest } from "./book-manifest";
+import { relatedWriting } from "./topics";
 import { issueContents } from "../features/weekly/contents";
 import type { Doc } from "./publication";
 
@@ -62,5 +64,41 @@ describe("the static library", () => {
     expect(() =>
       issueContents(library.byPath.get("/weekly/009")!, [library.byPath.get("/weekly/010/d")!]),
     ).toThrow("/weekly/010/d");
+  });
+  it("shares canonical records between native and collected chapters and validates all references", () => {
+    const native = post("books/shelf/preface");
+    const blog = post("blogs/one");
+    const book = parseBookManifest("id: shelf\ntitle: 选集\nentries: [/blogs/one/, /books/shelf/preface]");
+    const times = { "blogs/one.md": { publishedAt: "2026-05-06" } };
+    const { docs, books, blogs } = createLibrary([blog, native], [book], times);
+    expect(docs).toHaveLength(2);
+    expect(books[0].chapters[0]).toBe(blogs[0]);
+    expect(books[0].chapters[0].publishedAt).toBe("2026-05-06");
+    expect(books[0].chapters[1].path).toBe("/books/shelf/preface");
+    const collect = (...entries: string[]) => createLibrary([blog, native], [{ ...book, entries }], {});
+    expect(() => collect("/blogs/no-such-article")).toThrow(
+      "books/shelf/_book.yml entries[0]: missing or out-of-scope article /blogs/no-such-article",
+    );
+    expect(() => collect("/blogs/one", "/blogs/one/")).toThrow("entries[1]: duplicate entry");
+    expect(() => collect("/blogs/one")).toThrow("missing native chapter /books/shelf/preface");
+    expect(() => createLibrary([post("books/other/a", "正文", "book: shelf")], [book], {})).toThrow(
+      "book must match",
+    );
+    expect(() => createLibrary([native], [], {})).toThrow("missing _book.yml");
+    for (const status of ["draft", "archived"] as const) {
+      const library = createLibrary([blog, native], [{ ...book, status }], {});
+      expect(library.docs.map((d) => d.path)).toEqual(["/blogs/one"]);
+      expect(library.books).toEqual([]);
+    }
+  });
+
+  it("can recommend shared topics without guessing or duplicating a reading neighbor", () => {
+    const posts = ["智能体", "Agent", "Agent", "无关"].map((tag, i) =>
+      post("blogs/" + i, "正文", "tags: [" + tag + "]"),
+    );
+    const { byPath, topics } = createLibrary(posts, [], {});
+    const picks = relatedWriting(byPath.get("/blogs/0")!, topics, [byPath.get("/blogs/1")]);
+    expect(picks.map(({ entry, labels }) => [entry.path, ...labels])).toEqual([["/blogs/2", "Agent"]]);
+    expect(relatedWriting(byPath.get("/blogs/3")!, topics)).toEqual([]);
   });
 });

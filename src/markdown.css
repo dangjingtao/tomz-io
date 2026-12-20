@@ -326,3 +326,110 @@
   margin-block: 3rem 1rem;
   font-size: 1.35rem;
 }
+.subjects,
+.related-writing ul {
+  list-style: none;
+  padding: 0;
+}
+.subjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-bottom: 1.4rem;
+  color: var(--muted);
+  font-size: var(--small);
+}
+.subjects li + li::before {
+  content: "·";
+  margin-inline-end: 0.5em;
+  color: var(--clay);
+}
+.related-writing {
+  padding-block: 2.2rem;
+  border-bottom: 1px solid var(--hairline);
+}
+.related-writing h2 {
+  margin-bottom: 1.2rem;
+  font-size: 1.4rem;
+}
+.related-writing li + li {
+  margin-top: 0.92rem;
+}
+.related-writing a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--hairline);
+}
+.related-writing a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+.related-writing span {
+  display: block;
+  margin-top: 0.18rem;
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+.reader[lang="en"] .markdown {
+  line-height: 1.85;
+}
+.reader[lang="en"] .article-header h1,
+.entry-title[lang="en"] {
+  font-family: Georgia, var(--font-serif);
+}
+
+.issue-directory h2 {
+  margin-top: 1.45rem;
+  font-size: 1.15rem;
+}
+.issue-directory ol {
+  list-style: none;
+  padding: 0;
+  margin-block: 0.65rem;
+}
+.issue-directory li {
+  margin-block: 0.38rem;
+}
+.issue-directory li > a {
+  font-size: 1rem;
+}
+.issue-directory .authors {
+  font-size: var(--small);
+  margin-left: 0.45em;
+}
+.issue-directory li > a,
+.volume nav li a:not([aria-current]) {
+  color: var(--ink);
+}
+.issue-directory li > a:hover,
+.volume nav li a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.volume nav {
+  padding-block: 0.9rem 0.35rem;
+}
+.volume nav > a {
+  color: var(--accent);
+}
+.volume ol {
+  margin-top: 0.55rem;
+  padding-left: 2.15rem;
+  list-style: decimal-leading-zero;
+}
+.volume li {
+  margin-block: 0.3rem;
+}
+.volume + .outline {
+  margin-top: -2.05rem;
+}
+.volume a,
+.issue-directory a {
+  display: inline-block;
+  padding-block: 0.18rem;
+}
+.issue-reader .markdown > p:first-child img {
+  max-height: 70vh;
+  width: auto;
+  margin-inline: auto;
+}

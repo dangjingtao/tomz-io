@@ -123,7 +123,15 @@ export function Heading({ title, more, to }: { title: string; more?: string; to?
   );
 }
 
-export function EntryList({ entries, compact = false }: { entries: Doc[]; compact?: boolean }) {
+export function EntryList({
+  entries,
+  compact = false,
+  heading: Title = "h3",
+}: {
+  entries: Doc[];
+  compact?: boolean;
+  heading?: "h2" | "h3";
+}) {
   const { href } = useLibrary();
   return (
     <ol className={compact ? "entry-list compact" : "entry-list"}>
@@ -132,9 +140,9 @@ export function EntryList({ entries, compact = false }: { entries: Doc[]; compac
           <article>
             <DateLine doc={doc} />
             <div>
-              <h3>
+              <Title className="entry-title" lang={doc.data.lang === "en" ? "en" : undefined}>
                 <a href={href(doc.path)}>{doc.title}</a>
-              </h3>
+              </Title>
               {!compact && doc.description && <p>{doc.description}</p>}
               <div className="metadata">
                 <Authors doc={doc} />
