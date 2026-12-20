@@ -36,11 +36,31 @@ assert.equal(items.size, rss("item").length);
 assert.equal(rss("content\\:encoded").length, 0, "RSS must be metadata only");
 const links = [];
 const anchors = new Map();
-const redirects = new Set(
-  read("_redirects")
-    .split("\n")
-    .map((line) => line.split(/\s+/)[0]),
-);
+// Check the deployable file, including generated book routes. Pages has
+// separate limits only if all exact redirects precede the first pattern.
+const redirects = new Set();
+let patterns = 0;
+for (const raw of read("_redirects").split(/\r?\n/)) {
+  const line = raw.trim();
+  if (!line || line.startsWith("#")) continue;
+  const [source, destination, status] = line.split(/\s+/);
+  assert(source.startsWith("/") && line.length <= 1000, "Invalid Pages redirect: " + line);
+  assert.equal(status, "301", line);
+  assert(!redirects.has(source), "Duplicate redirect: " + source);
+  redirects.add(source);
+  if (/[*:]/.test(source)) patterns++;
+  else {
+    assert.equal(patterns, 0, "Static redirect after a Pages pattern: " + source);
+    if (destination.startsWith("/"))
+      assert(urls.has(at(destination.replace(/\/?$/, "/"))), "Redirect destination absent: " + line);
+  }
+}
+assert(patterns <= 100 && redirects.size - patterns <= 2000, "Pages redirect budget exceeded");
+for (const source of redirects) {
+  if (!/[*:]/.test(source) && !source.endsWith("/"))
+    assert(redirects.has(source + "/") || redirects.has(source + "/*"), "Missing slash form: " + source);
+}
+console.log(`PASS Pages redirects · ${redirects.size - patterns} exact · ${patterns} patterns`);
 const indexed = new Set();
 const measured = new Map(Object.entries(remote));
 const staged = resolve(".mira-cache/media-r2");

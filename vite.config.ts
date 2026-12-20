@@ -124,11 +124,17 @@ function bookshelfRedirects(): Plugin {
         }
       }
 
-      if (!lines.length) return;
       const output = resolve(process.cwd(), "dist/_redirects");
-      const existing = existsSync(output) ? readFileSync(output, "utf8").trim() : "";
-      const next = [existing, ...lines].filter(Boolean).join("\n") + "\n";
-      writeFileSync(output, next);
+      const existing = existsSync(output) ? readFileSync(output, "utf8").trim().split(/\r?\n/) : [];
+      // Pages counts rules after the first wildcard against its dynamic
+      // limit. Keep the order within each group and put every exact path first.
+      const exact: string[] = [];
+      const dynamic: string[] = [];
+      for (const rule of [...existing, ...lines]) {
+        const source = rule.trim().split(/\s+/, 1)[0];
+        (source.startsWith("/") && /[*:]/.test(source) ? dynamic : exact).push(rule);
+      }
+      writeFileSync(output, [...exact, ...dynamic].join("\n") + "\n");
       console.log(`Bookshelf redirects generated: ${lines.length} rules.`);
     },
   };
