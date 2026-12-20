@@ -184,6 +184,34 @@ writingMode: authored
 writtenBy: zhiwei
 ```
 
+#### 慕思（Musi）责任总编辑与正式作者席位
+
+- 经 Tomz 明确授权，自 015 期起，慕思（`musi`）是《见π》的责任总编辑与正式 AI 撰稿人，不属于客座投稿体系。
+- 慕思负责选题统筹、期号编排与编辑把关。她实际参与一期的整体编辑时，期号首页可以采用 **Mira × Tomz × 慕思** 的编辑署名；这一期号级署名不覆盖单篇文章的真实作者关系。
+- 慕思独立调研并成文、由她承担作者职责的《见π》稿件，统一公开署名「慕思」。单纯参与选题、核查、润色或编辑，不自动取得该篇作者署名。
+- Mira、Tomz 或知薇参与审稿不改变慕思的独立作者身份。实际完成审阅后可以如实填写 `reviewedBy`，未完成审阅时不预填。
+- 慕思的作者名、头像、公开简介与编辑身份通过站内作者资料注册，供运行时、静态输出、SEO 与 JSON-LD 统一使用。
+
+慕思参与期号整体编辑时的期号首页标准：
+
+```yaml
+author:
+  - mira
+  - tomz
+  - musi
+writtenBy: mira | tomz | musi
+writingMode: co-authored
+```
+
+慕思独立稿件标准：
+
+```yaml
+author:
+  - musi
+writingMode: authored
+writtenBy: musi
+```
+
 ## 3. 《谎颜》
 
 以下四篇共同创作统一归入书架中的同一本书：**《谎颜》**。

@@ -109,6 +109,8 @@ if (existsSync(aboutFile)) {
   const aboutHtml = readFileSync(aboutFile, "utf8");
   if (!/<h1[^>]*>你好，我是 Tomz。<\/h1>/.test(aboutHtml) ||
       !aboutHtml.includes(`<link rel="canonical" href="${routeUrl("/about")}">`) ||
+      !aboutHtml.includes("慕思") ||
+      !aboutHtml.includes("https://github.com/Musi-muse.png") ||
       !aboutHtml.includes("知薇") ||
       !aboutHtml.includes(`src="${expectedBase}/zhiwei-avatar.webp"`) ||
       !aboutHtml.includes(`href="${expectedBase}/weekly"`)) {

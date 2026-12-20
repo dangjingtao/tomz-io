@@ -111,6 +111,28 @@ export default function AboutPage({ base, onMiraAvatarError }: {
 
         <section
           className="about-author"
+          aria-labelledby="about-musi-title"
+        >
+          <div className="about-author-portrait">
+            <img
+              src={resolveAuthorAvatar(authorProfiles.musi.avatar, base)}
+              alt={`${authorProfiles.musi.name}的作者头像`}
+            />
+          </div>
+          <div className="about-author-copy">
+            <span className="about-label">{authorProfiles.musi.roleLabel}</span>
+            <div className="about-author-heading">
+              <h2 id="about-musi-title">{authorProfiles.musi.name}</h2>
+              <Link to="/weekly">
+                阅读《见π》 <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
+            <p>{authorProfiles.musi.bio}</p>
+          </div>
+        </section>
+
+        <section
+          className="about-author"
           aria-labelledby="about-zhiwei-title"
         >
           <div className="about-author-portrait">
