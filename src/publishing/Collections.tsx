@@ -2,28 +2,7 @@ import { compareDocs, type Doc } from "../content/publication";
 import type { Book } from "../content/bookshelf";
 import { weeklyDisplayTitle } from "../features/weekly/weekly-utils";
 import { weeklyMastheadStatement } from "../features/weekly/weekly-copy";
-import { homeIntro } from "../site.config";
 import { EntryList, Authors, Heading, useLibrary } from "./Site";
-
-export function Home() {
-  const { blogs, issues } = useLibrary();
-  return (
-    <>
-      <header className="frontispiece">
-        <h1>Tomz</h1>
-        <p>{homeIntro}</p>
-      </header>
-      <section>
-        <Heading title="近期写作" more="全部文章" to="/blogs" />
-        <EntryList entries={blogs.slice(0, 8)} />
-      </section>
-      <section>
-        <Heading title="见π" more="历期" to="/weekly" />
-        {issues[0] && <Issue issue={issues[0]} />}
-      </section>
-    </>
-  );
-}
 
 export function SearchIndex() {
   const { docs } = useLibrary();

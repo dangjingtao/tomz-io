@@ -108,7 +108,30 @@ if (existsSync(indexPath)) {
   if (!html.includes('property="og:site_name" content="Tomz Dang"')) failures.push("首页缺少个人站 Open Graph 站点信息");
   if (!html.includes('type="application/ld+json"')) failures.push("首页缺少 JSON-LD");
   if ((html.match(/name="description"/g) || []).length !== 1) failures.push("首页 description meta 不是唯一值");
-  if (!html.includes("独立开发与产品设计")) failures.push("首页缺少个人站定位");
+  if (!html.includes("独立作者的数字图书馆")) failures.push("首页缺少个人站定位");
+  const $ = load(html);
+  if ($("h1").text() !== "Tomz" || !$(".ancient-tree img[alt]").attr("src")?.endsWith("/brand/ancient-tree.webp")) {
+    failures.push("首页缺少独立作者或古树插图");
+  }
+  const links = $(".home-writing li h3 a").map((_, a) => $(a).attr("href")).get();
+  const dates = $(".home-writing li time").map((_, t) => $(t).attr("datetime")).get();
+  const toTime = (s) => Date.parse(s.length === 10 ? s + "T00:00:00+08:00" : s);
+  if (!links.length || links.some((link) => !link.startsWith(expectedBase + "/blogs/")) ||
+      dates.length !== links.length || dates.some((s,i) => i && toTime(s) > toTime(dates[i-1]))) {
+    failures.push("首页近作缺失、顺序错误或混入杂志");
+  }
+  const latest = [...docsByRoute.keys()].filter((path) => /^\/weekly\/\d+$/.test(path))
+    .sort((a,b) => Number(b.split("/").at(-1)) - Number(a.split("/").at(-1)))[0];
+  const issue = docsByRoute.get(latest);
+  if (issue) {
+    const cover = $(".home-magazine .cover img").attr("src");
+    const source = issue.cover.startsWith("/") ? expectedBase + issue.cover : issue.cover;
+    if (source !== cover || $(".home-magazine h3 a").attr("href") !== expectedBase + latest ||
+        !$(".home-magazine li a").length || !$(".home-magazine li a").toArray().every(
+          (node) => $(node).attr("href").startsWith(expectedBase + latest + "/"))) {
+      failures.push("首页期刊不是最新已发行目录与封面");
+    }
+  }
   if (!html.includes("我是 Tomz，一名独立开发者和产品设计师")) failures.push("首页缺少个人介绍");
   if (html.includes(">MiraDocs</a>") || html.includes('href="/mira-docs-api') || html.includes('href="/design-md')) failures.push("顶部导航仍残留 MiraDocs 分类");
   if (!html.includes(">书架</a>")) failures.push("首页静态导航缺少书架");

@@ -16,7 +16,8 @@ import { createLibrary } from "../content/library";
 import type { Doc } from "../content/publication";
 import { siteDescription, siteName, siteUrl } from "../site.config";
 import AboutPage from "../features/about/AboutPage";
-import { Blog, BookIndex, Gallery, Home, Projects, Shelf, Weekly, SearchIndex } from "./Collections";
+import { Blog, BookIndex, Gallery, Projects, Shelf, Weekly, SearchIndex } from "./Collections";
+import { Home } from "./Home";
 import { Reader } from "./Reader";
 import { Publication, Shell, siteContext } from "./Site";
 
@@ -111,7 +112,7 @@ function pages(context: FolioStaticBuildContext) {
   const list: Page[] = [
     {
       path: "/",
-      title: "独立开发与产品设计",
+      title: "独立作者的数字图书馆",
       description: siteDescription,
       schema: "WebSite",
       view: <Home />,

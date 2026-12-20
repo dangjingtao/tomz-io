@@ -98,7 +98,7 @@ function bookshelfRedirects(): Plugin {
   };
 }
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, command }) => {
   // Cloudflare Pages injects CF_PAGES=1. Treat it as a root deployment even if
   // an external build setting accidentally invokes the github-pages mode.
   // GitHub Actions does not set CF_PAGES, so the repository base remains intact.
@@ -126,7 +126,7 @@ export default defineConfig(({ mode }) => {
       ...folioPwa({
         config,
         lang: "zh-CN",
-        disable: process.env.VITE_DISABLE_PWA === "1",
+        disable: command === "serve" || process.env.VITE_DISABLE_PWA === "1",
         themeColor: "#cc785c",
         backgroundColor: "#faf9f5",
         manifest: { name: appName, short_name: appName },

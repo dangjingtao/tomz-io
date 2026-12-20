@@ -3,6 +3,7 @@ import { buildBooks } from "./bookshelf";
 import type { BookManifest } from "./book-manifest";
 import type { ResolvedContentTime } from "./content-time";
 import { compareBlogDocs, compareWeeklyDocs, publicDocuments, type Doc } from "./publication";
+import { issueContents } from "../features/weekly/contents";
 import { isWeeklyIssueIndexDoc } from "../features/weekly/weekly-utils";
 
 export function createLibrary(
@@ -24,9 +25,22 @@ export function createLibrary(
   const below = (path: string) => selectFolioCollectionDocs(docs, path).map((d) => byPath.get(d.path)!);
   const blogs = below("/blogs").sort(compareBlogDocs);
   const issues = docs.filter(isWeeklyIssueIndexDoc).sort(compareWeeklyDocs);
+  const contents = new Map(issues.map((issue) => [issue.path, issueContents(issue, below(issue.path))]));
+  const writing = selectRecentWriting(blogs);
   const projects = below("/projects").filter((doc) => /^\/projects\/[^/]+$/.test(doc.path));
   const books = buildBooks(manifests, docs);
-  return { docs, byPath, blogs, issues, projects, books, below };
+  return { docs, byPath, blogs, writing, issues, contents, projects, books, below };
+}
+
+// Keep an uninterrupted sequence of new posts plus the newest essay from
+// each otherwise absent column. Filtering the sorted source retains chronology.
+export function selectRecentWriting(blogs: Doc[]) {
+  const first = new Set<string>();
+  return blogs.filter((doc, index) => {
+    const include = index < 7 || !first.has(doc.group);
+    first.add(doc.group);
+    return include;
+  });
 }
 
 export type Library = ReturnType<typeof createLibrary>;
