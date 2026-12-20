@@ -1,5 +1,7 @@
 # Folio 数字图书馆施工记录
 
+[18 张任务卡的施工状态、复验命令与 DSH 清单](ACCEPTANCE.md)
+
 工作分支为 `preview/folio-library`。本文记录分支实验与验收证据。Mira 工程终审、桌面 DSH 视觉总验收、Tomz 发布决定均待办。未更改生产流程或关闭任务卡。
 
 ## 第一阶段 · 环境与出版基线（#232、#233）
@@ -142,3 +144,8 @@ Folio 的 `staticRoutes` 负责逐页输出，开发环境用 `virtual:folio/con
 - 另用临时副本执行真实导入和本地媒体映射，14 个内容寻址对象、20 处替换，静态校验覆盖 272 个 URL、18,301 条站内链接、54 条关联及三类订阅。没有上传媒体。`VITE_DISABLE_PWA=1` 的独立构建也通过静态校验和无脚本路径。对旧 SPA 和后续 Folio 两种来源分别实测根与子路径的更新。使用现有 Pages Runtime 脚本验证预览禁爬、无斜杠地址、外部书与缺页。
 - 清理期刊旧目录组装、重复书籍标题提取、未使用的复制文案和导出。目录测试直接使用实际出版逻辑和 Folio 目录。`pnpm exec tsc --noEmit --noUnusedLocals --noUnusedParameters` 通过。保留真实读者需要的 301、历史项目名称及 PR 命令转发。`react-router-dom` 为 Folio 的对等依赖。生产 workflow、原有文章和两份首页快照均无改动。
 - 上一阶段[星图预览](https://ddc3d6fb.tomz-io.pages.dev/ideas/#read-byline)的部署回读为 `815c901e9d8e303a9f8a0954810336bfee1bdf8c`，已确认 noindex 和从星图到原始段落。最终联合验收应使用后续固定部署。
+
+
+## 第十二阶段 · 联合验收准备（#249）
+
+工程提交 `2f1f3ce` 更新依赖，`a79406b` 让页面内可在本版阅读的链接直接进入规范路径，`441991b` 修正 Pages 规则次序并补齐四个历史入口。旧预览 37 条配置存在却返回 404 的规则，在[本阶段工程预览](https://6174bcf4.tomz-io.pages.dev/)已恢复。新增只读脚本用完整 SHA、预览分支和实际 HTTP 响应逐项检查 142 个重定向。详见 [URL 与 SEO 差异](URL-SEO.md) 和[联合验收单](ACCEPTANCE.md)。最终只在交付单所列的同一候选 SHA 验收。尚未执行桌面端 DSH、Mira 终审或生产发布。
