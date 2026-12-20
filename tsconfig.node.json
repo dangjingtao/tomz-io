@@ -12,7 +12,7 @@
   },
   "include": [
     "vite.config.ts",
-    "mira-docs-static.ts",
+    "folio-static.ts",
     "src/features/about/AboutPage.tsx",
     "site-policy.json",
     "src/site.config.ts",

@@ -1,5 +1,5 @@
 import type { LinkItem, SiteArea } from "../types/site";
-import type { Doc } from "./mira-docs-adapter";
+import type { Doc } from "./publication-data";
 
 type SiteAreaDependencies = {
   compareDocs: (left: Doc, right: Doc) => number;

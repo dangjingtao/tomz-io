@@ -1,6 +1,6 @@
 import { githubProfileUrl, siteName, topNavigationOrder } from "../site.config";
 import { appBase, docHref } from "../utils/paths";
-import { allDocs, compareDocs, pageDirectories } from "./mira-docs-adapter";
+import { allDocs, compareDocs, pageDirectories } from "./publication-data";
 import {
   buildSiteAreas,
   buildSiteNav,

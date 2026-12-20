@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Doc } from "../content/mira-docs-adapter";
+import type { Doc } from "../content/publication-data";
 import {
   getDocAuthorLabel,
   getDocAuthors,

@@ -5,7 +5,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { relative, resolve } from "node:path";
-import { parseMiraDoc } from "@uichat-mira/docs";
+import { parseFolioDoc } from "@uichat-mira/folio";
 
 const root = process.cwd();
 const pagesRoot = resolve(root, "src/pages");
@@ -75,7 +75,7 @@ function routeFile(route) {
 const records = markdownFiles(pagesRoot).map((file) => {
   const sourcePath = relative(pagesRoot, file).replace(/\\/g, "/");
   const source = readFileSync(file, "utf8");
-  const doc = parseMiraDoc(sourcePath, source);
+  const doc = parseFolioDoc(sourcePath, source);
   return {
     sourcePath,
     doc,

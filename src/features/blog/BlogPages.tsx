@@ -4,7 +4,7 @@ import AuthorSignature from "../../components/AuthorSignature";
 import RenderedMarkdown from "../../components/RenderedMarkdown";
 import ShareButton from "../../components/ShareButton";
 import { authorProfiles } from "../../content/author-profiles";
-import { compareBlogDocs, type Doc } from "../../content/mira-docs-adapter";
+import { compareBlogDocs, type Doc } from "../../content/publication-data";
 import { resolveCoverSource } from "../article/article-cover";
 import type { SiteArea } from "../../types/site";
 import { handleMiraAvatarError } from "../../utils/avatar";
@@ -203,7 +203,7 @@ export function BlogPostPage({
   next?: Doc;
 }) {
   const location = useLocation();
-  const html = useMemo(() => renderMarkdown(doc.source), [doc.source]);
+  const html = useMemo(() => renderMarkdown(doc.body), [doc.body]);
   const activeHeading = useActiveHeading(doc.headings, {
     rootMargin: "-120px 0px -65% 0px",
   });

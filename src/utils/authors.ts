@@ -1,6 +1,6 @@
 import { githubProfileUrl } from '../site.config';
 import { authorProfiles, resolveAuthorAvatar } from '../content/author-profiles';
-import type { AuthorKey, Doc } from '../content/mira-docs-adapter';
+import type { AuthorKey, Doc } from '../content/publication-data';
 import { appBase, docHref } from './paths';
 
 function uniqueAuthors(authors?: AuthorKey[]) {

@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import type { Doc } from "../../content/mira-docs-adapter";
+import type { Doc } from "../../content/publication-data";
 import type { SiteArea } from "../../types/site";
 
-vi.mock("../../content/mira-docs-adapter", () => ({
+vi.mock("../../content/publication-data", () => ({
   compareDocs: (
     left: { order: number; title: string },
     right: { order: number; title: string },

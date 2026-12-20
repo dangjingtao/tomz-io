@@ -15,10 +15,11 @@ import { StaticRouter } from "react-router-dom";
 import AboutPage from "./src/features/about/AboutPage";
 import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
-import { miraDocs } from "@uichat-mira/docs/vite";
-import { miraDocsStaticBuild } from "./mira-docs-static";
+import { folio } from "@uichat-mira/folio/vite";
+import { folioStaticBuild } from "./folio-static";
+import { contentTimes } from "./src/content/content-times.generated";
 import { parseBookManifest, type BookManifest } from "./src/content/book-manifest";
-import { contentTimeSortValue, resolveContentTime } from "./src/content/content-time";
+import { contentTimeSortValue } from "./src/content/content-time";
 import {
   blogDirectoryByGroup,
   appName,
@@ -228,7 +229,7 @@ function docsForBook(context: any, bookId: string): any[] {
 
 function staticBookEntryPublishedAt(doc: any): string | undefined {
   const resolved = typeof doc.sourcePath === "string"
-    ? resolveContentTime(doc.sourcePath).publishedAt
+    ? contentTimes[doc.sourcePath]?.publishedAt
     : undefined;
   return resolved || doc.date;
 }
@@ -282,9 +283,9 @@ function collectionJsonLd(context: any, book: BookManifest, entries: any[]) {
 }
 
 function siteStaticBuild() {
-  const sourceRoutes = miraDocsStaticBuild.routes;
+  const sourceRoutes = folioStaticBuild.routes;
   return {
-    ...miraDocsStaticBuild,
+    ...folioStaticBuild,
     siteName,
     routes: (context: any) => {
       const books = readBookManifests();
@@ -381,7 +382,7 @@ export default defineConfig(({ mode }) => {
       port: 5174,
     },
     plugins: [
-      miraDocs({
+      folio({
         contentDir: "src/pages",
         config: {
           title: siteName,

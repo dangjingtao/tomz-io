@@ -3,7 +3,7 @@ import NotFoundPage from "./components/NotFoundPage";
 import PwaUpdatePrompt from "./components/PwaUpdatePrompt";
 import SearchOverlay from "./components/SearchOverlay";
 import SiteHeader from "./components/SiteHeader";
-import { allDocs } from "./content/mira-docs-adapter";
+import { allDocs } from "./content/publication-data";
 import {
   blogNavCategories,
   githubUrl,

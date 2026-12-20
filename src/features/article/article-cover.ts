@@ -1,4 +1,4 @@
-import type { Doc } from '../../content/mira-docs-adapter';
+import type { Doc } from '../../content/publication-data';
 import { appBase } from '../../utils/paths';
 
 function seedFromString(value: string) {

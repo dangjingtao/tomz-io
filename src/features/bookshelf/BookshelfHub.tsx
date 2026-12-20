@@ -17,7 +17,7 @@ import {
   latestBookEntry,
 } from "../../content/bookshelf";
 import { formatContentTime } from "../../content/content-time";
-import { type Doc } from "../../content/mira-docs-adapter";
+import { type Doc } from "../../content/publication-data";
 import { siteName, siteUrl } from "../../site.config";
 import { useActiveHeading } from "../../hooks/useActiveHeading";
 import { renderMarkdown } from "../../utils/markdown";
@@ -270,11 +270,11 @@ function BookEntry({ bookId, entrySlug }: { bookId: string; entrySlug: string })
   const entry = getBookEntry(bookId, entrySlug);
   const entries = useMemo(() => bookEntries(bookId), [bookId]);
   const articleSource = useMemo(
-    () => (entry ? normalizeBookArticleSource(entry.source, entry.title) : ""),
+    () => (entry ? normalizeBookArticleSource(entry.body, entry.title) : ""),
     [entry],
   );
   const headings = useMemo(
-    () => (entry ? bookReaderHeadings(entry.source, entry.title) : []),
+    () => (entry ? bookReaderHeadings(entry.body, entry.title) : []),
     [entry],
   );
   const hasToc = headings.length >= 4;

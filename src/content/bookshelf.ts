@@ -1,4 +1,4 @@
-import { allDocs, compareDocs, type Doc } from "./mira-docs-adapter";
+import { allDocs, compareDocs, type Doc } from "./publication-data";
 import { parseBookManifest, type BookManifest } from "./book-manifest";
 import { contentTimeSortValue } from "./content-time";
 

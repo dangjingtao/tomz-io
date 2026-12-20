@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { relative, resolve } from "node:path";
-import { parseMiraDoc } from "@uichat-mira/docs";
+import { parseFolioDoc } from "@uichat-mira/folio";
 
 const root = process.cwd();
 const pagesRoot = resolve(root, "src/pages");
@@ -59,7 +59,7 @@ const sitemap = existsSync(sitemapPath) ? readFileSync(sitemapPath, "utf8") : ""
 
 const records = markdownFiles(pagesRoot).map((file) => {
   const sourcePath = relative(pagesRoot, file).replace(/\\/g, "/");
-  const doc = parseMiraDoc(sourcePath, readFileSync(file, "utf8"));
+  const doc = parseFolioDoc(sourcePath, readFileSync(file, "utf8"));
   return {
     sourcePath,
     doc,

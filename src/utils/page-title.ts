@@ -1,4 +1,4 @@
-import type { Doc } from '../content/mira-docs-adapter';
+import type { Doc } from '../content/publication-data';
 import type { SiteArea } from '../types/site';
 
 const defaultPageTitle = '独立开发与产品设计';

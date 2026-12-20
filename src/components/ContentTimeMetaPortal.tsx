@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
 import { formatContentTime } from "../content/content-time";
-import { allDocs, type Doc } from "../content/mira-docs-adapter";
+import { allDocs, type Doc } from "../content/publication-data";
 
 function decodedPathname(path: string): string {
   try {

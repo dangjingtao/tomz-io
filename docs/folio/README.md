@@ -43,3 +43,11 @@ CHROMIUM=/usr/bin/chromium node scripts/measure-reader.mjs ../root
 冷启动口径为 1440 × 900、独立浏览器上下文、关闭 SW、外部请求计数后拦截、同源按 URL 去重并按本地字节统计。基线首页 16 个本地请求，《物质为什么会醒来》18 本地 + 4 外部，014 期 20 本地 + 57 外部。三者 JS 均为 4,188,958 B（gzip 1,522,027 B），CSS 177,614 B（gzip 43,392 B）。014 实际 WebP 被统一标为 PNG 420 × 420。
 
 预览流程修正单独提交 `194bfed`。旧日志中 Wrangler 将分支别名截为 `preview-preview-folio-librar`。现在从部署输出提取固定域名，缺失则失败。用实际输出、仅别名、错误项目三组样本验证了提取逻辑。[该次 CI](https://github.com/dangjingtao/tomz-io/actions/runs/50632947989) 成功，固定站点 `c5a9514f.tomz-io.pages.dev` 实际 GET 回读该 SHA、分支名、响应头与 HTML noindex、robots 禁爬。此处仅证明预览链路。
+
+## 第二阶段 · 内容入口（#234）
+
+npm 正式版 `@uichat-mira/folio@0.5.0` 与 `vite-plugin-pwa@2.0.0` 冻结安装通过。迁移插件、虚拟模块、公开类型、`parseFolioDoc`、`extractHeadings` 与 `renderFolioMarkdown`。抽出 `publicDocuments` 汇总栏目、作者、别名、Git 时间、外部历史和合并文档。删除平行的 marked 渲染器和 slug 规则。246 份原稿、246 个唯一源路由，单测 65 + 18 通过。另用指定反例实测双路径比对器能拒绝根路径冒充子路径。
+
+两篇开发者生活旧文 `electricity-and-token-wont-wait`、`hidden-in-unfinished-things` 的 writingMode 标记协作，但 author 和 writtenBy 一致指向 Tomz。按 AUTHORSHIP 优先级归一对外显示，不改动原稿。保留审核关系，禁止未知作者降级成 Tomz。
+
+`verify:mira-docs` 只作既有 PR workflow 的命令转发，实际只执行 `verify:folio`。按本次仅修改分支预览流程的边界，等该 PR workflow 允许更名后即能删掉命令转发。旧包和虚拟模块均已解除。下一步清理静态模板的重复归属判断、时间后处理与两套页面输出。

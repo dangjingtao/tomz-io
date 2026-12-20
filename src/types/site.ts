@@ -1,4 +1,4 @@
-import type { Doc } from '../content/mira-docs-adapter';
+import type { Doc } from '../content/publication-data';
 
 export type LinkItem = { label: string; href: string };
 export type ThemeName = 'claude' | 'apple' | 'supabase';

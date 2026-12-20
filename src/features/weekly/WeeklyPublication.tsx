@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { allDocs } from "../../content/mira-docs-adapter";
+import { allDocs } from "../../content/publication-data";
 import type { SiteArea } from "../../types/site";
 import { renderMarkdown } from "../../utils/markdown";
 import { WeeklyIssuePage, WeeklyListPage } from "./WeeklyPages";
@@ -25,8 +25,8 @@ export default function WeeklyPublication() {
     (item) => item.root === "weekly" && item.path === location.pathname,
   );
   const html = useMemo(
-    () => (doc ? renderMarkdown(doc.source) : ""),
-    [doc?.source],
+    () => (doc ? renderMarkdown(doc.body) : ""),
+    [doc?.body],
   );
 
   useEffect(() => {

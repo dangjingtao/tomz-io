@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { allDocs, compareBlogDocs } from "./content/mira-docs-adapter";
+import { allDocs, compareBlogDocs } from "./content/publication-data";
 import { homeFocusSnapshot } from "./content/home-focus.generated";
 import { homeRecentSnapshot, type HomeRecentItem } from "./content/home-recent.generated";
 import { MobileHeroGalaxy } from "./components/MobileHeroGalaxy";
@@ -45,7 +45,7 @@ export function HomepageFooter() {
         <div className="home-v1-footer-primary">
           <img className="home-v1-footer-logo" src={tomzWordmarkSrc} alt="Tomz.io" />
           <p className="home-v1-footer-built">
-            Built with <a href="https://dangjingtao.github.io/mira-docs/">@uichat-mira/docs</a>.
+            Built with <a href="https://github.com/uichat-mira/folio">@uichat-mira/folio</a>.
           </p>
         </div>
         <p className="home-v1-footer-copyright">Copyright © 2026 {siteName}</p>

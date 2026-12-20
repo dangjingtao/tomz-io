@@ -1,4 +1,4 @@
-import type { Doc } from '../../content/mira-docs-adapter';
+import type { Doc } from '../../content/publication-data';
 
 export function weeklyIssueNumber(doc: Doc) {
   if (doc.root === "weekly") {

@@ -6,7 +6,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { allDocs } from "../content/mira-docs-adapter";
+import { allDocs } from "../content/publication-data";
 
 export default function SearchOverlay({
   query,
@@ -25,7 +25,7 @@ export default function SearchOverlay({
     if (!normalized) return allDocs.slice(0, 8);
     return allDocs
       .filter((doc) =>
-        [doc.title, doc.description, doc.group, doc.source]
+        [doc.title, doc.description, doc.group, doc.body]
           .join("\n")
           .toLowerCase()
           .includes(normalized),

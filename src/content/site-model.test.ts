@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { SiteArea } from "../types/site";
-import type { Doc } from "./mira-docs-adapter";
+import type { Doc } from "./publication-data";
 import {
   buildSiteAreas,
   buildSiteNav,
@@ -28,7 +28,7 @@ function doc(overrides: Partial<Doc>): Doc {
     description: "Example description",
     group: "产品",
     order: 1,
-    source: "",
+    body: "",
     headings: [],
     ...overrides,
   } as Doc;
