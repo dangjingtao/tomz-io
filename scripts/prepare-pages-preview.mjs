@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { isProofPreview } from "../prototypes/config.mjs";
 
 const dist = resolve(process.cwd(), "dist");
 if (!existsSync(dist)) throw new Error("dist does not exist");
@@ -11,7 +12,7 @@ function filesUnder(dir) {
   });
 }
 
-if (process.env.GITHUB_REF_NAME === "preview/tio020") {
+if (isProofPreview) {
   await import("../prototypes/build.mjs");
 }
 

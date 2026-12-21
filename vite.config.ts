@@ -14,6 +14,7 @@ import { StaticRouter } from "react-router-dom";
 import AboutPage from "./src/features/about/AboutPage";
 import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
+import { isProofPreview } from "./prototypes/config.mjs";
 import { folio, folioStaticHref as hrefFor, folioEscapeHtml as escapeHtml } from "@uichat-mira/folio/vite";
 import { imageMetadata } from "./src/publishing/images";
 import { wrapPage } from "./src/publishing/shell";
@@ -365,7 +366,12 @@ export default defineConfig(({ mode }) => {
           cleanupOutdatedCaches: true,
           // Let legacy Mira product URLs reach Cloudflare so the permanent
           // cross-domain redirect is not swallowed by SPA navigation fallback.
-          navigateFallbackDenylist: [/^(?:\/tomz-io)?\/about\/origin\/?$/],
+          navigateFallbackDenylist: [
+            /^(?:\/tomz-io)?\/about\/origin\/?$/,
+            // Proofs are static documents added after the PWA build. Never
+            // substitute the cached app shell when returning from a book.
+            ...(isProofPreview ? [/^\/proof(?:[/?]|$)/] : []),
+          ],
         },
       }),
       bookshelfRedirects(),
