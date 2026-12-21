@@ -1,4 +1,5 @@
 /* About page */
+.about-page h2[id] { scroll-margin-top: 96px; }
 .about-page { min-height: calc(100vh - 72px); background: var(--canvas); }
 .about-page-main { width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding: clamp(72px, 10vw, 140px) 0 120px; }
 .about-page-header { max-width: 920px; margin-bottom: clamp(72px, 10vw, 132px); }

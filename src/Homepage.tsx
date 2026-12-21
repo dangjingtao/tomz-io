@@ -12,6 +12,7 @@ import { homeEdition, publishedDay } from "./features/home/edition";
 
 type Edition = ReturnType<typeof homeEdition>;
 type Links = { base: string };
+const recentSource = { ai: "最近一次摘要", fallback: "公开记录整理" };
 const byline = (d: Doc) => d.author.map((id) => authorProfiles[id].name).join(" × ");
 
 // Fine contours sit behind the tree like the engraved horizon of a bookplate.
@@ -201,7 +202,7 @@ function Context({ base }: Links) {
             );
           })}
           <div className="asof">
-            {recent.generatedBy === "ai" ? "最近一次摘要" : "公开记录整理"} · {recent.generatedAt}
+            {recentSource[recent.generatedBy]} · {recent.generatedAt}
           </div>
         </section>
         <section className="questions">
