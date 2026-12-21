@@ -4,7 +4,7 @@ import aliases from "../content/tag-aliases.json" with { type: "json" };
 
 type SearchPage = { path: string; body: string };
 
-function searchable(page: SearchPage) {
+export function searchable(page: SearchPage) {
   // This is the final public view, after all visibility, merge and canonical
   // decisions. Exclude global navigation, related links and repeated listings.
   const $ = load(page.body);
@@ -25,6 +25,19 @@ function searchable(page: SearchPage) {
       "h1, .folio-code-frame__header, .page-nav, .author-signature, .folio-anchor, .md-anchor, script, style, button, nav, .quiet-link",
     )
     .remove();
+  // Pagefind also indexes media attributes. Keep descriptions as escaped text
+  // in the search copy only, never asset URLs or embedded image bytes.
+  article.find("img").each((_, element) => {
+    const image = $(element);
+    const alt = image.attr("alt")?.trim();
+    if (alt && !/^(?:data:|https?:|\/\/)/i.test(alt)) {
+      image.replaceWith($("<span>").text(" " + alt + " "));
+    } else {
+      image.remove();
+    }
+  });
+  article.find("source, track").remove();
+  article.find("[src], [srcset], [poster], [href]").removeAttr("src srcset poster href");
   const out = load('<html lang="zh-CN"><body></body></html>');
   const add = (element: string, text?: string, key?: string, weight = 1) => {
     if (!text) return;
