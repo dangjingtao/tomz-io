@@ -1,3 +1,4 @@
+import { shareFolioPage } from "@uichat-mira/folio/shell";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
@@ -17,11 +18,11 @@ import {
   latestBookEntry,
 } from "../../content/bookshelf";
 import { formatContentTime } from "../../content/content-time";
-import { type Doc } from "../../content/mira-docs-adapter";
+import { type Doc } from "../../content/publication-data";
 import { siteName, siteUrl } from "../../site.config";
 import { useActiveHeading } from "../../hooks/useActiveHeading";
 import { renderMarkdown } from "../../utils/markdown";
-import { PageToc, PageTocLinks } from "../docs/PageToc";
+import { PageToc } from "../docs/PageToc";
 import {
   bookReaderHeadings,
   normalizeBookArticleSource,
@@ -40,36 +41,18 @@ function authorLabel(doc: Doc): string {
 function BookShareButton({ title, text }: { title: string; text?: string }) {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
 
-  const resetStatus = () => {
-    window.setTimeout(() => setStatus("idle"), 1800);
-  };
-
   const handleShare = async () => {
-    const url = window.location.href;
-
-    if (typeof navigator.share === "function") {
-      try {
-        await navigator.share({ title, text: text || title, url });
-        return;
-      } catch (error) {
-        if (error instanceof DOMException && error.name === "AbortError") return;
-      }
-    }
-
-    try {
-      await navigator.clipboard.writeText(url);
-      setStatus("copied");
-    } catch {
-      setStatus("failed");
-    }
-    resetStatus();
+    const result = await shareFolioPage({ title, text });
+    if (result === "shared" || result === "cancelled") return;
+    setStatus(result);
+    window.setTimeout(() => setStatus("idle"), 1800);
   };
 
   const label =
     status === "copied"
       ? "链接已复制"
       : status === "failed"
-        ? "复制失败"
+        ? "分享失败"
         : `分享《${title}》`;
 
   return (
@@ -270,11 +253,11 @@ function BookEntry({ bookId, entrySlug }: { bookId: string; entrySlug: string })
   const entry = getBookEntry(bookId, entrySlug);
   const entries = useMemo(() => bookEntries(bookId), [bookId]);
   const articleSource = useMemo(
-    () => (entry ? normalizeBookArticleSource(entry.source, entry.title) : ""),
+    () => (entry ? normalizeBookArticleSource(entry.body, entry.title) : ""),
     [entry],
   );
   const headings = useMemo(
-    () => (entry ? bookReaderHeadings(entry.source, entry.title) : []),
+    () => (entry ? bookReaderHeadings(entry.body, entry.title) : []),
     [entry],
   );
   const hasToc = headings.length >= 4;

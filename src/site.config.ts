@@ -13,7 +13,6 @@ export const siteNavigation = [
   { key: "about", label: "关于", path: "/about" },
 ] as const;
 
-export const topNavigationOrder = siteNavigation.map((item) => item.key);
 
 export const siteName = policy.siteName;
 export const appName = policy.appName;

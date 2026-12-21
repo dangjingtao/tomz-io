@@ -1,6 +1,7 @@
+import { routeFile as outputFile } from "./route-file.mjs";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { basename, dirname, relative, resolve } from "node:path";
-import { parseMiraDoc } from "@uichat-mira/docs";
+import { parseFolioDoc } from "@uichat-mira/folio";
 import policy from "../site-policy.json" with { type: "json" };
 
 const root = process.cwd();
@@ -32,13 +33,10 @@ function routeFor(sourcePath, doc) {
   return path || "/";
 }
 
-function routeFile(route) {
-  if (route === "/") return resolve(distRoot, "index.html");
-  return resolve(distRoot, route.replace(/^\//, ""), "index.html");
-}
+const routeFile = (route) => outputFile(distRoot, route);
 
 function routeUrl(route) {
-  return `${siteUrl}${expectedBase}${route === "/" ? "/" : `${route}/`}`;
+  return `${siteUrl}${expectedBase}${route}`;
 }
 
 function parseBookManifest(path) {
@@ -95,7 +93,7 @@ const visibleRoutes = new Set(["/", "/about"]);
 const docsByRoute = new Map();
 for (const file of markdownFiles(pagesRoot)) {
   const sourcePath = relative(pagesRoot, file).replace(/\\/g, "/");
-  const doc = parseMiraDoc(sourcePath, readFileSync(file, "utf8"));
+  const doc = parseFolioDoc(sourcePath, readFileSync(file, "utf8"));
   const merge = dataString(doc.data, "merge");
   const mergeIndex = dataString(doc.data, "mergeIndex") === "true";
   if (merge && !mergeIndex) continue;
@@ -158,7 +156,7 @@ if (blogEntry) {
     if (!html.includes('class="article-header"')) failures.push(`博客静态页缺少文章头: ${route}`);
     if (!html.includes("post-meta post-meta-article")) failures.push(`博客静态页缺少作者、日期和分类信息: ${route}`);
     if (!html.includes("author-signature")) failures.push(`博客静态页缺少作者署名区: ${route}`);
-    if (!html.includes('class="top-nav docs-header seo-static-header"')) failures.push(`博客静态页缺少站点导航: ${route}`);
+    if (!html.includes('data-folio-header')) failures.push(`博客静态页缺少站点导航: ${route}`);
     if (doc.date && !html.includes(String(doc.date))) failures.push(`博客静态页缺少发布日期: ${route}`);
     if (doc.group && !html.includes(String(doc.group))) failures.push(`博客静态页缺少文章分类: ${route}`);
   }

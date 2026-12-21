@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="claude">
+<html class="folio-scope" lang="zh-CN" data-theme="claude">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -21,7 +21,8 @@
       if (["claude", "apple", "supabase"].includes(theme)) {
         document.documentElement.dataset.theme = theme;
       }
-      const darkMode = localStorage.getItem("mira-theme");
+      const darkMode = localStorage.getItem("folio-theme-choice") ?? localStorage.getItem("mira-theme");
+      if (darkMode === "dark" || darkMode === "light") localStorage.setItem("folio-theme-choice", darkMode);
       if (darkMode === "dark") {
         document.documentElement.classList.add("dark");
       }

@@ -1,7 +1,8 @@
+import { routeFile } from "./route-file.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseMiraDoc } from "@uichat-mira/docs";
+import { parseFolioDoc } from "@uichat-mira/folio";
 import { collectBookCatalog } from "./generate-book-catalog.mjs";
 import {
   authorNames, canonicalFromHtml, filesUnder, isArticle, jsonLdObjects,
@@ -77,7 +78,7 @@ function sourceMetadata(pagesRoot) {
   const draftIssues = new Set();
   for (const file of filesUnder(pagesRoot).filter((p) => p.endsWith(".md") && !/\/README\.md$/i.test(p))) {
     const source = relative(pagesRoot, file).split(sep).join("/");
-    const doc = parseMiraDoc(source, readFileSync(file, "utf8"));
+    const doc = parseFolioDoc(source, readFileSync(file, "utf8"));
     const meta = doc.data || {};
     if (meta.merge && String(meta.mergeIndex) !== "true") continue;
     const section = source.split("/")[0];
@@ -175,7 +176,7 @@ export function collectJsonFeed({ distRoot, pagesRoot, catalog = collectBookCata
     };
     // A legacy/alias output may declare an already-published canonical.
     // Prefer the file at that canonical route rather than arbitrary scan order.
-    const preferred = file === resolve(distRoot, route.replace(/^\//, ""), "index.html");
+    const preferred = file === routeFile(distRoot, route);
     const previous = records.get(key);
     if (!previous || (preferred && !previous.preferred)) {
       records.set(key, { item, route, issue: source?.issue, modified: modified.date, published: published.date, preferred });

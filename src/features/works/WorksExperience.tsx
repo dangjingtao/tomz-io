@@ -11,7 +11,7 @@ import {
 } from "./work";
 
 function measureHeaderOffset() {
-  const topNav = document.querySelector<HTMLElement>(".top-nav");
+  const topNav = document.querySelector<HTMLElement>("[data-folio-header]");
   const mobileBar = document.querySelector<HTMLElement>(".docs-mobile-bar");
   const topNavHeight = topNav?.getBoundingClientRect().height ?? 0;
   const mobileBarHeight =
@@ -46,7 +46,7 @@ export default function WorksExperience() {
     document.body.style.overflow = "hidden";
 
     const observedElements = [
-      document.querySelector<HTMLElement>(".top-nav"),
+      document.querySelector<HTMLElement>("[data-folio-header]"),
       document.querySelector<HTMLElement>(".docs-mobile-bar"),
     ].filter((element): element is HTMLElement => Boolean(element));
     const resizeObserver =

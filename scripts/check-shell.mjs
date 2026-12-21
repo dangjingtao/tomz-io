@@ -1,0 +1,113 @@
+import { chromium } from "playwright-core";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import assert from "node:assert/strict";
+
+const dir = process.argv[2] ?? "dist";
+const base = process.env.EXPECTED_BASE ? "/tomz-io" : "";
+const port = process.env.PORT || "4546";
+const origin = "http://127.0.0.1:" + port;
+const server = spawn(process.execPath, ["scripts/serve-pages-like.mjs", dir, base || "/", port], {
+  stdio: ["ignore", "pipe", "inherit"],
+});
+let browser;
+try {
+  await Promise.race([
+    once(server.stdout, "data"),
+    once(server, "exit").then(() => {
+      throw Error("Server failed");
+    }),
+  ]);
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM || "/usr/bin/chromium" });
+  const url = origin + base;
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block" });
+  page.setDefaultTimeout(7000);
+  const errors = [],
+    requests = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("request", (r) => {
+    if (r.url().includes("/pagefind/")) requests.push(r.url());
+  });
+  await page.route("**/*", (r) => (new URL(r.request().url()).origin === origin ? r.continue() : r.abort()));
+  await page.goto(url + "/");
+  await page.locator(".home-v1-hero").waitFor();
+  const header = page.locator("[data-folio-header]");
+  assert.equal(await header.count(), 1);
+  assert.equal(await page.locator(".folio-footer").count(), 1);
+  await header.locator('[data-folio-action="theme"]:visible').click();
+  await page.reload();
+  await page.locator("html.dark .home-v1-hero").waitFor();
+  await page.keyboard.press("Control+k");
+  const input = page.getByRole("combobox");
+  await input.dispatchEvent("compositionstart");
+  await input.fill("物质为什么会醒来");
+  assert.equal(requests.length, 0);
+  await input.dispatchEvent("compositionend");
+  await page.getByRole("option").first().waitFor();
+  assert(requests.length > 0);
+  await input.press("Enter");
+  await page.waitForURL(url + "/blogs/shared-thinking/matter-awakens");
+  await page.locator(".article-header").first().waitFor();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() =>
+    Object.defineProperty(navigator, "share", {
+      value: async (data) => {
+        window.shared = data;
+      },
+    }),
+  );
+  await page.locator(".share-button").first().click();
+  assert.equal(await page.evaluate(() => window.shared?.url), page.url());
+  console.log("Search and theme", page.url());
+  for (const width of [1440, 768, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const path of [
+      "/",
+      "/blogs",
+      "/weekly",
+      "/weekly/014",
+      "/projects",
+      "/works",
+      "/books",
+      "/submissions",
+      "/about",
+    ]) {
+      const res = await page.goto(url + path);
+      assert.equal(res.status(), 200);
+      await page.locator("#tomz-page > *").first().waitFor({ state: "attached" });
+      await page.locator("[data-folio-action=theme]").first().waitFor({ state: "attached" });
+      assert(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        path + " overflow " + width,
+      );
+    }
+    if (width === 1440) {
+      for (const trigger of await header.locator(".folio-nav-menu > summary").all()) {
+        await trigger.click();
+        const box = await header.locator(".folio-nav-menu[open] .folio-nav-menu__panel").boundingBox();
+        assert(box && box.x >= 0 && box.x + box.width <= width, JSON.stringify(box));
+        await page.keyboard.press("Escape");
+        assert.equal(await header.locator("details[open]").count(), 0);
+      }
+    } else {
+      await header.locator(".folio-mobile-menu-button").click();
+      await header.locator("[data-folio-action=search]:visible").click();
+      await input.fill("Mira");
+      await page.getByRole("option").first().waitFor();
+      await input.press("Escape");
+      assert.equal(await page.locator("dialog[open]").count(), 0);
+    }
+    console.log("Navigation", width);
+  }
+  assert.deepEqual(errors, []);
+  const plain = await browser.newPage({ javaScriptEnabled: false, serviceWorkers: "block" });
+  await plain.route("**/*", (r) => (new URL(r.request().url()).origin === origin ? r.continue() : r.abort()));
+  await plain.goto(url + "/blogs");
+  const article = plain.locator('#tomz-page a[href$="/matter-awakens"]').first();
+  await article.click({ timeout: 5000 });
+  assert((await plain.locator(".markdown").first().innerText()).length > 150);
+  console.log("Script-free archive OK");
+} finally {
+  await browser?.close();
+  server.kill();
+}

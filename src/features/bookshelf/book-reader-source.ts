@@ -1,5 +1,5 @@
-import { extractHeadings, type MiraHeading } from "@uichat-mira/docs";
-import { slug } from "../../utils/slug";
+import { extractHeadings, type FolioHeading } from "@uichat-mira/folio";
+
 
 export type BookReaderHeading = { id: string; text: string };
 
@@ -34,14 +34,7 @@ export function bookReaderHeadings(
   title: string,
 ): BookReaderHeading[] {
   const normalized = normalizeBookArticleSource(source, title);
-  const seen = new Set<string>();
-
   return extractHeadings(normalized)
-    .filter((heading: MiraHeading) => heading.depth === 2)
-    .flatMap((heading: MiraHeading) => {
-      const id = slug(heading.text);
-      if (!id || seen.has(id)) return [];
-      seen.add(id);
-      return [{ id, text: heading.text }];
-    });
+    .filter((heading: FolioHeading) => heading.depth === 2)
+    .map(({ id, text }) => ({ id, text }));
 }

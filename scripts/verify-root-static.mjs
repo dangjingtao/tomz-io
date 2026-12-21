@@ -1,6 +1,7 @@
+import { routeFile as outputFile } from "./route-file.mjs";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { relative, resolve } from "node:path";
-import { parseMiraDoc } from "@uichat-mira/docs";
+import { parseFolioDoc } from "@uichat-mira/folio";
 import policy from "../site-policy.json" with { type: "json" };
 
 const root = process.cwd();
@@ -30,14 +31,10 @@ function routeFor(sourcePath, doc) {
   return path || "/";
 }
 
-function routeFile(route) {
-  return route === "/"
-    ? resolve(distRoot, "index.html")
-    : resolve(distRoot, route.replace(/^\//, ""), "index.html");
-}
+const routeFile = (route) => outputFile(distRoot, route);
 
 function routeUrl(route) {
-  return `${siteUrl}${route === "/" ? "/" : `${route}/`}`;
+  return `${siteUrl}${route}`;
 }
 
 for (const removedRoot of removedRoots) {
@@ -50,7 +47,7 @@ for (const category of removedBlogCategories) {
 const visibleRoutes = new Set(["/"]);
 for (const file of markdownFiles(pagesRoot)) {
   const sourcePath = relative(pagesRoot, file).replaceAll("\\", "/");
-  const doc = parseMiraDoc(sourcePath, readFileSync(file, "utf8"));
+  const doc = parseFolioDoc(sourcePath, readFileSync(file, "utf8"));
   const merge = dataString(doc.data, "merge");
   const mergeIndex = dataString(doc.data, "mergeIndex") === "true";
   if (merge && !mergeIndex) continue;

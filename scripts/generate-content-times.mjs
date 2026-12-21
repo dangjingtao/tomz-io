@@ -7,7 +7,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, relative, resolve } from "node:path";
-import { parseMiraDoc } from "@uichat-mira/docs";
+import { parseFolioDoc } from "@uichat-mira/folio";
 import { normalizedDateOnly } from "./content-date.mjs";
 
 const root = process.cwd();
@@ -130,7 +130,7 @@ for (const file of markdownFiles(pagesRoot)) {
   const repositoryPath = relative(root, file).replace(/\\/g, "/");
   const sourcePath = relative(pagesRoot, file).replace(/\\/g, "/");
   const source = readFileSync(file, "utf8");
-  const doc = parseMiraDoc(sourcePath, source);
+  const doc = parseFolioDoc(sourcePath, source);
   const external = externalHistory[sourcePath];
   const raw = external
     ? ""

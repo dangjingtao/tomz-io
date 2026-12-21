@@ -3,7 +3,7 @@ import { FileQuestion } from "lucide-react";
 import { Link } from "react-router-dom";
 import RenderedMarkdown from "../../components/RenderedMarkdown";
 import ShareButton from "../../components/ShareButton";
-import { allDocs } from "../../content/mira-docs-adapter";
+import { allDocs } from "../../content/publication-data";
 import { buildDocumentContext } from "../../content/document-context";
 import type { SiteArea } from "../../types/site";
 import { renderMarkdown } from "../../utils/markdown";
@@ -123,7 +123,7 @@ export function AreaPage({ area }: { area: SiteArea }) {
 export function DocPage({ path }: { path: string }) {
   const doc = allDocs.find((item) => item.path === path) || allDocs[0];
   const { previous, next } = buildDocumentContext(doc, allDocs);
-  const html = useMemo(() => renderMarkdown(doc.source), [doc.source]);
+  const html = useMemo(() => renderMarkdown(doc.body), [doc.body]);
   if (doc.root === "weekly") {
     return (
       <WeeklyIssuePage

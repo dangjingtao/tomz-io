@@ -21,9 +21,13 @@ import "./apple.theme.css";
 import "./Supabase.theme.css";
 import "./tailwind.css";
 import "./styles.css";
+import "@uichat-mira/folio/styles/tokens.css";
+import "@uichat-mira/folio/styles/header.css";
+import "@uichat-mira/folio/styles/footer.css";
+import "@uichat-mira/folio/styles/search.css";
 import "./styles/site-header.css";
 import "./styles/pwa-update.css";
-import "./styles/search-overlay.css";
+
 import "./styles/not-found.css";
 import "./styles/about-page.css";
 import "./homepage.css";
@@ -38,15 +42,6 @@ import "./weekly-shell.css";
 import "./features/works/works-experience.css";
 import "./features/works/works-sprite.css";
 import "./features/works/works-route-fixes.css";
-
-const themeKey = "mira-color-theme";
-const defaultTheme = "claude";
-const savedTheme =
-  typeof window !== "undefined" ? window.localStorage.getItem(themeKey) : null;
-const initialTheme =
-  savedTheme === "claude" || savedTheme === "apple" || savedTheme === "supabase"
-    ? savedTheme
-    : defaultTheme;
 
 // Keep the deployment root aligned with BrowserRouter's basename. GitHub Pages
 // mounts the app at /tomz-io/; stripping that final slash makes the basename
@@ -85,7 +80,7 @@ if (normalizedBuildBase !== "/" && window.location.pathname === normalizedBuildB
   }
 }
 
-document.documentElement.dataset.theme = initialTheme;
+
 
 const pwaDisabled = import.meta.env.VITE_DISABLE_PWA === "1";
 if (pwaDisabled || isWeChatBrowser(navigator.userAgent)) {
@@ -127,7 +122,7 @@ if (pwaDisabled || isWeChatBrowser(navigator.userAgent)) {
   });
 }
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
+ReactDOM.createRoot(document.getElementById("tomz-page")!).render(
   <React.StrictMode>
     <BrowserRouter basename={buildBase}>
       <App />

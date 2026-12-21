@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ChevronDown, ChevronUp, Menu, X } from "lucide-react";
 import { Link, Outlet, useLocation } from "react-router-dom";
-import { allDocs, type Doc } from "../../content/mira-docs-adapter";
+import { allDocs, type Doc } from "../../content/publication-data";
 import type { SiteArea } from "../../types/site";
 import { useActiveHeading } from "../../hooks/useActiveHeading";
 import { decodedPathname } from "../../utils/paths";

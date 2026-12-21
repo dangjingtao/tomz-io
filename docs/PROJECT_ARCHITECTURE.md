@@ -25,14 +25,14 @@ Tomz.io 是个人主站和长期出版空间，不是单一博客模板。
 
 本仓库原生源内容位于 `src/pages/`。外部项目 Book 是例外：其内容真相保留在项目仓库，tomz.io 只在 CI 工作区按精确 commit SHA 临时导入，导入结果不提交回本仓库。
 
-MiraDocs Vite 插件读取 Markdown 后，运行时数据主要经过：
+Folio Vite 插件读取 Markdown 后，运行时数据主要经过：
 
 ~~~text
 src/pages/**
   ↓
-@uichat-mira/docs
+@uichat-mira/folio
   ↓
-src/content/mira-docs-adapter.ts
+src/content/publication.ts
   ↓
 site model / feature pages / bookshelf
   ↓
@@ -41,7 +41,7 @@ React 页面
 
 适配层统一 route / root / directory、作者字段、Tag canonicalization、Book 归属、内容时间、headings 与 merged content。不要在不同页面组件重新发明一套内容解析逻辑。
 
-顶部公开导航由 `src/site.config.ts` 的 `siteNavigation` 提供单一真相源；运行时 Header、MiraDocs 静态页面以及 Vite 生成的静态首页 / 书架都消费同一配置，不应再维护平行导航数组。
+顶部公开导航由 `src/site.config.ts` 的 `siteNavigation` 提供单一真相源；运行时 Header、Folio 静态页面以及 Vite 生成的静态首页 / 书架都消费同一配置，不应再维护平行导航数组。
 
 ## 3. 六个内容根
 
@@ -96,7 +96,7 @@ scripts/import-external-book.mjs
         ↓
 CI workspace: src/pages/books/<book-id>/**
         ↓
-现有 MiraDocs / Bookshelf / static SEO
+现有 Folio / Bookshelf / static SEO
 ~~~
 
 边界：
@@ -127,7 +127,7 @@ src/content/content-times.generated.ts
 
 运行时通过 `src/content/content-time.ts` 读取派生结果。
 
-静态构建完成后，`scripts/apply-content-times-to-static.mjs` 把同一套时间写回可见 HTML / JSON-LD / sitemap 等静态输出。blogs、submissions 与 weekly 统一按文章元数据处理。
+静态构建时，`folio-static.ts` 将同一套时间传给 Folio，直接生成可见 HTML / JSON-LD / sitemap 等静态输出。blogs、submissions 与 weekly 统一按文章元数据处理。
 
 正式语义：
 
@@ -205,7 +205,7 @@ GITHUB_TOKEN
 
 ~~~text
 generate:content-times
-→ verify:mira-docs
+→ verify:folio
 → generate:home-recent
 → generate:home-focus
 → tsc -b
@@ -216,8 +216,7 @@ Root production build：
 ~~~text
 prepare:site
 → vite build
-→ apply-content-times-to-static
-→ generate:rss
+→ generate:rss → generate:book-catalog → generate:json-feed → generate:feed-discovery → generate:search
 ~~~
 
 GitHub Pages build：
@@ -225,8 +224,7 @@ GitHub Pages build：
 ~~~text
 prepare:site
 → vite build --mode github-pages
-→ apply-content-times-to-static
-→ generate:rss
+→ generate:rss → generate:book-catalog → generate:json-feed → generate:feed-discovery → generate:search
 ~~~
 
 两种模式共享内容、静态 SEO 与 RSS 逻辑，主要差别是 base：
@@ -239,9 +237,9 @@ prepare:site
 主要入口：
 
 ~~~text
-mira-docs-static.ts
+folio-static.ts
 vite.config.ts
-scripts/apply-content-times-to-static.mjs
+scripts/generate-search.mjs
 scripts/generate-rss.mjs
 scripts/verify-rss.mjs
 ~~~
@@ -398,7 +396,7 @@ unit tests
 → external book importer tests
 → production external book import
 → media production scan（不上传、不改源码）
-→ MiraDocs parse / route uniqueness
+→ Folio parse / route uniqueness
 → root build
 → root static output
 → GitHub Pages build

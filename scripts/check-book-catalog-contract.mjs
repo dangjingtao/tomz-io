@@ -5,8 +5,8 @@ import { join } from "node:path";
 import { collectBookCatalog } from "./generate-book-catalog.mjs";
 
 const root = mkdtempSync(join(tmpdir(), "tomz-book-catalog-contract-"));
-const index = join(root, "books/index.html");
-const book = join(root, "books/agent/index.html");
+const index = join(root, "books.html");
+const book = join(root, "books/agent.html");
 mkdirSync(join(root, "books/agent"), { recursive: true });
 const listing = '<article class="area-overview-card"><h2><a href="/books/agent">Agent</a></h2></article>';
 const base = {

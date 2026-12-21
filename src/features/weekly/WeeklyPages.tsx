@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import RenderedMarkdown from "../../components/RenderedMarkdown";
 import { useActiveHeading } from "../../hooks/useActiveHeading";
 import ShareButton from "../../components/ShareButton";
-import { allDocs, compareWeeklyDocs, type Doc } from "../../content/mira-docs-adapter";
+import { allDocs, compareWeeklyDocs, type Doc } from "../../content/publication-data";
 import type { SiteArea } from "../../types/site";
 import { getDocAuthorLabel } from "../../utils/authors";
 import { appBase } from "../../utils/paths";
@@ -247,7 +247,7 @@ export function WeeklyIssuePage({
   const issuePath = issueIndex?.path || weeklyIssuePath(doc);
   const resolvedHtml = resolveWeeklyMarkdownUrls(html);
   const mobileIssueCover = isIssueIndex && doc.cover?.trim() ? resolveCoverSource(doc) : "";
-  const firstInlineImage = doc.source.trimStart().match(/^!\[[^\]]*\]\(([^)\s]+)\)/)?.[1];
+  const firstInlineImage = doc.body.trimStart().match(/^!\[[^\]]*\]\(([^)\s]+)\)/)?.[1];
   const duplicatesMobileCover = Boolean(mobileIssueCover && firstInlineImage === doc.cover?.trim());
   const activeHeading = useActiveHeading(doc.headings, {
     enabled: doc.headings.length > 0,

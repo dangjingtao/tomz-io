@@ -1,3 +1,4 @@
+import { routeFile } from "./route-file.mjs";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve, join } from "node:path";
@@ -39,7 +40,7 @@ function coverUrl(value) {
  * No parallel book manifest parser, RSS parser, or manually maintained catalog.
  */
 export function collectBookCatalog(distRoot) {
-  const rootIndex = join(distRoot, "books/index.html");
+  const rootIndex = routeFile(distRoot, "/books");
   if (!existsSync(rootIndex)) throw new Error("Missing static bookshelf page");
   const listHtml = readFileSync(rootIndex, "utf8");
   const ids = [...listHtml.matchAll(/<h2>\s*<a href=["'][^"']*\/books\/([a-z0-9-]+)\/?["']/g)]
@@ -49,7 +50,7 @@ export function collectBookCatalog(distRoot) {
   }
   const books = ids.map((id) => {
     if (!ID.test(id)) throw new Error("Invalid book ID: " + id);
-    const pagePath = join(distRoot, "books", id, "index.html");
+    const pagePath = routeFile(distRoot, "/books/" + id);
     if (!existsSync(pagePath)) throw new Error("Missing book page: " + id);
     const page = readFileSync(pagePath, "utf8");
     const meta = jsonLd(page).find((x) => x?.["@type"] === "CollectionPage");

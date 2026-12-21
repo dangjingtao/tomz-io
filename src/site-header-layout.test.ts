@@ -7,8 +7,10 @@ describe("Site header desktop dropdown layout contract", () => {
     const cssPath = fileURLToPath(new URL("./styles/site-header.css", import.meta.url));
     const css = readFileSync(cssPath, "utf8");
 
-    expect(css).toMatch(/\.menu-dropdown-panel\s*\{[^}]*display:\s*none/);
-    expect(css).toMatch(/\.menu-dropdown\.open \.menu-dropdown-panel\s*\{[^}]*display:\s*grid/);
-    expect(css).toMatch(/\.about-nav-dropdown \.blog-nav-panel\s*\{[^}]*left:\s*auto[^}]*right:\s*-10px/);
+    expect(css).toMatch(
+      /\.folio-nav-menu:not\(\[open\]\) > \.folio-nav-menu__panel\s*\{[^}]*display:\s*none/,
+    );
+    expect(css).toMatch(/li:first-child \.folio-nav-menu__panel\s*\{[^}]*left:\s*0/);
+    expect(css).toMatch(/li:last-child \.folio-nav-menu__panel\s*\{[^}]*right:\s*0[^}]*left:\s*auto/);
   });
 });

@@ -12,7 +12,7 @@ function write(path, data) {
 function published(route, article, { canonical = `https://tomz.io${route}/`, rawJson } = {}) {
   const script = rawJson ?? JSON.stringify({ "@type": "Article", url: canonical, ...article });
   const html = `<html><head><link rel="canonical" href="${canonical}"><script type="application/ld+json">${script}</script></head><body></body></html>`;
-  write(join(distRoot, route.replace(/^\//, ""), "index.html"), html);
+  write(join(distRoot, route + ".html"), html);
 }
 function source(path, meta) {
   write(join(pagesRoot, path), `---\ntitle: "Test"\n${meta}\n---\n# Test\n`);

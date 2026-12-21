@@ -1,14 +1,12 @@
 import { useEffect, useMemo } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { allDocs, compareBlogDocs } from "./content/mira-docs-adapter";
+import { allDocs, compareBlogDocs } from "./content/publication-data";
 import { homeFocusSnapshot } from "./content/home-focus.generated";
 import { homeRecentSnapshot, type HomeRecentItem } from "./content/home-recent.generated";
 import { MobileHeroGalaxy } from "./components/MobileHeroGalaxy";
 import { SitemapGalaxy, type SitemapGalaxyData } from "./components/SitemapGalaxy";
 import { githubProfileUrl, homeIntro, siteName } from "./site.config";
-
-const tomzWordmarkSrc = `${import.meta.env.BASE_URL}brand/tomz-wordmark.png`;
 
 const blogGalaxyData: SitemapGalaxyData = (() => {
   const docs = allDocs
@@ -37,22 +35,6 @@ const blogGalaxyData: SitemapGalaxyData = (() => {
     })),
   };
 })();
-
-export function HomepageFooter() {
-  return (
-    <footer className="home-v1-footer">
-      <div className="wrap home-v1-footer-inner">
-        <div className="home-v1-footer-primary">
-          <img className="home-v1-footer-logo" src={tomzWordmarkSrc} alt="Tomz.io" />
-          <p className="home-v1-footer-built">
-            Built with <a href="https://dangjingtao.github.io/mira-docs/">@uichat-mira/docs</a>.
-          </p>
-        </div>
-        <p className="home-v1-footer-copyright">Copyright © 2026 {siteName}</p>
-      </div>
-    </footer>
-  );
-}
 
 function RecentItem({ item }: { item: HomeRecentItem }) {
   const content = (

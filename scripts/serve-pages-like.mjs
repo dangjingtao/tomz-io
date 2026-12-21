@@ -16,6 +16,8 @@ const contentTypes = {
   ".svg": "image/svg+xml",
   ".txt": "text/plain; charset=utf-8",
   ".webp": "image/webp",
+  ".pagefind": "application/wasm",
+  ".woff2": "font/woff2",
   ".xml": "application/xml; charset=utf-8",
 };
 
@@ -32,6 +34,8 @@ function fileCandidate(pathname) {
 
   if (existsSync(direct) && statSync(direct).isFile()) return direct;
 
+  const clean = direct + ".html";
+  if (direct !== root && existsSync(clean) && statSync(clean).isFile()) return clean;
   const index = resolve(direct, "index.html");
   if (existsSync(index) && statSync(index).isFile()) return index;
 
@@ -60,6 +64,12 @@ const server = createServer((request, response) => {
     return;
   }
 
+  if (pathname.endsWith("/") && pathname !== mount + "/" && fileCandidate(pathname.slice(0, -1))?.endsWith(".html")) {
+    const url = new URL(request.url, "http://127.0.0.1");
+    response.writeHead(308, { Location: url.pathname.slice(0, -1) + url.search });
+    response.end();
+    return;
+  }
   const file = fileCandidate(pathname);
   if (file) {
     sendFile(response, file);

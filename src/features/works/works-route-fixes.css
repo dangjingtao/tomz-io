@@ -3,43 +3,22 @@
 }
 
 :root.works-route:not(.dark) body,
-:root.works-route:not(.dark) .top-nav,
+:root.works-route:not(.dark) .folio-header,
 :root.works-route:not(.dark) .docs-mobile-bar,
-:root.works-route:not(.dark) .mobile-header-panel,
 :root.works-route:not(.dark) .mobile-docs-drawer,
-:root.works-route:not(.dark) .mobile-page-toc,
-:root.works-route:not(.dark) .menu-dropdown-panel {
+:root.works-route:not(.dark) .mobile-page-toc {
   color: var(--ink);
   background: var(--canvas);
   border-color: var(--hairline);
 }
 
-:root.works-route:not(.dark) .top-nav,
+:root.works-route:not(.dark) .folio-header,
 :root.works-route:not(.dark) .docs-mobile-bar {
   box-shadow: none;
 }
 
-:root.works-route:not(.dark) .mobile-menu-button,
-:root.works-route:not(.dark) .theme-toggle,
-:root.works-route:not(.dark) .site-search,
-:root.works-route:not(.dark) .mobile-theme-picker button {
-  color: var(--ink);
-  background: var(--canvas);
-  border-color: var(--hairline);
-}
-
-:root.works-route:not(.dark) .menu a,
-:root.works-route:not(.dark) .menu-dropdown-trigger,
-:root.works-route:not(.dark) .docs-mobile-bar button,
-:root.works-route:not(.dark) .mobile-header-links > a,
-:root.works-route:not(.dark) .mobile-header-group > a {
+:root.works-route:not(.dark) .docs-mobile-bar button {
   color: var(--body-c);
-}
-
-:root.works-route:not(.dark) .brand,
-:root.works-route:not(.dark) .mobile-header-group strong,
-:root.works-route:not(.dark) .mobile-theme-picker strong {
-  color: var(--ink);
 }
 
 :root.works-route.dark {
@@ -51,46 +30,19 @@
   background-image: none;
 }
 
-:root.works-route.dark .top-nav,
+:root.works-route.dark .folio-header,
 :root.works-route.dark .docs-mobile-bar,
-:root.works-route.dark .mobile-header-panel,
 :root.works-route.dark .mobile-docs-drawer,
-:root.works-route.dark .mobile-page-toc,
-:root.works-route.dark .menu-dropdown-panel {
+:root.works-route.dark .mobile-page-toc {
   color: var(--ink);
   background: var(--canvas);
   border-color: var(--hairline);
 }
 
-:root.works-route.dark .menu a,
-:root.works-route.dark .menu-dropdown-trigger,
-:root.works-route.dark .docs-mobile-bar button,
-:root.works-route.dark .mobile-header-links > a,
-:root.works-route.dark .mobile-header-group > a,
-:root.works-route.dark .brand,
-:root.works-route.dark .mobile-header-group strong,
-:root.works-route.dark .mobile-theme-picker strong {
+:root.works-route.dark .docs-mobile-bar button {
   color: var(--ink);
 }
 
-:root.works-route.dark .mobile-menu-button,
-:root.works-route.dark .theme-toggle,
-:root.works-route.dark .site-search,
-:root.works-route.dark .mobile-theme-picker button {
-  color: var(--ink);
-  background: var(--canvas);
-  border-color: var(--hairline);
-}
-
-/* 恢复与全局一致的导航高亮：当前项、下拉触发器 hover/open 的主题色 */
-:root.works-route:not(.dark) .menu a.active,
-:root.works-route:not(.dark) .menu-dropdown-trigger:hover,
-:root.works-route:not(.dark) .menu-dropdown.open .menu-dropdown-trigger,
-:root.works-route.dark .menu a.active,
-:root.works-route.dark .menu-dropdown-trigger:hover,
-:root.works-route.dark .menu-dropdown.open .menu-dropdown-trigger {
-  color: var(--primary-active);
-}
 
 .works-experience {
   inset: var(--works-header-offset, 64px) 0 0;

@@ -1181,6 +1181,6 @@
 }
 
 /* Claude theme component overrides: keep Markdown and shared chrome on the same semantic palette. */
-.top-nav{background:var(--canvas);backdrop-filter:none}
+
 
 .docnav li a{border-radius:var(--r-sm)}

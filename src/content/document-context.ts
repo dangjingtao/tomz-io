@@ -1,4 +1,4 @@
-import type { Doc } from "./mira-docs-adapter";
+import type { Doc } from "./publication-data";
 
 export type DocumentContext = {
   previous?: Doc;
