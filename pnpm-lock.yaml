@@ -54,9 +54,6 @@ importers:
       '@tailwindcss/vite':
         specifier: ^4.3.2
         version: 4.3.2(vite@7.3.6(@types/node@26.1.1)(jiti@2.7.0)(lightningcss@1.32.0)(terser@5.49.0)(yaml@2.9.0))
-      '@types/d3-force':
-        specifier: 3.0.10
-        version: 3.0.10
       '@types/node':
         specifier: ^26.1.1
         version: 26.1.1
@@ -75,9 +72,6 @@ importers:
       cheerio:
         specifier: 1.2.0
         version: 1.2.0
-      d3-force:
-        specifier: 3.0.0
-        version: 3.0.0
       minisearch:
         specifier: 7.2.0
         version: 7.2.0

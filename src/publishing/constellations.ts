@@ -1,45 +1,22 @@
-import { ideaThemes, type Idea } from "../content/idea-evidence.ts";
-import type { Doc } from "../content/publication";
+import type { Idea } from "../content/idea-evidence.ts";
 import { digest } from "./idea-source.ts";
 
-export type Star = {
-  key: string;
-  doc: Doc;
-  lines: Idea[];
-  theme: Idea["theme"];
-};
+export type StarIndex = Record<
+  string,
+  {
+    key: string;
+    links: { id: string; to: string; kind: Idea["kind"] }[];
+  }
+>;
 
-export function partner(row: Idea, path: string) {
-  return row.from === path ? row.to : row.from;
-}
-
-export function buildConstellations(relations: Idea[], docs: Map<string, Doc>) {
-  const stars = new Map<string, Star>();
-  for (const row of relations) {
-    for (const path of [row.from, row.to]) {
-      const doc = docs.get(path);
-      if (!doc) throw Error("Missing idea source: " + path);
-      const star = stars.get(path) ?? {
-        doc,
-        key: "star-" + digest(path).slice(0, 12),
-        lines: [] as Idea[],
-        theme: row.theme,
-      };
-      star.lines.push(row);
-      stars.set(path, star);
+// The article trails and the interactive map share these exact, stable anchors.
+export function buildConstellations(relations: Idea[]) {
+  const stars: StarIndex = {};
+  for (const { id, from, to, kind } of relations) {
+    for (const path of [from, to]) {
+      const star = (stars[path] ??= { key: "star-" + digest(path).slice(0, 12), links: [] });
+      star.links.push({ id, to: path === from ? to : from, kind });
     }
   }
-  for (const star of stars.values()) {
-    const count = new Map<Idea["theme"], number>();
-    for (const row of star.lines) count.set(row.theme, (count.get(row.theme) || 0) + 1);
-    star.theme = [...count].sort((a, b) => b[1] - a[1])[0][0];
-  }
-  const groups = ideaThemes
-    .map((theme) => ({
-      theme,
-      lines: relations.filter((row) => row.theme === theme),
-    }))
-    .filter((group) => group.lines.length);
-  return { stars, groups, relations };
+  return stars;
 }
-export type Constellations = ReturnType<typeof buildConstellations>;

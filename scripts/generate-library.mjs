@@ -1,5 +1,4 @@
-// Resolve the saved evidence against this checkout. Build the two layouts
-// offline so neither the force simulation nor the corpus ships to the reader.
+// Only verified relations are published. The article index stays separate from the lazy reading data.
 import { writeFileSync } from "node:fs";
 import { renderFolioMarkdown } from "@uichat-mira/folio";
 import { books, publications } from "./public-sources.mjs";
@@ -8,7 +7,6 @@ import { ideaSource } from "../src/publishing/idea-source.ts";
 import { currentIdeas } from "../src/content/idea-evidence.ts";
 import saved from "../src/content/ideas.json" with { type: "json" };
 import { buildConstellations } from "../src/publishing/constellations.ts";
-import { sky } from "../src/publishing/sky.ts";
 import policy from "../site-policy.json" with { type: "json" };
 
 const byPath = new Map(publications.map((p) => [p.index.path, p]));
@@ -29,24 +27,9 @@ const { current, stale } = currentIdeas(saved, (path) => {
   }
   return evidence.get(path);
 });
-const graph = buildConstellations(current, new Map(publications.map(({ index }) => [index.path, index])));
-const { desktop, mobile, rows } = sky(graph);
-const stars = Object.fromEntries(
-  [...graph.stars].map(([path, star]) => [
-    path,
-    {
-      key: star.key,
-      links: star.lines.map(({ from, to, kind, id }) => ({ to: path === from ? to : from, kind, id })),
-    },
-  ]),
-);
+const stars = buildConstellations(current);
 const write = (name, data) =>
   writeFileSync("src/content/" + name + ".generated.json", JSON.stringify(data) + "\n");
 write("library", { books, stars });
-write("sky", {
-  desktop: Object.fromEntries(desktop),
-  mobile: Object.fromEntries(mobile),
-  visible: rows.map((r) => r.id),
-  current,
-});
-console.log("Verified", current.length, "connections,", graph.stars.size, "works. Withheld:", stale);
+write("sky", { current });
+console.log("Verified", current.length, "connections,", Object.keys(stars).length, "works. Withheld:", stale);

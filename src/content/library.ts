@@ -7,9 +7,9 @@ import { projectIndex } from "./projects";
 import links from "./project-links.json";
 import edition from "./library.generated.json";
 import { authorLink, publishedDay } from "../features/blog/writing";
+import type { StarIndex } from "../publishing/constellations";
 
-type Star = { key: string; links: { to: string; kind: string; id: string }[] };
-export const stars: Record<string, Star> = edition.stars;
+export const stars = edition.stars as StarIndex;
 export const manifests = edition.books as BookManifest[];
 export function library(docs: Doc[]) {
   const byPath = new Map(docs.map((d) => [d.path, d]));

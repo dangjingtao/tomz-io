@@ -47,6 +47,7 @@
     "src/content/visibility.ts",
     "src/content/idea-evidence.ts",
     "src/features/library/*.tsx",
+    "src/features/library/*.ts",
     "src/features/bookshelf/BookshelfHub.tsx",
     "src/features/bookshelf/MobileBookToc.tsx",
     "src/features/bookshelf/book-reader-source.ts",

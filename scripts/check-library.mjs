@@ -82,7 +82,25 @@ for (const path of ["/archive", "/ideas"]) {
         url,
       );
   }
-  if (path === "/ideas") assert.equal($(".parallel").length, edition.current.length);
+  if (path === "/ideas") {
+    assert.equal($(".parallel").length, edition.current.length);
+    for (const row of edition.current) {
+      const id = "#read-" + row.id;
+      const originals = links($, id + " .parallel figcaption a");
+      const quotes = $(id + " blockquote")
+        .map((_, el) => $(el).text())
+        .get();
+      assert.deepEqual(
+        new Map(originals.map((path, i) => [path, quotes[i]])),
+        new Map([
+          [base + row.from, row.source],
+          [base + row.to, row.target],
+        ]),
+        id,
+      );
+      if (row.kind === "citation") assert.equal(originals[0], base + row.from);
+    }
+  }
 }
 const art = links(page("/works/yuguang-vol-1"), ".comic-launch nav a");
 assert.equal(art.length, comic.expectedPages);
