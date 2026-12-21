@@ -86,6 +86,14 @@ jobs:
       - name: Apply R2 media URLs to production build workspace
         run: pnpm run media:apply
 
+      - name: Restore incremental public idea decisions
+        uses: actions/cache@v4
+        with:
+          path: .mira-cache/ideas-build/state.json
+          key: tomz-ideas-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            tomz-ideas-v1-
+
       - name: Build production site
         run: pnpm run build
         env:

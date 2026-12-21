@@ -104,7 +104,11 @@ src/pages/books/<book-id>/
 
 `src/content/ideas.json` 保存两端原句、文本摘要值和关联类型。构建时核验来源与正文，撤下变更或缺失的证据。原文引用须有真实链接，推断单独标识。星图按当前作品展开直接关联，手机下方和桌面右侧显示同一问题及原句。换中心和对读沿用文章页星标、对读及主题锚点。没有后续直连时可以单独切换到同主题问题，不增加证据。地图短名和引用导读由 `src/features/library/idea-copy.ts` 提供，全文标题和原句仍取自出版索引与已核验证据。无脚本时按主题提供所有问题和静态原文链接。
 
-构建后运行 `pnpm run ideas:index` 可更新本地增量索引。若有单独审阅的结构化结果，先用 `pnpm run ideas:update dist <batch.json>` 检查，显式加 `--apply` 才更新证据。常规构建不会调用模型生成关联。
+`prepare:site` 在 Folio 校验后运行 `generate:library --infer`。星图复用首页的 OpenCode 配置、结构化输出适配器和隔离运行时，独立判断是否需要推理。`HOMEPAGE_AI_FORCE` 只影响首页。日常开发、测试和未配置密钥的预览只核验已提交或本地缓存的关联。
+
+`scripts/ideas/publications.mjs` 从本次公开出版物提取证据，排除周刊目录和投稿者索引。首次构建从全库挑选最多两对作品。此后只为新增或证据变化的作品各选至多两对，排除已有链接、已核验的关联及已否决的组合。没有变化和待处理项时不请求模型。每次构建最多提交一批两对，超出的留待后续构建。模型只收到标题和每篇至多四句原文，返回取舍、原句编号、主题、问题与理由。构建器从原文取句，校验作品、引文和固定链接后才发布推断。请求超时（45 秒）或校验失败会保留原有有效证据，失败项重新排队，下次只尝试一对。
+
+生产工作流通过 Actions Cache 复用 `.mira-cache/ideas-build/state.json`，其中只有公开作品指纹、候选标记与采纳或否决结果。缓存失效后从仓库快照重新开始。构建不会回写 Git。若需长期保留新关联，在构建后运行 `pnpm run ideas:update dist <batch.json>` 检查审阅过的批次，显式加 `--apply` 才更新 `src/content/ideas.json`。独立的 `pnpm run ideas:index` 仍可更新本地检索索引。
 
 
 ### External Book
@@ -184,7 +188,7 @@ modifiedAt  = 正文源最近一次真实 Git 修改
 
 ### 5.3 AI 协议
 
-首页生成器不直接维护 provider endpoint。生产构建会安装与 Mira Organization AI Review 同版本的隔离 OpenCode runtime / SDK，由共享适配器 `scripts/homepage-ai-opencode.mjs` 创建 OpenCode session，并用 `provider + model` route 发起请求。
+首页和星图生成器共用模型通道，均不直接维护 provider endpoint。生产构建会安装与 Mira Organization AI Review 同版本的隔离 OpenCode runtime / SDK，由共享适配器 `scripts/homepage-ai-opencode.mjs` 创建 OpenCode session，并用 `provider + model` route 发起请求。
 
 当前生产 route：
 
@@ -219,6 +223,7 @@ GITHUB_TOKEN
 ~~~text
 generate:content-times
 → verify:folio
+→ generate:library --infer
 → generate:home-focus
 → generate:song
 → tsc -b
@@ -437,6 +442,8 @@ PR 另有统一 AI Review Gate；其 provider / fallback 规则以当前 `.githu
 - `src/content/content-times.generated.ts`
 - `src/song.generated/`
 - `src/content/home-focus.generated.ts`
+- `src/content/library.generated.json` 和 `src/content/sky.generated.json`
+- `.mira-cache/ideas-build/state.json`
 - `.mira-cache/content-times.json`
 - `.mira-cache/media-r2/**`
 - `dist/**`

@@ -56,6 +56,7 @@
     "/weekly/007/francis-halzen-icecube": "64113ceb5644a31be30c9ff3002796d03fb22baf3b7bb8184db347e6a59fe2e7",
     "/weekly/008/impossible-refund-agent-flood": "ddb258482ecf6a0e185ca32990c8a87c53d78a9167acde45946d5e52b6003f4a",
     "/weekly/008/trolley-problem-when-ai-saves-itself": "a8c7b48d6ed5162a1736d5e77714bd4379566d394460fe0269f60bc458d1a1a4",
+    "/weekly/008/who-trusts-the-code": "9879fc5ec90c7eaf443339256b379098beca227d3625908e89cd0ab8de723ff4",
     "/weekly/009/david-bowie-archive": "4add2ecd7f5bfced6ed356433c7e88ac8af86d5d752eb870f1341c7a008739bf",
     "/weekly/009/domestic-workers-fifteen-years": "cdc8ca66737493bbb48a89b7bac0a922312c5fd0b50c4b4509d9a88e8f1f28c5",
     "/weekly/009/living-emptiness": "eb64266dce4dc21a84170dd3da7464ad70f05fa3af882c08499af0de00d370fc",
@@ -75,6 +76,7 @@
     "/weekly/014/ai-startup-in-77-hours": "97b5b9e62a6f44186e2f25e1cd07e967cba07122fb015d148b9e7eed5e1be0ad",
     "/weekly/014/from-rerolls-to-revisions": "73acaed324476b7941263964a9a8431de616383948c765c609147030aad5fb44",
     "/weekly/014/knuths-last-check": "c60919746f286adab99090882e9422e67e9a4466732995720984e9da33e41e9d",
+    "/weekly/014/sqliteanything": "fc07e7c29d4931158d72bbd40431a2525de735b03442639784a41df2cd04d8bc",
     "/weekly/014/the-ledger-behind-the-chat": "d70b21c57092d57cc6ecf934481b3da0cfb84b291a7a944c48a04fe95aec4065",
     "/weekly/014/the-sky-already-photographed": "22bb0a8da56dda166d8d5c712835969d95850c8a2ba8ce5ed3eebc47ca989002",
     "/weekly/014/when-readers-stop-coming": "eedc1a7df5b27f77b72838150811d0c84e448557b5b93a796e6aef5008152bd5",
@@ -647,6 +649,39 @@
       "source": "第三十七篇",
       "target": "即使现实尚未转好，也不要因急于获胜而放弃正直的道路。",
       "kind": "citation"
+    },
+    {
+      "id": "auto-f6af21e7f1242a03",
+      "theme": "自由",
+      "from": "/blogs/mira-letters/china-capital-and-workers-eleven-questions",
+      "to": "/weekly/009/domestic-workers-fifteen-years",
+      "source": "但衡量社会主义，不能只看国家能不能管资本，还要看劳动者能不能约束资本和管理者。",
+      "target": "Convention No. 189 最重要的历史意义，是把家政工人的劳动权利明确写进国际标准。",
+      "kind": "inference",
+      "title": "当劳动者不能约束资本，权利还算自由吗？",
+      "reason": "一边以劳动者能否约束资本和管理者衡量社会主义，一边把家政工人权利写入国际标准，标准承认与工人实际约束力之间仍有裂缝。"
+    },
+    {
+      "id": "auto-c66a00fe6ef6a656",
+      "theme": "创造",
+      "from": "/projects/com-design",
+      "to": "/weekly/008/who-trusts-the-code",
+      "source": "真正困难的不是让 AI 做出一个界面，而是让 AI 稳定地守住设计质量的下限。",
+      "target": "他认为代码审查将死，单元测试也许会死，终端会退场，传统的产品经理、设计师和工程师三元结构将会解体；开源的理由将被重写，代码质量不再按人类的阅读舒适度衡量，甚至界面都可能在运行时即时生成。",
+      "kind": "inference",
+      "title": "界面即时生成后，谁来守住设计质量的下限？",
+      "reason": "一方要AI稳定守住设计质量下限并执行人的设计意图，另一方预言界面可在运行时生成、产品设计工程角色解体，逼问设计质量与意图还由谁守护。"
+    },
+    {
+      "id": "auto-38088fe2e1c91405",
+      "theme": "判断",
+      "from": "/weekly/014/sqliteanything",
+      "to": "/blogs/developer-life/please-visit-my-localhost-5173",
+      "source": "topcss 的 SQLiteAnything 提出了一个颇有趣的办法：如果只是为了跑通开发环境，能不能暂时留下大家熟悉的客户端接口，把背后那一排服务换掉？",
+      "target": "中午开会，半小时后提出需求，当天下午就要给客户演示。",
+      "kind": "inference",
+      "title": "当天演示时，协议兼容的替身能撑住判断吗？",
+      "reason": "当需求下午就要演示，用兼容客户端接口的 SQLite 替身换掉后台，能让界面先跑通；但 Qdrant 缺 HNSW、Nacos 缺 gRPC，提醒人别把演示通过误当成生产能力。"
     }
   ]
 }
