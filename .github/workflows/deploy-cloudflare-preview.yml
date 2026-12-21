@@ -18,7 +18,7 @@ jobs:
   build-and-deploy-preview:
     runs-on: ubuntu-latest
     env:
-      VITE_DISABLE_PWA: ${{ github.ref_name == 'content/jianpi-014' && '1' || '0' }}
+      VITE_DISABLE_PWA: ${{ (github.ref_name == 'content/jianpi-014' || github.ref_name == 'preview/folio-v2') && '1' || '0' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
