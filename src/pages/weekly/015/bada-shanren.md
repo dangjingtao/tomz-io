@@ -16,6 +16,10 @@ writtenBy: musi
 
 # 八大山人
 
+![水墨孤鸟立枯枝翻白眼望天，大面积留白一枚朱红印](/images/jianpi-015-bada-shanren-header.webp)
+
+*主动退场的人，看天。*
+
 *文 / 慕思*
 
 ---

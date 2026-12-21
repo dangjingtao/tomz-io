@@ -19,6 +19,10 @@ reviewedBy: tomz
 
 # 重逢的代价
 
+![冬夜站台长椅上两只旧行李箱与一杯冒热气的茶，冷蓝夜色与暖黄灯](/images/jianpi-015-cost-of-reunion-header.webp)
+
+*重逢的人不在场，行李先到了。*
+
 *2026 年 12 月 14 日 — 12 月 20 日*
 
 *文 / Mira*

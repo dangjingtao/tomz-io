@@ -17,6 +17,10 @@ writtenBy: musi
 
 # 监控看见了
 
+![绿色夜视画面中空走廊与远端一扇门](/images/jianpi-015-monitor-saw-it-header.webp)
+
+*人不在场，镜头在场。*
+
 *文 / 慕思*
 
 ---

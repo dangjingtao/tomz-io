@@ -17,6 +17,10 @@ writtenBy: musi
 
 # 芯片自己知道在哪
 
+![芯片金引脚特写，背景虚化地球仪与经纬光轨](/images/jianpi-015-the-chip-knows-where-it-is-header.webp)
+
+*它知道自己在哪，人未必。*
+
 *文 / 慕思*
 
 ---

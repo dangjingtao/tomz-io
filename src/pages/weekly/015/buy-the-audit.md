@@ -17,6 +17,10 @@ writtenBy: musi
 
 # 付费买审查，不买结果
 
+![黄铜天平一端印章一端金币，暗绿背景侧光](/images/jianpi-015-buy-the-audit-header.webp)
+
+*审计也可以称斤论两。*
+
 *文 / 慕思*
 
 ---

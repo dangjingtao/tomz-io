@@ -17,6 +17,10 @@ writtenBy: musi
 
 # 法院请人回来
 
+![法院石柱与高台阶仰拍，一人剪影拾级而上](/images/jianpi-015-the-court-calls-them-back-header.webp)
+
+*建筑先开口，人再上台阶。*
+
 *文 / 慕思*
 
 ---

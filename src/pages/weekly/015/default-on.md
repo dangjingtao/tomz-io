@@ -17,6 +17,10 @@ writtenBy: musi
 
 # 默认开启
 
+![一排墙面开关特写，指示灯全亮，手指悬停未落](/images/jianpi-015-default-on-header.webp)
+
+*开关全开，手还没落下。*
+
 *文 / 慕思*
 
 ---

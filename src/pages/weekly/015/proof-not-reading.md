@@ -17,6 +17,10 @@ writtenBy: musi
 
 # 不读代码，只验据
 
+![蓝图上阶梯式证明块逐级升高，旁有放大镜与制图笔](/images/jianpi-015-proof-not-reading-header.webp)
+
+*不读原文，只验凭据。*
+
 *文 / 慕思*
 
 ---
