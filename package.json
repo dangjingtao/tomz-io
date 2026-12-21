@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "generate:content-times": "node scripts/generate-content-times.mjs",
-    "dev": "npm run generate:content-times && npm run generate:song && vite",
-    "test": "vitest run && vitest run --config scripts/vitest-json-feed.config.mjs",
+    "dev": "npm run generate:library && npm run generate:content-times && npm run generate:song && vite",
+    "test": "npm run generate:library && vitest run && vitest run --config scripts/vitest-json-feed.config.mjs",
     "generate:song": "node scripts/generate-song.mjs",
     "generate:home-focus": "node scripts/generate-home-focus.mjs",
     "generate:rss": "node scripts/generate-rss.mjs",
@@ -14,8 +14,8 @@
     "generate:feed-discovery": "node scripts/generate-feed-discovery.mjs",
     "generate:book-catalog": "node scripts/generate-book-catalog.mjs",
     "verify:content-times": "node scripts/verify-content-times.mjs",
-    "verify:static-output": "node scripts/verify-static-output.mjs && node scripts/verify-legacy-mira-redirects.mjs && node scripts/verify-rss.mjs && node scripts/verify-content-times.mjs && node scripts/check-book-catalog-contract.mjs && node scripts/verify-json-feed.mjs && node scripts/verify-feed-discovery.mjs",
-    "prepare:site": "npm run generate:content-times && npm run verify:folio && npm run generate:home-focus && npm run generate:song && tsc -b",
+    "verify:static-output": "node scripts/verify-static-output.mjs && node scripts/verify-legacy-mira-redirects.mjs && node scripts/verify-rss.mjs && node scripts/verify-content-times.mjs && node scripts/check-book-catalog-contract.mjs && node scripts/verify-json-feed.mjs && node scripts/verify-feed-discovery.mjs && node scripts/check-library.mjs",
+    "prepare:site": "npm run generate:library && npm run generate:content-times && npm run verify:folio && npm run generate:home-focus && npm run generate:song && tsc -b",
     "media:prepare": "node scripts/media-pipeline/prepare.mjs",
     "media:publish": "node scripts/media-pipeline/publish-r2.mjs",
     "media:apply": "node scripts/media-pipeline/apply.mjs",
@@ -32,7 +32,10 @@
     "external-book:test": "node scripts/import-external-book.test.mjs",
     "generate:search": "node scripts/generate-search.mjs",
     "check:shell": "node scripts/check-shell.mjs",
-    "verify:folio": "node scripts/verify-folio.mjs"
+    "verify:folio": "node scripts/verify-folio.mjs",
+    "generate:library": "node scripts/generate-library.mjs",
+    "ideas:index": "node scripts/ideas/experiment.mjs",
+    "ideas:update": "node scripts/ideas/update.mjs"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.2.11",
@@ -51,22 +54,25 @@
   },
   "devDependencies": {
     "@fontsource-variable/noto-serif-sc": "5.3.2",
-    "subset-font": "2.10.0",
     "@tailwindcss/vite": "^4.3.2",
+    "@types/d3-force": "3.0.10",
     "@types/node": "^26.1.1",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",
     "@types/three": "^0.185.1",
     "@vitejs/plugin-react": "^5.0.4",
     "cheerio": "1.2.0",
+    "d3-force": "3.0.0",
+    "minisearch": "7.2.0",
+    "pagefind": "1.6.0",
     "playwright-core": "1.66.1",
     "sharp": "^0.35.3",
+    "subset-font": "2.10.0",
     "tailwindcss": "^4.3.2",
     "typescript": "^5.9.3",
     "vite": "^7.2.2",
     "vite-plugin-pwa": "2.0.0",
     "vitest": "^5.0.0",
-    "yaml": "^2.8.1",
-    "pagefind": "1.6.0"
+    "yaml": "^2.8.1"
   }
 }

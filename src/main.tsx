@@ -13,8 +13,6 @@ import "@fontsource/cormorant-garamond/600.css";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
 import App from "./App";
-import ContentTimeMetaPortal from "./components/ContentTimeMetaPortal";
-import WorksExperience from "./features/works/WorksExperience";
 import "./features/bookshelf/emergence-life";
 import "./claude.theme.css";
 import "./apple.theme.css";
@@ -39,9 +37,9 @@ import "./markdown.css";
 import "./blog-detail.css";
 import "./features/blog/reading.css";
 import "./weekly.css";
-import "./features/works/works-experience.css";
-import "./features/works/works-sprite.css";
-import "./features/works/works-route-fixes.css";
+import "./features/bookshelf/bookshelf.css";
+import "./features/library/library.css";
+import "./features/works/comic.css";
 
 // Keep the deployment root aligned with BrowserRouter's basename. GitHub Pages
 // mounts the app at /tomz-io/; stripping that final slash makes the basename
@@ -126,8 +124,6 @@ ReactDOM.createRoot(document.getElementById("tomz-page")!).render(
   <React.StrictMode>
     <BrowserRouter basename={buildBase}>
       <App />
-      <ContentTimeMetaPortal />
-      <WorksExperience />
     </BrowserRouter>
   </React.StrictMode>,
 );

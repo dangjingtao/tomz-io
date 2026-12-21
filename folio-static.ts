@@ -1,12 +1,15 @@
-import { staticArchive, staticReading, staticWeeklyArchive } from "./src/publishing/blog";
+import { Channels, channelTitles } from "./src/features/library/Channels";
+import Ideas from "./src/features/library/Ideas";
+import BookEntry from "./src/features/bookshelf/BookshelfHub";
+import { library, manifests } from "./src/content/library";
+import type { Book } from "./src/content/collections";
+import { buildDocumentContext } from "./src/content/document-context";
+import { render, staticArchive, staticReading, staticWeeklyArchive } from "./src/publishing/blog";
 import { StaticRouter } from "react-router-dom";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import Homepage from "./src/Homepage";
-import {
-  folioStaticHref,
-  type FolioConfig,
-} from "@uichat-mira/folio";
+import { folioStaticHref, type FolioConfig } from "@uichat-mira/folio";
 import {
   folioAbsoluteAssetUrl,
   folioAbsoluteRouteUrl,
@@ -15,30 +18,36 @@ import {
   type FolioStaticBuildOptions,
   type FolioStaticRoute,
 } from "@uichat-mira/folio/vite";
-import {
-  siteDescription,
-  siteName,
-  siteUrl,
-} from "./src/site.config";
+import { siteDescription, siteName, siteUrl } from "./src/site.config";
 import { authorProfiles } from "./src/content/author-profiles";
 
 import { publicDocuments, type Doc } from "./src/content/publication";
 import { contentTimes } from "./src/content/content-times.generated";
-import { formatContentTime } from "./src/content/content-time";
-import { renderMarkdown } from "./src/utils/markdown";
+
 import { wrapPage } from "./src/publishing/shell";
 import { imageMetadata } from "./src/publishing/images";
 
 const logo = "/brand/tomz-mark.png";
 type StaticDoc = Doc & { authors: string[] };
 
-function times(doc: Doc) {
-  const published = formatContentTime(doc.publishedAt);
-  const modified = formatContentTime(doc.modifiedAt);
-  return [
-    published && `<time data-content-time="published" datetime="${folioEscapeHtml(doc.publishedAt!)}">发布于 ${published}</time>`,
-    modified && `<time data-content-time="modified" datetime="${folioEscapeHtml(doc.modifiedAt!)}">更新于 ${modified}</time>`,
-  ].filter(Boolean).join('<span class="dot"></span>');
+function collectionJsonLd(book: Book) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: book.title,
+    description: book.description,
+    url: `${siteUrl}/books/${book.id}`,
+    ...(book.cover ? { image: book.cover } : {}),
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: book.chapters.map((entry, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: entry.title,
+        url: `${siteUrl}${entry.path}`,
+      })),
+    },
+  };
 }
 
 function dataString(data: Record<string, unknown>, key: string): string | undefined {
@@ -52,263 +61,32 @@ function docHref(path: string, context: FolioStaticBuildContext) {
   return folioStaticHref(context.base, path);
 }
 
-function pageNavigation(
-  previous: StaticDoc | undefined,
-  next: StaticDoc | undefined,
-  context: FolioStaticBuildContext,
-): string {
-  if (!previous && !next) return "";
-  const previousLink = previous
-    ? `<a href="${docHref(previous.path, context)}"><span class="dir">上一篇</span><span class="to">← ${folioEscapeHtml(previous.title)}</span></a>`
-    : "<span></span>";
-  const nextLink = next
-    ? `<a class="next" href="${docHref(next.path, context)}"><span class="dir">下一篇</span><span class="to">${folioEscapeHtml(next.title)} →</span></a>`
-    : "";
-  return `<div class="page-nav">${previousLink}${nextLink}</div>`;
-}
-
-function staticDirectory(doc: StaticDoc): string {
-  const parts = doc.path.split("/").filter(Boolean);
-  return parts.slice(1, -1).join("/");
-}
-
-function staticProjectId(path: string): string | undefined {
-  const [root, projectId] = path.split("/").filter(Boolean);
-  return root === "projects" ? projectId : undefined;
-}
-
-function staticNavigationDirectory(doc: StaticDoc): string {
-  return staticDirectory(doc);
-}
-
-function staticDirectoryTitle(directory: string): string {
-  if (!directory) return "文档";
-  return directory
-    .split("/")
-    .filter(Boolean)
-    .map((part) => part.replace(/[-_]+/g, " "))
-    .join(" / ");
-}
-
-function staticProjectDocNav(
-  doc: StaticDoc,
-  docs: StaticDoc[],
-  context: FolioStaticBuildContext,
-): string {
-  const groups = new Map<
-    string,
-    { title: string; order: number; overview?: StaticDoc; articles: StaticDoc[] }
-  >();
-  for (const candidate of docs.filter((item) => item.root === "projects")) {
-    const id = staticProjectId(candidate.path);
-    if (!id) continue;
-    const group = groups.get(id) || {
-      title: candidate.title,
-      order: candidate.order,
-      articles: [],
-    };
-    if (candidate.path === `/projects/${id}`) {
-      group.overview = candidate;
-      group.title = candidate.title;
-      group.order = candidate.order;
-    } else {
-      group.articles.push(candidate);
-    }
-    groups.set(id, group);
-  }
-
-  const content = [...groups.entries()]
-    .sort(([, left], [, right]) => left.order - right.order)
-    .map(([id, group]) => {
-      const overviewPath = group.overview?.path || `/projects/${id}`;
-      const overview = `<a class="project-nav-overview${doc.path === overviewPath ? " active" : ""}" href="${docHref(overviewPath, context)}"><span class="project-nav-title">${folioEscapeHtml(group.title)}</span></a>`;
-      const articles = group.articles
-        .sort((left, right) => left.order - right.order || left.path.localeCompare(right.path))
-        .map(
-          (article) =>
-            `<li><a${article.path === doc.path ? ' class="active" aria-current="page"' : ""} href="${docHref(article.path, context)}">${folioEscapeHtml(article.title)}</a></li>`,
-        )
-        .join("");
-      return `<div class="project-nav-group">${overview}${articles ? `<ul class="project-nav-articles">${articles}</ul>` : ""}</div>`;
-    })
-    .join("");
-  return `<nav class="docnav project-docnav"><h5>目录</h5><div class="project-nav-groups">${content}</div></nav>`;
-}
-
-function staticDocNav(
-  doc: StaticDoc,
-  docs: StaticDoc[],
-  context: FolioStaticBuildContext,
-): string {
-  const root = doc.root;
-  if (root === "projects") {
-    return staticProjectDocNav(doc, docs, context);
-  }
-  const scoped = docs
-    .filter((candidate) => candidate.root === root)
-    .sort(
-      (left, right) =>
-        left.order - right.order || left.path.localeCompare(right.path),
-    );
-  const groups = new Map<string, StaticDoc[]>();
-  for (const candidate of scoped) {
-    const directory = staticNavigationDirectory(candidate);
-    const group = groups.get(directory) || [];
-    group.push(candidate);
-    groups.set(directory, group);
-  }
-  const rootPath = `/${root}`;
-  const rootTitle =
-    scoped
-      .filter((candidate) => candidate.root === root)
-      .map((candidate) => dataString(candidate.data, "nav"))
-      .find(Boolean) ||
-    doc.group ||
-    root;
-  const sections = [...groups.entries()]
-    .map(([directory, items]) => {
-      const links = items
-        .map(
-          (item) =>
-            `<li><a${item.path === doc.path ? ' class="active" aria-current="page"' : ""} href="${docHref(item.path, context)}">${folioEscapeHtml(item.title)}</a></li>`,
-        )
-        .join("");
-      return `<div class="docnav-group"><h5>${folioEscapeHtml(staticDirectoryTitle(directory))}</h5><ul>${links}</ul></div>`;
-    })
-    .join("");
-  return `<nav class="docnav"><h5>目录</h5><div class="docnav-group"><h5><a href="${docHref(rootPath, context)}">${folioEscapeHtml(rootTitle)}</a></h5></div>${sections}</nav>`;
-}
-
-function staticDocToc(doc: StaticDoc): string {
-  if (!doc.headings.length) return "";
-  const links = doc.headings
-    .map(
-      (heading) =>
-        `<li class="toc-depth-${heading.depth}"><a href="#${folioEscapeHtml(heading.id)}">${folioEscapeHtml(heading.text)}</a></li>`,
-    )
-    .join("");
-  return `<aside class="toc"><h5>本页目录</h5><ul>${links}</ul></aside>`;
-}
-function documentBody(
-  doc: StaticDoc,
-  previous: StaticDoc | undefined,
-  next: StaticDoc | undefined,
-  context: FolioStaticBuildContext,
-  docs: StaticDoc[],
-): string {
-  const body = renderMarkdown(doc.body, context.base);
-  const main = `<main class="doc-main seo-static-content"><div class="doc-eyebrow">${folioEscapeHtml(doc.group)} · ${String(doc.order).padStart(2, "0")}</div><div class="doc-title-block"><h1>${folioEscapeHtml(doc.title)}</h1>${doc.description ? `<p class="doc-lede">${folioEscapeHtml(doc.description)}</p>` : ""}</div><div class="post-meta content-time-meta" data-content-time-meta>${times(doc)}</div><article class="markdown" data-tags="${folioEscapeHtml(doc.tags.join("|"))}">${body}</article>${pageNavigation(previous, next, context)}</main>`;
-  return `<div class="docs-app seo-static-docs-app"><div class="docs-shell">${staticDocNav(doc, docs, context)}${main}${staticDocToc(doc)}</div></div>`;
-}
-
-function areaBody(
-  root: string,
-  docs: StaticDoc[],
-  context: FolioStaticBuildContext,
-): string {
-  const title =
-    root === "projects"
-        ? docs.map((doc) => dataString(doc.data, "nav")).find(Boolean) || "项目"
-        : docs.find((doc: StaticDoc) => doc.root === root)?.title || root;
-  if (root === "projects") {
-    const groups = new Map<
-      string,
-      { title: string; order: number; overview?: StaticDoc; articles: StaticDoc[] }
-    >();
-    for (const doc of docs) {
-      const id = staticProjectId(doc.path);
-      if (!id) continue;
-      const group = groups.get(id) || {
-        title: doc.title,
-        order: doc.order,
-        articles: [],
-      };
-      if (doc.path === `/projects/${id}`) {
-        group.overview = doc;
-        group.title = doc.title;
-        group.order = doc.order;
-      } else {
-        group.articles.push(doc);
-      }
-      groups.set(id, group);
-    }
-    const sections = [...groups.entries()]
-      .sort(([, left], [, right]) => left.order - right.order)
-      .map(([id, group]) => {
-        const overviewPath = group.overview?.path || `/projects/${id}`;
-        const articles = group.articles
-          .sort((left, right) => left.order - right.order || left.path.localeCompare(right.path))
-          .map(
-            (article) =>
-              `<li><a href="${docHref(article.path, context)}">${folioEscapeHtml(article.title)}</a></li>`,
-          )
-          .join("");
-        return `<section class="area-directory-group"><h3><a href="${docHref(overviewPath, context)}">${folioEscapeHtml(group.title)}</a></h3>${group.overview?.description ? `<p>${folioEscapeHtml(group.overview.description)}</p>` : ""}${articles ? `<ol>${articles}</ol>` : ""}</section>`;
-      })
-      .join("");
-    const main = `<main class="doc-main seo-static-content"><div class="doc-title-block"><h1>${folioEscapeHtml(title)}</h1></div><div class="area-directory-groups project-area-groups">${sections}</div></main>`;
-    return `<div class="docs-app seo-static-docs-app"><div class="docs-shell">${main}</div></div>`;
-  }
-  const links = docs
-    .filter((doc: StaticDoc) => doc.root === root)
-    .map(
-      (doc: StaticDoc) =>
-        `<li><a href="${docHref(doc.path, context)}">${folioEscapeHtml(doc.title)}</a><p>${folioEscapeHtml(doc.description)}</p></li>`,
-    )
-    .join("");
-  const main = `<main class="doc-main seo-static-content"><div class="doc-title-block"><h1>${folioEscapeHtml(title)}</h1></div><section class="docs-sitemap-grid"><section class="area-overview-card"><ol>${links}</ol></section></section></main>`;
-  return `<div class="docs-app seo-static-docs-app"><div class="docs-shell">${main}</div></div>`;
-}
-
 function notFoundBody(context: FolioStaticBuildContext): string {
   const main = `<main class="doc-main seo-static-content"><div class="doc-not-found"><h1>这条路径没有内容</h1><p>页面可能已经移动、被删除，或者地址输入有误。</p><a class="btn btn-primary" href="${docHref("/", context)}">返回首页</a></div></main>`;
   return main;
 }
 
-function imageUrl(
-  doc: StaticDoc | undefined,
-  context: FolioStaticBuildContext,
-): string {
+function imageUrl(doc: StaticDoc | undefined, context: FolioStaticBuildContext): string {
   const image = doc?.cover?.trim() || logo;
   if (/^https?:\/\//i.test(image)) return image;
-  return folioAbsoluteAssetUrl(
-    context.config.siteUrl || "",
-    context.base,
-    image,
-  );
+  return folioAbsoluteAssetUrl(context.config.siteUrl || "", context.base, image);
 }
 
-function websiteJsonLd(
-  context: FolioStaticBuildContext,
-  path: string,
-): Record<string, unknown> {
+function websiteJsonLd(context: FolioStaticBuildContext, path: string): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: siteName,
-    url: folioAbsoluteRouteUrl(
-      context.config.siteUrl || "",
-      context.base,
-      path,
-    ),
+    url: folioAbsoluteRouteUrl(context.config.siteUrl || "", context.base, path),
   };
 }
 
-function documentJsonLd(
-  doc: StaticDoc,
-  context: FolioStaticBuildContext,
-): Record<string, unknown> {
-  const url = folioAbsoluteRouteUrl(
-    context.config.siteUrl || "",
-    context.base,
-    doc.path,
-  );
+function documentJsonLd(doc: StaticDoc, context: FolioStaticBuildContext): Record<string, unknown> {
+  const url = folioAbsoluteRouteUrl(context.config.siteUrl || "", context.base, doc.path);
   return {
     "@context": "https://schema.org",
     "@type":
-      doc.root === "blogs" || doc.root === "submissions" || doc.root === "weekly"
-        ? "Article"
-        : "TechArticle",
+      doc.root === "blogs" || doc.root === "submissions" || doc.root === "weekly" ? "Article" : "TechArticle",
     headline: doc.title,
     description: doc.description,
     ...(dataString(doc.data, "lang") ? { inLanguage: dataString(doc.data, "lang") } : {}),
@@ -325,30 +103,11 @@ function documentJsonLd(
   };
 }
 
-function siblingDocs(
-  doc: StaticDoc,
-  docs: StaticDoc[],
-): { previous?: StaticDoc; next?: StaticDoc } {
-  const project = staticProjectId(doc.path);
-  const scoped = docs
-    .filter(
-      (candidate) =>
-        candidate.root === doc.root &&
-        (!project || staticProjectId(candidate.path) === project),
-    )
-    .sort(
-      (left, right) =>
-        left.order - right.order || left.path.localeCompare(right.path),
-    );
-  const index = scoped.findIndex((candidate) => candidate.path === doc.path);
-  return {
-    previous: index > 0 ? scoped[index - 1] : undefined,
-    next: index >= 0 ? scoped[index + 1] : undefined,
-  };
-}
-
 function routes(context: FolioStaticBuildContext): FolioStaticRoute[] {
-  const docs = publicDocuments(context.docs, contentTimes).map(doc => ({ ...doc, authors: doc.author.map(id => authorProfiles[id].name) }));
+  const docs = publicDocuments(context.docs, contentTimes, manifests).map((doc) => ({
+    ...doc,
+    authors: doc.author.map((id) => authorProfiles[id].name),
+  }));
   const result: FolioStaticRoute[] = [
     {
       path: "/",
@@ -366,52 +125,67 @@ function routes(context: FolioStaticBuildContext): FolioStaticRoute[] {
     },
   ];
 
-  const roots = [...new Set(docs.map((doc: StaticDoc) => doc.root))];
-  for (const root of roots) {
-    const rootDocs = docs.filter((doc: StaticDoc) => doc.root === root);
-    if (root === "submissions") {
-      const landing =
-        rootDocs.find((doc: StaticDoc) => doc.path === "/submissions") ||
-        rootDocs[0];
-      if (landing) {
-        result.push({
-          path: "/submissions",
-          title: landing.title,
-          description: landing.description,
-          body: staticReading(landing, docs, context.base),
-          type: "article",
-          image: landing.cover,
-          lastmod: landing.modifiedAt,
-          jsonLd: documentJsonLd(landing, context),
-          doc: landing,
-        });
-      }
-      continue;
-    }
-    const title = root === "blogs" ? "博客" : root === "weekly" ? "见π" : rootDocs[0]?.title || root;
-    result.push({
-      path: `/${root}`,
-      title,
-      description: root === "blogs" ? "Tomz 的独立写作、共同思考与 Mira 来信。" :
-        rootDocs[0]?.description || `${siteName} 的作品、文章与持续思考。`,
-      body: root === "blogs" ? staticArchive(rootDocs, context.base) :
-        root === "weekly" ? staticWeeklyArchive(rootDocs, context.base) : areaBody(root, rootDocs, context),
+  const index = library(docs);
+  const base = context.base;
+  result.push(
+    {
+      path: "/blogs",
+      title: "博客",
+      description: "Tomz 的独立写作、共同思考与 Mira 来信。",
+      body: staticArchive(
+        docs.filter((d) => d.root === "blogs"),
+        base,
+      ),
       type: "website",
-      jsonLd: websiteJsonLd(context, `/${root}`),
+      jsonLd: websiteJsonLd(context, "/blogs"),
+    },
+    {
+      path: "/weekly",
+      title: "见π",
+      description: "历期见π与本期导读。",
+      body: staticWeeklyArchive(
+        docs.filter((d) => d.root === "weekly"),
+        base,
+      ),
+      type: "website",
+      jsonLd: websiteJsonLd(context, "/weekly"),
+    },
+  );
+  for (const [path, title] of Object.entries(channelTitles(index))) {
+    const book = index.books.find((b) => b.path === path);
+    const author = index.authors.find((a) => a.href === path);
+    result.push({
+      path,
+      title,
+      type: "website",
+      description: book?.description ?? author?.profile.bio ?? siteDescription,
+      image: book?.cover,
+      jsonLd: book
+        ? collectionJsonLd(book)
+        : author
+          ? {
+              "@context": "https://schema.org",
+              "@type": "ProfilePage",
+              mainEntity: { "@type": "Person", name: author.label },
+            }
+          : { "@context": "https://schema.org", "@type": "CollectionPage", name: title, url: siteUrl + path },
+      body: render(
+        base,
+        path === "/ideas" ? createElement(Ideas, { index }) : createElement(Channels, { index, path, base }),
+      ),
     });
   }
-
   for (const doc of docs) {
-    if (doc.root === "submissions" && doc.path === "/submissions") continue;
-    const { previous, next } = doc.root === "blogs" || doc.root === "weekly" ? {} : siblingDocs(doc, docs);
+    const { previous, next } =
+      doc.root === "weekly" || doc.root === "blogs" ? {} : buildDocumentContext(doc, docs);
+    const book = doc.root === "books" ? index.books.find((b) => b.id === doc.book) : undefined;
     result.push({
       path: doc.path,
       title: doc.title,
-      description: doc.description || `${siteName} 的个人网站文章与项目记录。`,
-      body:
-        doc.root === "blogs" || doc.root === "submissions" || doc.root === "weekly"
-          ? staticReading(doc, docs, context.base, previous, next)
-          : documentBody(doc, previous, next, context, docs),
+      description: doc.description || siteDescription,
+      body: book
+        ? render(base, createElement(BookEntry, { entry: doc, book, base, library: index }))
+        : staticReading(doc, docs, base, previous, next, index),
       type: "article",
       image: doc.cover,
       lastmod: doc.modifiedAt,
@@ -439,8 +213,7 @@ export const folioStaticBuild: FolioStaticBuildOptions = {
   defaultImage: logo,
   image: imageMetadata(logo),
   twitterCard: "summary_large_image",
-  title: (route: FolioStaticRoute, config: FolioConfig): string =>
-    `${route.title} · ${config.title}`,
+  title: (route: FolioStaticRoute, config: FolioConfig): string => `${route.title} · ${config.title}`,
   sitemap: true,
   robots: true,
 };

@@ -14,13 +14,14 @@ import { StaticRouter } from "react-router-dom";
 import AboutPage from "./src/features/about/AboutPage";
 import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
-import { folio, folioStaticHref as hrefFor, folioEscapeHtml as escapeHtml } from "@uichat-mira/folio/vite";
+import { folio } from "@uichat-mira/folio/vite";
 import { imageMetadata } from "./src/publishing/images";
 import { wrapPage } from "./src/publishing/shell";
 import { folioStaticBuild } from "./folio-static";
-import { contentTimes } from "./src/content/content-times.generated";
-import { parseBookManifest, type BookManifest } from "./src/content/book-manifest";
-import { contentTimeSortValue } from "./src/content/content-time";
+
+import { readBookManifests } from "./src/content/book-manifest";
+import { isPublicBook } from "./src/content/visibility";
+
 import {
   blogDirectoryByGroup,
   appName,
@@ -44,21 +45,6 @@ function markdownFiles(directory: string): string[] {
         ? [path]
         : [];
   });
-}
-
-function readBookManifests(): BookManifest[] {
-  if (!existsSync(booksRoot)) return [];
-  return readdirSync(booksRoot, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => {
-      const path = resolve(booksRoot, entry.name, "_book.yml");
-      return existsSync(path)
-        ? parseBookManifest(readFileSync(path, "utf8"), path)
-        : undefined;
-    })
-    .filter((book): book is BookManifest => Boolean(book))
-    .filter((book) => book.status !== "archived" && book.status !== "draft")
-    .sort((left, right) => left.order - right.order || left.title.localeCompare(right.title));
 }
 
 function blogDirectoryCheck() {
@@ -97,7 +83,7 @@ function bookshelfRedirects(): Plugin {
         "/blogs/shared-thinking/why-agent-chat-sync-feels-laggy/ /submissions/t-zt/why-agent-chat-sync-feels-laggy 301",
       ];
       for (const book of readBookManifests()) {
-        if (!book.legacyPrefix) continue;
+        if (!isPublicBook(book) || !book.legacyPrefix) continue;
         for (const file of markdownFiles(resolve(booksRoot, book.id))) {
           const slug = basename(file).replace(/\.md$/i, "");
           const legacy = `${book.legacyPrefix}/${slug}`;
@@ -123,133 +109,41 @@ function bookshelfRedirects(): Plugin {
   };
 }
 
-function docsForBook(context: any, bookId: string): any[] {
-  return (context.docs || [])
-    .filter((doc: any) => doc.path.startsWith(`/books/${bookId}/`))
-    .sort((left: any, right: any) => left.order - right.order || left.path.localeCompare(right.path));
-}
-
-function staticBookEntryPublishedAt(doc: any): string | undefined {
-  const resolved = typeof doc.sourcePath === "string"
-    ? contentTimes[doc.sourcePath]?.publishedAt
-    : undefined;
-  return resolved || doc.date;
-}
-
-function compareBookEntriesNewestFirst(left: any, right: any): number {
-  return (
-    contentTimeSortValue(staticBookEntryPublishedAt(right)) -
-      contentTimeSortValue(staticBookEntryPublishedAt(left)) ||
-    right.order - left.order ||
-    left.path.localeCompare(right.path)
-  );
-}
-
-function bookshelfStaticBody(context: any, books: BookManifest[]): string {
-  const cards = books.map((book) => {
-    const entries = docsForBook(context, book.id);
-    const latest = [...entries].sort(compareBookEntriesNewestFirst)[0];
-    const cover = book.cover ? `<img src="${escapeHtml(hrefFor(context.base, book.cover, "asset"))}" alt="《${escapeHtml(book.title)}》封面" loading="lazy">` : "";
-    return `<article class="area-overview-card">${cover}<span class="doc-eyebrow">${escapeHtml(book.category || "BOOK")}</span><h2><a href="${hrefFor(context.base, `/books/${book.id}`)}">${escapeHtml(book.title)}</a></h2><p>${escapeHtml(book.description)}</p><p>${entries.length} 篇${latest ? ` · 最近：${escapeHtml(latest.title)}` : ""}</p></article>`;
-  }).join("");
-  const main = `<main class="doc-main seo-static-content"><div class="doc-title-block"><h1>书架</h1><p class="doc-lede">专题、阅读札记与未来的小说，以一本本书的方式放在这里。</p></div><section class="docs-sitemap-grid">${cards}</section></main>`;
-  return main;
-}
-
-function bookStaticBody(context: any, book: BookManifest): string {
-  const entries = docsForBook(context, book.id);
-  const list = entries.map((doc: any) => `<li><a href="${hrefFor(context.base, doc.path)}"><span>${String(doc.order).padStart(2, "0")}</span> ${escapeHtml(doc.title)}</a>${doc.description ? `<p>${escapeHtml(doc.description)}</p>` : ""}</li>`).join("");
-  const cover = book.cover ? `<img src="${escapeHtml(hrefFor(context.base, book.cover, "asset"))}" alt="《${escapeHtml(book.title)}》封面">` : "";
-  const main = `<main class="doc-main seo-static-content" data-search-book>${cover}<div class="doc-eyebrow">${escapeHtml(book.category || "BOOK")}</div><div class="doc-title-block"><h1>${escapeHtml(book.title)}</h1><p class="doc-lede">${escapeHtml(book.description)}</p></div><section class="area-overview-card"><ol>${list}</ol></section></main>`;
-  return main;
-}
-
-function collectionJsonLd(context: any, book: BookManifest, entries: any[]) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: book.title,
-    description: book.description,
-    url: `${siteUrl}/books/${book.id}`,
-    ...(book.cover ? { image: book.cover } : {}),
-    mainEntity: {
-      "@type": "ItemList",
-      itemListElement: entries.map((entry: any, index: number) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        name: entry.title,
-        url: `${siteUrl}${entry.path}`,
-      })),
-    },
-  };
-}
-
 function siteStaticBuild() {
   const sourceRoutes = folioStaticBuild.routes;
   return {
     ...folioStaticBuild,
     siteName,
     routes: (context: any) => {
-      const books = readBookManifests();
       const routes = typeof sourceRoutes === "function"
         ? sourceRoutes(context)
         : sourceRoutes;
       const transformed = routes.map((route: any) => {
-          if (route.path === "/") {
-            return {
-              ...route,
-              title: "独立开发与产品设计",
-              description: siteDescription,
-              jsonLd: {
-                "@context": "https://schema.org",
-                "@type": "WebSite",
-                name: siteName,
-                url: siteUrl,
-              },
-            };
-          }
+        if (route.path === "/") {
+          return {
+            ...route,
+            title: "独立开发与产品设计",
+            description: siteDescription,
+            jsonLd: {
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: siteName,
+              url: siteUrl,
+            },
+          };
+        }
 
-          if (route.path === "/books") {
-            return {
-              ...route,
-              title: "书架",
-              description: "Tomz.io 的书架：专题、阅读札记与未来的小说。",
-              body: bookshelfStaticBody(context, books),
-              jsonLd: {
-                "@context": "https://schema.org",
-                "@type": "CollectionPage",
-                name: "书架",
-                url: `${siteUrl}/books`,
-              },
-            };
-          }
+        if (route.path.startsWith("/books/") && route.doc) {
+          return {
+            ...route,
+            jsonLd: route.jsonLd
+              ? { ...route.jsonLd, "@type": "Article" }
+              : route.jsonLd,
+          };
+        }
 
-          if (route.path.startsWith("/books/") && route.doc) {
-            return {
-              ...route,
-              jsonLd: route.jsonLd
-                ? { ...route.jsonLd, "@type": "Article" }
-                : route.jsonLd,
-            };
-          }
-
-          return route;
-        });
-
-      for (const book of books) {
-        const path = `/books/${book.id}`;
-        if (transformed.some((route: any) => route.path === path)) continue;
-        const entries = docsForBook(context, book.id);
-        transformed.push({
-          path,
-          title: book.title,
-          image: book.cover,
-          description: book.description,
-          body: bookStaticBody(context, book),
-          type: "website",
-          jsonLd: collectionJsonLd(context, book, entries),
-        });
-      }
+        return route;
+      });
 
       const basename = context.base.replace(/\/$/, "");
       transformed.push({

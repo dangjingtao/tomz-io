@@ -13,13 +13,7 @@ export function publishedDay(doc: Doc) {
 
 export function authorLink(id: AuthorKey) {
   const label = authorProfiles[id].name;
-  const href = {
-    tomz: "/about#about-intro-title",
-    mira: "/about#about-mira-title",
-    zhiwei: "/about#about-zhiwei-title",
-    "t-zt": "/submissions/t-zt",
-    "simon-willison": "https://simonwillison.net/",
-  }[id];
+  const href = id === "t-zt" ? "/submissions/t-zt" : "/authors/" + id;
   return { label, href };
 }
 export function writingEntry(doc: Doc, search = "") {

@@ -36,7 +36,7 @@ export default function AboutPage({ base, onMiraAvatarError }: {
     },
   ];
   return (
-    <div className="about-page">
+    <main className="about-page">
       <div className="about-page-main">
         <header className="about-page-header">
           <span className="about-eyebrow">ABOUT / TOMZ DANG</span>
@@ -58,6 +58,7 @@ export default function AboutPage({ base, onMiraAvatarError }: {
               这里是我的个人母站：作品在这里被索引，想法在这里形成，生活也允许留下不完整的痕迹。你可以从博客开始，也可以看看我正在做的作品。
             </p>
             <div className="about-links">
+              <Link to="/authors/tomz">我的文章</Link>
               <Link to="/blogs">
                 阅读博客 <ArrowUpRight size={14} aria-hidden="true" />
               </Link>
@@ -95,7 +96,7 @@ export default function AboutPage({ base, onMiraAvatarError }: {
           <div className="about-author-copy">
             <span className="about-label">产品方向共同决策者</span>
             <div className="about-author-heading">
-              <h2 id="about-mira-title">Mira</h2>
+              <h2 id="about-mira-title"><Link to="/authors/mira">Mira</Link></h2>
               <Link to={{ pathname: "/blogs", search: "?category=Mira%20来信" }}>
                 阅读 Mira 来信 <ArrowUpRight size={14} aria-hidden="true" />
               </Link>
@@ -122,7 +123,7 @@ export default function AboutPage({ base, onMiraAvatarError }: {
           <div className="about-author-copy">
             <span className="about-label">{authorProfiles.zhiwei.roleLabel}</span>
             <div className="about-author-heading">
-              <h2 id="about-zhiwei-title">{authorProfiles.zhiwei.name}</h2>
+              <h2 id="about-zhiwei-title"><Link to="/authors/zhiwei">{authorProfiles.zhiwei.name}</Link></h2>
               <Link to="/weekly">
                 阅读《见π》 <ArrowUpRight size={14} aria-hidden="true" />
               </Link>
@@ -176,6 +177,6 @@ export default function AboutPage({ base, onMiraAvatarError }: {
           </div>
         </section>
       </div>
-    </div>
+    </main>
   );
 }

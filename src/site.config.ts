@@ -7,7 +7,7 @@ import policy from "../site-policy.json";
 export const siteNavigation = [
   { key: "blogs", label: "博客", path: "/blogs" },
   { key: "weekly", label: "见π", path: "/weekly" },
-  { key: "works", label: "作品", path: "/works" },
+  { key: "works", label: "画廊", path: "/works" },
   { key: "projects", label: "项目", path: "/projects" },
   { key: "books", label: "书架", path: "/books" },
   { key: "about", label: "关于", path: "/about" },

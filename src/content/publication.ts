@@ -1,3 +1,5 @@
+import type { BookManifest } from "./book-manifest";
+import { selectPublications } from "./visibility";
 import { extractHeadings, type FolioDoc } from "@uichat-mira/folio";
 import { normalizeAuthorKey, type AuthorKey } from "./author-profiles";
 import { contentTimeSortValue, latestModifiedAt, type ResolvedContentTime } from "./content-time";
@@ -86,38 +88,23 @@ export function compareWeeklyDocs(a: Doc, b: Doc): number {
 export function publicDocuments(
   input: readonly FolioDoc[],
   times: Readonly<Record<string, ResolvedContentTime>>,
+  manifests?: readonly BookManifest[],
 ): Doc[] {
-  const drafts = input.filter((d) => d.status === "draft" || d.data.draft === true);
-  const unpublishedIssues = drafts.filter((d) => /^\/weekly\/\d+$/.test(d.path));
-  const docs = input
-    .filter(
-      (d) => !drafts.includes(d) && !unpublishedIssues.some((issue) => d.path.startsWith(issue.path + "/")),
-    )
-    .map((d) => adapt(d, times[d.sourcePath] ?? {}));
-  const groups = new Map<string, Doc[]>();
-  const visible: Doc[] = [];
-  for (const doc of docs) {
-    const key = string(doc.data.merge);
-    if (!key) visible.push(doc);
-    else {
-      const group = groups.get(key) ?? [];
-      group.push(doc);
-      groups.set(key, group);
-    }
-  }
-  for (const [key, group] of groups) {
-    const indexes = group.filter((d) => String(d.data.mergeIndex) === "true");
-    if (indexes.length !== 1) throw Error(`merge ${key}: expected exactly one mergeIndex`);
-    const body = group
-      .sort(compareDocs)
-      .map((d) => d.body)
-      .join("\n\n");
-    visible.push({
-      ...indexes[0],
-      body,
-      headings: extractHeadings(body),
-      modifiedAt: latestModifiedAt(group.map((d) => d.modifiedAt)),
-    });
-  }
-  return visible.sort(compareDocs);
+  return selectPublications(input, manifests)
+    .map(({ index, sources }) => {
+      const doc = adapt(index, times[index.sourcePath] ?? {});
+      if (sources.length === 1) return doc;
+      const group = sources.map((d) => (d === index ? doc : adapt(d, times[d.sourcePath] ?? {})));
+      const body = group
+        .sort(compareDocs)
+        .map((d) => d.body)
+        .join("\n\n");
+      return {
+        ...doc,
+        body,
+        headings: extractHeadings(body),
+        modifiedAt: latestModifiedAt(group.map((d) => d.modifiedAt)),
+      };
+    })
+    .sort(compareDocs);
 }

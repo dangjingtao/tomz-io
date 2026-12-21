@@ -1,3 +1,4 @@
+import {stars as evidence} from "../../content/library";
 import React, { memo, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, History, Pause, Play } from "lucide-react";
 import { folioStaticHref } from "@uichat-mira/folio";
@@ -201,12 +202,8 @@ function StarField({ stars, base, ready }: { stars: Star[]; base: string; ready:
   const chosen = stars[index];
   const near = useMemo(() => {
     if (!chosen) return [];
-    const distance = (s: Star) => Math.hypot(s.x - chosen.x, s.y - chosen.y);
-    // The arcs are spatial ornament, not editorial or semantic claims.
-    return stars
-      .filter((s) => s !== chosen)
-      .sort((a, b) => distance(a) - distance(b))
-      .filter((_, i) => i === 1 || i === 4 || i === 8);
+    const linked = new Set(evidence[chosen.post.path]?.links.map(link=>link.to));
+    return stars.filter(s=>linked.has(s.post.path)).slice(0,3);
   }, [chosen, stars]);
   const light = useLight(field, chosen, near);
 
@@ -350,8 +347,9 @@ export function Nebula({ posts, base, ready }: { posts: Doc[]; base: string; rea
   return (
     <div className="sky">
       <StarField stars={visible} base={base} ready={ready} />
-      {ready && last > 0 && (
         <div className="chronicle">
+          <a className="map-link" href={folioStaticHref(base,"/ideas")}>思想星图 ↗</a>
+          {ready && last>0 && <>
           <button
             type="button"
             aria-expanded={open}
@@ -393,8 +391,8 @@ export function Nebula({ posts, base, ready }: { posts: Doc[]; base: string; rea
               {days[step].replaceAll("-", ".")} · {visible.length} 篇
             </output>
           </div>
+          </>}
         </div>
-      )}
     </div>
   );
 }

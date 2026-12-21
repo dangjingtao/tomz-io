@@ -1,4 +1,4 @@
-import type { Doc } from '../content/publication-data';
+import type { Doc } from '../content/publication';
 
 export type SiteArea = {
   key: string;

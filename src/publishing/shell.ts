@@ -37,6 +37,7 @@ export function wrapPage(body: string, pathname: string, base: string, docs: Fol
     };
   });
   const about = [
+    { label: "作者名录", href: "/authors", group: "作者", description: "按署名查找作品" },
     {
       label: "客座作者",
       href: "/submissions/contributors",
@@ -53,6 +54,7 @@ export function wrapPage(body: string, pathname: string, base: string, docs: Fol
         overviewLabel: "文章归档",
         description: "关于产品、工程，以及人与 AI 的一些记录。",
       },
+      activeMatch: ["/ideas", "/archive"],
       children: blogs,
     },
     about: {
@@ -62,7 +64,7 @@ export function wrapPage(body: string, pathname: string, base: string, docs: Fol
         overviewLabel: "关于 Tomz.io",
         description: "认识 Tomz、Mira 与知薇。",
       },
-      activeMatch: ["/submissions"],
+      activeMatch: ["/submissions", "/authors"],
       children: about,
     },
   };

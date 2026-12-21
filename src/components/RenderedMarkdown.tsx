@@ -2,9 +2,11 @@ import { memo, useEffect, useMemo, useRef } from "react";
 
 function RenderedMarkdown({
   html,
+  tags,
   className = "markdown",
 }: {
   html: string;
+  tags?: string[];
   className?: string;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -21,9 +23,7 @@ function RenderedMarkdown({
         queued = true;
         return;
       }
-      const nodes = Array.from(
-        container.querySelectorAll<HTMLElement>("[data-mermaid]"),
-      );
+      const nodes = Array.from(container.querySelectorAll<HTMLElement>("[data-mermaid]"));
       if (!nodes.length) return;
       rendering = true;
       try {
@@ -47,10 +47,7 @@ function RenderedMarkdown({
         await Promise.all(
           nodes.map(async (node, index) => {
             const sourceCode = node.dataset.mermaidSource || "";
-            const result = await mermaid.render(
-              `mira-mermaid-${Date.now()}-${index}`,
-              sourceCode,
-            );
+            const result = await mermaid.render(`mira-mermaid-${Date.now()}-${index}`, sourceCode);
             node.innerHTML = result.svg;
           }),
         );
@@ -78,6 +75,8 @@ function RenderedMarkdown({
   return (
     <div
       ref={containerRef}
+      data-article-body=""
+      data-tags={tags?.join("|")}
       className={className}
       dangerouslySetInnerHTML={innerHTML}
     />

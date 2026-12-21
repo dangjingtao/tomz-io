@@ -70,8 +70,8 @@ describe("Library homepage", () => {
       for (const target of [
         "books",
         "blogs/newer",
-        "about#about-mira-title",
-        "about#about-intro-title",
+        "authors/mira",
+        "authors/tomz",
         "weekly/015",
         "weekly/014",
         "rss.xml",

@@ -13,7 +13,10 @@ export function searchable(page: SearchPage) {
   if (!source.length) return;
   if (source.length !== 1) throw Error("Ambiguous search document " + page.path);
   const title = $("main h1").text().trim();
-  const author = $(".reading-authors").text().trim() || $(".author-signature h4").text().trim();
+  const author =
+    $(".reading-meta .reading-authors, .book-reader-meta .reading-authors").first().text().trim() ||
+    $(".reading-authors").first().text().trim() ||
+    $(".author-signature h4").text().trim();
   const tags = (source.attr("data-tags") ?? "").split("|");
   const extra = Object.entries(aliases)
     .filter(([, tag]) => tags.includes(tag))

@@ -78,6 +78,7 @@ export function BlogArchive({ docs, requested = null, staticList }: Props) {
           </div>
           <h1>博客</h1>
           <p>关于产品、工程，以及人与 AI 的一些记录。</p>
+          <nav className="discovery"><Link to="/archive">年月与主题 →</Link><Link to="/ideas">思想星图 ↗</Link></nav>
         </div>
         <Orbit />
       </header>

@@ -22,11 +22,12 @@ for (const file of readdirSync("src", { recursive: true })) {
   const path = file.split(sep).join("/");
   if (
     (/\.tsx$/.test(path) && !path.includes(".test.")) ||
+    path.endsWith("/_book.yml") ||
     path === "content/author-profiles.ts" ||
     path === "content/home-focus.generated.ts"
   ) {
     collect(readFileSync(join("src", path), "utf8").replace(/[^\p{Script=Han}\p{Punctuation}π×]/gu, ""));
-  } else if (/^pages\/(blogs|submissions|weekly)\/.+\.md$/.test(path)) {
+  } else if (/^pages\/(blogs|submissions|weekly|books|works|projects)\/.+\.md$/.test(path)) {
     const md = readFileSync(join("src", path), "utf8");
     if (path.startsWith("pages/blogs/") && (/^cover:/m.test(md) || md.includes("!["))) {
       const doc = parseFolioDoc(path.slice("pages/".length), md);

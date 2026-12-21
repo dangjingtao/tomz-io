@@ -19,7 +19,12 @@ import { resolveCoverSource } from "../article/article-cover";
 import AuthorSignature from "../../components/AuthorSignature";
 import { authorLink, readingLinks } from "./writing";
 
+import { Trails } from "../library/Trails";
+import type { Library } from "../../content/library";
+import { ComicLaunch } from "../works/ComicLaunch";
+import { workRoute } from "../works/work";
 type ReadingProps = {
+  index?: Library;
   doc: Doc;
   docs: Doc[];
   base: string;
@@ -31,6 +36,8 @@ type ReadingProps = {
 };
 
 function parentOf(doc: Doc, search: string) {
+  if (doc.root === "works") return { path: "/works", label: "画廊" };
+  if (doc.root === "projects") return { path: "/projects", label: "项目" };
   if (doc.root === "weekly") return { path: "/weekly", label: "见π" };
   if (doc.root === "blogs") return { path: "/blogs" + search, label: "博客" };
   const parts = doc.path.split("/").filter(Boolean);
@@ -57,7 +64,7 @@ function readerDocument(doc: Doc, base: string) {
   return { ...doc, body };
 }
 
-function Byline({ doc }: { doc: Doc }) {
+export function Byline({ doc }: { doc: Doc }) {
   return (
     <span className="reading-authors">
       {doc.author.map((id, i) => {
@@ -76,6 +83,7 @@ function Byline({ doc }: { doc: Doc }) {
 }
 
 function Closing({
+  index,
   returnTo,
   doc,
   base,
@@ -83,7 +91,7 @@ function Closing({
   related,
   previous,
   next,
-}: Pick<ReadingProps, "doc" | "base" | "avatarErrors"> & {
+}: Pick<ReadingProps, "index" | "doc" | "base" | "avatarErrors"> & {
   returnTo?: string;
   related: Doc[];
   previous?: Pick<Doc, "title" | "path">;
@@ -112,6 +120,7 @@ function Closing({
           更新于 {formatContentTime(doc.modifiedAt)}
         </time>
       )}
+      {index && <Trails index={index} doc={doc} />}
       {related.length > 0 && (
         <section className="reading-related">
           <h2>延伸阅读</h2>
@@ -143,6 +152,7 @@ function Closing({
 }
 
 export function readingParts({
+  index,
   doc,
   docs,
   base,
@@ -154,9 +164,17 @@ export function readingParts({
 }: ReadingProps) {
   const weekly = doc.root === "weekly" ? weeklyContext(doc, docs) : undefined;
   const issue = weekly?.isIssue ? weekly.issue : undefined;
-  const readingDoc = weekly?.isIssue
-    ? { ...doc, title: weeklyDisplayTitle(doc), description: doc.lead || doc.description, body: weekly.body }
-    : doc;
+  const comic = doc.path === workRoute;
+  const readingDoc = comic
+    ? { ...doc, description: "" }
+    : weekly?.isIssue
+      ? {
+          ...doc,
+          title: weeklyDisplayTitle(doc),
+          description: doc.lead || doc.description,
+          body: weekly.body,
+        }
+      : doc;
   const links = weekly
     ? { previous: weekly.previous, next: weekly.next, search: "", related: [] }
     : doc.root === "blogs"
@@ -186,11 +204,6 @@ export function readingParts({
         </Link>
         {share}
       </div>
-      {issue && (
-        <figure className="journal-plate">
-          <Jacket issue={issue} base={base} alt={weekly?.jacketAlt} />
-        </figure>
-      )}
       {weekly ? (
         <div className="journal-imprint">
           <Link to="/weekly">见π</Link>
@@ -213,6 +226,11 @@ export function readingParts({
         )}
         {doc.readTime && <span>{doc.readTime}</span>}
       </div>
+      {issue && (
+        <figure className="journal-plate">
+          <Jacket issue={issue} base={base} alt={weekly?.jacketAlt} />
+        </figure>
+      )}
       {issue ? (
         weekly?.stories[0] && (
           <div className="journal-open">
@@ -222,6 +240,8 @@ export function readingParts({
             <span>{weekly.stories.length} 篇文章</span>
           </div>
         )
+      ) : comic ? (
+        <ComicLaunch fallback={cover!} />
       ) : showCover ? (
         <figure className="reading-cover">
           <img src={cover} alt="" fetchPriority="high" />
@@ -241,7 +261,14 @@ export function readingParts({
       <IssueNavigation previous={weekly?.previous} next={weekly?.next} />
     </footer>
   ) : (
-    <Closing doc={doc} base={base} avatarErrors={avatarErrors} returnTo={weekly?.returnTo} {...links} />
+    <Closing
+      index={index}
+      doc={doc}
+      base={base}
+      avatarErrors={avatarErrors}
+      returnTo={weekly?.returnTo}
+      {...links}
+    />
   );
   const prepared = readerDocument(readingDoc, base);
   const directory = issue ? renderIssueDirectory(prepared, base) : undefined;

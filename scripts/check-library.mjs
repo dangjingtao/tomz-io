@@ -1,0 +1,100 @@
+// Verify the links readers get before hydration, including the subpath build.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { load } from "cheerio";
+import { routeFile } from "./route-file.mjs";
+import { publications } from "./public-sources.mjs";
+import policy from "../site-policy.json" with { type: "json" };
+import catalog from "../dist/books/catalog.json" with { type: "json" };
+import edition from "../src/content/sky.generated.json" with { type: "json" };
+import comic from "../src/features/works/published-manifest.json" with { type: "json" };
+
+const prefix = (process.env.EXPECTED_BASE || "").replace(/^\/+|\/+$/g, "");
+const base = prefix ? "/" + prefix : "";
+const page = (path) => load(readFileSync(routeFile("dist", path), "utf8"));
+const links = ($, selector) =>
+  $(selector)
+    .map((_, el) => $(el).attr("href"))
+    .get();
+const entries = ".channel-entries li>div>a";
+const originals = new Map();
+
+for (const { index } of publications) {
+  const $ = page(index.path);
+  const path = base + index.path;
+  assert.equal($('link[rel="canonical"]').attr("href"), policy.siteUrl + path, path);
+  const value = index.data.author;
+  const names = (Array.isArray(value) ? value : String(value).split(/[|,，]/)).map((id) =>
+    id.trim().toLowerCase(),
+  );
+  const byline = names.map((id) => base + (id === "t-zt" ? "/submissions/" : "/authors/") + id);
+  assert.deepEqual(links($, "main .reading-authors:first a"), byline, path);
+  originals.set(path, byline);
+}
+const authors = page("/authors");
+const profiles = links(authors, ".writer h2 a");
+for (const href of profiles) {
+  if (href === base + "/submissions/t-zt") continue;
+  const profile = page(href.slice(base.length));
+  const expected = [...originals]
+    .filter(
+      ([path, ids]) => ids.includes(href) && !/^\/submissions(?:\/[^/]+)?$/.test(path.slice(base.length)),
+    )
+    .map(([path]) => path);
+  assert.deepEqual(links(profile, entries).sort(), expected.sort(), href);
+}
+for (const book of catalog.books) {
+  const url = base + "/books/" + book.id;
+  const paths = book.entries.map((e) => base + new URL(e.url).pathname.replace(/^\/tomz-io\//, "/"));
+  assert.deepEqual(links(page("/books/" + book.id), entries), paths, book.id);
+  for (const [i, path] of paths.entries()) {
+    const $ = page(path.slice(base.length));
+    const nav = path.startsWith(base + "/blogs/")
+      ? '.book-trail:has(> a[href="' + url + '"]) a[href!="' + url + '"]'
+      : ".book-reader-pagination a";
+    assert.deepEqual(links($, nav), [paths[i - 1], paths[i + 1]].filter(Boolean), path);
+  }
+}
+const projects = page("/projects");
+for (const card of projects(".project-spread")) {
+  const url = projects(card).find("h2 a").attr("href");
+  for (const el of projects(card).find("aside a")) {
+    const note = projects(el).attr("href");
+    assert(links(page(note.slice(base.length)), ".trail-row").includes(url), note);
+  }
+}
+for (const path of ["/archive", "/ideas"]) {
+  const $ = page(path);
+  const ids = new Set(
+    $("main [id]")
+      .map((_, el) => $(el).attr("id"))
+      .get(),
+  );
+  for (const url of links($, "main a")) {
+    if (url.startsWith("#")) assert(ids.has(decodeURI(url.slice(1))), url);
+    else
+      assert(
+        originals.has(url) ||
+          profiles.includes(url) ||
+          url === base + "/ideas" ||
+          url === base + "/archive" ||
+          url === base + "/submissions/t-zt",
+        url,
+      );
+  }
+  if (path === "/ideas") assert.equal($(".parallel").length, edition.current.length);
+}
+const art = links(page("/works/yuguang-vol-1"), ".comic-launch nav a");
+assert.equal(art.length, comic.expectedPages);
+assert.equal(new Set(art).size, art.length);
+console.log(
+  "Library links verified",
+  originals.size,
+  "bylines,",
+  catalog.books.length,
+  "books,",
+  edition.current.length,
+  "connections,",
+  art.length,
+  "comic pages.",
+);

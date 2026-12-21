@@ -83,6 +83,7 @@ describe("site model", () => {
           .get(),
       ).toEqual(["对话与书信", "独立写作", "作者", "参与"]);
     }
-    expect($(".folio-nav-menu__entry small")).toHaveLength(5);
+    expect($(".folio-nav-menu__entry small")).toHaveLength(6);
+    expect($(".folio-nav-menu__entry[href$=authors]")).toHaveLength(1);
   });
 });

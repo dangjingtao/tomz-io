@@ -1,4 +1,4 @@
-import type { Doc } from "./publication-data";
+import type { Doc } from "./publication";
 
 export type DocumentContext = {
   previous?: Doc;

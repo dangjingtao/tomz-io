@@ -1,6 +1,6 @@
 import { FolioArticleReader, FolioMarkdown } from "@uichat-mira/folio";
 import { useLocation } from "react-router-dom";
-import { allDocs, type Doc } from "../../content/publication-data";
+import { catalog, allDocs, type Doc } from "../../content/publication-data";
 import { appBase } from "../../utils/paths";
 import { handleMiraAvatarError, handleTomzAvatarError } from "../../utils/avatar";
 import ShareButton from "../../components/ShareButton";
@@ -20,6 +20,7 @@ export function ArticlePage({ doc, previous, next }: { doc: Doc; previous?: Doc;
   const parts = readingParts({
     doc,
     docs: allDocs,
+    index: catalog,
     category: useCategory(),
     base: appBase,
     previous,

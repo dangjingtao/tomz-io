@@ -1,4 +1,4 @@
-import { compareDocs, type Doc } from '../../content/publication-data';
+import { compareDocs, type Doc } from '../../content/publication';
 import type { SiteArea } from '../../types/site';
 
 export function directoryTitle(directory: string) {

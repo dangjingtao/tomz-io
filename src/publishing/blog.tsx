@@ -7,7 +7,7 @@ import { WeeklyListPage } from "../features/weekly/WeeklyPages";
 import { BlogArchive } from "../features/blog/BlogArchive";
 import { ReadingFrame, readingParts } from "../features/blog/Reading";
 
-function render(base: string, content: ReactNode) {
+export function render(base: string, content: ReactNode) {
   return renderToStaticMarkup(
     <StaticRouter basename={base} location={base}>
       {content}
@@ -42,8 +42,15 @@ export function staticArchive(docs: Doc[], base: string) {
   );
 }
 
-export function staticReading(doc: Doc, docs: Doc[], base: string, previous?: Doc, next?: Doc) {
-  const parts = readingParts({ doc, docs, base, previous, next });
+export function staticReading(
+  doc: Doc,
+  docs: Doc[],
+  base: string,
+  previous?: Doc,
+  next?: Doc,
+  index?: import("../content/library").Library,
+) {
+  const parts = readingParts({ index, doc, docs, base, previous, next });
   const html = renderFolioStaticArticleReader(parts.doc, {
     ...parts.options,
     base,
