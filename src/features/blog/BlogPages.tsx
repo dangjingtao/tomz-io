@@ -16,7 +16,7 @@ export function BlogListPage({ area }: { area: SiteArea }) {
   return <BlogArchive docs={area.docs} requested={useCategory()} />;
 }
 
-export function BlogPostPage({ doc, previous, next }: { doc: Doc; previous?: Doc; next?: Doc }) {
+export function ArticlePage({ doc, previous, next }: { doc: Doc; previous?: Doc; next?: Doc }) {
   const parts = readingParts({
     doc,
     docs: allDocs,
@@ -38,7 +38,9 @@ export function BlogPostPage({ doc, previous, next }: { doc: Doc; previous?: Doc
         footer={parts.footer}
       >
         {/* With our own router, only subpath builds need an explicit Markdown base. */}
-        {appBase !== "/" ? (
+        {parts.directory !== undefined ? (
+          <div className="journal-copy" dangerouslySetInnerHTML={{ __html: parts.directory }} />
+        ) : appBase !== "/" ? (
           <FolioMarkdown
             as="div"
             className="reading-content"

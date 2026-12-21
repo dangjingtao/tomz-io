@@ -13,7 +13,6 @@ function decodedPathname(path: string): string {
 }
 
 function targetSelector(doc: Doc): string {
-  if (doc.root === "weekly") return ".weekly-issue-byline";
   if (doc.root === "books") return ".book-reader-meta";
   return ".doc-title-block";
 }
@@ -40,24 +39,6 @@ function InlineTimeMeta({ doc }: { doc: Doc }) {
   const modified = formatContentTime(doc.modifiedAt);
   if (!published && !modified) return null;
 
-  if (doc.root === "weekly") {
-    return (
-      <>
-        {published ? (
-          <>
-            <span className="dot content-time-dot" />
-            <span data-content-time="published">发布于 {published}</span>
-          </>
-        ) : null}
-        {modified ? (
-          <>
-            <span className="dot content-time-dot" />
-            <span data-content-time="modified">更新于 {modified}</span>
-          </>
-        ) : null}
-      </>
-    );
-  }
 
   if (doc.root === "books") {
     return (
@@ -85,7 +66,7 @@ export default function ContentTimeMetaPortal() {
 
   useEffect(() => {
     setTarget(null);
-    if (!doc || doc.root === "blogs" || doc.root === "submissions") return;
+    if (!doc || doc.root === "blogs" || doc.root === "submissions" || doc.root === "weekly") return;
 
     const hiddenNodes = new Set<HTMLElement>();
     const selector = targetSelector(doc);
@@ -117,6 +98,6 @@ export default function ContentTimeMetaPortal() {
     };
   }, [doc?.path]);
 
-  if (!doc || !target || doc.root === "blogs" || doc.root === "submissions") return null;
+  if (!doc || !target || doc.root === "blogs" || doc.root === "submissions" || doc.root === "weekly") return null;
   return createPortal(<InlineTimeMeta doc={doc} />, target);
 }

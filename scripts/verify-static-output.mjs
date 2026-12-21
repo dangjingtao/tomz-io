@@ -170,6 +170,40 @@ if (existsSync(archiveFile)) {
   }
 }
 
+// A magazine remains navigable with JavaScript disabled, including on a subpath.
+const weeklyArchive = load(readFileSync(routeFile("/weekly"), "utf8"));
+const covers = new Set(weeklyArchive(".journal-front, .journal-collection a.folio-entry").map((_, a) =>
+  weeklyArchive(a).attr("href")).get());
+let issueCount = 0, storyCount = 0;
+for (const [route, doc] of docsByRoute) {
+  if (!route.startsWith("/weekly/") || doc.status === "draft" || doc.data.draft) continue;
+  const issue = route.match(/^\/weekly\/\d+/)?.[0];
+  if (!issue || !existsSync(routeFile(route))) continue;
+  const $ = load(readFileSync(routeFile(route), "utf8"));
+  const body = $("[data-article-body]");
+  if ($("main h1").length !== 1 || body.length !== 1 || !body.text().trim()) failures.push("见π静态阅读器缺失或重复 " + route);
+  if (!$(".reading-meta [rel=author]").length || !$("time[data-content-time=published]").length) failures.push("见π缺少署名或日期 " + route);
+  const ids = new Set(body.find("[id]").map((_, el) => $(el).attr("id")).get());
+  for (const link of $(".folio-toc a").toArray()) {
+    const target = $(link).attr("href")?.slice(1);
+    if (!ids.has(target)) failures.push("见π目录锚点缺失 " + route + "#" + target);
+  }
+  if (route === issue) {
+    issueCount++;
+    if (!covers.has(expectedBase + route)) failures.push("见π缺少往期入口 " + route);
+    const jacket = $(".journal-plate img").attr("src");
+    if (!jacket || body.find("img").toArray().some((img) => $(img).attr("src") === jacket)) failures.push("见π封面缺失或重复 " + route);
+  } else {
+    storyCount++;
+    const back = $(".reading-tools a").attr("href")?.split("#")[0];
+    if (back !== expectedBase + issue) failures.push("见π返回目标错误 " + route);
+    for (const link of $(".folio-page-nav a").toArray()) {
+      if (!$(link).attr("href")?.startsWith(expectedBase + issue + "/")) failures.push("见π文章翻页跨期 " + route);
+    }
+  }
+}
+console.log("见π静态阅读校验", issueCount, "期", storyCount, "篇");
+
 const projectEntries = [...docsByRoute.entries()].filter(([route]) =>
   route.startsWith("/projects/"),
 );

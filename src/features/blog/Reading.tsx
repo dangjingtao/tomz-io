@@ -2,7 +2,15 @@ import { Fragment, type ReactNode, type ReactEventHandler } from "react";
 import { lexer } from "marked";
 import { Link } from "react-router-dom";
 import { FolioPageNav, folioStaticHref, type FolioReaderOptions } from "@uichat-mira/folio";
-import { ArrowLeft, ArrowUpRight, Rss } from "lucide-react";
+import {
+  issueNumber,
+  renderIssueDirectory,
+  isWeeklyIssueIndexDoc,
+  weeklyContext,
+  weeklyDisplayTitle,
+} from "../weekly/weekly-utils";
+import { IssueNavigation, Jacket } from "../weekly/WeeklyPages";
+import { ArrowRight, ArrowLeft, ArrowUpRight, Rss } from "lucide-react";
 import type { Doc } from "../../content/publication";
 import { formatContentTime } from "../../content/content-time";
 import { authorProfiles, type AuthorKey } from "../../content/author-profiles";
@@ -23,6 +31,7 @@ type ReadingProps = {
 };
 
 function parentOf(doc: Doc, search: string) {
+  if (doc.root === "weekly") return { path: "/weekly", label: "见π" };
   if (doc.root === "blogs") return { path: "/blogs" + search, label: "博客" };
   const parts = doc.path.split("/").filter(Boolean);
   if (parts.length === 1) return { path: "/", label: "首页" };
@@ -67,6 +76,7 @@ function Byline({ doc }: { doc: Doc }) {
 }
 
 function Closing({
+  returnTo,
   doc,
   base,
   avatarErrors,
@@ -74,6 +84,7 @@ function Closing({
   previous,
   next,
 }: Pick<ReadingProps, "doc" | "base" | "avatarErrors"> & {
+  returnTo?: string;
   related: Doc[];
   previous?: Pick<Doc, "title" | "path">;
   next?: Pick<Doc, "title" | "path">;
@@ -113,6 +124,12 @@ function Closing({
         </section>
       )}
       <FolioPageNav previous={previous} next={next} ariaLabel="相邻文章" />
+      {returnTo && (
+        <nav aria-label="返回刊物" className="journal-return">
+          <Link to={returnTo}>返回第 {issueNumber(doc)} 期</Link>
+          <Link to="/weekly">查看历期</Link>
+        </nav>
+      )}
       {doc.root === "blogs" && (
         <nav className="reading-subscribe" aria-label="订阅">
           <Rss size={15} aria-hidden="true" />
@@ -135,19 +152,30 @@ export function readingParts({
   share,
   avatarErrors,
 }: ReadingProps) {
-  const links =
-    doc.root === "blogs" ? readingLinks(doc, docs, category) : { previous, next, search: "", related: [] };
-  const parent = parentOf(doc, links.search);
+  const weekly = doc.root === "weekly" ? weeklyContext(doc, docs) : undefined;
+  const issue = weekly?.isIssue ? weekly.issue : undefined;
+  const readingDoc = weekly?.isIssue
+    ? { ...doc, title: weeklyDisplayTitle(doc), description: doc.lead || doc.description, body: weekly.body }
+    : doc;
+  const links = weekly
+    ? { previous: weekly.previous, next: weekly.next, search: "", related: [] }
+    : doc.root === "blogs"
+      ? readingLinks(doc, docs, category)
+      : { previous, next, search: "", related: [] };
+  const parent =
+    weekly && !issue
+      ? { path: weekly.returnTo, label: "第 " + issueNumber(weekly.issue) + " 期" }
+      : parentOf(doc, links.search);
   const cover = resolveCoverSource(doc, base);
   // Where an author placed the jacket in the article, preserve its position and alt text.
-  const showCover = cover && doc.cover && !doc.body.includes(doc.cover);
+  const showCover = !issue && cover && doc.cover && !doc.body.includes(doc.cover);
   const options = {
     as: "article",
     bodyAs: "div",
     bodyAttributes: { "data-article-body": "", "data-tags": doc.tags.join("|") },
-    mobileTocSummary: "本文目录",
-    mobileTocTitle: "目录",
-    desktopTocTitle: "本文目录",
+    mobileTocSummary: issue ? "本期目录" : "本文目录",
+    mobileTocTitle: issue ? "本期目录" : "目录",
+    desktopTocTitle: issue ? "本期目录" : "本文目录",
   } satisfies FolioReaderOptions;
   const beforeTitle = (
     <header className="reading-top">
@@ -158,7 +186,20 @@ export function readingParts({
         </Link>
         {share}
       </div>
-      <div className="reading-column">{doc.group}</div>
+      {issue && (
+        <figure className="journal-plate">
+          <Jacket issue={issue} base={base} alt={weekly?.jacketAlt} />
+        </figure>
+      )}
+      {weekly ? (
+        <div className="journal-imprint">
+          <Link to="/weekly">见π</Link>
+          <span>NO. {issueNumber(weekly.issue)}</span>
+          {!issue && <Link to={weekly.issue.path}>{weeklyDisplayTitle(weekly.issue)}</Link>}
+        </div>
+      ) : (
+        <div className="reading-column">{doc.group}</div>
+      )}
     </header>
   );
   const metadata = (
@@ -172,7 +213,16 @@ export function readingParts({
         )}
         {doc.readTime && <span>{doc.readTime}</span>}
       </div>
-      {showCover ? (
+      {issue ? (
+        weekly?.stories[0] && (
+          <div className="journal-open">
+            <Link to={weekly.stories[0].path}>
+              从首篇读起 <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+            <span>{weekly.stories.length} 篇文章</span>
+          </div>
+        )
+      ) : showCover ? (
         <figure className="reading-cover">
           <img src={cover} alt="" fetchPriority="high" />
         </figure>
@@ -181,13 +231,33 @@ export function readingParts({
       )}
     </>
   );
-  const footer = <Closing doc={doc} base={base} avatarErrors={avatarErrors} {...links} />;
-  return { doc: readerDocument(doc, base), options, beforeTitle, metadata, footer };
+  const footer = issue ? (
+    <footer className="reading-close">
+      {doc.modifiedAt && (
+        <time data-content-time="modified" dateTime={doc.modifiedAt}>
+          更新于 {formatContentTime(doc.modifiedAt)}
+        </time>
+      )}
+      <IssueNavigation previous={weekly?.previous} next={weekly?.next} />
+    </footer>
+  ) : (
+    <Closing doc={doc} base={base} avatarErrors={avatarErrors} returnTo={weekly?.returnTo} {...links} />
+  );
+  const prepared = readerDocument(readingDoc, base);
+  const directory = issue ? renderIssueDirectory(prepared, base) : undefined;
+  return { doc: prepared, options, beforeTitle, metadata, footer, directory };
 }
 
 export function ReadingFrame({ doc, children }: { doc: Doc; children: ReactNode }) {
   return (
-    <div lang={doc.data.lang === "en" ? "en" : undefined} className="reading-paper">
+    <div
+      lang={doc.data.lang === "en" ? "en" : undefined}
+      className={
+        doc.root === "weekly"
+          ? "reading-paper " + (isWeeklyIssueIndexDoc(doc) ? "journal-issue" : "journal-story")
+          : "reading-paper"
+      }
+    >
       {children}
     </div>
   );

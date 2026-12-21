@@ -29,6 +29,7 @@
     "src/features/about/AboutPage.tsx",
     "src/Homepage.tsx",
     "src/features/weekly/weekly-utils.ts",
+    "src/features/weekly/WeeklyPages.tsx",
     "src/features/home/Nebula.tsx",
     "src/features/home/*.ts",
     "src/content/home-*.generated.ts",

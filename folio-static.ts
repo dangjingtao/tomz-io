@@ -1,4 +1,4 @@
-import { staticArchive, staticReading } from "./src/publishing/blog";
+import { staticArchive, staticReading, staticWeeklyArchive } from "./src/publishing/blog";
 import { StaticRouter } from "react-router-dom";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -16,12 +16,11 @@ import {
   type FolioStaticRoute,
 } from "@uichat-mira/folio/vite";
 import {
-  authorAvatarUrl,
   siteDescription,
   siteName,
   siteUrl,
 } from "./src/site.config";
-import { authorProfiles, resolveAuthorAvatar } from "./src/content/author-profiles";
+import { authorProfiles } from "./src/content/author-profiles";
 
 import { publicDocuments, type Doc } from "./src/content/publication";
 import { contentTimes } from "./src/content/content-times.generated";
@@ -47,18 +46,6 @@ function dataString(data: Record<string, unknown>, key: string): string | undefi
   if (Array.isArray(value)) return value.length ? String(value[0]) : undefined;
   if (value == null || value === "") return undefined;
   return String(value);
-}
-
-function authorAvatar(name: string, base: string): string {
-  const profile = Object.values(authorProfiles).find((entry) => entry.name === name);
-  return resolveAuthorAvatar(profile?.avatar || authorAvatarUrl, base);
-}
-
-function authorBio(name: string): string {
-  if (name === authorProfiles.zhiwei.name) return authorProfiles.zhiwei.bio;
-  if (name.toLowerCase() === "t-zt") return authorProfiles["t-zt"].bio;
-  if (name === "Simon Willison") return "开发者、Django 共同创建者。此篇为其公开演讲的中文译稿。";
-  return "";
 }
 
 function docHref(path: string, context: FolioStaticBuildContext) {
@@ -214,54 +201,13 @@ function documentBody(
   return `<div class="docs-app seo-static-docs-app"><div class="docs-shell">${staticDocNav(doc, docs, context)}${main}${staticDocToc(doc)}</div></div>`;
 }
 
-function articleToc(doc: StaticDoc): string {
-  const headings = doc.headings.filter((heading) => heading.depth === 2);
-  if (!headings.length) return "";
-  const items = headings
-    .map(
-      (heading) =>
-        `<li><a href="#${folioEscapeHtml(heading.id)}">${folioEscapeHtml(heading.text)}</a></li>`,
-    )
-    .join("");
-  return `<aside class="article-toc"><h5>本文目录</h5><ul>${items}</ul></aside>`;
-}
-
-function weeklyArticleBody(
-  doc: StaticDoc,
-  previous: StaticDoc | undefined,
-  next: StaticDoc | undefined,
-  context: FolioStaticBuildContext,
-): string {
-  const body = renderMarkdown(doc.body, context.base);
-  const authors = doc.authors.join(" × ");
-  const meta = [authors, doc.readTime, doc.group]
-    .filter(Boolean)
-    .map((item) => `<span>${folioEscapeHtml(String(item))}</span>`)
-    .join('<span class="dot"></span>');
-  const visual = doc.cover
-    ? `<div aria-hidden="true" class="article-header-visual"><img alt="" class="article-header-visual-image" src="${imageUrl(doc, context)}" /></div>`
-    : "";
-  const authorAvatars = doc.authors
-    .map(
-      (name) =>
-        `<img alt="" class="author-signature-avatar" src="${authorAvatar(name, context.base)}" />`,
-    )
-    .join("");
-  const authorCountClass = doc.authors.length > 1 ? "duo" : "solo";
-  const bio = doc.authors.length === 1 ? authorBio(doc.authors[0]) : "";
-  const main = `<main class="doc-main seo-static-content blog-post-page"${dataString(doc.data, "lang") === "en" ? ' lang="en"' : ""}><article class="article-header">${visual}<h1>${folioEscapeHtml(doc.title)}</h1>${doc.description ? `<p class="doc-lede">${folioEscapeHtml(doc.description)}</p>` : ""}<div class="post-meta post-meta-article">${meta}<span class="dot"></span>${times(doc)}</div></article><div class="article-shell"><div class="article-body markdown blog-markdown" data-tags="${folioEscapeHtml(doc.tags.join("|"))}">${body}<section class="author-signature author-signature-${authorCountClass}"><div class="author-signature-avatars author-signature-avatars-${doc.authors.length}">${authorAvatars}</div><div class="author-signature-copy"><h4>${folioEscapeHtml(authors)}</h4>${bio ? `<p>${folioEscapeHtml(bio)}</p>` : ""}</div></section>${pageNavigation(previous, next, context)}</div>${articleToc(doc)}</div></main>`;
-  return `<div class="docs-app blog-app seo-static-docs-app"><div class="docs-shell blog-shell">${main}</div></div>`;
-}
-
 function areaBody(
   root: string,
   docs: StaticDoc[],
   context: FolioStaticBuildContext,
 ): string {
   const title =
-    root === "weekly"
-      ? "见π"
-      : root === "projects"
+    root === "projects"
         ? docs.map((doc) => dataString(doc.data, "nav")).find(Boolean) || "项目"
         : docs.find((doc: StaticDoc) => doc.root === root)?.title || root;
   if (root === "projects") {
@@ -448,7 +394,8 @@ function routes(context: FolioStaticBuildContext): FolioStaticRoute[] {
       title,
       description: root === "blogs" ? "Tomz 的独立写作、共同思考与 Mira 来信。" :
         rootDocs[0]?.description || `${siteName} 的作品、文章与持续思考。`,
-      body: root === "blogs" ? staticArchive(rootDocs, context.base) : areaBody(root, rootDocs, context),
+      body: root === "blogs" ? staticArchive(rootDocs, context.base) :
+        root === "weekly" ? staticWeeklyArchive(rootDocs, context.base) : areaBody(root, rootDocs, context),
       type: "website",
       jsonLd: websiteJsonLd(context, `/${root}`),
     });
@@ -456,17 +403,15 @@ function routes(context: FolioStaticBuildContext): FolioStaticRoute[] {
 
   for (const doc of docs) {
     if (doc.root === "submissions" && doc.path === "/submissions") continue;
-    const { previous, next } = doc.root === "blogs" ? {} : siblingDocs(doc, docs);
+    const { previous, next } = doc.root === "blogs" || doc.root === "weekly" ? {} : siblingDocs(doc, docs);
     result.push({
       path: doc.path,
       title: doc.title,
       description: doc.description || `${siteName} 的个人网站文章与项目记录。`,
       body:
-        doc.root === "blogs" || doc.root === "submissions"
+        doc.root === "blogs" || doc.root === "submissions" || doc.root === "weekly"
           ? staticReading(doc, docs, context.base, previous, next)
-          : doc.root === "weekly"
-            ? weeklyArticleBody(doc, previous, next, context)
-            : documentBody(doc, previous, next, context, docs),
+          : documentBody(doc, previous, next, context, docs),
       type: "article",
       image: doc.cover,
       lastmod: doc.modifiedAt,

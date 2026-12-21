@@ -175,10 +175,8 @@ export default function DocsLayout({ siteAreas }: { siteAreas: SiteArea[] }) {
       );
   const isBlogArea =
     currentArea?.key === "blogs" || currentArea?.key === "submissions";
-  const isWeeklyArea = currentArea?.key === "weekly";
-  const isEditorialArea = isBlogArea || isWeeklyArea;
   const activeHeading = useActiveHeading(currentDoc?.headings, {
-    enabled: !isEditorialArea,
+    enabled: !isBlogArea,
     rootMargin: "-90px 0px -65% 0px",
   });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -189,42 +187,34 @@ export default function DocsLayout({ siteAreas }: { siteAreas: SiteArea[] }) {
   }, [location.pathname]);
   if (isBlogArea) return <main className="writing-page"><Outlet /></main>;
   return (
-    <div
-      className={`docs-app${isWeeklyArea ? " weekly-app" : ""}`}
-    >
-      {!isEditorialArea && (
-        <MobileDocsBar
-          currentDoc={currentDoc}
-          tocOpen={mobileTocOpen}
-          onMenu={() => setMobileMenuOpen(true)}
-          onToc={() => setMobileTocOpen((value) => !value)}
-        />
-      )}
-      {mobileMenuOpen && !isEditorialArea && currentArea ? (
+    <div className="docs-app">
+      <MobileDocsBar
+        currentDoc={currentDoc}
+        tocOpen={mobileTocOpen}
+        onMenu={() => setMobileMenuOpen(true)}
+        onToc={() => setMobileTocOpen((value) => !value)}
+      />
+      {mobileMenuOpen && currentArea ? (
         <MobileDocsDrawer
           area={currentArea}
           current={location.pathname}
           onClose={() => setMobileMenuOpen(false)}
         />
       ) : null}
-      {mobileTocOpen && currentDoc && !isEditorialArea ? (
+      {mobileTocOpen && currentDoc ? (
         <MobilePageToc
           doc={currentDoc}
           onClose={() => setMobileTocOpen(false)}
         />
       ) : null}
-      <div
-        className={`docs-shell${isWeeklyArea ? " weekly-shell" : ""}`}
-      >
-        {!isEditorialArea && currentArea ? (
+      <div className="docs-shell">
+        {currentArea ? (
           <AreaDocNav area={currentArea} current={location.pathname} />
         ) : null}
-        <main
-          className={`doc-main${isWeeklyArea ? " weekly-main" : ""}`}
-        >
+        <main className="doc-main">
           <Outlet />
         </main>
-        {!isEditorialArea && currentDoc ? (
+        {currentDoc ? (
           <PageToc headings={currentDoc.headings} activeHeading={activeHeading} />
         ) : null}
       </div>

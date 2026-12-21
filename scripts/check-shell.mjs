@@ -201,6 +201,21 @@ try {
   await mobile.locator(".folio-article-mobile-toc a").first().tap();
   await mobile.waitForURL(/#.+/);
   console.log("Sticky filters, shelf and reading controls OK");
+  await mobile.goto(url + "/weekly");
+  await mobile.locator(".journal-front").tap();
+  const issuePath = await mobile.locator(".journal-issue .journal-open a").getAttribute("href");
+  assert(issuePath?.startsWith(base + "/weekly/"));
+  await mobile.locator(".folio-article-mobile-toc summary").tap();
+  const outline = mobile.locator(".folio-article-mobile-toc[open] .folio-toc");
+  assert((await outline.boundingBox()).height <= 844 - headerHeight - 44);
+  await outline.locator("a").first().tap();
+  await mobile.waitForURL(/#.+/);
+  assert.equal(await mobile.locator(".folio-article-mobile-toc[open]").count(), 0);
+  await mobile.locator(".journal-open a").tap();
+  await mobile.waitForURL(origin + issuePath);
+  await mobile.locator(".journal-story .reading-tools a").tap();
+  await mobile.locator(".journal-issue").waitFor();
+  assert(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await mobile.close();
   console.log("Mobile touch with expanded group OK");
   assert.deepEqual(errors, []);
@@ -210,7 +225,11 @@ try {
   const article = plain.locator('#tomz-page a[href$="/matter-awakens"]').first();
   await article.click({ timeout: 5000 });
   assert((await plain.locator(".folio-markdown[data-article-body]").first().innerText()).length > 150);
-  console.log("Script-free archive OK");
+  await plain.goto(url + "/weekly");
+  await plain.locator(".journal-front").click({ timeout: 5000 });
+  await plain.locator(".journal-open a").click({ timeout: 5000 });
+  assert((await plain.locator(".journal-story [data-article-body]").innerText()).length > 0);
+  console.log("Script-free archive and magazine OK");
 } finally {
   await browser?.close();
   server.kill();

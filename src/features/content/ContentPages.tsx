@@ -7,10 +7,9 @@ import { allDocs, type Doc } from "../../content/publication-data";
 import { buildDocumentContext } from "../../content/document-context";
 import type { SiteArea } from "../../types/site";
 import { renderMarkdown } from "../../utils/markdown";
-import { BlogListPage, BlogPostPage } from "../blog/BlogPages";
+import { BlogListPage, ArticlePage } from "../blog/BlogPages";
 import { buildAreaDirectoryModel } from "../docs/area-directory-model";
 import { directoryTitle } from "../docs/docs-utils";
-import { WeeklyIssuePage, WeeklyListPage } from "../weekly/WeeklyPages";
 
 export function AreaPage({ area }: { area: SiteArea }) {
   if (!area.docs.length)
@@ -26,10 +25,9 @@ export function AreaPage({ area }: { area: SiteArea }) {
       </div>
     );
   if (area.key === "blogs") return <BlogListPage area={area} />;
-  if (area.key === "weekly") return <WeeklyListPage area={area} />;
   if (area.key === "submissions") {
     const landing = area.docs.find((doc) => doc.path === area.path) || area.docs[0];
-    return <BlogPostPage doc={landing} />;
+    return <ArticlePage doc={landing} />;
   }
   const directoryModel = buildAreaDirectoryModel(area);
   if (directoryModel.kind === "projects") {
@@ -122,24 +120,14 @@ export function AreaPage({ area }: { area: SiteArea }) {
 
 export function DocPage({ path }: { path: string }) {
   const doc = allDocs.find((item) => item.path === path) || allDocs[0];
-  if (doc.root === "blogs") return <BlogPostPage doc={doc} />;
+  if (doc.root === "blogs") return <ArticlePage doc={doc} />;
   const { previous, next } = buildDocumentContext(doc, allDocs);
-  if (doc.root === "submissions") return <BlogPostPage doc={doc} previous={previous} next={next} />;
+  if (doc.root === "submissions") return <ArticlePage doc={doc} previous={previous} next={next} />;
   return <DocumentPage doc={doc} previous={previous} next={next} />;
 }
 
 function DocumentPage({ doc, previous, next }: { doc: Doc; previous?: Doc; next?: Doc }) {
   const html = useMemo(() => renderMarkdown(doc.body), [doc.body]);
-  if (doc.root === "weekly") {
-    return (
-      <WeeklyIssuePage
-        doc={doc}
-        html={html}
-        previous={previous}
-        next={next}
-      />
-    );
-  }
   return (
     <>
       <div className="doc-eyebrow">
