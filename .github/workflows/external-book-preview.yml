@@ -118,8 +118,8 @@ jobs:
           const publication = JSON.parse(fs.readFileSync(".external-book-source/publication.json", "utf8"));
           const bookRoot = `dist/books/${publication.book.id}`;
           const required = [
-            `${bookRoot}/index.html`,
-            ...publication.entries.map((entry) => `${bookRoot}/${entry.slug}/index.html`),
+            `${bookRoot}.html`,
+            ...publication.entries.map((entry) => `${bookRoot}/${entry.slug}.html`),
           ];
           for (const path of required) {
             if (!fs.existsSync(path)) throw new Error(`Missing external book output: ${path}`);

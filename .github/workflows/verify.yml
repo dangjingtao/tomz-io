@@ -34,8 +34,8 @@ jobs:
       - name: Media production scan (no upload, no source rewrite)
         run: npm run media:prepare
 
-      - name: MiraDocs parse and route uniqueness
-        run: npm run verify:mira-docs
+      - name: Folio parse and route uniqueness
+        run: npm run verify:folio
 
       - name: Root build
         run: npm run build

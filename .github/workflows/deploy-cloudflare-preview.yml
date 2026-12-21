@@ -63,7 +63,7 @@ jobs:
         run: |
           set -euo pipefail
           grep -q 'noindex,nofollow' dist/index.html
-          grep -q 'noindex,nofollow' dist/blogs/shared-thinking/matter-awakens/index.html
+          grep -q 'noindex,nofollow' dist/blogs/shared-thinking/matter-awakens.html
           grep -q 'Disallow: /' dist/robots.txt
 
       - name: Write preview provenance
