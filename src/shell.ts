@@ -21,6 +21,16 @@ applyScheme();
 const unsubscribe = appearance.subscribe(applyScheme);
 const detach = enhanceFolioHeader(header, { appearance, onSearch: openSearch });
 
+// Folio 0.6 closes sibling details on document pointerdown/focusin. On mobile
+// that moves the target before click. Let Folio's click handler close them instead.
+const mobilePanel = header.querySelector<HTMLElement>(".folio-mobile-panel")!;
+function keepMobileTarget(event: Event) {
+  const group = mobilePanel.querySelector(".folio-mobile-group[open]");
+  if (group && !group.contains(event.target as Node)) event.stopPropagation();
+}
+mobilePanel.addEventListener("pointerdown", keepMobileTarget);
+mobilePanel.addEventListener("focusin", keepMobileTarget);
+
 export function syncNavigation(path: string) {
   header.classList.toggle("folio-header--interior", path !== "/");
   const section = path.split("/")[1];
@@ -39,6 +49,8 @@ export function syncNavigation(path: string) {
 
 if (import.meta.hot)
   import.meta.hot.dispose(() => {
+    mobilePanel.removeEventListener("pointerdown", keepMobileTarget);
+    mobilePanel.removeEventListener("focusin", keepMobileTarget);
     detach();
     dialog.destroy();
     unsubscribe();

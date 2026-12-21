@@ -143,6 +143,29 @@ try {
     }
     console.log("Navigation", width);
   }
+  // An open group must not collapse between touchstart and click on a lower target.
+  const mobile = await browser.newPage({
+    viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, serviceWorkers: "block",
+  });
+  await mobile.route("**/*", (r) => (new URL(r.request().url()).origin === origin ? r.continue() : r.abort()));
+  mobile.setDefaultTimeout(5000);
+  await mobile.goto(url + "/works");
+  await mobile.locator(".folio-mobile-menu-button").tap();
+  const groups = mobile.locator(".folio-mobile-group");
+  await groups.first().locator("summary").tap();
+  await mobile.locator("[data-folio-action=search]:visible").tap();
+  await mobile.getByRole("combobox").fill("女王气场");
+  assert.match(await mobile.getByRole("option").first().innerText(), /进化/);
+  await mobile.keyboard.press("Escape");
+  await mobile.locator(".folio-mobile-menu-button").tap();
+  await groups.first().locator("summary").tap();
+  await groups.last().locator("summary").tap();
+  assert.equal(await mobile.locator(".folio-mobile-group[open]").count(), 1);
+  assert(await groups.last().evaluate((el) => el.open));
+  await mobile.keyboard.press("Escape");
+  assert.equal(await mobile.locator(".folio-mobile-group[open]").count(), 0);
+  await mobile.close();
+  console.log("Mobile touch with expanded group OK");
   assert.deepEqual(errors, []);
   const plain = await browser.newPage({ javaScriptEnabled: false, serviceWorkers: "block" });
   await plain.route("**/*", (r) => (new URL(r.request().url()).origin === origin ? r.continue() : r.abort()));
