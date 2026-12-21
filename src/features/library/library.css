@@ -345,7 +345,7 @@
   .volume h1 {
     font-size: 26px;
   }
-  .volume :is(h1, h2) {
+  .volume h1 {
     margin: 6px 0;
   }
   .channel p {
@@ -355,6 +355,44 @@
   .volume nav {
     gap: 10px 14px;
     font-size: 13px;
+  }
+  /* Only shelf entries have an h2. Keep the book detail page in its own layout. */
+  .volume:has(h2) {
+    grid-template-columns: clamp(94px, 28.5vw, 124px) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto auto;
+    gap: 0 clamp(14px, 4vw, 18px);
+    padding: 24px 0;
+  }
+  .volume:has(h2) > div {
+    display: contents;
+  }
+  .volume:has(h2) .binding {
+    grid-row: 1 / 4;
+    align-self: center;
+  }
+  .volume h2 {
+    align-self: center;
+    margin: 4px 0;
+    font-size: clamp(21px, 5.8vw, 24px);
+    line-height: 1.32;
+    word-break: keep-all;
+  }
+  .volume:has(h2) nav {
+    grid-area: 3 / 2;
+    gap: 0 10px;
+    margin: 0;
+  }
+  .volume:has(h2) nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+  .volume:has(h2) .doc-lede {
+    grid-area: 4 / 1 / 5 / -1;
+    max-width: none;
+    margin: 14px 0 0;
+    line-height: 1.72;
+    text-wrap: pretty;
   }
   .channel-entries li {
     grid-template-columns: 1fr;
