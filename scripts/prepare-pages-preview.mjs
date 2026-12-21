@@ -11,6 +11,10 @@ function filesUnder(dir) {
   });
 }
 
+if (process.env.GITHUB_REF_NAME === "preview/tio020-prototypes") {
+  await import("../prototypes/build.mjs");
+}
+
 let htmlCount = 0;
 for (const path of filesUnder(dist).filter((path) => path.endsWith(".html"))) {
   let html = readFileSync(path, "utf8");

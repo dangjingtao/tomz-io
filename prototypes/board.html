@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>首页对照 · Tomz.io</title>
+<link rel="icon" href="/favicon-32x32.png">
+<style>
+*{box-sizing:border-box}
+body{background:#eeeae2;color:#28231e;margin:0 auto;max-width:1650px;padding:0 4vw 30px;font:15px/1.5 system-ui,sans-serif}
+header,nav,.sizes,.switch,figcaption{display:flex;align-items:center;justify-content:space-between}
+header{margin:26px 0 18px;border-bottom:1px solid #bdafa0;padding-bottom:17px}
+h1{margin:0;font:500 28px/1.3 Georgia,"Songti SC",serif}
+h1 span{color:#8d4b32;font:12px/1.5 system-ui,sans-serif;letter-spacing:.12em;margin-left:15px}
+button,a{color:inherit;text-decoration:none;cursor:pointer;font:inherit}
+button{border:none;background:none;padding:10px 13px;border-radius:6px}
+button:focus-visible,a:focus-visible{outline:2px solid #893d24;outline-offset:2px}
+button[aria-pressed=true]{background:#fffdf8;box-shadow:0 1px 3px #47372a22;color:#903814}
+.switch{gap:4px}
+.sizes{font:13px/1.5 ui-monospace,monospace;color:#62584b}
+.open{padding:10px 16px;background:#924427;color:white;border-radius:6px;font-size:14px}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3vw;justify-items:center}
+figure{width:min(100%,var(--width,1440px));margin:20px 0}
+figcaption{font-weight:500;margin-bottom:10px}
+figcaption a{color:#746956;font-size:13px;font-weight:400}
+img{display:block;width:100%;height:auto;box-shadow:0 6px 25px #56432912;border:1px solid #d8d2c9}
+p{margin:7px 0;color:#655b51;font-size:13px;line-height:1.7}
+p a{color:#8f4024}
+@media(max-width:820px){
+  body{padding-inline:14px}
+  h1{font-size:22px}h1 span{margin-left:8px}
+  header{margin:15px 0 10px;padding-bottom:12px}
+  nav{display:grid;justify-content:stretch;gap:3px}
+  .sizes{justify-content:center}
+  button{padding:9px 6px;font-size:13px}
+  .sizes button{padding:7px 16px}
+  main{grid-template-columns:1fr;gap:4px}
+  figure{margin:9px 0 16px}figure:first-child{order:2}
+  .open{padding:9px 12px;font-size:13px}
+  figcaption{font-size:14px}
+}
+@media(max-width:370px){button{font-size:12px}.switch{gap:0}h1 span{display:none}}
+</style>
+</head>
+<body>
+<header><h1>Tomz.io <span>首页对照</span></h1><a class="open" href="/proof/a">打开原型 ↗</a></header>
+<nav aria-label="对照选项">
+<div class="switch" role="group" aria-label="方案">
+  <button value="a">A　原版精修</button>
+  <button value="b">B　数字杂志</button>
+  <button value="c">C　私人图书馆</button>
+</div>
+<div class="sizes" role="group" aria-label="截屏宽度">
+  <button value="390">390 px</button><button value="768">768 px</button><button value="1440">1440 px</button>
+</div>
+</nav>
+<main>
+<figure><figcaption>原版 <a>查看原图 ↗</a></figcaption><a><img alt="原版首页"></a></figure>
+<figure><figcaption><span aria-live="polite"></span><a>查看原图 ↗</a></figcaption><a><img alt="原型首页"></a></figure>
+</main>
+<p>同一视口的首屏实图。进入原型可切换明暗、搜索、阅读文章。首屏文字为候选稿。</p>
+<noscript><a href="/proof/a">A 原版精修</a> · <a href="/proof/b">B 数字杂志</a> · <a href="/proof/c">C 私人图书馆</a></noscript>
+<script>
+const options = document.querySelectorAll('button')
+const url = new URL(location.href)
+const keys = ['a','b','c']
+const sizes = ['390','768','1440']
+let id = keys.includes(url.searchParams.get('v')) ? url.searchParams.get('v') : 'a'
+let width = sizes.includes(url.searchParams.get('w')) ? url.searchParams.get('w') : innerWidth<650?'390':innerWidth<1000?'768':'1440'
+function draw(){
+  for (const button of options) button.setAttribute('aria-pressed',String([id,width].includes(button.value)))
+  document.querySelector('.open').href='/proof/'+id
+  document.querySelector('figcaption span').textContent=document.querySelector('button[value="'+id+'"]').textContent
+  document.body.style.setProperty('--width',width+'px')
+  document.querySelectorAll('figure').forEach((figure,i)=>{
+    const path='/proof/'+(i?id:'original-')+width+'.webp'
+    figure.querySelector('img').src=path
+    figure.querySelectorAll('a').forEach(a=>a.href=path)
+  })
+  url.searchParams.set('v',id)
+  url.searchParams.set('w',width)
+  history.replaceState(null,'',url)
+}
+for (const button of options) button.onclick=()=>{
+  if(keys.includes(button.value)) id=button.value
+  else width=button.value
+  draw()
+}
+draw()
+</script>
+</body>
+</html>
