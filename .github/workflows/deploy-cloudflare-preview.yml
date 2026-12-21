@@ -42,6 +42,9 @@ jobs:
       - name: Media pipeline unit tests
         run: pnpm run media:test
 
+      - name: Import pinned production external books
+        run: pnpm run external-books:production
+
       - name: Media production scan (no upload, no source rewrite)
         run: pnpm run media:prepare
         env:

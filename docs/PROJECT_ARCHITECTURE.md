@@ -341,6 +341,7 @@ wrangler pages deploy dist --project-name=tomz-io --branch=preview/<当前 Git �
 - Preview 使用 root build（`/` base），运行环境更接近生产 Cloudflare Pages；
 - Preview 继续执行 `prepare-pages-preview.mjs`，在静态 HTML 加入 `noindex,nofollow` 并阻止 robots 抓取；
 - Cloudflare Pages Preview 还会默认附加 `X-Robots-Tag: noindex`；
+- 分支预览在媒体扫描前运行 `pnpm run external-books:production`，按 `external-books.production.json` 锁定的版本临时导入已发布的外部书籍及其提交历史。书稿副本仅保留在构建工作区。
 - Preview 只做媒体扫描，不上传 R2，也不改写正文源文件；
 - workflow concurrency 按分支隔离；一个分支的新提交只会取消该分支自己的旧 Preview 构建；
 - 部署产物保留 `preview-source-sha.txt` / `preview-source-branch.txt`，workflow 会从 branch alias 实际回读 SHA，并验证 Cloudflare Preview 的 `X-Robots-Tag: noindex` 后才算成功。
