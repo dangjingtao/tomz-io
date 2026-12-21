@@ -1,4 +1,5 @@
 import React from "react";
+import { ink, scatterInk } from "./dust";
 import type { Doc } from "../src/content/publication";
 
 // Fixed coordinates for the poles of the spiral. Additional posts enter from
@@ -25,27 +26,8 @@ function positions(count: number) {
   return points.slice(0,count);
 }
 
-// A field of ink grains, swept along three loose arms. Only the larger stars
-// represent articles. This drawing is static and needs no frame loop.
-function dust() {
-  let seed = 142;
-  const random = () => (seed = seed*16807 % 2147483647)/2147483647;
-  const scatter = () => random()+random()+random()-1.5;
-  const layers = ["","","",""];
-  for (let i=0;i<2700;i++) {
-    const r = Math.pow(random(),.83);
-    const angle = (i%3)*2.0944 + 4.55*r + scatter()*.56;
-    const dx = Math.cos(angle)*r*310 + scatter()*50;
-    const dy = Math.sin(angle)*r*129 + scatter()*48;
-    const x = Math.round(400+dx);
-    const y = Math.round(214+dy-dx*.19);
-    if (y<16||y>401) continue;
-    const layer = Math.floor(random()**1.6 * layers.length);
-    layers[layer] += "M"+x+" "+y+"h.1";
-  }
-  return layers;
-}
-const grains = dust();
+const grains = ink.map(() => "");
+scatterInk((x, y, layer) => { grains[layer] += "M"+x+" "+y+"h.1"; });
 
 function Field({ small }: { small: boolean }) {
   return <>
@@ -68,9 +50,9 @@ function Field({ small }: { small: boolean }) {
       <ellipse cx="399" cy="425" rx="122" ry="12" opacity=".55"/>
       <ellipse cx="399" cy="425" rx="175" ry="20" opacity=".6" strokeDasharray="1 4"/>
     </g>
-    <g fill="none" strokeLinecap="round">
-      {grains.map((d,i)=><path key={i} d={d} stroke={["var(--rust)","var(--tide)","var(--amber)","var(--rust)"][i]}
-        strokeWidth={(small ? 2 : 1)*[1.25,1.65,2.1,2.5][i]} opacity={[.45,.44,.72,.65][i]}/>)}
+    <g data-grains="" fill="none" strokeLinecap="round">
+      {grains.map((d,i)=><path key={i} d={d} stroke={"var("+ink[i].color+")"}
+        strokeWidth={(small ? 2 : 1)*ink[i].size} opacity={ink[i].alpha}/>)}
     </g>
     <g fill="none" stroke="var(--rust)" strokeWidth={small ? 1.6 : .78}>
       {Array.from({length: small ? 14 : 36},(_,i)=>{
