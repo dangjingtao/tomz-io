@@ -1,4 +1,5 @@
 import React from "react";
+import { Nebula } from "./nebula";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ArrowDown, ArrowRight, ArrowUpRight, Rss, Search, Telescope, BookOpen, Feather } from "lucide-react";
 import { allDocs, compareBlogDocs, compareWeeklyDocs } from "../src/content/publication-data";
@@ -17,20 +18,6 @@ const selections = ["morning-on-the-seine","ai-startup-in-77-hours","grace-hoppe
   .map(slug => issueDocs.find(d => d.path.endsWith("/" + slug))!);
 const byline = (d:Doc) => d.author.map(id => authorProfiles[id].name).join(" × ");
 const date = (d:Doc) => d.publishedAt!.slice(0,10);
-const stars = [
-  "43,202 71,215 112,161", "322,45 384,73 405,59 370,62",
-  "405,59 499,82 556,66 596,62 623,54", "596,62 711,113 701,137 755,167 775,169",
-  "701,137 693,205 755,167", "644,200 693,205 716,302 743,294 797,270",
-];
-
-function Tree() {
-  return <figure className="old-tree">
-    <img src="/proof/ancient-tree.webp" width="1536" height="1024" alt="一棵古树向右舒展，细密的枝叶间浮现出星辰。" />
-    <svg viewBox="0 0 825 550" fill="none" aria-hidden="true">{stars.map(s => <polyline key={s} points={s}/>)}</svg>
-    <button hidden data-stars="" aria-label="连接树梢的星辰" aria-pressed="false" />
-  </figure>;
-}
-
 function Voice() {
   return <p className="voice">技术给我创造的自由。<br/>而我创造的东西，也在塑造我。</p>;
 }
@@ -46,14 +33,14 @@ function Author() {
         <a href={githubProfileUrl}>GitHub <ArrowUpRight size={15}/></a>
       </div>
     </div>
-    <Tree/>
+    <Nebula posts={blogs}/>
   </header>;
 }
 
 function Masthead(){
   return <header className="mast paper-frame">
     <div className="folio-strip"><span>独立写作 <b>✳</b> Tomz Dang</span><span>随笔 · 技术 · 人文</span></div>
-    <div className="mast-inner"><h1>Tomz.io</h1><Tree/><Voice/></div>
+    <div className="mast-inner"><h1>Tomz.io</h1><Nebula posts={blogs} small/><Voice/></div>
   </header>;
 }
 
@@ -79,15 +66,7 @@ function Library(){
     <h1>Tomz Dang</h1><Voice/>
     <div className="land">
       <Horizon/>
-      <div className="sky">
-        <svg viewBox="0 0 740 360" aria-hidden="true" fill="none">
-          <path d="M48 320a323 262 0 0 1 644 0" strokeDasharray="1 5"/>
-          <ellipse cx="370" cy="311" rx="353" ry="27"/>
-          <ellipse cx="370" cy="311" rx="277" ry="16"/>
-          <circle cx="370" cy="81" r="65" fill="currentColor" stroke="none" opacity=".14"/>
-        </svg>
-        <Tree/>
-      </div>
+      <div className="sky"><Nebula posts={blogs}/></div>
       <div className="paths">
         <a href="/blogs/shared-thinking/matter-awakens"><small>01　共同思考</small>物质为什么会醒来</a>
         <a href="/books/qishu"><small>02　书架</small>气数</a>

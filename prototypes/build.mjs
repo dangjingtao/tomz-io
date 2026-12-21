@@ -54,7 +54,7 @@ await build({
       input: resolve(src, "entry.ts"), output: { entryFileNames: "entry.js" } },
   },
 });
-for (const file of ["ancient-tree.webp", "design.css", "OFL.txt", "song.woff2"]) copyFileSync(resolve(src,file), resolve(dir,file));
+for (const file of ["design.css", "OFL.txt", "song.woff2"]) copyFileSync(resolve(src,file), resolve(dir,file));
 
 copyFileSync(resolve(src, "board.html"), resolve(out, "proof.html"));
 for (const prefix of ["original-", "a", "b", "c"]) {
