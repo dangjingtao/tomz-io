@@ -92,6 +92,16 @@ html.folio-scope[data-theme] {
   border-radius: var(--r-md);
   font-size: 13px;
 }
+.folio-scope .folio-search-results:empty { padding: 0; }
+.folio-scope .folio-search-results mark {
+  background: color-mix(in srgb, var(--primary) 20%, transparent);
+  color: var(--ink);
+  border-radius: 2px;
+}
+.folio-scope .folio-search-footer {
+  color: var(--muted);
+  font-size: 12px;
+}
 .folio-scope .folio-footer {
   padding: 36px 0 40px;
   background: var(--surface-dark);

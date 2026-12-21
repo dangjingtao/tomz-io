@@ -128,13 +128,13 @@
       padding: 0 32px;
     }
 
-    section {
+    :where(#tomz-page) section {
       padding: var(--sp-section) 0;
       border-bottom: 1px solid var(--hairline);
     }
 
     @media (max-width:700px) {
-      section {
+      :where(#tomz-page) section {
         padding: 64px 0;
       }
 
@@ -926,7 +926,7 @@
     }
 
     /* footer */
-    footer {
+    :where(#tomz-page) footer {
       background: var(--surface-dark);
       color: var(--on-dark);
       padding: 20px 0;
@@ -986,7 +986,7 @@
 
 @media(min-width:821px){.share-button{display:none!important}}
 .docs-mobile-bar,.mobile-docs-overlay,.mobile-page-toc{display:none}
-    footer h5 {
+    :where(#tomz-page) footer h5 {
       font-size: 12px;
       text-transform: uppercase;
       letter-spacing: .05em;
@@ -994,13 +994,13 @@
       margin: 0 0 12px;
     }
 
-    footer ul {
+    :where(#tomz-page) footer ul {
       list-style: none;
       margin: 0;
       padding: 0;
     }
 
-    footer li {
+    :where(#tomz-page) footer li {
       margin-bottom: 8px;
       font-size: 14px;
       color: rgba(250, 249, 245, .85);

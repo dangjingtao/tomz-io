@@ -39,6 +39,21 @@ try {
   await page.locator("html.dark .home-v1-hero").waitFor();
   await page.keyboard.press("Control+k");
   const input = page.getByRole("combobox");
+  const searchPanel = page.locator(".folio-search-dialog");
+  const checkSearchLayout = async () => {
+    const layout = await searchPanel.evaluate((panel) => {
+      const footer = panel.querySelector(".folio-search-footer");
+      return {
+        padding: getComputedStyle(panel).paddingBlock,
+        footerBackground: getComputedStyle(footer).backgroundColor,
+        height: panel.clientHeight,
+      };
+    });
+    assert.equal(layout.padding, "0px");
+    assert.equal(layout.footerBackground, "rgba(0, 0, 0, 0)");
+    assert(layout.height <= 110, JSON.stringify(layout));
+  };
+  await checkSearchLayout();
   await input.dispatchEvent("compositionstart");
   await input.fill("物质为什么会醒来");
   assert.equal(requests.length, 0);
@@ -120,6 +135,7 @@ try {
         await summary.click();
       }
       await header.locator("[data-folio-action=search]:visible").click();
+      await checkSearchLayout();
       await input.fill("Mira");
       await page.getByRole("option").first().waitFor();
       await input.press("Escape");
