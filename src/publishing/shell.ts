@@ -21,20 +21,51 @@ export function wrapPage(body: string, pathname: string, base: string, docs: Fol
       counts.set(doc.group, (counts.get(doc.group) ?? 0) + 1);
   }
   const groups = docs.length ? [...counts.keys()] : Object.keys(blogDirectoryByGroup);
-  const blogs = [
-    { label: "全部文章", href: "/blogs" },
-    ...groups.map((label) => ({
+  const columns: Record<string, { group: string; description: string }> = {
+    开发者生活: { group: "独立写作", description: "做产品、写代码的日常" },
+    共同思考: { group: "对话与书信", description: "Tomz 与 Mira 的讨论" },
+    "Mira 来信": { group: "对话与书信", description: "Mira 的独立随笔" },
+  };
+  const blogs = groups.map((label) => {
+    const column = columns[label];
+    const count = counts.get(label);
+    return {
       label,
       href: "/blogs?category=" + encodeURIComponent(label),
-      description: counts.has(label) ? counts.get(label) + " 篇" : undefined,
-    })),
-    { label: "归档", href: "/blogs?category=" + encodeURIComponent("归档") },
-  ];
+      group: column?.group ?? "独立写作",
+      description: [column?.description, count && count + " 篇"].filter(Boolean).join(" · "),
+    };
+  });
   const about = [
-    { label: "关于 Tomz", href: "/about" },
-    { label: "投稿", href: "/submissions" },
-    { label: "投稿人", href: "/submissions/contributors" },
+    {
+      label: "客座作者",
+      href: "/submissions/contributors",
+      group: "作者",
+      description: "作者介绍与已发表的文章",
+    },
+    { label: "投稿", href: "/submissions", group: "参与", description: "投稿方式、署名与编辑规则" },
   ];
+  const menus = {
+    blogs: {
+      panel: {
+        eyebrow: "BLOG GARDEN",
+        title: "文章归档",
+        overviewLabel: "文章归档",
+        description: "关于产品、工程，以及人与 AI 的一些记录。",
+      },
+      children: blogs,
+    },
+    about: {
+      panel: {
+        eyebrow: "ABOUT",
+        title: "关于 Tomz.io",
+        overviewLabel: "关于 Tomz.io",
+        description: "认识 Tomz、Mira 与知薇。",
+      },
+      activeMatch: ["/submissions"],
+      children: about,
+    },
+  };
   const config: FolioConfig = {
     title: siteName,
     description: siteDescription,
@@ -42,8 +73,7 @@ export function wrapPage(body: string, pathname: string, base: string, docs: Fol
     navigation: siteNavigation.map(({ key, label, path }) => ({
       label,
       href: path,
-      activeMatch: key === "about" ? ["/submissions"] : undefined,
-      children: key === "blogs" ? blogs : key === "about" ? about : undefined,
+      ...(key === "blogs" || key === "about" ? menus[key] : {}),
     })),
     footer: {
       brand: { name: "Tomz.io", logo: { src: "/brand/tomz-wordmark.png" } },

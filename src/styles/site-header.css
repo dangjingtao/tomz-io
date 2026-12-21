@@ -26,15 +26,15 @@ html.folio-scope[data-theme] {
 }
 .dark .folio-brand img { filter: brightness(0) invert(1); }
 .folio-scope .folio-desktop-nav__list { gap: clamp(12px, 2vw, 28px); }
-.folio-scope .folio-nav-menu:not([open]) > .folio-nav-menu__panel { display: none; }
-/* Anchor compact dropdowns to their own trigger, at the bottom of the header. */
-.folio-scope .folio-nav-menu { position: relative; }
-.folio-scope .folio-nav-menu__panel {
-  top: calc(50% + var(--folio-header-height) / 2);
-  left: 50%;
-  right: auto;
-  translate: -50% 0;
-  min-width: 168px;
+/* Short Chinese labels need room for both of Folio's 14rem columns. */
+.folio-scope .folio-nav-menu__panel { width: 40rem; }
+.folio-scope .folio-nav-menu__head > a {
+  padding: 4px 0;
+  font: 600 21px/1.4 var(--font-display);
+}
+.folio-scope .folio-mobile-panel__actions > [data-folio-action="theme"] {
+  flex-basis: auto;
+  white-space: nowrap;
 }
 /* Keep the original GitHub mark, shortcut and mode switch on desktop.
    Folio supplies the accessible labels and the mobile text actions. */

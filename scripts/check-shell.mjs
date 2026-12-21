@@ -83,7 +83,7 @@ try {
     }
     if (width === 1440) {
       await page.goto(url + "/works");
-      for (const desktopWidth of [1440, 1124, 781]) {
+      for (const desktopWidth of [1440, 1124, 948, 781]) {
         await page.setViewportSize({ width: desktopWidth, height: 844 });
         const triggers = header.locator(".folio-nav-menu > summary");
         assert.equal(await triggers.count(), 2);
@@ -95,15 +95,30 @@ try {
           const center = button.x + button.width / 2;
           assert(box && box.x >= 0 && box.x + box.width <= desktopWidth, JSON.stringify(box));
           assert(
-            Math.abs(box.x + box.width / 2 - center) < 1 && box.y >= button.y + button.height,
+            box.x <= center && center <= box.x + box.width && box.y >= button.y + button.height,
             JSON.stringify({ desktopWidth, button, box }),
           );
+          const groups = panel.locator(".folio-nav-menu__group");
+          assert.equal(await groups.count(), 2);
+          const left = await groups.first().boundingBox();
+          const right = await groups.last().boundingBox();
+          assert(left && right && left.y === right.y && left.x + left.width <= right.x);
           await page.keyboard.press("Escape");
           assert.equal(await header.locator("details[open]").count(), 0);
+          assert(await panel.isHidden());
+          assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         }
       }
     } else {
       await header.locator(".folio-mobile-menu-button").click();
+      const mobileGroups = header.locator(".folio-mobile-group");
+      assert.equal(await mobileGroups.count(), 2);
+      for (const group of await mobileGroups.all()) {
+        const summary = group.locator("summary");
+        await summary.click();
+        assert.equal(await group.locator(".folio-mobile-group__label:visible").count(), 2);
+        await summary.click();
+      }
       await header.locator("[data-folio-action=search]:visible").click();
       await input.fill("Mira");
       await page.getByRole("option").first().waitFor();

@@ -59,6 +59,30 @@ describe("site model", () => {
       ]),
     );
     const links = $(".folio-desktop-nav li:first-child .folio-nav-menu__entry");
-    expect(links.map((_, el) => $(el).text()).get()).toEqual(["产品2 篇", "工程1 篇", "归档"]);
+    expect(links.map((_, el) => $(el).text()).get()).toEqual(["产品2 篇", "工程1 篇"]);
+    for (const nav of [".folio-desktop-nav", ".folio-mobile-panel"]) {
+      const archive = $(nav).find("a[href='/tomz-io/blogs']");
+      expect(archive).toHaveLength(1);
+      expect(archive.text()).toBe("文章归档");
+      expect($(nav).text()).not.toContain("草稿");
+    }
+  });
+
+  it("renders the same grouped sections on desktop and mobile", () => {
+    const $ = load(
+      wrapPage("", "/", appBase, [
+        doc({ group: "共同思考" }),
+        doc({ group: "开发者生活" }),
+        doc({ group: "Mira 来信" }),
+      ]),
+    );
+    for (const selector of [".folio-nav-menu__group-label", ".folio-mobile-group__label"]) {
+      expect(
+        $(selector)
+          .map((_, el) => $(el).text())
+          .get(),
+      ).toEqual(["对话与书信", "独立写作", "作者", "参与"]);
+    }
+    expect($(".folio-nav-menu__entry small")).toHaveLength(5);
   });
 });
