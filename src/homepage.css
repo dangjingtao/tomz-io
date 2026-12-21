@@ -1,9 +1,4 @@
-@font-face {
-  font-family: "Tomz Song";
-  src: url("/fonts/song/song.woff2") format("woff2");
-  font-weight: 400 700;
-  font-display: swap;
-}
+@import "./song.generated/song.css";
 /* Use the shared site palette and typefaces inside the Folio shell. */
 .library-home {
   --song: "Tomz Song", "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
@@ -123,9 +118,6 @@
 }
 .library-home .section-title,
 .library-home .section-title a,
-.library-home .imprint,
-.library-home .issue-links,
-.library-home .issue-links a,
 .library-home .end-links,
 .library-home .end-links a {
   display: flex;
@@ -161,133 +153,6 @@
 .library-home .filters button:is([aria-pressed="true"], :hover) {
   color: var(--copper);
   border-color: currentColor;
-}
-.library-home .mag {
-  margin: 88px auto;
-}
-.library-home .mag-grid {
-  display: grid;
-  grid-template-columns: minmax(230px, 37%) 1fr;
-  gap: 7%;
-  align-items: center;
-}
-.library-home .issue-jacket {
-  display: block;
-  position: relative;
-  margin: 0 auto;
-  width: 90%;
-  max-width: 375px;
-  box-shadow:
-    0 2px 2px #49290744,
-    0 8px 14px -5px #46250526,
-    0 24px 32px -16px #40210d38;
-  transition: transform 0.36s ease;
-}
-.library-home .issue-jacket img {
-  width: 100%;
-  height: auto;
-}
-.library-home .issue-jacket:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, #23180a52, transparent 1.5%, #fff2 2%, #20150533 3%, transparent 4%);
-}
-.library-home .issue-jacket:hover {
-  transform: translateY(-4px);
-}
-.library-home .imprint a {
-  font: 700 23px/1 var(--song);
-}
-.library-home .imprint small {
-  border-left: 1px solid var(--hairline);
-  padding-left: 12px;
-}
-.library-home .issue-text h2 {
-  font-size: clamp(40px, 4.8vw, 68px);
-  font-weight: 500;
-  margin: 18px 0 8px;
-  line-height: 1.14;
-}
-.library-home .issue-text p {
-  margin: 14px 0;
-  font-size: 18px;
-}
-.library-home .issue-text .credit,
-.library-home .issue-text li span {
-  color: var(--muted);
-  font-size: 13px;
-}
-.library-home .issue-text ol {
-  list-style: none;
-  margin: 24px 0;
-}
-.library-home .issue-text li {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  padding: 13px 0;
-  font-size: 15px;
-  border-top: 1px solid var(--hairline);
-}
-.library-home .issue-text li span {
-  flex: none;
-}
-.library-home .issue-links {
-  font-size: 14px;
-  gap: 28px;
-}
-.library-home .issue-links a:first-child {
-  color: var(--copper);
-}
-.library-home .desk {
-  padding: 70px 0;
-  border-block: 1px solid var(--hairline);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8%;
-}
-.library-home .desk h2 {
-  font-size: 29px;
-  margin-bottom: 30px;
-}
-.library-home .desk small {
-  margin-left: 10px;
-}
-.library-home .desk p {
-  font-size: 15px;
-  line-height: 1.85;
-}
-.library-home .now :is(a, div):not(.asof) {
-  display: block;
-  margin-bottom: 22px;
-}
-.library-home .now strong {
-  font-weight: 600;
-}
-.library-home .now svg {
-  display: inline;
-  margin-left: 6px;
-}
-.library-home .desk span,
-.library-home .now .asof {
-  color: var(--copper);
-  margin-right: 14px;
-  font: 12px var(--font-mono);
-}
-.library-home .now p {
-  color: var(--muted);
-  margin-top: 5px;
-  font-size: 14px;
-}
-.library-home .now .asof {
-  color: var(--muted);
-}
-.library-home .questions p {
-  display: flex;
-  align-items: baseline;
-  margin-bottom: 20px;
 }
 .library-home .end-links {
   justify-content: center;
@@ -438,11 +303,6 @@
 .library-home .section-title h2 {
   font-weight: 500;
 }
-.library-home .mag {
-  padding-top: 60px;
-  border-top: 1px solid var(--hairline);
-  margin-top: 42px;
-}
 @media (max-width: 1100px) {
   .library-home .paper-frame {
     width: 91%;
@@ -455,19 +315,6 @@
   }
 }
 @media (max-width: 900px) {
-  .library-home .mag-grid {
-    grid-template-columns: 38% 1fr;
-    gap: 6%;
-  }
-  .library-home .issue-jacket {
-    width: 100%;
-  }
-  .library-home .issue-text li {
-    display: block;
-  }
-  .library-home .issue-text li span {
-    margin-left: 10px;
-  }
   .library-home .atlas h1 {
     font-size: 71px;
   }
@@ -477,9 +324,6 @@
   .library-home .atlas .sky {
     width: 68%;
   }
-  .library-home .desk {
-    gap: 6%;
-  }
 }
 @media (max-width: 700px) {
   .library-home .paper-frame {
@@ -488,8 +332,7 @@
   .library-home .writing {
     padding-top: 34px;
   }
-  .library-home .section-title h2,
-  .library-home .desk h2 {
+  .library-home .section-title h2 {
     font-size: 27px;
   }
   .library-home .section-title {
@@ -508,39 +351,6 @@
   }
   .library-home .filters button {
     font-size: 13px;
-  }
-  .library-home .mag {
-    margin: 54px auto;
-  }
-  .library-home .mag-grid {
-    display: block;
-  }
-  .library-home .mag-grid .issue-jacket {
-    width: min(78%, 300px);
-    margin-bottom: 34px;
-  }
-  .library-home .issue-text h2 {
-    font-size: 39px;
-  }
-  .library-home .issue-text p {
-    font-size: 16px;
-  }
-  .library-home .issue-text li {
-    display: block;
-  }
-  .library-home .issue-text li span {
-    display: block;
-    margin: 3px 0 0;
-  }
-  .library-home .desk {
-    display: block;
-    padding: 42px 0;
-  }
-  .library-home .desk h2 {
-    margin-bottom: 23px;
-  }
-  .library-home .questions {
-    margin-top: 38px !important;
   }
   .library-home .end-links {
     gap: 20px;
@@ -613,10 +423,6 @@
   }
   .library-home .paths a:before {
     display: none;
-  }
-  .library-home .mag {
-    margin-top: 24px;
-    padding-top: 40px;
   }
 }
 @media (max-width: 360px) {
@@ -704,9 +510,6 @@
   display: inline-block;
   white-space: nowrap;
   color: var(--copper);
-}
-.library-home .mag-grid:not(:has(.issue-jacket)) {
-  display: block;
 }
 .library-home .chronicle input {
   flex: 1;
@@ -877,4 +680,99 @@
   .library-home .sky .nebula {
     margin-bottom: 20px;
   }
+}
+
+/* One photograph, one quotation, then a horizontally browsable back catalogue. */
+.library-home :is(.moment,.mag,.questions) {
+  scroll-margin-top:var(--folio-header-height);
+  position:relative;
+  border-top:1px solid var(--hairline);
+  padding-block:clamp(40px,5.8vw,68px);
+}
+.library-home .moment {margin-top:32px;}
+.library-home .section-title time {
+  margin-left:auto;
+  font:12px var(--font-mono);
+  color:var(--muted);
+}
+.library-home .moment-story {
+  margin-top:26px; display:grid; align-items:center;
+  grid-template-columns:1.12fr 1fr; gap:5%;
+}
+.library-home .moment-story img {
+  display:block; width:100%; height:auto; max-height:410px; object-fit:contain;
+  border-radius:3px;
+}
+.library-home .moment blockquote {
+  margin:0 0 20px; font:500 clamp(18px,1.6vw,21px)/1.9 var(--song);
+  text-wrap:pretty;
+}
+.library-home .moment-story span {
+  display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--copper);
+}
+.library-home .issue-shelf {
+  display:grid;grid-auto-flow:column;grid-auto-columns:20%;
+  gap:clamp(16px,2.4vw,28px);
+  overflow-x:auto;
+  padding:26px 3px 20px;
+  margin:0 -3px;
+  scroll-padding-inline:3px;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:thin;
+  scrollbar-color:var(--hairline) transparent;
+}
+.library-home .issue-shelf > a {min-width:0;scroll-snap-align:start;}
+.library-home .issue-shelf > a:focus-visible {outline-offset:1px;}
+.library-home .issue-jacket {
+  display:grid;place-items:center;aspect-ratio:3/4;
+  overflow:hidden;
+  color:var(--muted);background:var(--surface-soft);border-radius:2px;
+  box-shadow:0 2px 4px #1c16101a,0 9px 16px -10px #291b0e55;
+}
+.library-home .issue-jacket img {display:block;width:100%;height:100%;object-fit:cover;}
+.library-home .issue-shelf small {display:block; margin:16px 0 5px;font:11px/1.5 var(--font-mono);letter-spacing:.06em;}
+.library-home .issue-shelf > a > span {display:block;font:500 18px/1.5 var(--song);text-wrap:pretty;}
+.library-home .shelf-controls {display:flex;gap:4px;position:absolute;top:clamp(40px,5.8vw,68px);right:0;}
+.library-home .shelf-controls button {display:grid;place-items:center;width:40px;height:44px;color:var(--muted);}
+.library-home .shelf-controls button:disabled {opacity:.35;cursor:default;}
+.library-home .shelf-controls button:enabled:hover {color:var(--copper);}
+.library-home .mag:has(.shelf-controls) .section-title {padding-right:106px;}
+.library-home .questions {display:grid;grid-template-columns:32% 1fr;column-gap:7%;align-content:start;align-items:start;grid-template-rows:auto 1fr;border-bottom:1px solid var(--hairline);}
+.library-home .questions > p {font-size:15px;color:var(--muted);margin:16px 0 0;line-height:1.9;max-width:16em;}
+.library-home .questions ol {list-style:none;grid-column:2;grid-row:1/3;}
+.library-home .questions li {display:flex;align-items:baseline;gap:20px;padding:16px 0;font:500 18px/1.75 var(--song);text-wrap:pretty;}
+.library-home .questions li:first-child {padding-top:5px;}
+.library-home .questions li:last-child {padding-bottom:0;}
+.library-home .questions li + li {border-top:1px solid var(--hairline);}
+.library-home .questions li span {color:var(--copper);font:12px var(--font-mono);}
+@media (prefers-reduced-motion:no-preference) {
+  .library-home .issue-shelf {scroll-behavior:smooth;}
+  .library-home .issue-jacket {transition:transform .25s ease;}
+  .library-home .issue-shelf a:hover .issue-jacket {transform:translateY(-4px);}
+}
+@media(max-width:780px) {
+  .library-home .filters {
+    position:sticky;top:var(--folio-header-height);z-index:8;
+    flex-wrap:nowrap;gap:clamp(10px,4.2vw,23px);
+    background:var(--canvas);
+  }
+  .library-home .filters button {min-height:46px;white-space:nowrap;}
+  .library-home .writing-entries {scroll-margin-top:calc(var(--folio-header-height) + 46px);}
+  .library-home .issue-shelf {grid-auto-columns:27%;}
+  .library-home .shelf-controls {display:none;}
+  .library-home .mag:has(.shelf-controls) .section-title {padding-right:0;}
+  .library-home .questions {display:block;}
+  .library-home .questions > p {max-width:none;margin:10px 0 20px;font-size:14px;}
+  .library-home .questions li {font-size:17px;gap:14px;}
+}
+@media(max-width:640px) {
+  .library-home .moment-story {margin-top:18px;display:block;}
+  .library-home .moment blockquote {margin:21px 0 12px;font-size:18px;}
+  .library-home .issue-shelf {grid-auto-columns:36%;padding-block:20px 12px;}
+  .library-home .issue-shelf > a > span {font-size:16px;}
+  .library-home .issue-shelf small {margin:12px 0 3px;}
+}
+@media(max-width:360px) {
+  .library-home .filters {gap:10px;}
+  .library-home .filters button {font-size:12px;}
 }

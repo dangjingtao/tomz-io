@@ -34,7 +34,13 @@ try {
   const header = page.locator("[data-folio-header]");
   assert.equal(await header.count(), 1);
   assert.equal(await page.locator(".folio-footer").count(), 1);
-  await header.locator('[data-folio-action="theme"]:visible').click();
+  const theme = header.locator('[data-folio-action="theme"]:visible');
+  await theme.waitFor();
+  assert(await theme.evaluate((button) => {
+    const icon = getComputedStyle(button, "::before");
+    return icon.display !== "inline" && icon.maskImage !== "none" && parseFloat(icon.width) > 0;
+  }));
+  await theme.click();
   await page.reload();
   await page.locator("html.dark .library-home").waitFor();
   await page.keyboard.press("Control+k");
@@ -164,6 +170,37 @@ try {
   assert(await groups.last().evaluate((el) => el.open));
   await mobile.keyboard.press("Escape");
   assert.equal(await mobile.locator(".folio-mobile-group[open]").count(), 0);
+  await mobile.goto(url + "/");
+  const filters = mobile.locator(".library-home .filters");
+  await filters.locator("button").first().waitFor();
+  await mobile.locator(".writing-entries").evaluate((list) =>
+    scrollTo({ top: list.getBoundingClientRect().top + scrollY + 150, behavior: "instant" }),
+  );
+  const headerHeight = (await mobile.locator("[data-folio-header]").boundingBox()).height;
+  assert(Math.abs((await filters.boundingBox()).y - headerHeight) <= 1);
+  await filters.locator("button").nth(1).tap();
+  await mobile.waitForFunction(() => {
+    const list = document.querySelector(".writing-entries");
+    const menu = document.querySelector(".filters");
+    return Math.abs(list.getBoundingClientRect().top - menu.getBoundingClientRect().bottom) <= 1;
+  });
+  await mobile.locator(".issue-shelf").scrollIntoViewIfNeeded();
+  assert((await filters.boundingBox()).y < 0);
+  assert(await mobile.locator(".issue-shelf").evaluate((row) => row.scrollWidth > row.clientWidth));
+  await mobile.goto(url + "/blogs/shared-thinking/opc-atmosphere-not-only-women");
+  const contents = mobile.locator(".folio-article-mobile-toc summary");
+  const share = mobile.locator(".reading-tools .share-button");
+  await share.waitFor();
+  await mobile.evaluate(() => scrollTo({ top: 420, behavior: "instant" }));
+  const boxes = await Promise.all([mobile.locator(".reading-tools a"), contents, share].map((e) => e.boundingBox()));
+  for (const box of boxes) {
+    assert(box && box.height >= 44 && Math.abs(box.y - headerHeight) <= 1);
+  }
+  assert(boxes[0].x + boxes[0].width <= boxes[1].x && boxes[1].x + boxes[1].width <= boxes[2].x);
+  await contents.tap();
+  await mobile.locator(".folio-article-mobile-toc a").first().tap();
+  await mobile.waitForURL(/#.+/);
+  console.log("Sticky filters, shelf and reading controls OK");
   await mobile.close();
   console.log("Mobile touch with expanded group OK");
   assert.deepEqual(errors, []);

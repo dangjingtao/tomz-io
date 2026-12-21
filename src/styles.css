@@ -984,7 +984,7 @@
 
 .share-button{display:inline-flex;align-items:center;gap:7px;margin-top:18px}
 
-@media(min-width:821px){.share-button{display:none!important}}
+@media(min-width:821px){.share-button:not(.reading-tools *){display:none!important}}
 .docs-mobile-bar,.mobile-docs-overlay,.mobile-page-toc{display:none}
     :where(#tomz-page) footer h5 {
       font-size: 12px;

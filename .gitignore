@@ -43,3 +43,6 @@ Thumbs.db
 # Claude Code
 .codex-captures/
 .codex-vite.*.log
+
+# Build-time Noto Serif SC subsets
+/src/song.generated/

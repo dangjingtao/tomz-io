@@ -49,10 +49,10 @@ describe("Library homepage", () => {
     expect(posts.map((d) => d.path)).toEqual(["/blogs/newer", "/blogs/older"]);
     expect(posts.map(publishedDay)).toEqual(["2026-06-02", "2026-06-01"]);
   });
-  it("updates the issue, selections and optional external book with the catalog", () => {
-    const { issue, picks, book } = homeEdition(docs);
-    expect(issue.path).toBe("/weekly/015");
-    expect(picks.map((d) => d.path)).toEqual(["/weekly/015/b", "/weekly/015/a"]);
+  it("orders the covers newest first without copying selected stories", () => {
+    const { issues, book } = homeEdition(docs);
+    expect(issues[0].path).toBe("/weekly/015");
+    expect(issues.map((d) => d.path)).toEqual(["/weekly/015", "/weekly/014"]);
     expect(book).toBe(false);
     expect(homeEdition([...docs, ...publicDocuments([source("books/qishu/chapter")], {})]).book).toBe(true);
   });
@@ -66,12 +66,14 @@ describe("Library homepage", () => {
       );
       expect(html.match(/data-star=/g)).toHaveLength(2);
       expect(html).not.toContain("books/qishu");
+      expect(html).not.toContain("weekly/015/a");
       for (const target of [
         "books",
         "blogs/newer",
         "about#about-mira-title",
         "about#about-intro-title",
-        "weekly/015/a",
+        "weekly/015",
+        "weekly/014",
         "rss.xml",
         "feed.json",
       ]) {

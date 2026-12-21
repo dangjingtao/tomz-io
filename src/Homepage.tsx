@@ -1,20 +1,25 @@
-import { weeklyDisplayTitle } from "./features/weekly/weekly-utils";
-import { useState, useEffect, useMemo } from "react";
+import { weeklyDisplayTitle, weeklyIssueNumber } from "./features/weekly/weekly-utils";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { FolioEntryList, folioStaticHref } from "@uichat-mira/folio";
-import { ArrowRight, ArrowUpRight, Rss, Telescope, BookOpen, Feather } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  ArrowRight,
+  ArrowUpRight,
+  Rss,
+  Telescope,
+  BookOpen,
+  Feather,
+} from "lucide-react";
 import type { Doc } from "./content/publication";
-import { authorProfiles } from "./content/author-profiles";
 import { homeFocusSnapshot as focus } from "./content/home-focus.generated";
-import { homeRecentSnapshot as recent } from "./content/home-recent.generated";
 import { githubProfileUrl, homeIntro, siteDescription } from "./site.config";
 import { Nebula } from "./features/home/Nebula";
-import { categoryQuery, writingEntry } from "./features/blog/writing";
+import { categoryQuery, writingEntry, publishedDay } from "./features/blog/writing";
 import { homeEdition } from "./features/home/edition";
 
 type Edition = ReturnType<typeof homeEdition>;
 type Links = { base: string };
-const recentSource = { ai: "最近一次摘要", fallback: "公开记录整理" };
-const byline = (d: Doc) => d.author.map((id) => authorProfiles[id].name).join(" × ");
 
 // Fine contours sit behind the tree like the engraved horizon of a bookplate.
 function Horizon() {
@@ -83,6 +88,15 @@ function Library({ posts, base, book, ready }: Links & Pick<Edition, "posts" | "
 
 function Writing({ posts, base, ready }: Links & Pick<Edition, "posts"> & { ready: boolean }) {
   const [group, setGroup] = useState("");
+  const list = useRef<HTMLDivElement>(null);
+  function select(name: string) {
+    const articles = list.current;
+    if (articles && window.matchMedia("(max-width: 780px)").matches) {
+      const offset = parseFloat(getComputedStyle(articles).scrollMarginTop);
+      if (articles.getBoundingClientRect().top < offset) articles.scrollIntoView({ behavior: "instant" });
+    }
+    setGroup(name);
+  }
   const groups = [...new Set(posts.map((post) => post.group))];
   const entries = posts
     .filter((d) => !group || d.group === group)
@@ -100,110 +114,135 @@ function Writing({ posts, base, ready }: Links & Pick<Edition, "posts"> & { read
       {ready && (
         <div className="filters" role="group" aria-label="按栏目浏览">
           {["", ...groups].map((g) => (
-            <button type="button" key={g} onClick={() => setGroup(g)} aria-pressed={group === g}>
+            <button type="button" key={g} onClick={() => select(g)} aria-pressed={group === g}>
               {g || "全部"}
             </button>
           ))}
         </div>
       )}
-      <div aria-live="polite">
+      <div ref={list} className="writing-entries" aria-live="polite">
         <FolioEntryList entries={entries} headingLevel="h3" showNumbers={false} />
       </div>
     </section>
   );
 }
 
-function Magazine({ issue, picks, base }: Links & Pick<Edition, "issue" | "picks">) {
-  const href = folioStaticHref(base, issue.path);
-  const all = folioStaticHref(base, "/weekly");
-  const cover =
-    issue.cover && (issue.cover.startsWith("/") ? folioStaticHref(base, issue.cover, "asset") : issue.cover);
+function Moment({ moment, base }: Links & Pick<Edition, "moment">) {
+  if (!moment) return null;
+  const { post, quote, src, alt } = moment;
+  const day = publishedDay(post);
   return (
-    <section className="mag" aria-label="见π 最新一期">
-      <div className="mag-grid">
-        {cover && (
-          <a className="issue-jacket" href={href}>
-            <img src={cover} width="600" height="800" loading="lazy" alt={issue.title} />
-          </a>
-        )}
-        <div className="issue-text">
-          <div className="imprint">
-            <a href={all}>见π</a>
-            <small>第 {issue.path.split("/").at(-1)} 期</small>
-          </div>
-          <h2>
-            <a href={href}>{weeklyDisplayTitle(issue)}</a>
-          </h2>
-          <p>{issue.lead || issue.description}</p>
-          <div className="credit">
-            {byline(issue)}
-            {issue.author.length > 1 ? "　合编" : ""}
-          </div>
-          <ol>
-            {picks.map((d) => (
-              <li key={d.path}>
-                <a href={folioStaticHref(base, d.path)}>{d.title}</a>
-                <span>{byline(d)}</span>
-              </li>
-            ))}
-          </ol>
-          <div className="issue-links">
-            <a href={href}>
-              阅读本期 <ArrowUpRight size={16} />
-            </a>
-            <a href={all}>
-              历期杂志 <ArrowRight size={14} />
-            </a>
-          </div>
-        </div>
+    <section id="now" className="moment" aria-labelledby="moment-label">
+      <div className="section-title">
+        <h2 id="moment-label">近况</h2>
+        <small>Now</small>
+        <time dateTime={day}>{day.replaceAll("-", " · ")}</time>
       </div>
+      <a href={folioStaticHref(base, post.path)} className="moment-story">
+        <img src={folioStaticHref(base, src, "asset")} alt={alt} loading="lazy" />
+        <div>
+          <blockquote>{quote}</blockquote>
+          <span>
+            {post.title} <ArrowUpRight size={15} aria-hidden="true" />
+          </span>
+        </div>
+      </a>
     </section>
   );
 }
+
+function Magazine({ issues, base, ready }: Links & Pick<Edition, "issues"> & { ready: boolean }) {
+  const rail = useRef<HTMLDivElement>(null);
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
+  useEffect(() => {
+    const row = rail.current;
+    if (!row) return;
+    function syncEdges() {
+      if (!row) return;
+      setAtStart(row.scrollLeft <= 1);
+      setAtEnd(row.scrollWidth - row.clientWidth - row.scrollLeft <= 1);
+    }
+    const resize = new ResizeObserver(syncEdges);
+    resize.observe(row);
+    row.addEventListener("scroll", syncEdges);
+    return () => {
+      resize.disconnect();
+      row.removeEventListener("scroll", syncEdges);
+    };
+  }, [issues.length]);
+  function step(direction: number) {
+    const row = rail.current;
+    if (!row) return;
+    row.scrollBy({ left: direction * row.clientWidth * 0.86 });
+  }
+  if (!issues.length) return null;
+  return (
+    <section id="weekly" className="mag" aria-labelledby="mag-label">
+      <div className="section-title">
+        <h2 id="mag-label">见π</h2>
+        <small>Weekly</small>
+        <a href={folioStaticHref(base, "/weekly")}>
+          查看历期 <ArrowUpRight size={15} />
+        </a>
+      </div>
+      <div ref={rail} className="issue-shelf" aria-label="见π 历期封面" role="group">
+        {issues.map((issue) => {
+          const title = weeklyDisplayTitle(issue);
+          const number = String(weeklyIssueNumber(issue)).padStart(3, "0");
+          return (
+            <a key={issue.path} href={folioStaticHref(base, issue.path)}>
+              <div className="issue-jacket">
+                {issue.cover ? (
+                  <img
+                    src={folioStaticHref(base, issue.cover, "asset")}
+                    alt=""
+                    loading="lazy"
+                    width="600"
+                    height="800"
+                  />
+                ) : (
+                  <span>见π · {number}</span>
+                )}
+              </div>
+              <small>第 {number} 期</small>
+              <span>{title}</span>
+            </a>
+          );
+        })}
+      </div>
+      {ready && issues.length > 1 && (
+        <div className="shelf-controls">
+          <button type="button" disabled={atStart} aria-label="查看较新各期" onClick={() => step(-1)}>
+            <ChevronLeft size={18} />
+          </button>
+          <button type="button" disabled={atEnd} aria-label="查看更早各期" onClick={() => step(1)}>
+            <ChevronRight size={18} />
+          </button>
+        </div>
+      )}
+    </section>
+  );
+}
+
 function Context({ base }: Links) {
   return (
     <>
-      <div className="desk">
-        <section className="now">
-          <h2>
-            近况 <small>Now</small>
-          </h2>
-          {recent.items.slice(0, 3).map((item) => {
-            const inside = (
-              <>
-                <span>{item.kind}</span>
-                <strong>{item.title}</strong>
-                {item.href && <ArrowUpRight size={15} />}
-                <p>{item.summary}</p>
-              </>
-            );
-            return item.href ? (
-              <a
-                key={item.title}
-                href={item.href.startsWith("/") ? folioStaticHref(base, item.href) : item.href}
-              >
-                {inside}
-              </a>
-            ) : (
-              <div key={item.title}>{inside}</div>
-            );
-          })}
-          <div className="asof">
-            {recentSource[recent.generatedBy]} · {recent.generatedAt}
-          </div>
-        </section>
-        <section className="questions">
-          <h2>
-            长期关注 <small>Questions</small>
-          </h2>
+      <section id="focus" className="questions" aria-labelledby="focus-label">
+        <div className="section-title">
+          <h2 id="focus-label">长期关注</h2>
+          <small>Focus</small>
+        </div>
+        <p>一些我会反复回到、并愿意长期追问的问题。</p>
+        <ol>
           {focus.questions.map((q, i) => (
-            <p key={q}>
-              <span>{String(i + 1).padStart(2, "0")}</span>
+            <li key={q}>
+              <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
               {q}
-            </p>
+            </li>
           ))}
-        </section>
-      </div>
+        </ol>
+      </section>
       <p className="colophon">
         {homeIntro}{" "}
         <a href={githubProfileUrl}>
@@ -239,13 +278,14 @@ export default function Homepage({ docs, base }: Links & { docs: Doc[] }) {
     document.querySelector('meta[name="description"]')?.setAttribute("content", siteDescription);
     setReady(true);
   }, []);
-  const { posts, issue, book, picks } = useMemo(() => homeEdition(docs), [docs]);
+  const { posts, issues, book, moment } = useMemo(() => homeEdition(docs), [docs]);
   return (
     <main className="library-home">
       <Library posts={posts} book={book} base={base} ready={ready} />
       <div className="paper-frame">
         <Writing posts={posts} base={base} ready={ready} />
-        {issue && <Magazine issue={issue} picks={picks} base={base} />}
+        <Moment moment={moment} base={base} />
+        <Magazine issues={issues} base={base} ready={ready} />
         <Context base={base} />
       </div>
     </main>

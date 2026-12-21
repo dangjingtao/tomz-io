@@ -140,24 +140,13 @@ modifiedAt  = 正文源最近一次真实 Git 修改
 
 ## 5. 首页派生数据
 
-首页有两类构建期快照。
+### 5.1 近况与《见π》
 
-### 5.1 最近状态：home-recent
+首页在「最近写了」之后展示一则近况。由 `src/features/home/edition.ts` 按发布时间倒序查找 Tomz 署名首位的公开博客。优先使用封面，也支持正文 Markdown 图片（包括 SVG）。图片、日期、原文链接与两三句连续原话都来自同一篇文章。新文章没有合适的图文时，继续显示上一则。没有符合条件的文章时省略整段。
 
-生成器：`scripts/generate-home-recent.mjs`
+《见π》读取各期索引，以最新一期开头，按期号排列封面和主题。精选篇目仍可在各期内阅读。
 
-输出：`src/content/home-recent.generated.ts`
-
-输入包括本仓库近期公开 blogs / projects、配置的 GitHub 仓库近期 commits，以及程序明确注册的公开 source。
-
-AI 只负责从输入事实中选 3 条并写短摘要。链接不是模型自由生成：模型返回 sourceId，程序再映射到允许的 href。
-
-如果 AI 不可用：
-
-- `home-recent` 的模型请求只尝试一次（包括禁用结构化输出重试），等待上限为 150 秒，不含启动、建会话与收尾；失败后根据当次公开 writing / projects / GitHub facts 生成确定性近期 fallback，避免后续生产发布把首页回滚到明显陈旧的已提交快照；
-- Cloudflare Pages 未配置 AI 时（包括分支预览），也从当次公开事实生成确定性近期 fallback，不向预览分发模型凭据；首页把它标为「公开记录整理」。本地与普通 PR 构建仍优先保留已提交快照；
-- 当前公开事实不足以组成近期 fallback 且没有可用快照时，才使用静态确定性 fallback；
-- 不因为 AI 故障让首页构建失败或出现空块。
+`pnpm run generate:song` 读取标题、引文、界面文字和长期关注快照，从固定版本的 Noto Serif SC 生成按 Unicode 范围加载的 WOFF2 字体。构建时运行，开发中修改内容可重新执行。
 
 ### 5.2 长期关注：home-focus
 
@@ -180,7 +169,7 @@ provider = opencode-go
 model    = deepseek-v4.1-flash
 ~~~
 
-`home-recent` 与 `home-focus` 都通过 `@opencode-ai/sdk/v2` 的平铺参数合同创建 session / prompt，并使用 OpenCode 原生 `format: { type: "json_schema" }` structured output。OpenCode 负责把结构化结果写入 assistant message，生成器再执行站点业务校验、公开事实边界和 fallback；不恢复旧的 `<think>` 清洗、代码围栏剥离、平衡括号猜测等宽松解析，也不自行处理 provider-specific endpoint / session header。
+`home-focus` 通过 `@opencode-ai/sdk/v2` 的平铺参数合同创建 session / prompt，并使用 OpenCode 原生 `format: { type: "json_schema" }` structured output。OpenCode 负责把结构化结果写入 assistant message，生成器再执行站点业务校验、公开事实边界和 fallback；不恢复旧的 `<think>` 清洗、代码围栏剥离、平衡括号猜测等宽松解析，也不自行处理 provider-specific endpoint / session header。
 
 生产 workflow 将 OpenCode runtime 安装在 runner 临时目录，并通过 `OPENCODE_SDK_ENTRY` 把 `@opencode-ai/sdk/v2` entry 交给生成器；runtime 不进入网站应用依赖树。OpenCode 在本地启动受限 runtime server，provider adapter 自己解析上游 endpoint；旧的 `HOMEPAGE_AI_BASE_URL` 已退役，不再参与生产路由。
 
@@ -206,8 +195,8 @@ GITHUB_TOKEN
 ~~~text
 generate:content-times
 → verify:folio
-→ generate:home-recent
 → generate:home-focus
+→ generate:song
 → tsc -b
 ~~~
 
@@ -422,7 +411,7 @@ PR 另有统一 AI Review Gate；其 provider / fallback 规则以当前 `.githu
 构建派生：
 
 - `src/content/content-times.generated.ts`
-- `src/content/home-recent.generated.ts`
+- `src/song.generated/`
 - `src/content/home-focus.generated.ts`
 - `.mira-cache/content-times.json`
 - `.mira-cache/media-r2/**`

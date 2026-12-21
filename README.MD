@@ -54,7 +54,7 @@ Cloudflare Pages → tomz.io
 
 - **内容时间**：构建期从 Git 历史生成 publishedAt / modifiedAt 结果，不使用文件 mtime 冒充修改时间。
 - **书架**：每本书使用 src/pages/books/<id>/_book.yml，书目与页面由数据驱动，不在 React 中维护固定书单。
-- **首页 AI 摘要**：home-recent 与 home-focus 在构建期生成；AI 不可用时保留已提交快照或使用确定性 fallback，不能因为模型故障把首页构建打空。
+- **首页** 近况从 Tomz 的公开博客摘取原图和原句。《见π》按期展示封面。长期关注由 home-focus 在构建期生成，AI 不可用时沿用已提交的快照。发布前自动生成标题和引文用的宋体子集。
 - **静态 SEO / RSS**：公开正文同时生成静态 HTML、canonical、JSON-LD、sitemap 与 RSS；RSS 从最终 Article 输出派生，不维护第二套文章清单。
 - **正文媒体**：生产构建会把通用正文媒体以内容哈希发布到 R2，并只在 CI 工作区替换为 `assets.tomz.io` 引用；Git 中的 Markdown 仍是正文事实源。
 - **PWA**：站点带 manifest、Service Worker 与更新提示。
@@ -102,8 +102,8 @@ pnpm run build 的核心顺序是：
 ~~~text
 generate:content-times
 → verify:folio
-→ generate:home-recent
 → generate:home-focus
+→ generate:song
 → tsc -b
 → vite build
 → generate:rss → generate:book-catalog → generate:json-feed → generate:feed-discovery → generate:search
@@ -162,7 +162,7 @@ src/
 
 scripts/
 ├── generate-content-times.mjs
-├── generate-home-recent.mjs
+├── generate-song.mjs
 ├── generate-home-focus.mjs
 ├── generate-rss.mjs
 ├── generate-search.mjs
