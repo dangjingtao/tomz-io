@@ -330,8 +330,13 @@ if (pwaDisabled) {
   }
 } else if (existsSync(serviceWorkerPath)) {
   const serviceWorker = readFileSync(serviceWorkerPath, "utf8");
-  if (!serviceWorker.includes("about\\/origin")) {
-    failures.push("PWA navigation fallback 未排除 /about/origin，旧域 301 可能被 Service Worker 吞掉");
+  // The origin resolves navigations, redirects and real 404s. The only
+  // offline HTML is a prior successful request for the same public URL.
+  if (/NavigationRoute|createHandlerBoundToURL|url:["'][^"'?]+\.html|assets\/(?:mermaid|cytoscape|katex|Ideas)/.test(serviceWorker)) {
+    failures.push("PWA 不能用首页替代导航、预缓存 HTML 或下载按需资源");
+  }
+  if (!serviceWorker.includes("NetworkFirst") || !serviceWorker.includes("tomz-public-reading-" + expectedBase + "/")) {
+    failures.push("PWA 缺少本作用域的联网优先阅读缓存");
   }
 }
 

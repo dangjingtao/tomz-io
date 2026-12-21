@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { filesUnder, canonicalFromHtml, jsonLdObjects, isArticle, authorNames } from "./static-article-source.mjs";
+import { filesUnder } from "./static-article-source.mjs";
+import { collectFeedEntries } from "./feed-entries.mjs";
 import { resolve } from "node:path";
 
 const distRoot = resolve(process.cwd(), "dist");
@@ -25,38 +26,31 @@ function rssDate(value) {
 }
 
 const htmlFiles = filesUnder(distRoot).filter((file) => file.endsWith(".html"));
-const entries = [];
-let homeCanonical;
-
-for (const file of htmlFiles) {
-  const html = readFileSync(file, "utf8");
-  const canonical = canonicalFromHtml(html);
-  if (!canonical) continue;
-  if (file === resolve(distRoot, "index.html")) homeCanonical = canonical;
-
-  const article = jsonLdObjects(html).find(isArticle);
-  if (!article) continue;
-
-  const url = String(article.url || canonical);
-  if (!url) continue;
-  entries.push({
-    title: String(article.headline || article.name || "Untitled"),
-    url,
-    description: String(article.description || ""),
-    publishedAt: article.datePublished ? String(article.datePublished) : undefined,
-    modifiedAt: article.dateModified ? String(article.dateModified) : undefined,
-    authors: authorNames(article.author),
-  });
-}
-
-entries.sort((left, right) => {
-  const leftTime = Date.parse(left.publishedAt || left.modifiedAt || "") || 0;
-  const rightTime = Date.parse(right.publishedAt || right.modifiedAt || "") || 0;
-  return rightTime - leftTime || left.url.localeCompare(right.url);
+const { homepage: siteUrl, records: entries } = collectFeedEntries({
+  distRoot,
+  pagesRoot: resolve("src/pages"),
 });
 
-const siteUrl = homeCanonical || entries[0]?.url?.replace(/\/[^/]*\/?$/, "/");
-if (!siteUrl) throw new Error("Unable to determine site URL from static canonical metadata.");
+entries.sort((a, b) => {
+  const time = (entry) => Date.parse(entry.published || entry.modified || "") || 0;
+  return time(b) - time(a) || a.item.url.localeCompare(b.item.url);
+});
+
+function description({ item, book }) {
+  // RSS readers interpret description as HTML after unescaping the XML.
+  // Never interpolate raw author text into generated links or tags.
+  const text = xml(item.summary || item.title);
+  const contents = item._tomzio.contents;
+  if (contents?.length) {
+    const links = contents.map(({ title, url }) => `<li><a href="${xml(url)}">${xml(title)}</a></li>`);
+    return `<p>${text}</p><p>本期目录</p><ol>${links.join("")}</ol>`;
+  }
+  if (book) {
+    return `<p>${text}</p><p><a href="${xml(book.url)}">《${xml(book.title)}》</a>｜${xml(book.description)}</p>`;
+  }
+  return text;
+}
+
 const feedUrl = new URL("rss.xml", siteUrl).toString();
 const feedPath = new URL(feedUrl).pathname;
 const alternateLink = `<link rel="alternate" type="application/rss+xml" title="Tomz.io RSS" href="${feedPath}">`;
@@ -68,27 +62,36 @@ for (const file of htmlFiles) {
 }
 
 const latestTime = entries
-  .map((entry) => Date.parse(entry.modifiedAt || entry.publishedAt || "") || 0)
+  .map((entry) => Date.parse(entry.modified || entry.published || "") || 0)
   .reduce((max, value) => Math.max(max, value), 0);
 
-const items = entries.map((entry) => {
-  const pubDate = rssDate(entry.publishedAt);
-  const creators = entry.authors.map((name) => `      <dc:creator>${xml(name)}</dc:creator>`).join("\n");
-  return [
-    "    <item>",
-    `      <title>${xml(entry.title)}</title>`,
-    `      <link>${xml(entry.url)}</link>`,
-    `      <guid isPermaLink="true">${xml(entry.url)}</guid>`,
-    entry.description ? `      <description>${xml(entry.description)}</description>` : "",
-    pubDate ? `      <pubDate>${pubDate}</pubDate>` : "",
-    creators,
-    "    </item>",
-  ].filter(Boolean).join("\n");
-}).join("\n");
+const items = entries
+  .map((entry) => {
+    const { item } = entry;
+    const pubDate = rssDate(item.date_published);
+    const creators = (item.authors || [])
+      .map(({ name }) => `      <dc:creator>${xml(name)}</dc:creator>`)
+      .join("\n");
+    return [
+      "    <item>",
+      `      <title>${xml(item.title)}</title>`,
+      `      <link>${xml(item.url)}</link>`,
+      `      <guid isPermaLink="true">${xml(item.url)}</guid>`,
+      `      <description>${xml(description(entry))}</description>`,
+      item.image ? `      <media:thumbnail url="${xml(item.image)}"/>` : "",
+      entry.published ? `      <dc:date>${xml(entry.published)}</dc:date>` : "",
+      pubDate ? `      <pubDate>${pubDate}</pubDate>` : "",
+      creators,
+      "    </item>",
+    ]
+      .filter(Boolean)
+      .join("\n");
+  })
+  .join("\n");
 
 const rss = [
   '<?xml version="1.0" encoding="UTF-8"?>',
-  '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">',
+  '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">',
   "  <channel>",
   "    <title>Tomz.io</title>",
   `    <link>${xml(siteUrl)}</link>`,
@@ -100,7 +103,9 @@ const rss = [
   "  </channel>",
   "</rss>",
   "",
-].filter(Boolean).join("\n");
+]
+  .filter(Boolean)
+  .join("\n");
 
 writeFileSync(rssPath, rss);
 console.log(`RSS generated: ${entries.length} items -> ${rssPath}`);

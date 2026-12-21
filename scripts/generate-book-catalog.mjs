@@ -1,3 +1,4 @@
+import { canonicalFromHtml } from "./static-article-source.mjs";
 import { routeFile } from "./route-file.mjs";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -43,6 +44,14 @@ export function collectBookCatalog(distRoot) {
   const rootIndex = routeFile(distRoot, "/books");
   if (!existsSync(rootIndex)) throw new Error("Missing static bookshelf page");
   const listHtml = readFileSync(rootIndex, "utf8");
+  // JSON-LD follows the deployed page. The public catalog always links
+  // to the root-domain edition, including on the compatibility build.
+  const base = new URL(canonicalFromHtml(listHtml) || "/books", SITE).pathname.replace(/\/books\/?$/, "");
+  function catalogUrl(value, prefix) {
+    const url = new URL(publicUrl(String(value), base + prefix));
+    url.pathname = url.pathname.slice(base.length);
+    return url.href;
+  }
   const ids = [...listHtml.matchAll(/<h2>\s*<a href=["'][^"']*\/books\/([a-z0-9-]+)\/?["']/g)]
     .map((m) => m[1]);
   if (!ids.length || new Set(ids).size !== ids.length) {
@@ -57,7 +66,7 @@ export function collectBookCatalog(distRoot) {
     if (!meta || typeof meta.name !== "string" || !meta.name.trim()) {
       throw new Error("Missing book CollectionPage JSON-LD: " + id);
     }
-    const bookUrl = publicUrl(String(meta.url), "/books/");
+    const bookUrl = catalogUrl(meta.url, "/books/");
     if (new URL(bookUrl).pathname.replace(/\/$/, "") !== `/books/${id}`) {
       throw new Error("Book ID does not match canonical: " + id);
     }
@@ -69,7 +78,7 @@ export function collectBookCatalog(distRoot) {
           || entry.position !== i + 1) {
         throw new Error("Invalid chapter at " + id + "/" + i);
       }
-      const url = publicUrl(String(entry.url), "/");
+      const url = catalogUrl(entry.url, "/");
       // A Book may logically collect an existing Blog; preserve its canonical.
       if (!new URL(url).pathname.startsWith(`/books/${id}/`)
           && !new URL(url).pathname.startsWith("/blogs/")) {

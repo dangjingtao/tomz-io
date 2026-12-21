@@ -23,6 +23,7 @@
     "src/components/AuthorSignature.tsx",
     "src/utils/authors.ts",
     "src/utils/decode.ts",
+    "src/utils/wechat-pwa.ts",
     "src/content/*.json",
     "src/content/publication.ts",
     "src/content/tag-taxonomy.ts",

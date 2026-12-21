@@ -1,5 +1,5 @@
 import { useEffect, lazy, Suspense } from "react";
-import { siteUrl, siteDescription } from "./site.config";
+import { siteUrl, siteDescription, pageDescriptions } from "./site.config";
 import { openSearch, syncNavigation } from "./shell";
 import NotFoundPage from "./components/NotFoundPage";
 import PwaUpdatePrompt from "./components/PwaUpdatePrompt";
@@ -30,6 +30,21 @@ function RoutedApp() {
 
   useEffect(() => {
     syncNavigation(location.pathname);
+    // Folio renders code blocks as plain pre elements. Give keyboard users
+    // access to the overflowing lines without adding stops for short snippets.
+    const blocks = document.querySelectorAll<HTMLElement>("main pre");
+    const update = () => {
+      for (const block of blocks) {
+        if (block.scrollWidth > block.clientWidth) block.tabIndex = 0;
+        else block.removeAttribute("tabindex");
+      }
+    };
+    const observer = new ResizeObserver(update);
+    for (const block of blocks) observer.observe(block);
+    return () => observer.disconnect();
+  }, [location.pathname]);
+
+  useEffect(() => {
     const anchor = location.hash && document.getElementById(decodedPathname(location.hash.slice(1)));
     if (anchor) anchor.scrollIntoView();
     else window.scrollTo(0, 0);
@@ -39,12 +54,12 @@ function RoutedApp() {
     document.title = `${titles[location.pathname] ?? getPageTitle(location.pathname, allDocs, siteAreas, catalog.books)} · ${siteTitle}`;
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (canonical) canonical.href = siteUrl + appBase.replace(/\/$/, "") + path;
-    if (doc || titles[path]) {
+    if (doc || titles[path] || pageDescriptions[path] || path === "/") {
       const description =
         doc?.description ||
         catalog.books.find((b) => b.path === path)?.description ||
         catalog.authors.find((a) => a.href === path)?.profile.bio ||
-        siteDescription;
+        pageDescriptions[path] || siteDescription;
       document.querySelector('meta[name="description"]')?.setAttribute("content", description);
     }
   }, [location.pathname, doc, path]);

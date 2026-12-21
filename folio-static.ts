@@ -1,3 +1,4 @@
+import { isWeeklyIssueIndexDoc, issueContents } from "./src/features/weekly/weekly-utils";
 import { Channels, channelTitles } from "./src/features/library/Channels";
 import Ideas from "./src/features/library/Ideas";
 import BookEntry from "./src/features/bookshelf/BookshelfHub";
@@ -18,7 +19,7 @@ import {
   type FolioStaticBuildOptions,
   type FolioStaticRoute,
 } from "@uichat-mira/folio/vite";
-import { siteDescription, siteName, siteUrl } from "./src/site.config";
+import { pageDescriptions, siteDescription, siteName, siteUrl } from "./src/site.config";
 import { authorProfiles } from "./src/content/author-profiles";
 
 import { publicDocuments, type Doc } from "./src/content/publication";
@@ -30,13 +31,13 @@ import { imageMetadata } from "./src/publishing/images";
 const logo = "/brand/tomz-mark.png";
 type StaticDoc = Doc & { authors: string[] };
 
-function collectionJsonLd(book: Book) {
+function collectionJsonLd(book: Book, base: string) {
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: book.title,
     description: book.description,
-    url: `${siteUrl}/books/${book.id}`,
+    url: folioAbsoluteRouteUrl(siteUrl, base, book.path),
     ...(book.cover ? { image: book.cover } : {}),
     mainEntity: {
       "@type": "ItemList",
@@ -44,7 +45,7 @@ function collectionJsonLd(book: Book) {
         "@type": "ListItem",
         position: index + 1,
         name: entry.title,
-        url: `${siteUrl}${entry.path}`,
+        url: folioAbsoluteRouteUrl(siteUrl, base, entry.path),
       })),
     },
   };
@@ -72,22 +73,30 @@ function imageUrl(doc: StaticDoc | undefined, context: FolioStaticBuildContext):
   return folioAbsoluteAssetUrl(context.config.siteUrl || "", context.base, image);
 }
 
-function websiteJsonLd(context: FolioStaticBuildContext, path: string): Record<string, unknown> {
+function pageJsonLd(context: FolioStaticBuildContext, path: string, name: string, type = "CollectionPage"): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: siteName,
+    "@type": type,
+    name,
     url: folioAbsoluteRouteUrl(context.config.siteUrl || "", context.base, path),
   };
 }
 
-function documentJsonLd(doc: StaticDoc, context: FolioStaticBuildContext): Record<string, unknown> {
+function documentJsonLd(doc: StaticDoc, context: FolioStaticBuildContext, docs: Doc[]): Record<string, unknown> {
   const url = folioAbsoluteRouteUrl(context.config.siteUrl || "", context.base, doc.path);
   return {
     "@context": "https://schema.org",
     "@type":
-      doc.root === "blogs" || doc.root === "submissions" || doc.root === "weekly" ? "Article" : "TechArticle",
+      doc.root === "blogs" || doc.root === "submissions" || doc.root === "weekly" || doc.root === "books" ? "Article" : "TechArticle",
     headline: doc.title,
+    ...(isWeeklyIssueIndexDoc(doc) ? {
+      hasPart: issueContents(doc, docs).stories.map((story, index) => ({
+        "@type": "Article",
+        position: index + 1,
+        headline: story.title,
+        url: folioAbsoluteRouteUrl(context.config.siteUrl || "", context.base, story.path),
+      })),
+    } : {}),
     description: doc.description,
     ...(dataString(doc.data, "lang") ? { inLanguage: dataString(doc.data, "lang") } : {}),
     url,
@@ -121,7 +130,7 @@ function routes(context: FolioStaticBuildContext): FolioStaticRoute[] {
         ),
       ),
       type: "website",
-      jsonLd: websiteJsonLd(context, "/"),
+      jsonLd: pageJsonLd(context, "/", siteName, "WebSite"),
     },
   ];
 
@@ -131,24 +140,24 @@ function routes(context: FolioStaticBuildContext): FolioStaticRoute[] {
     {
       path: "/blogs",
       title: "博客",
-      description: "Tomz 的独立写作、共同思考与 Mira 来信。",
+      description: pageDescriptions["/blogs"],
       body: staticArchive(
         docs.filter((d) => d.root === "blogs"),
         base,
       ),
       type: "website",
-      jsonLd: websiteJsonLd(context, "/blogs"),
+      jsonLd: pageJsonLd(context, "/blogs", "博客"),
     },
     {
       path: "/weekly",
       title: "见π",
-      description: "历期见π与本期导读。",
+      description: pageDescriptions["/weekly"],
       body: staticWeeklyArchive(
         docs.filter((d) => d.root === "weekly"),
         base,
       ),
       type: "website",
-      jsonLd: websiteJsonLd(context, "/weekly"),
+      jsonLd: pageJsonLd(context, "/weekly", "见π"),
     },
   );
   for (const [path, title] of Object.entries(channelTitles(index))) {
@@ -158,17 +167,16 @@ function routes(context: FolioStaticBuildContext): FolioStaticRoute[] {
       path,
       title,
       type: "website",
-      description: book?.description ?? author?.profile.bio ?? siteDescription,
+      description: book?.description ?? author?.profile.bio ?? pageDescriptions[path] ?? siteDescription,
       image: book?.cover,
       jsonLd: book
-        ? collectionJsonLd(book)
+        ? collectionJsonLd(book, base)
         : author
           ? {
-              "@context": "https://schema.org",
-              "@type": "ProfilePage",
+              ...pageJsonLd(context, path, title, "ProfilePage"),
               mainEntity: { "@type": "Person", name: author.label },
             }
-          : { "@context": "https://schema.org", "@type": "CollectionPage", name: title, url: siteUrl + path },
+          : pageJsonLd(context, path, title),
       body: render(
         base,
         path === "/ideas" ? createElement(Ideas, { index }) : createElement(Channels, { index, path, base }),
@@ -189,7 +197,7 @@ function routes(context: FolioStaticBuildContext): FolioStaticRoute[] {
       type: "article",
       image: doc.cover,
       lastmod: doc.modifiedAt,
-      jsonLd: documentJsonLd(doc, context),
+      jsonLd: documentJsonLd(doc, context, docs),
       doc,
     });
   }
@@ -206,7 +214,7 @@ export const folioStaticBuild: FolioStaticBuildOptions = {
     body: wrapPage(notFoundBody(context), "/404", context.base, context.docs),
     type: "website",
     robots: "noindex,nofollow",
-    jsonLd: websiteJsonLd(context, "/404"),
+    jsonLd: pageJsonLd(context, "/404", "页面不存在", "WebPage"),
   }),
   locale: "zh_CN",
   siteName,

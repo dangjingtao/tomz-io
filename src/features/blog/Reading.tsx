@@ -190,7 +190,7 @@ export function readingParts({
   const options = {
     as: "article",
     bodyAs: "div",
-    bodyAttributes: { "data-article-body": "", "data-tags": doc.tags.join("|") },
+    bodyAttributes: { ...(issue ? { id: "issue-contents" } : {}), "data-article-body": "", "data-tags": doc.tags.join("|") },
     mobileTocSummary: issue ? "本期目录" : "本文目录",
     mobileTocTitle: issue ? "本期目录" : "目录",
     desktopTocTitle: issue ? "本期目录" : "本文目录",

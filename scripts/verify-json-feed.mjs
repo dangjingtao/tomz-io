@@ -1,3 +1,4 @@
+import { load } from "cheerio";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -18,6 +19,38 @@ assert.deepEqual(feed, { ...allPublished, items: allPublished.items.slice(0, 100
   "JSON Feed must be a deterministic, bounded projection of published static HTML");
 const allCanonicalIds = new Set(allPublished.items.map((item) => item.id));
 
+const rss = readFileSync(rssPath, "utf8");
+const catalog = JSON.parse(readFileSync(catalogPath, "utf8"));
+const xml = load(rss, { xml: true });
+const entries = new Map(xml("item").toArray().map((node) => [xml(node).find("guid").text(), xml(node)]));
+assert.equal(entries.size, allPublished.items.length);
+assert.equal(entries.size, xml("item").length);
+
+// A bounded feed can omit older Issues, so check the full publication too.
+for (const item of allPublished.items) {
+  const entry = entries.get(item.url);
+  assert.ok(entry, "Missing RSS entry " + item.url);
+  const description = load(entry.find("description").text());
+  assert.deepEqual(entry.find("dc\\:creator").toArray().map((e) => xml(e).text()),
+    (item.authors || []).map((a) => a.name), item.url);
+  assert.equal(entry.find("dc\\:date").text(), item.date_published || item._tomzio.publishedDate || "", item.url);
+  if (item._tomzio.section === "books") {
+    const book = catalog.books.find((b) => b.id === item._tomzio.books?.[0]?.id);
+    assert.ok(book && item.content_text.includes("《" + book.title + "》｜" + book.description), item.url);
+    assert.ok(description("p a").text().includes(book.title) && description("p").text().includes(book.description), item.url);
+  }
+  if (item._tomzio.kind === "issue") {
+    const contents = item._tomzio.contents;
+    assert.ok(Array.isArray(contents), "Missing published directory " + item.url);
+    assert.deepEqual(description("li a").toArray().map((a) => description(a).attr("href")),
+      contents.map((entry) => entry.url), item.url);
+    if (contents.length) assert.ok(item.content_text.includes("本期目录"));
+    for (const entry of contents) {
+      assert.ok(allCanonicalIds.has(entry.url) && item.content_text.includes(entry.url), entry.url);
+    }
+  }
+}
+
 assert.equal(feed.version, "https://jsonfeed.org/version/1.1");
 assert.equal(feed._tomzio.contractVersion, 1);
 assert.equal(feed._tomzio.semantics, "activity");
@@ -25,8 +58,6 @@ assert.equal(feed.feed_url, new URL("feed.json", feed.home_page_url).toString())
 assert.ok(feed.items.length > 0 && feed.items.length <= 100);
 
 const ids = new Set();
-const rss = readFileSync(rssPath, "utf8");
-const catalog = JSON.parse(readFileSync(catalogPath, "utf8"));
 for (const item of feed.items) {
   assert.equal(item.id, item.url, "Stable identity must be the published canonical");
   assert.ok(!ids.has(item.id), "Duplicate canonical in JSON Feed: " + item.id);

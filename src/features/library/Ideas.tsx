@@ -230,7 +230,7 @@ export default function Ideas({ index }: Props) {
       </header>
       <div className="orbit-layout" ref={layout}>
         <StarField index={index} view={view} pick={interactive ? pick : undefined} />
-        <article className="orbit-sheet">
+        <article className="orbit-sheet" data-reading={row.id}>
           {interactive && (
             <div
               className="orbit-handle"

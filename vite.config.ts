@@ -1,3 +1,4 @@
+import { readingCacheName } from "./src/utils/wechat-pwa";
 import {
   existsSync,
   readFileSync,
@@ -14,7 +15,7 @@ import { StaticRouter } from "react-router-dom";
 import AboutPage from "./src/features/about/AboutPage";
 import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
-import { folio } from "@uichat-mira/folio/vite";
+import { folio, type FolioStaticRoute } from "@uichat-mira/folio/vite";
 import { imageMetadata } from "./src/publishing/images";
 import { wrapPage } from "./src/publishing/shell";
 import { folioStaticBuild } from "./folio-static";
@@ -26,6 +27,7 @@ import {
   blogDirectoryByGroup,
   appName,
   seo as seoConfig,
+  pageDescriptions,
   siteDescription,
   siteName,
   siteUrl,
@@ -118,38 +120,17 @@ function siteStaticBuild() {
       const routes = typeof sourceRoutes === "function"
         ? sourceRoutes(context)
         : sourceRoutes;
-      const transformed = routes.map((route: any) => {
-        if (route.path === "/") {
-          return {
-            ...route,
-            title: "独立开发与产品设计",
-            description: siteDescription,
-            jsonLd: {
-              "@context": "https://schema.org",
-              "@type": "WebSite",
-              name: siteName,
-              url: siteUrl,
-            },
-          };
-        }
-
-        if (route.path.startsWith("/books/") && route.doc) {
-          return {
-            ...route,
-            jsonLd: route.jsonLd
-              ? { ...route.jsonLd, "@type": "Article" }
-              : route.jsonLd,
-          };
-        }
-
-        return route;
-      });
-
       const basename = context.base.replace(/\/$/, "");
-      transformed.push({
+      const about: FolioStaticRoute = {
         path: "/about",
         title: "关于 Tomz Dang",
-        description: "了解 Tomz Dang 的开发、产品设计与写作，以及 Mira 和知薇。",
+        description: pageDescriptions["/about"],
+        jsonLd: {
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          name: "关于 Tomz Dang",
+          url: new URL(context.base + "about", siteUrl).href,
+        },
         body: renderToStaticMarkup(
           createElement(
             StaticRouter,
@@ -158,9 +139,9 @@ function siteStaticBuild() {
           ),
         ),
         type: "website",
-      });
+      };
 
-      return transformed.map(route => ({
+      return [...routes, about].map(route => ({
         ...route,
         imageMetadata: route.image ? imageMetadata(route.image, context.base) : undefined,
         body: wrapPage(route.body, route.path, context.base, context.docs),
@@ -250,9 +231,30 @@ export default defineConfig(({ mode }) => {
         workbox: {
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           cleanupOutdatedCaches: true,
-          // Let legacy Mira product URLs reach Cloudflare so the permanent
-          // cross-domain redirect is not swallowed by SPA navigation fallback.
-          navigateFallbackDenylist: [/^(?:\/tomz-io)?\/about\/origin\/?$/],
+          navigateFallback: null,
+          globPatterns: ["assets/index-*.{js,css}", "assets/workbox-window*.js", "assets/*.{woff,woff2}", "brand/*.{png,svg,ico}"],
+          // A previously read, public page may reopen without a connection.
+          // No navigation fallback, no HTML precache and no timeout that
+          // could mask a slow but valid redirect, revision or real 404.
+          runtimeCaching: [
+            {
+              urlPattern: ({ request, url, sameOrigin }) => {
+                const root = new URL(".", self.location.href).href;
+                if (!sameOrigin || request.mode !== "navigate" || url.search || !url.href.startsWith(root))
+                  return false;
+                if (request.headers.has("Authorization")) return false;
+                return /^(blogs|weekly|submissions|projects|books|works)\/[^.?#]+$/.test(
+                  url.href.slice(root.length),
+                );
+              },
+              handler: "NetworkFirst",
+              options: {
+                cacheName: readingCacheName(base),
+                cacheableResponse: { statuses: [200] },
+                expiration: { maxEntries: 30, maxAgeSeconds: 14 * 86400, purgeOnQuotaError: true },
+              },
+            },
+          ],
         },
       }),
       bookshelfRedirects(),

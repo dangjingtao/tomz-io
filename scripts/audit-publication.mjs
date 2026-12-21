@@ -122,7 +122,16 @@ if (values.compare) {
     Object.assign(old.rows, extra.rows);
   }
   assert.deepEqual(old.columns, columns);
-  const diff = difference(columns, old.rows, rows);
+  // Older snapshots used directory URLs. Apply the same identity rule as
+  // scan(), retaining exact scheme, host, base, path and publication fields.
+  const before = {};
+  for (const [path, row] of Object.entries(old.rows)) {
+    const key = path.replace(/\/$/, "") || "/";
+    assert(!Object.hasOwn(before, key), "Duplicate baseline route " + key);
+    before[key] = [...row];
+    if (key !== "/" && row[0]) before[key][0] = row[0].replace(/\/$/, "");
+  }
+  const diff = difference(columns, before, rows);
   diff.missingRedirects = old.redirects.filter((rule) => !redirects.includes(rule));
   writeFileSync(values.output + ".diff.json", JSON.stringify(diff, null, 2) + "\n");
   console.log({ added: diff.added.length, removed: diff.removed.length, missingRedirects: diff.missingRedirects.length,

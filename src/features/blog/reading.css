@@ -47,7 +47,7 @@
 .reading-paper .folio-markdown hr {margin:2.75em auto;border:0;border-top:1px solid var(--hairline);width:24%;}
 .reading-paper .folio-markdown .md-anchor {font:400 .68em var(--font-mono);margin-left:.35em;text-decoration:none;color:var(--copper);}
 .reading-paper .folio-markdown pre {font-size:14px;line-height:1.7;}
-.reading-paper .folio-markdown :not(pre) > code {white-space:normal;}
+.reading-paper .folio-markdown :not(pre) > code {white-space:normal;color:var(--ink);}
 .reading-paper .folio-markdown .folio-table-scroll {max-width:100%;}
 .reading-close {margin-top:54px;padding:0;color:inherit;background:none;}
 .reading-end {text-align:center;font-size:20px;color:var(--copper);}

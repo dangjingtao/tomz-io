@@ -33,7 +33,7 @@
   align-items: center;
   gap: 8px 12px;
   margin-top: 20px;
-  color: var(--muted-soft);
+  color: var(--muted);
   font-family: var(--font-mono);
   font-size: 11px;
 }
@@ -145,7 +145,7 @@
 .book-reader-toc > span {
   display: block;
   margin-bottom: 12px;
-  color: var(--muted-soft);
+  color: var(--muted);
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.12em;
@@ -189,7 +189,7 @@
 
 .book-reader-toc .page-toc-number {
   padding-top: 1px;
-  color: var(--muted-soft);
+  color: var(--muted);
   font-family: var(--font-mono);
   font-size: 9.5px;
 }
@@ -221,7 +221,7 @@
 }
 
 .book-reader-pagination span {
-  color: var(--muted-soft);
+  color: var(--muted);
   font-size: 12px;
 }
 
@@ -390,7 +390,7 @@
   }
 
   .book-reader-mobile-toc-header small {
-    color: var(--muted-soft);
+    color: var(--muted);
     font-family: var(--font-mono);
     font-size: 10px;
     font-weight: 400;
@@ -447,7 +447,7 @@
 
   .book-reader-mobile-toc-scroll .page-toc-number {
     padding-top: 1px;
-    color: var(--muted-soft);
+    color: var(--muted);
     font-family: var(--font-mono);
     font-size: 10px;
   }
