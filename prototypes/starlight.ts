@@ -2,6 +2,7 @@ import {
   BufferGeometry, Color, Float32BufferAttribute, MathUtils, PerspectiveCamera,
   Points, QuadraticBezierCurve3, Scene, ShaderMaterial, Vector2, Vector3, WebGLRenderer,
 } from "three";
+import type { Growth } from "./growth";
 import { ink, scatterInk } from "./dust";
 
 type Position = { x: number; y: number };
@@ -47,7 +48,7 @@ function filaments(star: Position, neighbors: Position[]) {
   });
 }
 
-export function lightField(field: HTMLElement) {
+export function lightField(field: HTMLElement, growth?: Growth) {
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("webgl2", { alpha: true, powerPreference: "low-power" });
   if (!context) return;
@@ -125,6 +126,21 @@ export function lightField(field: HTMLElement) {
       add(p, layer, ink[layer].size, ink[layer].alpha);
     });
   }), material());
+  // Keep the simulated stars in one buffer. Scrubbing only changes how many
+  // vertices are drawn, without constructing article nodes or recomputing arcs.
+  let future: Points | undefined;
+  if (growth) {
+    future = new Points(particles(add => {
+      for (const dot of growth.dots) {
+        const z = 142 * Math.sin(dot.x * 4.3 + dot.y * 2.1);
+        const p = plane(dot).multiplyScalar(1 - z / focal);
+        p.z = z;
+        add(p, dot.layer, dot.size, dot.alpha);
+      }
+    }), cloud.material);
+    future.geometry.setDrawRange(0, growth.count);
+    cloud.add(future);
+  }
   scene.add(cloud);
   canvas.setAttribute("aria-hidden", "true");
   field.prepend(canvas);
@@ -195,6 +211,10 @@ export function lightField(field: HTMLElement) {
   size();
 
   return {
+    grow(count: number) {
+      future?.geometry.setDrawRange(0, count);
+      wake();
+    },
     point(x: number, y: number) {
       aim.set(x - 400, 236 - y);
       wake();
@@ -220,6 +240,7 @@ export function lightField(field: HTMLElement) {
       viewport.disconnect();
       theme.disconnect();
       for (const trace of traces) dispose(trace.points);
+      future?.geometry.dispose();
       dispose(cloud);
       field.classList.remove("lit");
       canvas.remove();

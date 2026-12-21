@@ -1,3 +1,5 @@
+import { previewGrowth } from "./growth";
+
 const field = document.querySelector<HTMLElement>(".nebula")!;
 const button = field.querySelector<HTMLButtonElement>("[data-stars]")!;
 const caption = field.querySelector("figcaption")!;
@@ -11,6 +13,7 @@ const stars = Array.from(field.querySelectorAll<SVGGElement>("[data-star]"), (el
 const atlas = document.body.dataset.edition === "c";
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 let light: ReturnType<typeof import("./starlight").lightField>;
+const growth = atlas ? previewGrowth(field, stars.length, n => light?.grow(n)) : undefined;
 let selected = -1;
 let pending = -1;
 let timer = 0;
@@ -22,13 +25,14 @@ function cancelHover() {
 function stopLight() {
   light?.destroy();
   light = undefined;
+  growth?.paintStatic();
 }
 async function startLight() {
   if (reduced.matches) return stopLight();
   try {
     const { lightField } = await import("./starlight");
     if (reduced.matches || light || !field.isConnected) return;
-    light = lightField(field);
+    light = lightField(field, growth);
     if (selected >= 0) light?.select(stars[selected], neighbors(selected));
   } catch (error) {
     console.warn("Star field is using the static illustration", error);

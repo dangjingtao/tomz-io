@@ -319,3 +319,27 @@
   html { scroll-behavior:auto; }
   .proof *, .proof *::before { transition:none !important; }
 }
+
+/* The scale study is only visible on the C proof with ?scale=… */
+.growth { width:min(86%,386px); margin:22px auto 0; padding-bottom:6px; position:relative; }
+.growth > div { display:flex; gap:12px; align-items:center; }
+.proof .growth button { height:40px; flex:none; font:500 15px/1.4 var(--song); color:var(--ink); padding:0 6px; }
+.proof .growth button:hover { color:var(--copper); }
+.growth input {
+  flex:1; min-width:0; margin:0; height:40px; cursor:ew-resize; appearance:none;
+  background:linear-gradient(to right,var(--copper) var(--extent),var(--hairline) var(--extent)) center/100% 1px no-repeat;
+}
+.growth input::-webkit-slider-thumb {
+  appearance:none; border-radius:50%; width:12px; height:12px; background:var(--copper);
+  box-shadow:0 0 0 4px var(--canvas),0 0 0 5px var(--hairline);
+}
+.growth input::-moz-range-thumb {
+  border:none; border-radius:50%; width:12px; height:12px; background:var(--copper);
+  box-shadow:0 0 0 4px var(--canvas),0 0 0 5px var(--hairline);
+}
+.growth output { color:var(--body-c); display:block; font:400 12px/1.7 var(--font-sans); font-variant-numeric:tabular-nums; }
+.land:has(.growth:not([hidden])) .horizon { bottom:88px; height:41%; }
+@media (max-width:700px) {
+  .growth { margin-top:6px; }
+  .land:has(.growth:not([hidden])) .horizon { bottom:176px; height:30%; }
+}

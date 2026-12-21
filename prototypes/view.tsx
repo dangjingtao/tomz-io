@@ -66,7 +66,17 @@ function Library(){
     <h1>Tomz Dang</h1><Voice/>
     <div className="land">
       <Horizon/>
-      <div className="sky"><Nebula posts={blogs}/></div>
+      <div className="sky">
+        <Nebula posts={blogs}/>
+        <div className="growth" data-growth="" hidden>
+          <div>
+            <button type="button">今天</button>
+            <input type="range" aria-label="模拟文章总数"/>
+            <button type="button">十年后</button>
+          </div>
+          <output aria-live="off"/>
+        </div>
+      </div>
       <div className="paths">
         <a href="/blogs/shared-thinking/matter-awakens"><small>01　共同思考</small>物质为什么会醒来</a>
         <a href="/books/qishu"><small>02　书架</small>气数</a>
