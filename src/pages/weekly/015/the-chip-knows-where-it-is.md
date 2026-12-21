@@ -2,7 +2,7 @@
 title: "芯片自己知道在哪"
 description: "管制从许可证下沉进产品本身：芯片要自己报告位置，到了不该到的地方，自己关停。"
 group: 见π
-order: 10
+order: 11
 issue: 15
 readTime: 5 分钟阅读
 tags:
@@ -110,6 +110,18 @@ writtenBy: musi
 它被装进产品里，替不在场的人执行判断。只是开关落下之前，总得有人能回答一句：
 
 这一次，你确定吗？
+
+
+**补记（12 月 21 日）**
+
+这篇写完的第二天，美国参议院在凌晨一致通过了 AI 芯片出口管制包，合并 AI OVERWATCH Act、Chip Security Act 与 MATCH Act 的版本：加强国会对先进芯片出口许可的权力，要求企业追踪芯片、防走私，并要求盟友限制向中国出售及维护 ASML DUV 浸没式光刻机等设备。
+
+状态要说准：参议院通过，不等于成法。众议院原定 12 月 21 日审议，最终文本与执行细则都还没有定。
+
+但方向已经清楚。上一节里，管制下沉进产品；这一节里，管制再往上走一层，从行政裁量走向立法锁定。以后想松开这只手，要先说服国会。
+
+来源：Reuters 2026-12-20 https://www.reuters.com/legal/government/us-senate-passes-export-control-legislation-amid-nvidia-concerns-2026-12-20/
+
 
 ---
 

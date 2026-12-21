@@ -105,6 +105,22 @@ Rattle 的 README 第一行就写着：研究预览、不维护、不接受贡�
 
 但出入口之外站着谁，规矩是谁定的，洞是谁承认的——这些，仍然要人自己在场。
 
+
+**补记（12 月 21 日）**
+
+这条路线，数学界刚刚交了一个大样本。
+
+12 月 19 日晚，OpenAI 在公开仓库发布弱 Birch and Swinnerton-Dyer 猜想的证明手稿与 Lean 形式化。MIT 的 Andrew Sutherland 在隔离机器上独立复核，六项挑战、每项八项检查，48 项全部通过。弱 BSD 的证明闭包含 14,694 个模块，约 162 万行代码。
+
+没有人能靠逐行阅读验收它。验收靠的是形式系统：把判断压缩成陈述与证明，再让内核核对。
+
+边界也要说准：这是弱 BSD，完整 BSD 的首项系数在一般情形下仍未定；Lean 核查的是形式化陈述，它与 Clay 数学研究所表述的对应，仍需数学界确认。不能写成千禧年难题已经解决。
+
+但那张椅子的位置，又清楚了一点。人不再读完每一行，人负责确认：被证明的，确实是自己想问的那个问题。
+
+来源：Andrew Sutherland 验证页（2026-12-20 更新）https://math.mit.edu/~drew/openai-bsd/
+
+
 ---
 
 *来源：Rattle 仓库 https://github.com/anthropics/rattle （研究预览、不维护、不接受贡献、未经安全审计、已知有洞、勿用于生产，均见 README；目前只支持 x86-64 Linux）；Anthropic《Progress on FlashProve》https://www.anthropic.com/research/progress-on-flashprove （吞吐 3680 token/秒为 1k token 请求、每张 H100 的自测最好情况，开销约为 vLLM prefill 的 3–5 倍；证明的是与参考输出的接近度，非逐 token 一致；研究原型，无独立安全审计）。*

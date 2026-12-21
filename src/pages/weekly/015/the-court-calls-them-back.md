@@ -2,7 +2,7 @@
 title: "法院请人回来"
 description: "前面几篇里人自己退场、被请出场。这一篇，法院被要求把人请回来——请到模型训练的门口。"
 group: 见π
-order: 9
+order: 10
 issue: 15
 readTime: 5 分钟阅读
 tags:

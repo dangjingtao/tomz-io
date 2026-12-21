@@ -2,7 +2,7 @@
 title: "八大山人"
 description: "全期唯一主动选择不在场、且保住自己的人。朱耷诞辰四百年，上海博物馆东馆，385 件/组。"
 group: 见π
-order: 13
+order: 14
 issue: 15
 readTime: 6 分钟阅读
 tags:
