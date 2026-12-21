@@ -1,187 +1,265 @@
-import { useEffect, useMemo } from "react";
-import { ArrowUpRight } from "lucide-react";
-import { Link } from "react-router-dom";
-import { allDocs, compareBlogDocs } from "./content/publication-data";
-import { homeFocusSnapshot } from "./content/home-focus.generated";
-import { homeRecentSnapshot, type HomeRecentItem } from "./content/home-recent.generated";
-import { MobileHeroGalaxy } from "./components/MobileHeroGalaxy";
-import { SitemapGalaxy, type SitemapGalaxyData } from "./components/SitemapGalaxy";
-import { githubProfileUrl, homeIntro, siteName } from "./site.config";
+import { weeklyDisplayTitle } from "./features/weekly/weekly-utils";
+import { useState, useEffect, useMemo } from "react";
+import { FolioEntryList, folioStaticHref } from "@uichat-mira/folio";
+import { ArrowRight, ArrowUpRight, Rss, Telescope, BookOpen, Feather } from "lucide-react";
+import type { Doc } from "./content/publication";
+import { authorProfiles } from "./content/author-profiles";
+import { homeFocusSnapshot as focus } from "./content/home-focus.generated";
+import { homeRecentSnapshot as recent } from "./content/home-recent.generated";
+import { githubProfileUrl, homeIntro, siteDescription } from "./site.config";
+import { Nebula } from "./features/home/Nebula";
+import { homeEdition, publishedDay } from "./features/home/edition";
 
-const blogGalaxyData: SitemapGalaxyData = (() => {
-  const docs = allDocs
-    .filter((doc) => doc.root === "blogs" && doc.group !== "归档")
-    .sort(compareBlogDocs);
-  const groups = new Map<string, typeof docs>();
-  docs.forEach((doc) => {
-    const group = doc.group || "Blog";
-    const current = groups.get(group) || [];
-    current.push(doc);
-    groups.set(group, current);
-  });
-  return {
-    root: "博客星图",
-    sections: [...groups.entries()].map(([title, groupDocs]) => ({
-      key: title,
-      title,
-      description: `${groupDocs.length} 篇文章`,
-      path: groupDocs[0]?.path || "/blogs",
-      docs: groupDocs.map((doc) => ({
-        title: doc.title,
-        path: doc.path,
-        description: doc.description,
-        date: doc.date,
-      })),
-    })),
-  };
-})();
+type Edition = ReturnType<typeof homeEdition>;
+type Links = { base: string };
+const byline = (d: Doc) => d.author.map((id) => authorProfiles[id].name).join(" × ");
 
-function RecentItem({ item }: { item: HomeRecentItem }) {
-  const content = (
-    <>
-      <span className="home-v1-recent-kind">{item.kind}</span>
-      <h3>{item.title}</h3>
-      <p>{item.summary}</p>
-      {item.href ? (
-        <span className="home-v1-recent-arrow" aria-hidden="true">
-          <ArrowUpRight size={16} strokeWidth={1.7} />
-        </span>
-      ) : null}
-    </>
-  );
-
-  if (!item.href) return <article className="home-v1-recent-card">{content}</article>;
-  if (/^https?:\/\//i.test(item.href)) {
-    return (
-      <a className="home-v1-recent-card" href={item.href} target="_blank" rel="noreferrer">
-        {content}
-      </a>
-    );
-  }
+// Fine contours sit behind the tree like the engraved horizon of a bookplate.
+function Horizon() {
   return (
-    <Link className="home-v1-recent-card" to={item.href}>
-      {content}
-    </Link>
+    <svg className="horizon" viewBox="0 0 1440 250" fill="none" preserveAspectRatio="none" aria-hidden="true">
+      {Array.from({ length: 19 }, (_, i) => {
+        const path = Array.from({ length: 181 }, (_, k) => {
+          const x = k * 8;
+          const edge = Math.pow(Math.abs(k - 90) / 90, 0.85);
+          const peak =
+            (Math.sin(x * 0.014 + i * 0.052) +
+              0.5 * Math.cos(x * 0.027 + i * 0.12) +
+              0.17 * Math.sin(x * 0.071 + i * 0.18) +
+              0.06 * Math.cos(x * 0.24 + i * 0.33)) *
+            19;
+          const y = 154 + i * 3.6 - edge * (91 + peak - i * 3.2) + Math.sin(x * 0.01 + i * 0.1) * 3;
+          return (k ? "L" : "M") + x + " " + y.toFixed(1);
+        }).join("");
+        return <path d={path} key={i} />;
+      })}
+    </svg>
   );
 }
 
-export default function Homepage({ darkMode }: { darkMode: boolean }) {
-  const latestWriting = useMemo(
-    () =>
-      allDocs
-        .filter((doc) => doc.root === "blogs" && doc.group !== "归档")
-        .sort(compareBlogDocs)
-        .slice(0, 4),
-    [],
-  );
-
-  useEffect(() => {
-    document.title = `${siteName} · 独立开发与产品设计`;
-    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    description?.setAttribute(
-      "content",
-      homeIntro,
-    );
-  }, []);
-
+function Library({ posts, base, book, ready }: Links & Pick<Edition, "posts" | "book"> & { ready: boolean }) {
+  const opening = posts.find((d) => d.path === "/blogs/shared-thinking/matter-awakens");
+  const letter = posts.find((d) => d.path === "/blogs/mira-letters/cyber-workers-international-roadshow");
   return (
-    <div className="home-v1-site">
-      <main>
-        <header className="home-v1-hero">
-          <div className="home-v1-mobile-galaxy" aria-hidden="true">
-            <MobileHeroGalaxy data={blogGalaxyData} theme={darkMode ? "dark" : "light"} />
-          </div>
-          <div className="wrap home-v1-hero-inner">
-            <div className="home-v1-hero-copy">
-              <span className="home-v1-kicker">TOMZ / NOW BUILDING</span>
-              <h1>Tomz.io</h1>
-              <p>
-                Tomz 的个人母站。作品在这里被索引，思想在这里形成，生活在这里留下痕迹。
-              </p>
-              <div className="home-v1-hero-actions">
-                <Link className="home-v1-primary-action" to="/blogs">
-                  阅读最近文章
-                  <ArrowUpRight size={15} aria-hidden="true" />
-                </Link>
-                <a
-                  className="home-v1-secondary-action"
-                  href={githubProfileUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  GitHub
-                </a>
-              </div>
-            </div>
-            <div className="home-v1-hero-galaxy">
-              <SitemapGalaxy data={blogGalaxyData} theme={darkMode ? "dark" : "light"} />
-            </div>
-          </div>
-        </header>
+    <header className="atlas">
+      <div className="exlibris">
+        <span>Ex Libris</span>
+        <b aria-hidden="true">✦</b>
+        <span>私人图书馆</span>
+      </div>
+      <h1>Tomz Dang</h1>
+      <p className="voice">
+        技术给我创造的自由。
+        <br />
+        而我创造的东西，也在塑造我。
+      </p>
+      <div className="land">
+        <Horizon />
+        <Nebula posts={posts} base={base} ready={ready} />
+        <nav className="paths" aria-label="选读">
+          {opening && (
+            <a href={folioStaticHref(base, opening.path)}>
+              <small>01　{opening.group}</small>
+              {opening.title}
+            </a>
+          )}
+          <a href={folioStaticHref(base, book ? "/books/qishu" : "/books")}>
+            <small>02　书架</small>
+            {book ? "气数" : "浏览藏书"}
+          </a>
+          {letter && (
+            <a href={folioStaticHref(base, letter.path)}>
+              <small>03　{letter.group}</small>
+              {letter.title}
+            </a>
+          )}
+        </nav>
+      </div>
+    </header>
+  );
+}
 
-        <section className="home-v1-section home-v1-now" aria-labelledby="home-v1-now-title">
-          <div className="wrap">
-            <div className="home-v1-section-head">
-              <div>
-                <span className="home-v1-kicker">NOW / 最近</span>
-                <h2 id="home-v1-now-title">最近发生的事</h2>
-              </div>
-            </div>
-            <div className="home-v1-recent-grid">
-              {homeRecentSnapshot.items.slice(0, 3).map((item) => (
-                <RecentItem item={item} key={`${item.kind}-${item.title}`} />
-              ))}
-            </div>
-            <p className="home-v1-generated-at">
-              {{ ai: "最近一次摘要", fallback: "公开记录整理" }[homeRecentSnapshot.generatedBy]} · {homeRecentSnapshot.generatedAt}
+function Writing({ posts, base, ready }: Links & Pick<Edition, "posts"> & { ready: boolean }) {
+  const [group, setGroup] = useState("");
+  const groups = [...new Set(posts.map((post) => post.group))];
+  const entries = posts
+    .filter((d) => !group || d.group === group)
+    .slice(0, 6)
+    .map((doc) => {
+      const meta = doc.author.flatMap((id, i) => {
+        const label = authorProfiles[id].name;
+        const target = id === "tomz" ? "intro" : id === "mira" || id === "zhiwei" ? id : null;
+        return [...(i ? [" × "] : []), target ? { label, href: "/about#about-" + target + "-title" } : label];
+      });
+      return {
+        href: doc.path,
+        title: doc.title,
+        description: doc.description,
+        date: publishedDay(doc),
+        group: doc.group,
+        meta: [...meta, "　·　" + doc.group],
+      };
+    });
+  return (
+    <section className="writing" id="writing">
+      <div className="section-title">
+        <h2>最近写了</h2>
+        <small>Latest writing</small>
+        <a href={folioStaticHref(base, "/blogs")}>
+          全部文章 <ArrowRight size={15} />
+        </a>
+      </div>
+      {ready && (
+        <div className="filters" role="group" aria-label="按栏目浏览">
+          {["", ...groups].map((g) => (
+            <button type="button" key={g} onClick={() => setGroup(g)} aria-pressed={group === g}>
+              {g || "全部"}
+            </button>
+          ))}
+        </div>
+      )}
+      <div aria-live="polite">
+        <FolioEntryList entries={entries} headingLevel="h3" showNumbers={false} />
+      </div>
+    </section>
+  );
+}
+
+function Magazine({ issue, picks, base }: Links & Pick<Edition, "issue" | "picks">) {
+  const href = folioStaticHref(base, issue.path);
+  const all = folioStaticHref(base, "/weekly");
+  const cover =
+    issue.cover && (issue.cover.startsWith("/") ? folioStaticHref(base, issue.cover, "asset") : issue.cover);
+  return (
+    <section className="mag" aria-label="见π 最新一期">
+      <div className="mag-grid">
+        {cover && (
+          <a className="issue-jacket" href={href}>
+            <img src={cover} width="600" height="800" loading="lazy" alt={issue.title} />
+          </a>
+        )}
+        <div className="issue-text">
+          <div className="imprint">
+            <a href={all}>见π</a>
+            <small>第 {issue.path.split("/").at(-1)} 期</small>
+          </div>
+          <h2>
+            <a href={href}>{weeklyDisplayTitle(issue)}</a>
+          </h2>
+          <p>{issue.lead || issue.description}</p>
+          <div className="credit">
+            {byline(issue)}
+            {issue.author.length > 1 ? "　合编" : ""}
+          </div>
+          <ol>
+            {picks.map((d) => (
+              <li key={d.path}>
+                <a href={folioStaticHref(base, d.path)}>{d.title}</a>
+                <span>{byline(d)}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="issue-links">
+            <a href={href}>
+              阅读本期 <ArrowUpRight size={16} />
+            </a>
+            <a href={all}>
+              历期杂志 <ArrowRight size={14} />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+function Context({ base }: Links) {
+  return (
+    <>
+      <div className="desk">
+        <section className="now">
+          <h2>
+            近况 <small>Now</small>
+          </h2>
+          {recent.items.slice(0, 3).map((item) => {
+            const inside = (
+              <>
+                <span>{item.kind}</span>
+                <strong>{item.title}</strong>
+                {item.href && <ArrowUpRight size={15} />}
+                <p>{item.summary}</p>
+              </>
+            );
+            return item.href ? (
+              <a
+                key={item.title}
+                href={item.href.startsWith("/") ? folioStaticHref(base, item.href) : item.href}
+              >
+                {inside}
+              </a>
+            ) : (
+              <div key={item.title}>{inside}</div>
+            );
+          })}
+          <div className="asof">
+            {recent.generatedBy === "ai" ? "最近一次摘要" : "公开记录整理"} · {recent.generatedAt}
+          </div>
+        </section>
+        <section className="questions">
+          <h2>
+            长期关注 <small>Questions</small>
+          </h2>
+          {focus.questions.map((q, i) => (
+            <p key={q}>
+              <span>{String(i + 1).padStart(2, "0")}</span>
+              {q}
             </p>
-          </div>
+          ))}
         </section>
+      </div>
+      <p className="colophon">
+        {homeIntro}{" "}
+        <a href={githubProfileUrl}>
+          GitHub <ArrowUpRight size={14} />
+        </a>
+      </p>
+      <nav className="end-links" aria-label="继续探索">
+        <a href={folioStaticHref(base, "/books")}>
+          <BookOpen />
+          书架
+        </a>
+        <a href={folioStaticHref(base, "/projects")}>
+          <Telescope />
+          项目
+        </a>
+        <a href={folioStaticHref(base, "/works")}>
+          <Feather />
+          作品
+        </a>
+        <a href={folioStaticHref(base, "/rss.xml", "asset")}>
+          <Rss />
+          RSS
+        </a>
+        <a href={folioStaticHref(base, "/feed.json", "asset")}>JSON Feed</a>
+      </nav>
+    </>
+  );
+}
 
-        <section className="home-v1-section home-v1-writing" aria-labelledby="home-v1-writing-title">
-          <div className="wrap">
-            <div className="home-v1-section-head home-v1-section-head-inline">
-              <div>
-                <span className="home-v1-kicker">WRITING / 写作</span>
-                <h2 id="home-v1-writing-title">最近写了</h2>
-              </div>
-              <Link className="home-v1-text-link" to="/blogs">查看全部文章 →</Link>
-            </div>
-            <div className="home-v1-writing-list">
-              {latestWriting.map((doc) => (
-                <Link className="home-v1-writing-item" to={doc.path} key={doc.path}>
-                  <div>
-                    <span className="home-v1-writing-meta">
-                      {doc.group}{doc.date ? ` · ${doc.date}` : ""}
-                    </span>
-                    <h3>{doc.title}</h3>
-                    {doc.description ? <p>{doc.description}</p> : null}
-                  </div>
-                  <ArrowUpRight size={17} strokeWidth={1.6} aria-hidden="true" />
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="home-v1-section home-v1-about" aria-labelledby="home-v1-focus-title">
-          <div className="wrap home-v1-about-grid">
-            <div>
-              <span className="home-v1-kicker">FOCUS / 长期关注</span>
-              <h2 id="home-v1-focus-title">长期关注</h2>
-              <p>一些我会反复回到、并愿意长期追问的问题。</p>
-            </div>
-            <div className="home-v1-question-list">
-              {homeFocusSnapshot.questions.map((question, index) => (
-                <div className="home-v1-question" key={question}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <p>{question}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      </main>
-    </div>
+export default function Homepage({ docs, base }: Links & { docs: Doc[] }) {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    document.querySelector('meta[name="description"]')?.setAttribute("content", siteDescription);
+    setReady(true);
+  }, []);
+  const { posts, issue, book, picks } = useMemo(() => homeEdition(docs), [docs]);
+  return (
+    <main className="library-home">
+      <Library posts={posts} book={book} base={base} ready={ready} />
+      <div className="paper-frame">
+        <Writing posts={posts} base={base} ready={ready} />
+        {issue && <Magazine issue={issue} picks={picks} base={base} />}
+        <Context base={base} />
+      </div>
+    </main>
   );
 }

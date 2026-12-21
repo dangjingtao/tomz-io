@@ -1,4 +1,4 @@
-import type { Doc } from '../../content/publication-data';
+import type { Doc } from '../../content/publication';
 
 export function weeklyIssueNumber(doc: Doc) {
   if (doc.root === "weekly") {
@@ -11,7 +11,7 @@ export function weeklyIssueNumber(doc: Doc) {
 }
 
 export function weeklyDisplayTitle(doc: Doc) {
-  return doc.title.replace(/^(?:见π|周刊)\s*#?\d+\s*[：:·-]\s*/, "");
+  return doc.title.replace(/^(?:见π|周刊)\s*#?\d+\s*[｜：:·-]\s*/, "");
 }
 
 export function weeklyDateLabel(value?: string) {

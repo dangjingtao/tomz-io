@@ -24,7 +24,6 @@ import { contentTimeSortValue } from "./src/content/content-time";
 import {
   blogDirectoryByGroup,
   appName,
-  homeIntro,
   seo as seoConfig,
   siteDescription,
   siteName,
@@ -124,11 +123,6 @@ function bookshelfRedirects(): Plugin {
   };
 }
 
-function staticHomeBody(base: string) {
-  const href = (path: string) => hrefFor(base, path);
-  return `<main class="seo-static-content home-v1-static"><header class="wrap"><span>INDEPENDENT DEVELOPER / PRODUCT DESIGNER</span><h1>${siteName}</h1><p>${homeIntro}</p></header><section class="wrap"><h2>最近发生的事</h2><p>从公开的项目、写作与生活记录里挑选最能代表当下的近况。</p></section><section class="wrap"><h2>最近写了</h2><p><a href="${href("/blogs")}">查看最近文章 →</a></p></section><section class="wrap"><h2>关于</h2><p>我关注独立开发、产品设计，以及 AI 如何进入真实的工作与生活。</p></section></main>`;
-}
-
 function docsForBook(context: any, bookId: string): any[] {
   return (context.docs || [])
     .filter((doc: any) => doc.path.startsWith(`/books/${bookId}/`))
@@ -206,7 +200,6 @@ function siteStaticBuild() {
               ...route,
               title: "独立开发与产品设计",
               description: siteDescription,
-              body: staticHomeBody(context.base),
               jsonLd: {
                 "@context": "https://schema.org",
                 "@type": "WebSite",

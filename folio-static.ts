@@ -1,3 +1,7 @@
+import { StaticRouter } from "react-router-dom";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import Homepage from "./src/Homepage";
 import {
   folioStaticHref,
   type FolioConfig,
@@ -405,7 +409,13 @@ function routes(context: FolioStaticBuildContext): FolioStaticRoute[] {
       path: "/",
       title: "独立开发与产品设计",
       description: siteDescription,
-      body: "", // The site supplies its editorial homepage in siteStaticBuild.
+      body: renderToStaticMarkup(
+        createElement(
+          StaticRouter,
+          { basename: context.base, location: context.base },
+          createElement(Homepage, { docs, base: context.base }),
+        ),
+      ),
       type: "website",
       jsonLd: websiteJsonLd(context, "/"),
     },

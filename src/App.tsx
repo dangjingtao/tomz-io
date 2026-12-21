@@ -1,5 +1,5 @@
-import { useEffect, useSyncExternalStore } from "react";
-import { appearance, openSearch, syncNavigation } from "./shell";
+import { useEffect } from "react";
+import { openSearch, syncNavigation } from "./shell";
 import NotFoundPage from "./components/NotFoundPage";
 import PwaUpdatePrompt from "./components/PwaUpdatePrompt";
 import { allDocs } from "./content/publication-data";
@@ -21,12 +21,13 @@ import { handleMiraAvatarError } from "./utils/avatar";
 
 function RoutedApp() {
   const location = useLocation();
-  const darkMode = useSyncExternalStore(appearance.subscribe, appearance.getSnapshot).effectiveScheme === "dark";
 
   useEffect(() => {
     syncNavigation(location.pathname);
-    window.scrollTo(0, 0);
-  }, [location.pathname]);
+    const anchor = location.pathname === "/about" && document.getElementById(location.hash.slice(1));
+    if (anchor) anchor.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [location.pathname, location.hash]);
 
   useEffect(() => {
     document.title = `${getPageTitle(location.pathname, allDocs, siteAreas, books)} · ${siteTitle}`;
@@ -35,7 +36,7 @@ function RoutedApp() {
   return (
     <>
       <Routes>
-        <Route path="/" element={<Homepage darkMode={darkMode} />} />
+        <Route path="/" element={<Homepage docs={allDocs} base={appBase} />} />
         <Route path="/about" element={<AboutPage base={appBase} onMiraAvatarError={handleMiraAvatarError} />} />
         <Route path="/weekly/*" element={<WeeklyPublication />} />
         <Route path="/books" element={<BookshelfHub />} />

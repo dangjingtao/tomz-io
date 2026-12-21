@@ -31,7 +31,6 @@ import "./styles/pwa-update.css";
 import "./styles/not-found.css";
 import "./styles/about-page.css";
 import "./homepage.css";
-import "./homepage-focus.css";
 import "./blog-list.css";
 import "./markdown.css";
 import "./blog-detail.css";
