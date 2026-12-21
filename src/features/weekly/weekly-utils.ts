@@ -1,4 +1,5 @@
 import { renderFolioMarkdown } from "@uichat-mira/folio";
+import policy from "../../../site-policy.json";
 import { lexer, walkTokens } from "marked";
 import { compareWeeklyDocs, type Doc } from "../../content/publication";
 
@@ -102,8 +103,17 @@ export function weeklyContext(doc: Doc, docs: Doc[]) {
 // Folio 0.6 supplies the entire document and its IDs. Issue pages can contain
 // dozens of full-size illustrations, and links within headings otherwise leak
 // escaped <a> markup into the anchor's spoken label.
-export function renderIssueDirectory(doc: Doc, base: string) {
+export function renderIssueDirectory(doc: Doc, base: string, books: readonly { path: string }[]) {
   return renderFolioMarkdown(doc.body, { removeH1: true, staticBase: base })
+    // Keep the published link in editions that intentionally omit an
+    // external book. Never redirect a missing native chapter to production.
+    .replace(/<a href="([^"?#]+)([?#][^"]*)?"/g, (link, href: string, suffix = "") => {
+      if (!href.startsWith(base)) return link;
+      const path = "/" + href.slice(base.length).replace(/\/$/, "");
+      if (!policy.externalBookReferences.includes(path)) return link;
+      if (books.some((book) => path === book.path || path.startsWith(book.path + "/"))) return link;
+      return '<a href="' + policy.siteUrl + path + '/' + suffix + '"';
+    })
     .replace(/<img (?=src=")/g, '<img loading="lazy" decoding="async" ')
     .replace(/aria-label="链接到 [^"]*"/g, (label) => label.replace(/&lt;\/?a(?: [^"]*?)?&gt;/g, ""));
 }

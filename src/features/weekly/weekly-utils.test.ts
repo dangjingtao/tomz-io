@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Doc } from "../../content/publication";
 import {
   issueContents,
+  renderIssueDirectory,
   weeklyContext,
   weeklyDisplayTitle,
   weeklyIssueNumber,
@@ -12,6 +13,17 @@ function doc(overrides: Partial<Doc>): Doc {
 }
 
 describe("weekly helpers", () => {
+  it.each(["/", "/tomz-io/"])("keeps external books readable with or without a local edition at %s", (base) => {
+    const page = doc({ body: "[书架](/books/qishu) [唐](/books/qishu/tang-after-755#read) [本地](/books/agent)" });
+    const plain = renderIssueDirectory(page, base, []);
+    expect(plain).toContain('href="https://tomz.io/books/qishu/"');
+    expect(plain).toContain('href="https://tomz.io/books/qishu/tang-after-755/#read"');
+    expect(plain).toContain('href="' + base + 'books/agent"');
+    const full = renderIssueDirectory(page, base, [{ path: "/books/qishu" }]);
+    expect(full).toContain('href="' + base + 'books/qishu/tang-after-755#read"');
+    expect(full).not.toContain("https://tomz.io/books/qishu");
+  });
+
   it("derives a weekly article's issue from its containing directory", () => {
     expect(weeklyIssueNumber(doc({ root: "weekly", directory: "009", order: 3 }))).toBe(9);
     expect(weeklyIssueNumber(doc({ root: "weekly", directory: "009/feature", issue: 8, order: 3 }))).toBe(9);

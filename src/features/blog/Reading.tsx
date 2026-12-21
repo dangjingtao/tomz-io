@@ -271,7 +271,7 @@ export function readingParts({
     />
   );
   const prepared = readerDocument(readingDoc, base);
-  const directory = issue ? renderIssueDirectory(prepared, base) : undefined;
+  const directory = issue ? renderIssueDirectory(prepared, base, index?.books ?? []) : undefined;
   return { doc: prepared, options, beforeTitle, metadata, footer, directory };
 }
 
