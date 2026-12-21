@@ -16,7 +16,7 @@ import WeeklyPublication from "./features/weekly/WeeklyPublication";
 import Homepage from "./Homepage";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { getPageTitle } from "./utils/page-title";
-import { appBase } from "./utils/paths";
+import { appBase, decodedPathname } from "./utils/paths";
 import { handleMiraAvatarError } from "./utils/avatar";
 
 function RoutedApp() {
@@ -24,10 +24,10 @@ function RoutedApp() {
 
   useEffect(() => {
     syncNavigation(location.pathname);
-    const anchor = location.pathname === "/about" && document.getElementById(location.hash.slice(1));
+    const anchor = location.hash && document.getElementById(decodedPathname(location.hash.slice(1)));
     if (anchor) anchor.scrollIntoView();
     else window.scrollTo(0, 0);
-  }, [location.pathname, location.hash]);
+  }, [location.pathname, location.hash, location.search]);
 
   useEffect(() => {
     document.title = `${getPageTitle(location.pathname, allDocs, siteAreas, books)} · ${siteTitle}`;

@@ -3,7 +3,7 @@ import { FileQuestion } from "lucide-react";
 import { Link } from "react-router-dom";
 import RenderedMarkdown from "../../components/RenderedMarkdown";
 import ShareButton from "../../components/ShareButton";
-import { allDocs } from "../../content/publication-data";
+import { allDocs, type Doc } from "../../content/publication-data";
 import { buildDocumentContext } from "../../content/document-context";
 import type { SiteArea } from "../../types/site";
 import { renderMarkdown } from "../../utils/markdown";
@@ -122,7 +122,13 @@ export function AreaPage({ area }: { area: SiteArea }) {
 
 export function DocPage({ path }: { path: string }) {
   const doc = allDocs.find((item) => item.path === path) || allDocs[0];
+  if (doc.root === "blogs") return <BlogPostPage doc={doc} />;
   const { previous, next } = buildDocumentContext(doc, allDocs);
+  if (doc.root === "submissions") return <BlogPostPage doc={doc} previous={previous} next={next} />;
+  return <DocumentPage doc={doc} previous={previous} next={next} />;
+}
+
+function DocumentPage({ doc, previous, next }: { doc: Doc; previous?: Doc; next?: Doc }) {
   const html = useMemo(() => renderMarkdown(doc.body), [doc.body]);
   if (doc.root === "weekly") {
     return (
@@ -133,9 +139,6 @@ export function DocPage({ path }: { path: string }) {
         next={next}
       />
     );
-  }
-  if (doc.root === "blogs" || doc.root === "submissions") {
-    return <BlogPostPage doc={doc} previous={previous} next={next} />;
   }
   return (
     <>

@@ -187,9 +187,10 @@ export default function DocsLayout({ siteAreas }: { siteAreas: SiteArea[] }) {
     setMobileMenuOpen(false);
     setMobileTocOpen(false);
   }, [location.pathname]);
+  if (isBlogArea) return <main className="writing-page"><Outlet /></main>;
   return (
     <div
-      className={`docs-app${isBlogArea ? " blog-app" : ""}${isWeeklyArea ? " weekly-app" : ""}`}
+      className={`docs-app${isWeeklyArea ? " weekly-app" : ""}`}
     >
       {!isEditorialArea && (
         <MobileDocsBar
@@ -213,13 +214,13 @@ export default function DocsLayout({ siteAreas }: { siteAreas: SiteArea[] }) {
         />
       ) : null}
       <div
-        className={`docs-shell${isBlogArea ? " blog-shell" : ""}${isWeeklyArea ? " weekly-shell" : ""}`}
+        className={`docs-shell${isWeeklyArea ? " weekly-shell" : ""}`}
       >
         {!isEditorialArea && currentArea ? (
           <AreaDocNav area={currentArea} current={location.pathname} />
         ) : null}
         <main
-          className={`doc-main${isBlogArea ? " blog-main" : ""}${isWeeklyArea ? " weekly-main" : ""}`}
+          className={`doc-main${isWeeklyArea ? " weekly-main" : ""}`}
         >
           <Outlet />
         </main>

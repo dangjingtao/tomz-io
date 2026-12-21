@@ -1,7 +1,7 @@
 import React, { memo, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, History, Pause, Play } from "lucide-react";
 import { folioStaticHref } from "@uichat-mira/folio";
-import { publishedDay } from "./edition";
+import { publishedDay } from "../blog/writing";
 import { ink, scatterInk } from "./dust";
 import type { Doc } from "../../content/publication";
 

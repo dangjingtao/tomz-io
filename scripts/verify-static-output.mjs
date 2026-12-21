@@ -1,3 +1,4 @@
+import { load } from "cheerio";
 import { routeFile as outputFile } from "./route-file.mjs";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { basename, dirname, relative, resolve } from "node:path";
@@ -147,18 +148,25 @@ if (existsSync(notFoundPath)) {
   if (!html.includes('content="noindex,nofollow"')) failures.push("404 页面没有 noindex,nofollow");
 }
 
-const blogEntry = [...docsByRoute.entries()].find(([route]) => route.startsWith("/blogs/"));
-if (blogEntry) {
-  const [route, doc] = blogEntry;
-  const file = routeFile(route);
-  if (existsSync(file)) {
-    const html = readFileSync(file, "utf8");
-    if (!html.includes('class="article-header"')) failures.push(`博客静态页缺少文章头: ${route}`);
-    if (!html.includes("post-meta post-meta-article")) failures.push(`博客静态页缺少作者、日期和分类信息: ${route}`);
-    if (!html.includes("author-signature")) failures.push(`博客静态页缺少作者署名区: ${route}`);
-    if (!html.includes('data-folio-header')) failures.push(`博客静态页缺少站点导航: ${route}`);
-    if (doc.date && !html.includes(String(doc.date))) failures.push(`博客静态页缺少发布日期: ${route}`);
-    if (doc.group && !html.includes(String(doc.group))) failures.push(`博客静态页缺少文章分类: ${route}`);
+const archiveFile = routeFile("/blogs");
+if (existsSync(archiveFile)) {
+  const index = load(readFileSync(archiveFile, "utf8"));
+  const articles = new Set(index(".writing-archive .folio-entry-link").map((_, link) => index(link).attr("href")).get());
+  for (const [route, doc] of docsByRoute) {
+    if (!route.startsWith("/blogs/") || doc.status === "draft" || doc.data.draft) continue;
+    if (doc.group !== "归档" && !articles.has(expectedBase + route)) failures.push(`博客静态列表缺少文章: ${route}`);
+    const file = routeFile(route);
+    if (!existsSync(file)) continue;
+    const $ = load(readFileSync(file, "utf8"));
+    const body = $(".folio-markdown[data-article-body]");
+    if ($("main article.folio-doc-page > h1").text() !== doc.title || $("main h1").length !== 1) failures.push(`博客标题与正文不一致: ${route}`);
+    if (body.length !== 1 || !body.text().trim()) failures.push(`博客静态正文缺失或重复: ${route}`);
+    if (!$(".reading-meta .reading-authors a[rel=author]").length || !$(".reading-meta time[datetime]").length) failures.push(`博客缺少署名链接或日期: ${route}`);
+    if (!$(".author-signature").length || !$("[data-folio-header]").length) failures.push(`博客缺少落款或导航: ${route}`);
+    if (doc.date && !doc.data.publishedAt && !$(".reading-meta").text().includes(String(doc.date))) failures.push(`博客缺少发布日期: ${route}`);
+    if (doc.group && $(".reading-column").text() !== doc.group) failures.push(`博客分类错误: ${route}`);
+    if (!doc.cover && !doc.data.image && $(".reading-cover").length) failures.push(`纯文字文章不应使用替代题图: ${route}`);
+    if ($(".reading-subscribe a").length !== 2) failures.push(`博客缺少订阅链接: ${route}`);
   }
 }
 

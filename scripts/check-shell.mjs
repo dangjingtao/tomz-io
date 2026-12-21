@@ -30,13 +30,13 @@ try {
   });
   await page.route("**/*", (r) => (new URL(r.request().url()).origin === origin ? r.continue() : r.abort()));
   await page.goto(url + "/");
-  await page.locator(".home-v1-hero").waitFor();
+  await page.locator(".library-home").waitFor();
   const header = page.locator("[data-folio-header]");
   assert.equal(await header.count(), 1);
   assert.equal(await page.locator(".folio-footer").count(), 1);
   await header.locator('[data-folio-action="theme"]:visible').click();
   await page.reload();
-  await page.locator("html.dark .home-v1-hero").waitFor();
+  await page.locator("html.dark .library-home").waitFor();
   await page.keyboard.press("Control+k");
   const input = page.getByRole("combobox");
   const searchPanel = page.locator(".folio-search-dialog");
@@ -62,7 +62,7 @@ try {
   assert(requests.length > 0);
   await input.press("Enter");
   await page.waitForURL(url + "/blogs/shared-thinking/matter-awakens");
-  await page.locator(".article-header").first().waitFor();
+  await page.locator(".reading-meta").first().waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.evaluate(() =>
     Object.defineProperty(navigator, "share", {
@@ -172,7 +172,7 @@ try {
   await plain.goto(url + "/blogs");
   const article = plain.locator('#tomz-page a[href$="/matter-awakens"]').first();
   await article.click({ timeout: 5000 });
-  assert((await plain.locator(".markdown").first().innerText()).length > 150);
+  assert((await plain.locator(".folio-markdown[data-article-body]").first().innerText()).length > 150);
   console.log("Script-free archive OK");
 } finally {
   await browser?.close();

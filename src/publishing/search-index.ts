@@ -1,3 +1,4 @@
+import { contentDay } from "../content/content-time.ts";
 import { load } from "cheerio";
 import { createIndex, close } from "pagefind";
 import aliases from "../content/tag-aliases.json" with { type: "json" };
@@ -8,17 +9,17 @@ export function searchable(page: SearchPage) {
   // This is the final public view, after all visibility, merge and canonical
   // decisions. Exclude global navigation, related links and repeated listings.
   const $ = load(page.body);
-  const source = $(".markdown, [data-search-book], .about-page-main");
+  const source = $("[data-article-body], .markdown, [data-search-book], .about-page-main");
   if (!source.length) return;
   if (source.length !== 1) throw Error("Ambiguous search document " + page.path);
   const title = $("main h1").text().trim();
-  const author = $(".author-signature h4").text().trim();
+  const author = $(".reading-authors").text().trim() || $(".author-signature h4").text().trim();
   const tags = (source.attr("data-tags") ?? "").split("|");
   const extra = Object.entries(aliases)
     .filter(([, tag]) => tags.includes(tag))
     .map(([name]) => name);
-  const date = $('[data-content-time="published"]').attr("datetime")?.slice(0, 10);
-  const lead = $(".doc-lede").text();
+  const date = contentDay($('[data-content-time="published"]').attr("datetime"));
+  const lead = $(".doc-lede, .folio-lede").text();
   const article = source.clone();
   article
     .find(

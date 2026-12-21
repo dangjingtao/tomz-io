@@ -1,3 +1,4 @@
+import { staticArchive, staticReading } from "./src/publishing/blog";
 import { StaticRouter } from "react-router-dom";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -225,7 +226,7 @@ function articleToc(doc: StaticDoc): string {
   return `<aside class="article-toc"><h5>本文目录</h5><ul>${items}</ul></aside>`;
 }
 
-function articleBody(
+function weeklyArticleBody(
   doc: StaticDoc,
   previous: StaticDoc | undefined,
   next: StaticDoc | undefined,
@@ -258,11 +259,9 @@ function areaBody(
   context: FolioStaticBuildContext,
 ): string {
   const title =
-    root === "blogs"
-      ? "博客"
-      : root === "weekly"
-        ? "见π"
-        : root === "projects"
+    root === "weekly"
+      ? "见π"
+      : root === "projects"
         ? docs.map((doc) => dataString(doc.data, "nav")).find(Boolean) || "项目"
         : docs.find((doc: StaticDoc) => doc.root === root)?.title || root;
   if (root === "projects") {
@@ -433,7 +432,7 @@ function routes(context: FolioStaticBuildContext): FolioStaticRoute[] {
           path: "/submissions",
           title: landing.title,
           description: landing.description,
-          body: articleBody(landing, undefined, undefined, context),
+          body: staticReading(landing, docs, context.base),
           type: "article",
           image: landing.cover,
           lastmod: landing.modifiedAt,
@@ -449,7 +448,7 @@ function routes(context: FolioStaticBuildContext): FolioStaticRoute[] {
       title,
       description: root === "blogs" ? "Tomz 的独立写作、共同思考与 Mira 来信。" :
         rootDocs[0]?.description || `${siteName} 的作品、文章与持续思考。`,
-      body: areaBody(root, rootDocs, context),
+      body: root === "blogs" ? staticArchive(rootDocs, context.base) : areaBody(root, rootDocs, context),
       type: "website",
       jsonLd: websiteJsonLd(context, `/${root}`),
     });
@@ -457,15 +456,17 @@ function routes(context: FolioStaticBuildContext): FolioStaticRoute[] {
 
   for (const doc of docs) {
     if (doc.root === "submissions" && doc.path === "/submissions") continue;
-    const { previous, next } = siblingDocs(doc, docs);
+    const { previous, next } = doc.root === "blogs" ? {} : siblingDocs(doc, docs);
     result.push({
       path: doc.path,
       title: doc.title,
       description: doc.description || `${siteName} 的个人网站文章与项目记录。`,
       body:
-        doc.root === "blogs" || doc.root === "submissions" || doc.root === "weekly"
-          ? articleBody(doc, previous, next, context)
-          : documentBody(doc, previous, next, context, docs),
+        doc.root === "blogs" || doc.root === "submissions"
+          ? staticReading(doc, docs, context.base, previous, next)
+          : doc.root === "weekly"
+            ? weeklyArticleBody(doc, previous, next, context)
+            : documentBody(doc, previous, next, context, docs),
       type: "article",
       image: doc.cover,
       lastmod: doc.modifiedAt,

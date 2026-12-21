@@ -45,7 +45,7 @@ export function WeeklyListPage({ area }: { area: SiteArea }) {
   const latest = issues[0];
   if (!latest) return null;
 
-  const latestCover = latest.cover?.trim() ? resolveCoverSource(latest) : "";
+  const latestCover = resolveCoverSource(latest, appBase);
 
   return (
     <div className="weekly-index-page">
@@ -246,7 +246,7 @@ export function WeeklyIssuePage({
   const { issueIndex, previousIssue, nextIssue } = issueNeighbors(doc);
   const issuePath = issueIndex?.path || weeklyIssuePath(doc);
   const resolvedHtml = resolveWeeklyMarkdownUrls(html);
-  const mobileIssueCover = isIssueIndex && doc.cover?.trim() ? resolveCoverSource(doc) : "";
+  const mobileIssueCover = isIssueIndex ? resolveCoverSource(doc, appBase) : "";
   const firstInlineImage = doc.body.trimStart().match(/^!\[[^\]]*\]\(([^)\s]+)\)/)?.[1];
   const duplicatesMobileCover = Boolean(mobileIssueCover && firstInlineImage === doc.cover?.trim());
   const activeHeading = useActiveHeading(doc.headings, {

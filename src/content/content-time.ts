@@ -37,6 +37,10 @@ export function contentTimeSortValue(value?: string): number {
   return Number.isNaN(parsed) ? 0 : parsed;
 }
 
+export function contentDay(value?: string): string | undefined {
+  return normalizedDateOnly(value) ?? toSiteIso(value)?.slice(0, 10);
+}
+
 export function formatContentTime(value?: string): string | undefined {
   if (!value) return undefined;
   const dateOnly = normalizedDateOnly(value);

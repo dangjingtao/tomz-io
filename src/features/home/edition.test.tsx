@@ -4,7 +4,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { parseFolioDoc } from "@uichat-mira/folio";
 import { publicDocuments } from "../../content/publication";
 import Homepage from "../../Homepage";
-import { homeEdition, publishedDay } from "./edition";
+import { publishedDay } from "../blog/writing";
+import { homeEdition } from "./edition";
 
 function source(path: string, group = "来信", body = "", extra = "") {
   return parseFolioDoc(

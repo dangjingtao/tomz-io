@@ -1,15 +1,9 @@
 import { weeklyIssueIndexDocs } from "../weekly/weekly-utils";
-import { compareBlogDocs, compareDocs, compareWeeklyDocs, type Doc } from "../../content/publication";
-import { contentTimeSortValue } from "../../content/content-time";
-
-// Use the site's +08 calendar even for UTC Git timestamps. Do not invent a day for an undated post.
-export function publishedDay(doc: Doc) {
-  const timestamp = contentTimeSortValue(doc.publishedAt || doc.date);
-  return timestamp ? new Date(timestamp + 8 * 3600000).toISOString().slice(0, 10) : "";
-}
+import { compareDocs, compareWeeklyDocs, type Doc } from "../../content/publication";
+import { blogPosts } from "../blog/writing";
 
 export function homeEdition(docs: Doc[]) {
-  const posts = docs.filter((d) => d.root === "blogs" && d.group !== "归档").sort(compareBlogDocs);
+  const posts = blogPosts(docs);
   const issue = weeklyIssueIndexDocs(docs).sort(compareWeeklyDocs)[0];
   const book = docs.some((d) => d.book === "qishu");
   const stories = issue ? docs.filter((d) => d.path.startsWith(issue.path + "/")).sort(compareDocs) : [];

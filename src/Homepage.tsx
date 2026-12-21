@@ -8,7 +8,8 @@ import { homeFocusSnapshot as focus } from "./content/home-focus.generated";
 import { homeRecentSnapshot as recent } from "./content/home-recent.generated";
 import { githubProfileUrl, homeIntro, siteDescription } from "./site.config";
 import { Nebula } from "./features/home/Nebula";
-import { homeEdition, publishedDay } from "./features/home/edition";
+import { categoryQuery, writingEntry } from "./features/blog/writing";
+import { homeEdition } from "./features/home/edition";
 
 type Edition = ReturnType<typeof homeEdition>;
 type Links = { base: string };
@@ -86,21 +87,7 @@ function Writing({ posts, base, ready }: Links & Pick<Edition, "posts"> & { read
   const entries = posts
     .filter((d) => !group || d.group === group)
     .slice(0, 6)
-    .map((doc) => {
-      const meta = doc.author.flatMap((id, i) => {
-        const label = authorProfiles[id].name;
-        const target = id === "tomz" ? "intro" : id === "mira" || id === "zhiwei" ? id : null;
-        return [...(i ? [" × "] : []), target ? { label, href: "/about#about-" + target + "-title" } : label];
-      });
-      return {
-        href: doc.path,
-        title: doc.title,
-        description: doc.description,
-        date: publishedDay(doc),
-        group: doc.group,
-        meta: [...meta, "　·　" + doc.group],
-      };
-    });
+    .map((doc) => writingEntry(doc, categoryQuery(group)));
   return (
     <section className="writing" id="writing">
       <div className="section-title">

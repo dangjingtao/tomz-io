@@ -13,14 +13,13 @@ function decodedPathname(path: string): string {
 }
 
 function targetSelector(doc: Doc): string {
-  if (doc.root === "blogs") return ".post-meta.post-meta-article";
   if (doc.root === "weekly") return ".weekly-issue-byline";
   if (doc.root === "books") return ".book-reader-meta";
   return ".doc-title-block";
 }
 
 function hideLegacyDate(target: HTMLElement, doc: Doc): HTMLElement[] {
-  if (!doc.date || (doc.root !== "blogs" && doc.root !== "books")) return [];
+  if (!doc.date || doc.root !== "books") return [];
 
   const hidden: HTMLElement[] = [];
   const dateNode = Array.from(target.children).find(
@@ -33,15 +32,6 @@ function hideLegacyDate(target: HTMLElement, doc: Doc): HTMLElement[] {
   dateNode.dataset.contentTimeLegacyHidden = "true";
   hidden.push(dateNode);
 
-  if (doc.root === "blogs") {
-    const previous = dateNode.previousElementSibling;
-    if (previous instanceof HTMLElement && previous.classList.contains("dot")) {
-      previous.hidden = true;
-      previous.dataset.contentTimeLegacyHidden = "true";
-      hidden.push(previous);
-    }
-  }
-
   return hidden;
 }
 
@@ -50,7 +40,7 @@ function InlineTimeMeta({ doc }: { doc: Doc }) {
   const modified = formatContentTime(doc.modifiedAt);
   if (!published && !modified) return null;
 
-  if (doc.root === "blogs" || doc.root === "weekly") {
+  if (doc.root === "weekly") {
     return (
       <>
         {published ? (
@@ -95,7 +85,7 @@ export default function ContentTimeMetaPortal() {
 
   useEffect(() => {
     setTarget(null);
-    if (!doc) return;
+    if (!doc || doc.root === "blogs" || doc.root === "submissions") return;
 
     const hiddenNodes = new Set<HTMLElement>();
     const selector = targetSelector(doc);
@@ -127,6 +117,6 @@ export default function ContentTimeMetaPortal() {
     };
   }, [doc?.path]);
 
-  if (!doc || !target) return null;
+  if (!doc || !target || doc.root === "blogs" || doc.root === "submissions") return null;
   return createPortal(<InlineTimeMeta doc={doc} />, target);
 }
