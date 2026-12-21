@@ -82,12 +82,25 @@ try {
       );
     }
     if (width === 1440) {
-      for (const trigger of await header.locator(".folio-nav-menu > summary").all()) {
-        await trigger.click();
-        const box = await header.locator(".folio-nav-menu[open] .folio-nav-menu__panel").boundingBox();
-        assert(box && box.x >= 0 && box.x + box.width <= width, JSON.stringify(box));
-        await page.keyboard.press("Escape");
-        assert.equal(await header.locator("details[open]").count(), 0);
+      await page.goto(url + "/works");
+      for (const desktopWidth of [1440, 1124, 781]) {
+        await page.setViewportSize({ width: desktopWidth, height: 844 });
+        const triggers = header.locator(".folio-nav-menu > summary");
+        assert.equal(await triggers.count(), 2);
+        for (const trigger of await triggers.all()) {
+          await trigger.click();
+          const panel = trigger.locator("..").locator(".folio-nav-menu__panel");
+          const box = await panel.boundingBox();
+          const button = await trigger.boundingBox();
+          const center = button.x + button.width / 2;
+          assert(box && box.x >= 0 && box.x + box.width <= desktopWidth, JSON.stringify(box));
+          assert(
+            Math.abs(box.x + box.width / 2 - center) < 1 && box.y >= button.y + button.height,
+            JSON.stringify({ desktopWidth, button, box }),
+          );
+          await page.keyboard.press("Escape");
+          assert.equal(await header.locator("details[open]").count(), 0);
+        }
       }
     } else {
       await header.locator(".folio-mobile-menu-button").click();

@@ -27,12 +27,15 @@ html.folio-scope[data-theme] {
 .dark .folio-brand img { filter: brightness(0) invert(1); }
 .folio-scope .folio-desktop-nav__list { gap: clamp(12px, 2vw, 28px); }
 .folio-scope .folio-nav-menu:not([open]) > .folio-nav-menu__panel { display: none; }
-.folio-scope li:first-child .folio-nav-menu__panel {
-  left: 0;
+/* Anchor compact dropdowns to their own trigger, at the bottom of the header. */
+.folio-scope .folio-nav-menu { position: relative; }
+.folio-scope .folio-nav-menu__panel {
+  top: calc(50% + var(--folio-header-height) / 2);
+  left: 50%;
   right: auto;
-  max-width: min(540px, 58vw);
+  translate: -50% 0;
+  min-width: 168px;
 }
-.folio-scope li:last-child .folio-nav-menu__panel { right: 0; left: auto; }
 /* Keep the original GitHub mark, shortcut and mode switch on desktop.
    Folio supplies the accessible labels and the mobile text actions. */
 .folio-header .folio-static-tools > a {
