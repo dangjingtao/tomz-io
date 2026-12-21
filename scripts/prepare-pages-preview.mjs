@@ -11,7 +11,7 @@ function filesUnder(dir) {
   });
 }
 
-if (process.env.GITHUB_REF_NAME === "preview/tio020-prototypes") {
+if (process.env.GITHUB_REF_NAME === "preview/tio020") {
   await import("../prototypes/build.mjs");
 }
 
