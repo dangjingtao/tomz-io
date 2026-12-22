@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import * as ai from "../homepage-ai-opencode.mjs";
 import { restore, update } from "./build.mjs";
 import { evidence, decode } from "./judge.mjs";
 import { digest } from "../../src/publishing/idea-source.ts";
@@ -102,6 +103,21 @@ describe("incremental public idea inference", () => {
     expect(next.decisions).toEqual(fixed.decisions);
     expect(next.pending).toHaveLength(1);
   });
+  it("gives each idea prompt five minutes without overriding the provider's token budget", async () => {
+    const run = vi.spyOn(ai, "runHomepageStructuredPrompt").mockResolvedValue(decide());
+    try {
+      const state = await update(make());
+      expect(state.decisions).toHaveLength(2);
+      expect(run).toHaveBeenCalledTimes(2);
+      for (const [options] of run.mock.calls) {
+        expect(options.timeoutMs).toBe(300_000);
+        expect(options).not.toHaveProperty("maxOutputTokens");
+      }
+    } finally {
+      run.mockRestore();
+    }
+  });
+
   it("starts both single-pair prompts before either settles and retries only the timed-out pair", async () => {
     const input = make();
     const stalled = Promise.withResolvers();
@@ -112,7 +128,7 @@ describe("incremental public idea inference", () => {
     expect(left).toHaveLength(1);
     expect(right).toHaveLength(1);
     expect(left).not.toEqual(right);
-    stalled.reject(Error("opencode_prompt_timeout:120000ms"));
+    stalled.reject(Error("opencode_prompt_timeout:300000ms"));
     const state = await first;
     expect(state.pending).toHaveLength(1);
     expect(state.decisions).toHaveLength(1);

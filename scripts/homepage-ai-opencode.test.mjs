@@ -5,16 +5,19 @@ import { describe, expect, it, vi } from "vitest";
 import { withHomepagePromptDeadline, withOpenCodeServer } from "./homepage-ai-opencode.mjs";
 
 describe("optional homepage AI prompt deadline", () => {
-  it("gives each request two minutes before aborting", async () => {
+  it.each([
+    ["homepage", undefined, 120_000],
+    ["idea pair", 300_000, 300_000],
+  ])("honors the full %s deadline before aborting", async (_, timeoutMs, expected) => {
     vi.useFakeTimers();
     try {
       let signal;
       const result = withHomepagePromptDeadline((requestSignal) => {
         signal = requestSignal;
         return new Promise(() => {});
-      });
-      const expired = expect(result).rejects.toThrow("opencode_prompt_timeout:120000ms");
-      await vi.advanceTimersByTimeAsync(119_999);
+      }, timeoutMs);
+      const expired = expect(result).rejects.toThrow(`opencode_prompt_timeout:${expected}ms`);
+      await vi.advanceTimersByTimeAsync(expected - 1);
       expect(signal.aborted).toBe(false);
       await vi.advanceTimersByTimeAsync(1);
       await expired;
