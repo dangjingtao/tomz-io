@@ -25,14 +25,14 @@ Tomz.io 是个人主站和长期出版空间，不是单一博客模板。
 
 本仓库原生源内容位于 `src/pages/`。外部项目 Book 是例外：其内容真相保留在项目仓库，tomz.io 只在 CI 工作区按精确 commit SHA 临时导入，导入结果不提交回本仓库。
 
-MiraDocs Vite 插件读取 Markdown 后，运行时数据主要经过：
+Folio Vite 插件读取 Markdown 后，运行时数据主要经过：
 
 ~~~text
 src/pages/**
   ↓
-@uichat-mira/docs
+@uichat-mira/folio
   ↓
-src/content/mira-docs-adapter.ts
+src/content/publication.ts
   ↓
 site model / feature pages / bookshelf
   ↓
@@ -41,7 +41,7 @@ React 页面
 
 适配层统一 route / root / directory、作者字段、Tag canonicalization、Book 归属、内容时间、headings 与 merged content。不要在不同页面组件重新发明一套内容解析逻辑。
 
-顶部公开导航由 `src/site.config.ts` 的 `siteNavigation` 提供单一真相源；运行时 Header、MiraDocs 静态页面以及 Vite 生成的静态首页 / 书架都消费同一配置，不应再维护平行导航数组。
+顶部公开导航由 `src/site.config.ts` 的 `siteNavigation` 提供单一真相源；运行时 Header、Folio 静态页面以及 Vite 生成的静态首页 / 书架都消费同一配置，不应再维护平行导航数组。
 
 ## 3. 六个内容根
 
@@ -53,6 +53,21 @@ Tomz / Mira 的持续写作。Blog Group 是正文自身的一级内容性质。
 
 《见π》的出版空间。`/weekly` 是历期索引，单期索引与详情文章仍由 Markdown 驱动；静态 SEO 中详情按 Article 输出，并进入统一内容时间、RSS 与 sitemap 链路。
 
+出版与阅读共用 Folio 0.6.0。历期页使用 `FolioEntryList` 的 `shelf` 样式，新刊封面与导读单独陈列。单期和文章共用博客的 `FolioArticleReader`、双端目录与静态渲染器。站点负责封面位置、栏目层级、署名和期内顺序。单期用 `renderFolioMarkdown` 生成目录正文，对屏幕外插图开启延迟加载并清理标题链接的无障碍名称。文章用 `FolioPageNav`，相邻期刊单独标为上一期、下一期。
+
+期内顺序取自已发表索引中的本期链接。带链接的小标题优先于导读里的提前推荐。旧刊若仅有段内链接，按所在栏目定位。外站、博客和投稿链接原样保留，不参与期内翻页。封面与原稿独立图片相同时只前移该图一次，保留替代文字。日期取自统一发布时间，保留原有精度。
+
+#### 核心页面的排版约定
+
+| 元素 | 桌面 | 手机 |
+| --- | --- | --- |
+| 内容宽度 | 首页 930px、博客列表 960px、历期 1060px，均为最大宽度 | 左右各留至少 20px，往期双列，长题名自然换行 |
+| 阅读列 | 长文最多 704px，单期采用最大 1230px 双栏，右侧为分组目录，封面和篇目图铺满左栏 | 目录在顶栏下折叠，与返回、分享同排，触摸区高度至少 44px |
+| 标题与正文 | 宋体标题、无衬线正文。长文 18px、行高 2，单期导读 17px、行高 2 | 长文 17px、行高 1.95，导读 16px。博客居中起题，杂志左对齐 |
+| 层级与交互 | 桌面单期用线分栏目，篇目用留白。历期相邻板块只保留一道分隔。陶土色标出期号、阅读入口和当前项，键盘焦点留轮廓 | 使用相同颜色变量。深色模式提高强调色亮度，减少动态效果时关闭封面浮动 |
+
+字号与宽度的实际值由 `src/homepage.css`、`src/blog-list.css`、`src/features/blog/reading.css`、`src/weekly.css` 维护。杂志和博客共用全站在线字体。
+
 ### submissions
 
 客座投稿单独拥有内容根：
@@ -61,11 +76,11 @@ Tomz / Mira 的持续写作。Blog Group 是正文自身的一级内容性质。
 src/pages/submissions/<github-username>/
 ~~~
 
-它不是 Blog Group。作者页、投稿正文、署名与机器元数据都应保持客座作者身份。
+作者名录和投稿说明共用 `/authors`。旧投稿入口跳转到 `/authors#submit`。来稿不进入 Blog Group，作者页、投稿正文、署名与机器元数据都保留客座作者身份。
 
 ### projects
 
-公开项目记录。项目页作者归属以 `docs/AUTHORSHIP.md` 为准。
+项目概览从原文提取 GitHub 链接。项目子目录的文章和 `src/content/project-links.json` 指向的博客共同组成手记，原文可返回所属项目。项目页作者归属以 `docs/AUTHORSHIP.md` 为准。
 
 ### books
 
@@ -77,11 +92,24 @@ src/pages/books/<book-id>/
 └── *.md
 ~~~
 
-`src/content/bookshelf.ts` 通过 `import.meta.glob` 读取 manifest；新增公开书籍不应要求在 React 维护固定书单。
+`scripts/generate-library.mjs` 读取书目，`src/content/collections.ts` 将其与公开作品相连。默认按书内顺序阅读。可选的 `entries` 列出阅读顺序，允许直接引用博客原址或本书章节。书内翻页独立于博客前后篇。书籍缺席时，相关的星图证据也会隐去。
 
 ### works
 
-作品保持独立根。连环画相关还有独立素材检查、构建与 R2 发布 pipeline；它与通用正文媒体链分开维护。
+画廊和作品页使用同一份正式版资源清单。封面与逐页原图链接随静态页面提供，打开阅读器时才加载翻页、缩放和续读交互。旧试读手记单独保留。连环画素材单独构建并发布至 R2。
+
+### 作者、归档和思想星图
+
+`src/content/library.ts` 按原始署名建立作者作品索引，客座作者沿用投稿页。年月采用上海日期，主题由 Folio 的 `buildFolioArticleArchiveIndex` 汇总。站内搜索只索引作品、书目介绍和关于页，排除重复列表。
+
+`src/content/ideas.json` 保存两端原句、文本摘要值和关联类型。构建时核验来源与正文，撤下变更或缺失的证据。原文引用须有真实链接，推断单独标识。星图按当前作品展开直接关联，手机下方和桌面右侧显示同一问题及原句。换中心和对读沿用文章页星标、对读及主题锚点。没有后续直连时可以单独切换到同主题问题，不增加证据。地图短名和引用导读由 `src/features/library/idea-copy.ts` 提供，全文标题和原句仍取自出版索引与已核验证据。无脚本时按主题提供所有问题和静态原文链接。
+
+`prepare:site` 在 Folio 校验后运行 `generate:library --infer`。星图复用首页的 OpenCode 配置、结构化输出适配器和隔离运行时，独立判断是否需要推理。`HOMEPAGE_AI_FORCE` 只影响首页。日常开发、测试和未配置密钥的预览只核验已提交或本地缓存的关联。
+
+`scripts/ideas/publications.mjs` 从本次公开出版物提取证据，排除周刊目录和投稿者索引。首次构建从全库挑选最多两对作品。此后只为新增或证据变化的作品各选至多两对，排除已有链接、已核验的关联及已否决的组合。没有变化和待处理项时不请求模型。每次构建最多并发两路，每路只提交一对作品，分别从发出推理请求起计时 300 秒。超出的候选留待后续构建。模型只收到标题和每篇至多四句原文，返回取舍、原句编号、主题、问题与理由。构建器从原文取句，校验作品、引文和固定链接后才发布推断。两路独立校验，按候选顺序写入同一份缓存。超时或校验失败的候选排到队尾，保留原有有效证据和另一路的采纳或否决结果。
+
+生产工作流通过 Actions Cache 复用 `.mira-cache/ideas-build/state.json`，其中只有公开作品指纹、候选标记与采纳或否决结果。缓存失效后从仓库快照重新开始。构建不会回写 Git。若需长期保留新关联，在构建后运行 `pnpm run ideas:update dist <batch.json>` 检查审阅过的批次，显式加 `--apply` 才更新 `src/content/ideas.json`。独立的 `pnpm run ideas:index` 仍可更新本地检索索引。
+
 
 ### External Book
 
@@ -96,7 +124,7 @@ scripts/import-external-book.mjs
         ↓
 CI workspace: src/pages/books/<book-id>/**
         ↓
-现有 MiraDocs / Bookshelf / static SEO
+现有 Folio / Bookshelf / static SEO
 ~~~
 
 边界：
@@ -127,7 +155,7 @@ src/content/content-times.generated.ts
 
 运行时通过 `src/content/content-time.ts` 读取派生结果。
 
-静态构建完成后，`scripts/apply-content-times-to-static.mjs` 把同一套时间写回可见 HTML / JSON-LD / sitemap 等静态输出。blogs、submissions 与 weekly 统一按文章元数据处理。
+静态构建时，`folio-static.ts` 将同一套时间传给 Folio，直接生成可见 HTML / JSON-LD / sitemap 等静态输出。blogs、submissions 与 weekly 统一按文章元数据处理。
 
 正式语义：
 
@@ -140,24 +168,13 @@ modifiedAt  = 正文源最近一次真实 Git 修改
 
 ## 5. 首页派生数据
 
-首页有两类构建期快照。
+### 5.1 近况与《见π》
 
-### 5.1 最近状态：home-recent
+首页在「最近写了」之后展示一则近况。由 `src/features/home/edition.ts` 按发布时间倒序查找 Tomz 署名首位的公开博客。优先使用封面，也支持正文 Markdown 图片（包括 SVG）。图片、日期、原文链接与两三句连续原话都来自同一篇文章。新文章没有合适的图文时，继续显示上一则。没有符合条件的文章时省略整段。
 
-生成器：`scripts/generate-home-recent.mjs`
+《见π》读取各期索引，以最新一期开头，按期号排列封面和主题。精选篇目仍可在各期内阅读。
 
-输出：`src/content/home-recent.generated.ts`
-
-输入包括本仓库近期公开 blogs / projects、配置的 GitHub 仓库近期 commits，以及程序明确注册的公开 source。
-
-AI 只负责从输入事实中选 3 条并写短摘要。链接不是模型自由生成：模型返回 sourceId，程序再映射到允许的 href。
-
-如果 AI 不可用：
-
-- `home-recent` 的模型请求只尝试一次（包括禁用结构化输出重试），等待上限为 150 秒，不含启动、建会话与收尾；失败后根据当次公开 writing / projects / GitHub facts 生成确定性近期 fallback，避免后续生产发布把首页回滚到明显陈旧的已提交快照；
-- Cloudflare Pages 未配置 AI 时（包括分支预览），也从当次公开事实生成确定性近期 fallback，不向预览分发模型凭据；首页把它标为「公开记录整理」。本地与普通 PR 构建仍优先保留已提交快照；
-- 当前公开事实不足以组成近期 fallback 且没有可用快照时，才使用静态确定性 fallback；
-- 不因为 AI 故障让首页构建失败或出现空块。
+全站通过 Google Fonts 加载在线字体。中文标题使用 Noto Serif SC，希腊字母 π 由 Noto Serif 补充。样式表或字体文件加载失败时，从 .cn 切换到 .com 一次，离线时使用系统字体。构建不扫描文稿收集字形，不裁剪或打包字体。
 
 ### 5.2 长期关注：home-focus
 
@@ -171,7 +188,7 @@ AI 只负责从输入事实中选 3 条并写短摘要。链接不是模型自�
 
 ### 5.3 AI 协议
 
-首页生成器不直接维护 provider endpoint。生产构建会安装与 Mira Organization AI Review 同版本的隔离 OpenCode runtime / SDK，由共享适配器 `scripts/homepage-ai-opencode.mjs` 创建 OpenCode session，并用 `provider + model` route 发起请求。
+首页和星图生成器共用模型通道，均不直接维护 provider endpoint。首页单次推理限时 120 秒，星图每路限时 300 秒。站点不额外设置模型的输出 token 上限或思考强度。共享适配器为每次调用单独启动 `opencode serve --hostname=127.0.0.1 --port=0`，只对子进程设置运行配置和认证信息。各进程使用独立的内存数据库（`OPENCODE_DB=:memory:`），避免并发首次启动时争用 SQLite 建表。星图的增量缓存仍由站点在进程外保存。SDK 的 `createOpencodeClient` 连接实际分配的回环端口。调用结束或启动失败时，适配器等待自己启动的进程退出。子进程收到 SIGTERM 两秒后还未退出时，适配器用 SIGKILL 结束该进程。生产构建会安装与 Mira Organization AI Review 同版本的隔离 OpenCode runtime / SDK，由共享适配器 `scripts/homepage-ai-opencode.mjs` 创建 OpenCode session，并用 `provider + model` route 发起请求。
 
 当前生产 route：
 
@@ -180,7 +197,7 @@ provider = opencode-go
 model    = deepseek-v4.1-flash
 ~~~
 
-`home-recent` 与 `home-focus` 都通过 `@opencode-ai/sdk/v2` 的平铺参数合同创建 session / prompt，并使用 OpenCode 原生 `format: { type: "json_schema" }` structured output。OpenCode 负责把结构化结果写入 assistant message，生成器再执行站点业务校验、公开事实边界和 fallback；不恢复旧的 `<think>` 清洗、代码围栏剥离、平衡括号猜测等宽松解析，也不自行处理 provider-specific endpoint / session header。
+`home-focus` 通过 `@opencode-ai/sdk/v2` 的平铺参数合同创建 session / prompt，并使用 OpenCode 原生 `format: { type: "json_schema" }` structured output。OpenCode 负责把结构化结果写入 assistant message，生成器再执行站点业务校验、公开事实边界和 fallback；不恢复旧的 `<think>` 清洗、代码围栏剥离、平衡括号猜测等宽松解析，也不自行处理 provider-specific endpoint / session header。
 
 生产 workflow 将 OpenCode runtime 安装在 runner 临时目录，并通过 `OPENCODE_SDK_ENTRY` 把 `@opencode-ai/sdk/v2` entry 交给生成器；runtime 不进入网站应用依赖树。OpenCode 在本地启动受限 runtime server，provider adapter 自己解析上游 endpoint；旧的 `HOMEPAGE_AI_BASE_URL` 已退役，不再参与生产路由。
 
@@ -205,8 +222,8 @@ GITHUB_TOKEN
 
 ~~~text
 generate:content-times
-→ verify:mira-docs
-→ generate:home-recent
+→ verify:folio
+→ generate:library --infer
 → generate:home-focus
 → tsc -b
 ~~~
@@ -216,8 +233,7 @@ Root production build：
 ~~~text
 prepare:site
 → vite build
-→ apply-content-times-to-static
-→ generate:rss
+→ generate:rss → generate:book-catalog → generate:json-feed → generate:feed-discovery → generate:search
 ~~~
 
 GitHub Pages build：
@@ -225,8 +241,7 @@ GitHub Pages build：
 ~~~text
 prepare:site
 → vite build --mode github-pages
-→ apply-content-times-to-static
-→ generate:rss
+→ generate:rss → generate:book-catalog → generate:json-feed → generate:feed-discovery → generate:search
 ~~~
 
 两种模式共享内容、静态 SEO 与 RSS 逻辑，主要差别是 base：
@@ -239,9 +254,9 @@ prepare:site
 主要入口：
 
 ~~~text
-mira-docs-static.ts
+folio-static.ts
 vite.config.ts
-scripts/apply-content-times-to-static.mjs
+scripts/generate-search.mjs
 scripts/generate-rss.mjs
 scripts/verify-rss.mjs
 ~~~
@@ -343,6 +358,7 @@ wrangler pages deploy dist --project-name=tomz-io --branch=preview/<当前 Git �
 - Preview 使用 root build（`/` base），运行环境更接近生产 Cloudflare Pages；
 - Preview 继续执行 `prepare-pages-preview.mjs`，在静态 HTML 加入 `noindex,nofollow` 并阻止 robots 抓取；
 - Cloudflare Pages Preview 还会默认附加 `X-Robots-Tag: noindex`；
+- 分支预览在媒体扫描前运行 `pnpm run external-books:production`，按 `external-books.production.json` 锁定的版本临时导入已发布的外部书籍及其提交历史。书稿副本仅保留在构建工作区。
 - Preview 只做媒体扫描，不上传 R2，也不改写正文源文件；
 - workflow concurrency 按分支隔离；一个分支的新提交只会取消该分支自己的旧 Preview 构建；
 - 部署产物保留 `preview-source-sha.txt` / `preview-source-branch.txt`，workflow 会从 branch alias 实际回读 SHA，并验证 Cloudflare Preview 的 `X-Robots-Tag: noindex` 后才算成功。
@@ -398,7 +414,7 @@ unit tests
 → external book importer tests
 → production external book import
 → media production scan（不上传、不改源码）
-→ MiraDocs parse / route uniqueness
+→ Folio parse / route uniqueness
 → root build
 → root static output
 → GitHub Pages build
@@ -423,8 +439,9 @@ PR 另有统一 AI Review Gate；其 provider / fallback 规则以当前 `.githu
 构建派生：
 
 - `src/content/content-times.generated.ts`
-- `src/content/home-recent.generated.ts`
 - `src/content/home-focus.generated.ts`
+- `src/content/library.generated.json` 和 `src/content/sky.generated.json`
+- `.mira-cache/ideas-build/state.json`
 - `.mira-cache/content-times.json`
 - `.mira-cache/media-r2/**`
 - `dist/**`

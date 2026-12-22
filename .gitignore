@@ -43,3 +43,7 @@ Thumbs.db
 # Claude Code
 .codex-captures/
 .codex-vite.*.log
+
+# Validated library manifests and reading trails
+/src/content/library.generated.json
+/src/content/sky.generated.json

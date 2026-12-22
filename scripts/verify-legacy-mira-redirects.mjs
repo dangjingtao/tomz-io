@@ -3,6 +3,9 @@ import { resolve } from "node:path";
 
 const redirectsPath = resolve(process.cwd(), "dist/_redirects");
 const expected = [
+  ...["witness", "after-june", "between-glances", "peripheral-glance"].flatMap((slug) =>
+    ["", "/"].map((suffix) => `/blogs/mira-letters/${slug}${suffix} /books/huangyan/${slug} 301`),
+  ),
   "/about/author https://mira.tomz.io/about/author/ 301",
   "/about/author/ https://mira.tomz.io/about/author/ 301",
   "/design-md https://mira.tomz.io/design-md/ 301",

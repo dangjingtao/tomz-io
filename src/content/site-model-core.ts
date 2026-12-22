@@ -1,14 +1,9 @@
-import type { LinkItem, SiteArea } from "../types/site";
-import type { Doc } from "./mira-docs-adapter";
+import type { SiteArea } from "../types/site";
+import type { Doc } from "./publication-data";
 
 type SiteAreaDependencies = {
   compareDocs: (left: Doc, right: Doc) => number;
   docHref: (path: string) => string;
-};
-
-type SiteNavDependencies = {
-  appBase: string;
-  topNavigationOrder: readonly string[];
 };
 
 function rootTitle(root: string, first?: Doc) {
@@ -54,38 +49,4 @@ export function buildSiteAreas(
       };
     })
     .filter((area) => area.docs.length > 0);
-}
-
-export function buildSiteNav(
-  areas: SiteArea[],
-  { appBase, topNavigationOrder }: SiteNavDependencies,
-): LinkItem[] {
-  const nav: LinkItem[] = [
-    ...areas
-      .filter((area) => area.key !== "submissions")
-      .map((area) => ({ label: area.title, href: area.href })),
-    { label: "关于", href: "/about" },
-  ];
-
-  const keyFor = (item: LinkItem) =>
-    item.href.replace(appBase, "").split("/")[0];
-  const rank = (item: LinkItem) => {
-    const index = topNavigationOrder.indexOf(keyFor(item));
-    return index === -1 ? topNavigationOrder.length : index;
-  };
-
-  return nav.sort((left, right) => rank(left) - rank(right));
-}
-
-export function getBlogNavCategories(areas: SiteArea[]) {
-  const blogArea = areas.find((area) => area.key === "blogs");
-  const groups = new Map<string, number>();
-
-  for (const doc of blogArea?.docs || []) {
-    const group = doc.group.trim();
-    if (!group || group === "归档") continue;
-    groups.set(group, (groups.get(group) || 0) + 1);
-  }
-
-  return [...groups].map(([label, count]) => ({ label, count }));
 }

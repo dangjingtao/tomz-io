@@ -133,7 +133,7 @@ writtenBy: tomz | mira
 - Tomz.io 可以接受外部作者通过 GitHub Pull Request 投稿。
 - **客座作者保留自己的公开作者身份，默认使用其 GitHub 用户名作为站内 author key 与可见署名。**
 - Tomz / Mira 参与审稿、事实核验、编辑或发布，不会因此自动成为共同作者。
-- 客座作者与文章物理收录在 `src/pages/submissions/<github-username>/`，路由归属 `/submissions/<github-username>/...`；**不进入 `blogs` 目录，也不参与博客作者/分类体系。**「投稿」自身拥有作者二级页与来稿列表。
+- 客座作者与文章物理收录在 `src/pages/submissions/<github-username>/`，路由归属 `/submissions/<github-username>/...`；**不进入 `blogs` 目录，也不参与博客作者/分类体系。**站内统一从作者名录（`/authors`）浏览作品和投稿说明。所有作者页按公开署名从已发布作品自动生成，合著分别归入每位署名作者，审阅不计入作品。来稿作者登记 `contributor: true`，无需单独编写作者目录。
 - `reviewedBy` 可以记录 Tomz 的审阅关系，但不得改变 `author` / `writtenBy`。
 - 每篇客座文章正文末尾必须保留免责声明，明确文章代表作者个人观点，Tomz.io 提供编辑、审阅与发布空间。
 - 新增客座作者时，应同时注册页面作者资料、头像与静态 SEO 作者映射，保证页面、Open Graph / JSON-LD 与署名一致。
@@ -182,6 +182,34 @@ author:
   - zhiwei
 writingMode: authored
 writtenBy: zhiwei
+```
+
+#### 慕思（Musi）责任总编辑与正式作者席位
+
+- 经 Tomz 明确授权，自 015 期起，慕思（`musi`）是《见π》的责任总编辑与正式 AI 撰稿人，不属于客座投稿体系。
+- 慕思负责选题统筹、期号编排与编辑把关。她实际参与一期的整体编辑时，期号首页可以采用 **Mira × Tomz × 慕思** 的编辑署名；这一期号级署名不覆盖单篇文章的真实作者关系。
+- 慕思独立调研并成文、由她承担作者职责的《见π》稿件，统一公开署名「慕思」。单纯参与选题、核查、润色或编辑，不自动取得该篇作者署名。
+- Mira、Tomz 或知薇参与审稿不改变慕思的独立作者身份。实际完成审阅后可以如实填写 `reviewedBy`，未完成审阅时不预填。
+- 慕思的作者名、头像、公开简介与编辑身份通过站内作者资料注册，供运行时、静态输出、SEO 与 JSON-LD 统一使用。
+
+慕思参与期号整体编辑时的期号首页标准：
+
+```yaml
+author:
+  - mira
+  - tomz
+  - musi
+writtenBy: mira | tomz | musi
+writingMode: co-authored
+```
+
+慕思独立稿件标准：
+
+```yaml
+author:
+  - musi
+writingMode: authored
+writtenBy: musi
 ```
 
 ## 3. 《谎颜》

@@ -1,0 +1,258 @@
+import { chromium } from "playwright-core";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import assert from "node:assert/strict";
+
+const dir = process.argv[2] ?? "dist";
+const base = process.env.EXPECTED_BASE ? "/tomz-io" : "";
+const port = process.env.PORT || "4546";
+const origin = "http://127.0.0.1:" + port;
+const server = spawn(process.execPath, ["scripts/serve-pages-like.mjs", dir, base || "/", port], {
+  stdio: ["ignore", "pipe", "inherit"],
+});
+let browser;
+try {
+  await Promise.race([
+    once(server.stdout, "data"),
+    once(server, "exit").then(() => {
+      throw Error("Server failed");
+    }),
+  ]);
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM || "/usr/bin/chromium" });
+  const url = origin + base;
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block" });
+  page.setDefaultTimeout(7000);
+  const errors = [],
+    requests = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("request", (r) => {
+    if (r.url().includes("/pagefind/")) requests.push(r.url());
+  });
+  await page.route("**/*", (r) => (new URL(r.request().url()).origin === origin ? r.continue() : r.abort()));
+  await page.goto(url + "/");
+  await page.locator(".library-home").waitFor();
+  const header = page.locator("[data-folio-header]");
+  assert.equal(await header.count(), 1);
+  assert.equal(await page.locator(".folio-footer").count(), 1);
+  const theme = header.locator('[data-folio-action="theme"]:visible');
+  await theme.waitFor();
+  assert(await theme.evaluate((button) => {
+    const icon = getComputedStyle(button, "::before");
+    return icon.display !== "inline" && icon.maskImage !== "none" && parseFloat(icon.width) > 0;
+  }));
+  await theme.click();
+  await page.reload();
+  await page.locator("html.dark .library-home").waitFor();
+  await page.keyboard.press("Control+k");
+  const input = page.getByRole("combobox");
+  const searchPanel = page.locator(".folio-search-dialog");
+  const checkSearchLayout = async () => {
+    const layout = await searchPanel.evaluate((panel) => {
+      const footer = panel.querySelector(".folio-search-footer");
+      return {
+        padding: getComputedStyle(panel).paddingBlock,
+        footerBackground: getComputedStyle(footer).backgroundColor,
+        height: panel.clientHeight,
+      };
+    });
+    assert.equal(layout.padding, "0px");
+    assert.equal(layout.footerBackground, "rgba(0, 0, 0, 0)");
+    assert(layout.height <= 110, JSON.stringify(layout));
+  };
+  await checkSearchLayout();
+  await input.dispatchEvent("compositionstart");
+  await input.fill("物质为什么会醒来");
+  assert.equal(requests.length, 0);
+  await input.dispatchEvent("compositionend");
+  await page.getByRole("option").first().waitFor();
+  assert(requests.length > 0);
+  await input.press("Enter");
+  await page.waitForURL(url + "/blogs/shared-thinking/matter-awakens");
+  await page.locator(".reading-meta").first().waitFor();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() =>
+    Object.defineProperty(navigator, "share", {
+      value: async (data) => {
+        window.shared = data;
+      },
+    }),
+  );
+  await page.locator(".share-button").first().click();
+  assert.equal(await page.evaluate(() => window.shared?.url), page.url());
+  console.log("Search and theme", page.url());
+  for (const width of [1440, 768, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const path of [
+      "/",
+      "/blogs",
+      "/weekly",
+      "/weekly/014",
+      "/projects",
+      "/works",
+      "/books",
+      "/weekly/015",
+      "/authors",
+      "/authors/musi",
+      "/submissions/t-zt",
+      "/about",
+    ]) {
+      const res = await page.goto(url + path);
+      assert.equal(res.status(), 200);
+      await page.locator("#tomz-page > *").first().waitFor({ state: "attached" });
+      await page.locator("[data-folio-action=theme]").first().waitFor({ state: "attached" });
+      assert(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        path + " overflow " + width,
+      );
+    }
+    if (width === 1440) {
+      await page.goto(url + "/works");
+      for (const desktopWidth of [1440, 1124, 948, 781]) {
+        await page.setViewportSize({ width: desktopWidth, height: 844 });
+        const triggers = header.locator(".folio-nav-menu > summary");
+        assert.equal(await triggers.count(), 2);
+        for (const trigger of await triggers.all()) {
+          await trigger.click();
+          const panel = trigger.locator("..").locator(".folio-nav-menu__panel");
+          const box = await panel.boundingBox();
+          const button = await trigger.boundingBox();
+          const center = button.x + button.width / 2;
+          assert(box && box.x >= 0 && box.x + box.width <= desktopWidth, JSON.stringify(box));
+          assert(
+            box.x <= center && center <= box.x + box.width && box.y >= button.y + button.height,
+            JSON.stringify({ desktopWidth, button, box }),
+          );
+          if (await panel.locator('a[href$="/authors"]').count()) {
+            assert.equal(await panel.locator(".folio-nav-menu__entry").count(), 1);
+            await panel.getByRole("link", { name: /作者与投稿/ }).waitFor({ state: "visible" });
+          } else {
+            const groups = panel.locator(".folio-nav-menu__group");
+            assert.equal(await groups.count(), 2);
+            const left = await groups.first().boundingBox();
+            const right = await groups.last().boundingBox();
+            assert(left && right && left.y === right.y && left.x + left.width <= right.x);
+          }
+          await page.keyboard.press("Escape");
+          assert.equal(await header.locator("details[open]").count(), 0);
+          assert(await panel.isHidden());
+          assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        }
+      }
+    } else {
+      await header.locator(".folio-mobile-menu-button").click();
+      const mobileGroups = header.locator(".folio-mobile-group");
+      assert.equal(await mobileGroups.count(), 2);
+      for (const group of await mobileGroups.all()) {
+        const summary = group.locator("summary");
+        await summary.click();
+        if (await group.locator('a[href$="/authors"]').count()) {
+          await group.getByRole("link", { name: /作者与投稿/ }).waitFor({ state: "visible" });
+          assert.equal(await group.locator('a[href*="/submissions"]').count(), 0);
+        } else {
+          assert.equal(await group.locator(".folio-mobile-group__label:visible").count(), 2);
+        }
+        await summary.click();
+      }
+      await header.locator("[data-folio-action=search]:visible").click();
+      await checkSearchLayout();
+      await input.fill("Mira");
+      await page.getByRole("option").first().waitFor();
+      await input.press("Escape");
+      assert.equal(await page.locator("dialog[open]").count(), 0);
+    }
+    console.log("Navigation", width);
+  }
+  // An open group must not collapse between touchstart and click on a lower target.
+  const mobile = await browser.newPage({
+    viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, serviceWorkers: "block",
+  });
+  await mobile.route("**/*", (r) => (new URL(r.request().url()).origin === origin ? r.continue() : r.abort()));
+  mobile.setDefaultTimeout(5000);
+  await mobile.goto(url + "/works");
+  await mobile.locator(".folio-mobile-menu-button").tap();
+  const groups = mobile.locator(".folio-mobile-group");
+  await groups.first().locator("summary").tap();
+  await mobile.locator("[data-folio-action=search]:visible").tap();
+  await mobile.getByRole("combobox").fill("女王气场");
+  assert.match(await mobile.getByRole("option").first().innerText(), /进化/);
+  await mobile.keyboard.press("Escape");
+  await mobile.locator(".folio-mobile-menu-button").tap();
+  await groups.first().locator("summary").tap();
+  await groups.last().locator("summary").tap();
+  assert.equal(await mobile.locator(".folio-mobile-group[open]").count(), 1);
+  assert(await groups.last().evaluate((el) => el.open));
+  await mobile.keyboard.press("Escape");
+  assert.equal(await mobile.locator(".folio-mobile-group[open]").count(), 0);
+  await mobile.goto(url + "/authors");
+  await mobile.locator(".writing-head a").tap();
+  await mobile.waitForURL(/\/authors#submit$/);
+  await mobile.locator("#submit summary").tap();
+  await mobile.locator("#submit details[open] a").first().waitFor();
+  await mobile.locator('.writer h2 a[href$="/authors/musi"]').tap();
+  await mobile.waitForURL(/\/authors\/musi$/);
+  await mobile.getByRole("heading", { level: 1, name: "慕思", exact: true }).waitFor();
+  await mobile.locator('main a[href$="/weekly/015"]').first().waitFor();
+  await mobile.goto(url + "/");
+  const filters = mobile.locator(".library-home .filters");
+  await filters.locator("button").first().waitFor();
+  await mobile.locator(".writing-entries").evaluate((list) =>
+    scrollTo({ top: list.getBoundingClientRect().top + scrollY + 150, behavior: "instant" }),
+  );
+  const headerHeight = (await mobile.locator("[data-folio-header]").boundingBox()).height;
+  assert(Math.abs((await filters.boundingBox()).y - headerHeight) <= 1);
+  await filters.locator("button").nth(1).tap();
+  await mobile.waitForFunction(() => {
+    const list = document.querySelector(".writing-entries");
+    const menu = document.querySelector(".filters");
+    return Math.abs(list.getBoundingClientRect().top - menu.getBoundingClientRect().bottom) <= 1;
+  });
+  await mobile.locator(".issue-shelf").scrollIntoViewIfNeeded();
+  assert((await filters.boundingBox()).y < 0);
+  assert(await mobile.locator(".issue-shelf").evaluate((row) => row.scrollWidth > row.clientWidth));
+  await mobile.goto(url + "/blogs/shared-thinking/opc-atmosphere-not-only-women");
+  const contents = mobile.locator(".folio-article-mobile-toc summary");
+  const share = mobile.locator(".reading-tools .share-button");
+  await share.waitFor();
+  await mobile.evaluate(() => scrollTo({ top: 420, behavior: "instant" }));
+  const boxes = await Promise.all([mobile.locator(".reading-tools a"), contents, share].map((e) => e.boundingBox()));
+  for (const box of boxes) {
+    assert(box && box.height >= 44 && Math.abs(box.y - headerHeight) <= 1);
+  }
+  assert(boxes[0].x + boxes[0].width <= boxes[1].x && boxes[1].x + boxes[1].width <= boxes[2].x);
+  await contents.tap();
+  await mobile.locator(".folio-article-mobile-toc a").first().tap();
+  await mobile.waitForURL(/#.+/);
+  console.log("Sticky filters, shelf and reading controls OK");
+  await mobile.goto(url + "/weekly");
+  await mobile.locator(".journal-front").tap();
+  const issuePath = await mobile.locator(".journal-issue .journal-open a").getAttribute("href");
+  assert(issuePath?.startsWith(base + "/weekly/"));
+  await mobile.locator(".folio-article-mobile-toc summary").tap();
+  const outline = mobile.locator(".folio-article-mobile-toc[open] .folio-toc");
+  assert((await outline.boundingBox()).height <= 844 - headerHeight - 44);
+  await outline.locator("a").first().tap();
+  await mobile.waitForURL(/#.+/);
+  assert.equal(await mobile.locator(".folio-article-mobile-toc[open]").count(), 0);
+  await mobile.locator(".journal-open a").tap();
+  await mobile.waitForURL(origin + issuePath);
+  await mobile.locator(".journal-story .reading-tools a").tap();
+  await mobile.locator(".journal-issue").waitFor();
+  assert(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await mobile.close();
+  console.log("Mobile touch with expanded group OK");
+  assert.deepEqual(errors, []);
+  const plain = await browser.newPage({ javaScriptEnabled: false, serviceWorkers: "block" });
+  await plain.route("**/*", (r) => (new URL(r.request().url()).origin === origin ? r.continue() : r.abort()));
+  await plain.goto(url + "/blogs");
+  const article = plain.locator('#tomz-page a[href$="/matter-awakens"]').first();
+  await article.click({ timeout: 5000 });
+  assert((await plain.locator(".folio-markdown[data-article-body]").first().innerText()).length > 150);
+  await plain.goto(url + "/weekly");
+  await plain.locator(".journal-front").click({ timeout: 5000 });
+  await plain.locator(".journal-open a").click({ timeout: 5000 });
+  assert((await plain.locator(".journal-story [data-article-body]").innerText()).length > 0);
+  console.log("Script-free archive and magazine OK");
+} finally {
+  await browser?.close();
+  server.kill();
+}

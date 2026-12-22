@@ -5,8 +5,9 @@
 .not-found-number{margin:0 0 -18px;font:500 clamp(108px,20vw,184px)/.9 var(--font-display);letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--primary-active) 42%,transparent);opacity:.68;user-select:none}
 .not-found-card h1{margin:0;font:500 clamp(38px,6vw,58px)/1.08 var(--font-display);letter-spacing:-.035em}
 .not-found-card>p{max-width:540px;margin:20px 0 0;color:var(--muted);font-size:16px;line-height:1.75}
-.not-found-path{max-width:100%;margin-top:22px;padding:7px 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid var(--hairline);border-radius:999px;background:var(--surface-soft,#f5f0e8);color:var(--muted-soft);font:12px/1.4 var(--font-mono)}
+.not-found-path{max-width:100%;margin-top:22px;padding:7px 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid var(--hairline);border-radius:999px;background:var(--surface-soft,#f5f0e8);color:var(--muted);font:12px/1.4 var(--font-mono)}
 .not-found-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:30px}
+.not-found-actions .btn-primary{background:#914831;color:white}
 .not-found-actions button{font:inherit}
 .not-found-doc-link{padding:10px 4px;color:var(--primary-active);font-size:14px;font-weight:600}
 .not-found-doc-link:hover{color:var(--ink)}

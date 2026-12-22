@@ -1,0 +1,1110 @@
+{
+  "schemaVersion": 1,
+  "pipelineVersion": 1,
+  "id": "yuguang-vol-1",
+  "edition": "upper-final-2026-08-03",
+  "title": "余光·上",
+  "subtitle": "第一次讲话",
+  "expectedPages": 32,
+  "availablePages": 32,
+  "missingPages": [],
+  "readingDirection": "ltr",
+  "releaseFingerprint": "8c507bfdd2d993617a9ebd8d39f05e245f2583fade35edc1bd2c4aa8c8d91e25",
+  "cover": {
+    "original": {
+      "width": 1473,
+      "height": 1068,
+      "aspectRatio": 1.379213,
+      "bytes": 3000389,
+      "sha256": "1d3016553314ed5ba1923066edc743a967f0a595874c0bba5c1d3f911d906261"
+    },
+    "sources": [
+      {
+        "width": 320,
+        "height": 232,
+        "src": "cover/cover-320.012cfa41.webp",
+        "bytes": 21466,
+        "sha256": "012cfa41fe00142c06b658546c34059012eef0a960ade3901148a7fa1c6d841b"
+      },
+      {
+        "width": 480,
+        "height": 348,
+        "src": "cover/cover-480.cfe224e4.webp",
+        "bytes": 49758,
+        "sha256": "cfe224e4f8289da86015d0b3f3c2f00d8e313fd55ff9fb9a913e70e684d27756"
+      },
+      {
+        "width": 960,
+        "height": 696,
+        "src": "cover/cover-960.08d358b8.webp",
+        "bytes": 195968,
+        "sha256": "08d358b85e0b62061be597cb26cd56d3ebdba3a7441e73e542381cb8da692ccf"
+      },
+      {
+        "width": 1473,
+        "height": 1068,
+        "src": "cover/cover-1473.e9369a0e.webp",
+        "bytes": 389998,
+        "sha256": "e9369a0e39c29678e664c628a5ea2626bf990dd6e8d417ce982ac4753049fac3"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "number": 1,
+      "original": {
+        "width": 1467,
+        "height": 1072,
+        "aspectRatio": 1.36847,
+        "bytes": 2804411,
+        "sha256": "481eb7cfecd629d539a563a7dd4a199d81d7868deaded37c0fc20b96157f59c0"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 234,
+          "src": "pages/001-320.41ed6f62.webp",
+          "bytes": 19278,
+          "sha256": "41ed6f621eb10cdd479341c7ebc7dc9a6f2e3162726babf8fb1a3f6186dd933b"
+        },
+        {
+          "width": 960,
+          "height": 702,
+          "src": "pages/001-960.909be7e7.webp",
+          "bytes": 158898,
+          "sha256": "909be7e77989dc3287ab7b14772d49065f433e5851982066dbd288aac68d0e7c"
+        },
+        {
+          "width": 1467,
+          "height": 1072,
+          "src": "pages/001-1467.27fe9ad8.webp",
+          "bytes": 304582,
+          "sha256": "27fe9ad8347df26166748848d5aeb1575b4974c966e16e6498cfee2ee45af100"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "original": {
+        "width": 1467,
+        "height": 1072,
+        "aspectRatio": 1.36847,
+        "bytes": 2828489,
+        "sha256": "2abf616ceb7a91f2b8f959e56b07e18b0b7adf059159398a4c8388530551488f"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 234,
+          "src": "pages/002-320.b50b90b3.webp",
+          "bytes": 19002,
+          "sha256": "b50b90b3a9503b84fed9b4d6ff053f5922a20dca03191ffb253a10783b4b8efb"
+        },
+        {
+          "width": 960,
+          "height": 702,
+          "src": "pages/002-960.d442308a.webp",
+          "bytes": 168118,
+          "sha256": "d442308acad57865c1a8fb640dc6989275e9dc853859ef48fe4cad2d27ca44e9"
+        },
+        {
+          "width": 1467,
+          "height": 1072,
+          "src": "pages/002-1467.2b3dfd04.webp",
+          "bytes": 335756,
+          "sha256": "2b3dfd04b453cd24ceae9cd6fcab373a66cd2d89fac1fbd7bfa051cd99a63850"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "original": {
+        "width": 1467,
+        "height": 1072,
+        "aspectRatio": 1.36847,
+        "bytes": 2659512,
+        "sha256": "aef84c05c728af4b2637c506bc6953fd1bc08092b7a367c98e4560c3585a07fe"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 234,
+          "src": "pages/003-320.3c907625.webp",
+          "bytes": 18306,
+          "sha256": "3c9076256c7a65d6d45146725aaa002a382a965db03dc92612db0fe0f84df7d6"
+        },
+        {
+          "width": 960,
+          "height": 702,
+          "src": "pages/003-960.c26e497a.webp",
+          "bytes": 146566,
+          "sha256": "c26e497acd3f9f412800766577911f7b15b8dcb4be8f75761a57d8ec813195cb"
+        },
+        {
+          "width": 1467,
+          "height": 1072,
+          "src": "pages/003-1467.e4330f4f.webp",
+          "bytes": 285656,
+          "sha256": "e4330f4f9cdd776a7878ce86e8f3dfd14692b9cfd3ae76b7cdb03685e5a4f7c0"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "original": {
+        "width": 1467,
+        "height": 1072,
+        "aspectRatio": 1.36847,
+        "bytes": 2817493,
+        "sha256": "5fb85ac9eebe712032f7ed074a529f3b4e74f3efdcb5dfa6893f12179d35b4dd"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 234,
+          "src": "pages/004-320.f7754219.webp",
+          "bytes": 19782,
+          "sha256": "f7754219c2512b394c456e59f76527fcfebf7c78ed39f593d718b5faafacab02"
+        },
+        {
+          "width": 960,
+          "height": 702,
+          "src": "pages/004-960.ede59c4d.webp",
+          "bytes": 161448,
+          "sha256": "ede59c4df9f60a6897f2168641f4989155e845207d44815bd73df8a502effc40"
+        },
+        {
+          "width": 1467,
+          "height": 1072,
+          "src": "pages/004-1467.3b3cacbc.webp",
+          "bytes": 321216,
+          "sha256": "3b3cacbca4425956423ca701f28c4d24ef1b711d5b219d2f984bee149997d836"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "original": {
+        "width": 1467,
+        "height": 1072,
+        "aspectRatio": 1.36847,
+        "bytes": 2693305,
+        "sha256": "1568d504325245eeb90c77750097d974eccfc1414889e28c3ebaa04dbaa939aa"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 234,
+          "src": "pages/005-320.b18d29b0.webp",
+          "bytes": 18944,
+          "sha256": "b18d29b0d6044738dd682bfb76bc536a8bb84bceda2acb4088870b8fe5fadde2"
+        },
+        {
+          "width": 960,
+          "height": 702,
+          "src": "pages/005-960.fb4e656d.webp",
+          "bytes": 148472,
+          "sha256": "fb4e656dd517c771233e9587c4b3d31361b21adaa30442b315be789de0c8cfd2"
+        },
+        {
+          "width": 1467,
+          "height": 1072,
+          "src": "pages/005-1467.7d915068.webp",
+          "bytes": 287726,
+          "sha256": "7d915068f7c903aedadc3a29ad4ea587befbea2a6a1dafd07fe0359efb0790cb"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "original": {
+        "width": 1467,
+        "height": 1072,
+        "aspectRatio": 1.36847,
+        "bytes": 2935132,
+        "sha256": "d26bdf3c9ef3cc1509100d2e01ae47fedec38da6e225d26f490b20f3486b5cfc"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 234,
+          "src": "pages/006-320.5a7d4ca9.webp",
+          "bytes": 20722,
+          "sha256": "5a7d4ca9bb9abbcb27e4a2b682b82f749faed87d45609c00965ba6b83de9d511"
+        },
+        {
+          "width": 960,
+          "height": 702,
+          "src": "pages/006-960.ea6e2353.webp",
+          "bytes": 172566,
+          "sha256": "ea6e2353fa94bb573b75fe4461854023c5789f119716e2342f4319c0eab8b39f"
+        },
+        {
+          "width": 1467,
+          "height": 1072,
+          "src": "pages/006-1467.d34fd725.webp",
+          "bytes": 357130,
+          "sha256": "d34fd725375bf51aff1f25c7868c3fe6d0fec1a8c550a05971464715913742da"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "original": {
+        "width": 1467,
+        "height": 1072,
+        "aspectRatio": 1.36847,
+        "bytes": 2934914,
+        "sha256": "84e86731a09732aab99baaf72da18a38c39104011e19c8c77934c24976bd1a93"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 234,
+          "src": "pages/007-320.e981c26c.webp",
+          "bytes": 20010,
+          "sha256": "e981c26cd4d4e3e057420c2cf21fc6d965c267cbfeb0b858c28efa866eeefc2f"
+        },
+        {
+          "width": 960,
+          "height": 702,
+          "src": "pages/007-960.e4a7b4f9.webp",
+          "bytes": 175120,
+          "sha256": "e4a7b4f9476418edecf71cb12f5148242dc0127e4b4019bcb6e53b27025acbde"
+        },
+        {
+          "width": 1467,
+          "height": 1072,
+          "src": "pages/007-1467.5bfd89d1.webp",
+          "bytes": 363604,
+          "sha256": "5bfd89d1171207fbbcb3c77c835bac45a1041a80e20087e38d6d5dc21a81da95"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "original": {
+        "width": 1473,
+        "height": 1068,
+        "aspectRatio": 1.379213,
+        "bytes": 2707614,
+        "sha256": "f7c53d8b6bc9e3841d8e4e95733fcf1e09a28836bfaa69d54e0ac1216be3af56"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 232,
+          "src": "pages/008-320.0d652f5d.webp",
+          "bytes": 18424,
+          "sha256": "0d652f5dfdda013963eb0c3ff9b13a1cabc8ec76270bc7a6e807c43b3739332b"
+        },
+        {
+          "width": 960,
+          "height": 696,
+          "src": "pages/008-960.5b8e026b.webp",
+          "bytes": 148836,
+          "sha256": "5b8e026b8a43a8cd553c11f4a5db570344860f72ee0b93259b407ea745da919c"
+        },
+        {
+          "width": 1473,
+          "height": 1068,
+          "src": "pages/008-1473.6daab466.webp",
+          "bytes": 304550,
+          "sha256": "6daab4661db523e4bf60e0dc931d57299c131a18ba0fd38e037ad749950ce53a"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "original": {
+        "width": 1467,
+        "height": 1072,
+        "aspectRatio": 1.36847,
+        "bytes": 2720909,
+        "sha256": "f994cfdbb48d5e0e13bd94c6082728631e83a5f08fd57eb9932963a87931886b"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 234,
+          "src": "pages/009-320.f5beae20.webp",
+          "bytes": 18268,
+          "sha256": "f5beae2094b0ae3614f3dc9b8a5e0ee68e2e411e4024957945d3bff8fe5a8590"
+        },
+        {
+          "width": 960,
+          "height": 702,
+          "src": "pages/009-960.36d27b63.webp",
+          "bytes": 155134,
+          "sha256": "36d27b6324f2766334abed0166d62aa8c37fe30bd216e19b81a87ebfa7de4a16"
+        },
+        {
+          "width": 1467,
+          "height": 1072,
+          "src": "pages/009-1467.2614b813.webp",
+          "bytes": 314210,
+          "sha256": "2614b81398eb4ccf795ec69e00fbc866de73aaa165781719b377424e7ddef531"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "original": {
+        "width": 1473,
+        "height": 1068,
+        "aspectRatio": 1.379213,
+        "bytes": 2655546,
+        "sha256": "b7bf91817b3bc8ca567427458293a382b3c0e96cf16ca83ee4b7972240925f21"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 232,
+          "src": "pages/010-320.5a0d39d9.webp",
+          "bytes": 17440,
+          "sha256": "5a0d39d9f78f4f594daee93e73bd6b965a3ad4977ef9a14b56d1d2817f84886a"
+        },
+        {
+          "width": 960,
+          "height": 696,
+          "src": "pages/010-960.5e2e2893.webp",
+          "bytes": 142380,
+          "sha256": "5e2e28930405240efa54a16dad9bfe712e7d1fb226d82d4e747a244f1f5e1285"
+        },
+        {
+          "width": 1473,
+          "height": 1068,
+          "src": "pages/010-1473.138acc86.webp",
+          "bytes": 273876,
+          "sha256": "138acc86fa18ae5eefe73e7df71dd0f61157e9dabe22a57744cf4135feb520b1"
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "original": {
+        "width": 1473,
+        "height": 1068,
+        "aspectRatio": 1.379213,
+        "bytes": 2470744,
+        "sha256": "8d54d6ac3ecdb5d417285a655c519b7e1c4fedee275f08026874678da2829585"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 232,
+          "src": "pages/011-320.0a8d51fc.webp",
+          "bytes": 16376,
+          "sha256": "0a8d51fcd73f4b4b94357246b2dd0149da4a94f4e4468e6805e043e8d0cbc6e6"
+        },
+        {
+          "width": 960,
+          "height": 696,
+          "src": "pages/011-960.b6bd3b9f.webp",
+          "bytes": 120600,
+          "sha256": "b6bd3b9fd8b0fb41cd50281864e175b223550cf71c27028125aa55b30434d126"
+        },
+        {
+          "width": 1473,
+          "height": 1068,
+          "src": "pages/011-1473.c826c514.webp",
+          "bytes": 220002,
+          "sha256": "c826c514623cb1848f6bf140d8a8c3fd62e74248f500dc1801d4733abeee1702"
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "original": {
+        "width": 1473,
+        "height": 1068,
+        "aspectRatio": 1.379213,
+        "bytes": 2674782,
+        "sha256": "bb591a7c1dd19b493d06e6f022bfab87bd497cddc8950a3b6c96ffaefe7e8997"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 232,
+          "src": "pages/012-320.8126582b.webp",
+          "bytes": 18234,
+          "sha256": "8126582b62880f119d799ee6ef523a9b112890884b082f4035bb13c6e9dbe0dc"
+        },
+        {
+          "width": 960,
+          "height": 696,
+          "src": "pages/012-960.ac8f5777.webp",
+          "bytes": 146188,
+          "sha256": "ac8f57778c659769558c5f425bb123e6107f5efd4ea6760adc34c6ec31d68fb7"
+        },
+        {
+          "width": 1473,
+          "height": 1068,
+          "src": "pages/012-1473.180c8542.webp",
+          "bytes": 282634,
+          "sha256": "180c85424a3c3d60fe75921f38b7a4de0e075659c5512b8fd8743340bb688d03"
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "original": {
+        "width": 1467,
+        "height": 1072,
+        "aspectRatio": 1.36847,
+        "bytes": 2527275,
+        "sha256": "876e63f900ec465241f57cffdbf998f51c5647a9af828a3d91b346e2556307dd"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 234,
+          "src": "pages/013-320.762c64fc.webp",
+          "bytes": 15832,
+          "sha256": "762c64fc8e73c0b38027c4f575e9f85835b187bba9010faa21e77cbf240a92ec"
+        },
+        {
+          "width": 960,
+          "height": 702,
+          "src": "pages/013-960.326dea0b.webp",
+          "bytes": 136722,
+          "sha256": "326dea0b5c21d35f5ec5cd55655110f36a67def5f337850cb610126e28092e75"
+        },
+        {
+          "width": 1467,
+          "height": 1072,
+          "src": "pages/013-1467.bdf02b23.webp",
+          "bytes": 254412,
+          "sha256": "bdf02b2314d10f078b892bf253e7fb344b88e0b9376652ed136178df2c4b69de"
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "original": {
+        "width": 1467,
+        "height": 1072,
+        "aspectRatio": 1.36847,
+        "bytes": 2540696,
+        "sha256": "dc3451150df70324d16bcd1a879721b2d56215678d09cf327d6f445b27f936b2"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 234,
+          "src": "pages/014-320.90fb42dd.webp",
+          "bytes": 13346,
+          "sha256": "90fb42dd937053aab4e7a217888591d95e6a14bba6cd3870eef7d93addb9fb20"
+        },
+        {
+          "width": 960,
+          "height": 702,
+          "src": "pages/014-960.69baa1e2.webp",
+          "bytes": 122018,
+          "sha256": "69baa1e25cbfd509ea96bdff8de09756c2eedb5abf8205786d389c4077509b9c"
+        },
+        {
+          "width": 1467,
+          "height": 1072,
+          "src": "pages/014-1467.3f08e852.webp",
+          "bytes": 249298,
+          "sha256": "3f08e8525a1de97a0ad6cd0a9e6da6b7e5b7e23429d2e3bf98cdd417468c37b8"
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "original": {
+        "width": 1467,
+        "height": 1072,
+        "aspectRatio": 1.36847,
+        "bytes": 2662092,
+        "sha256": "f40af5c6ee268dbaa6ee5d0ed5c13d67cc150d59aec478382cdafb653fe5bf89"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 234,
+          "src": "pages/015-320.de04f37e.webp",
+          "bytes": 13944,
+          "sha256": "de04f37e0ac96788441bf817775e261f0d616af0a287d317d9247cf62f4344a8"
+        },
+        {
+          "width": 960,
+          "height": 702,
+          "src": "pages/015-960.6619675b.webp",
+          "bytes": 129840,
+          "sha256": "6619675b2dcc5cae5213044e584040ef8b0c16b429e787c0606eff43c6d2a2e6"
+        },
+        {
+          "width": 1467,
+          "height": 1072,
+          "src": "pages/015-1467.108b1512.webp",
+          "bytes": 272420,
+          "sha256": "108b1512adb06c60b5a1484466c67c0146f02bac35a37d95e0d58a292d3226db"
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "original": {
+        "width": 1467,
+        "height": 1072,
+        "aspectRatio": 1.36847,
+        "bytes": 2472247,
+        "sha256": "9eed86e3adb6fb49ea93833c488306c54ea7509da0e22e93b8d03623c6a756cd"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 234,
+          "src": "pages/016-320.2c76bea2.webp",
+          "bytes": 13196,
+          "sha256": "2c76bea262047b7167c746c6d0b488cbcc6365979f024a4e1688e472aba161c3"
+        },
+        {
+          "width": 960,
+          "height": 702,
+          "src": "pages/016-960.54aef3a4.webp",
+          "bytes": 115182,
+          "sha256": "54aef3a4fd64894500e8d3dcb2b9904933b27ac7e5e8bde870be8d8a9b5ffc2b"
+        },
+        {
+          "width": 1467,
+          "height": 1072,
+          "src": "pages/016-1467.8b60b2a3.webp",
+          "bytes": 225890,
+          "sha256": "8b60b2a31fa6b5f4286c92045ea5de328c1fddf08f23f8f0a1ec693e774085ed"
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "original": {
+        "width": 1473,
+        "height": 1068,
+        "aspectRatio": 1.379213,
+        "bytes": 2495443,
+        "sha256": "d6d28723cacc473ea82aa1427a1670bbb7938ccf2ff1e43d8515a6d61a9a0bfe"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 232,
+          "src": "pages/017-320.c79e2c4f.webp",
+          "bytes": 12378,
+          "sha256": "c79e2c4f35c8160928100ddbf8abf3efd9d50dba87a94079393f6ac37396ff4b"
+        },
+        {
+          "width": 960,
+          "height": 696,
+          "src": "pages/017-960.593a5575.webp",
+          "bytes": 110934,
+          "sha256": "593a557599a908c4712457a7b06277adef0bc9be806f6b866db05eec1afc1c33"
+        },
+        {
+          "width": 1473,
+          "height": 1068,
+          "src": "pages/017-1473.3c10eefa.webp",
+          "bytes": 222052,
+          "sha256": "3c10eefa469bded28dbd1a52d60f42e82e2a612bf2746adb44338b1231b8d97a"
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "original": {
+        "width": 1473,
+        "height": 1068,
+        "aspectRatio": 1.379213,
+        "bytes": 2519743,
+        "sha256": "409e91c1a702937dbf31182c55a25135946bbe2a7806a6d4a3edba2933980f85"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 232,
+          "src": "pages/018-320.1156abe0.webp",
+          "bytes": 12590,
+          "sha256": "1156abe08c28ea6a609d2cc7796885f1f8d531ba6c28de65ac3779603358eaa3"
+        },
+        {
+          "width": 960,
+          "height": 696,
+          "src": "pages/018-960.75108c92.webp",
+          "bytes": 119278,
+          "sha256": "75108c92c969cdc9505c5c354bd38dc293a6bc084099459bdbae2f34743ecbb0"
+        },
+        {
+          "width": 1473,
+          "height": 1068,
+          "src": "pages/018-1473.53b6dd4e.webp",
+          "bytes": 236936,
+          "sha256": "53b6dd4e3888bd3614385d91cfaceb8c20587ecac882680e99e6790fa05887ed"
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "original": {
+        "width": 1473,
+        "height": 1068,
+        "aspectRatio": 1.379213,
+        "bytes": 2791697,
+        "sha256": "32841f240438e75c4725a7335c18d368c1d9226188d2de85011ff059b608c57a"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 232,
+          "src": "pages/019-320.726c8bac.webp",
+          "bytes": 14650,
+          "sha256": "726c8bac6d4bbd33376fe5e6bf92f84fb9916b83c087f9b3daac70436fbe58a6"
+        },
+        {
+          "width": 960,
+          "height": 696,
+          "src": "pages/019-960.e5c1e91e.webp",
+          "bytes": 150628,
+          "sha256": "e5c1e91e1d0628653c04bc3948f6a19ac26b879f5c84bdaae3a8016238035d88"
+        },
+        {
+          "width": 1473,
+          "height": 1068,
+          "src": "pages/019-1473.4c9a7acb.webp",
+          "bytes": 316756,
+          "sha256": "4c9a7acbc658c25f737493797bf4138caf199c9291bb9a1f15030500386b805e"
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "original": {
+        "width": 1473,
+        "height": 1068,
+        "aspectRatio": 1.379213,
+        "bytes": 2585100,
+        "sha256": "7d4b7d9043047aca2a2079b1fc16b9ef2249600e973f7faedc29e7b334221c8a"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 232,
+          "src": "pages/020-320.04094cf0.webp",
+          "bytes": 16416,
+          "sha256": "04094cf0028d6c57f9f135521789772f57bf554a41d0d71711287eb17db7f574"
+        },
+        {
+          "width": 960,
+          "height": 696,
+          "src": "pages/020-960.4ca2c4fa.webp",
+          "bytes": 141238,
+          "sha256": "4ca2c4fa4b2961f1cb0ad89ee7e2697f887087f0a42e7e66e9c24f4f077fbfa4"
+        },
+        {
+          "width": 1473,
+          "height": 1068,
+          "src": "pages/020-1473.6bfa59c0.webp",
+          "bytes": 265070,
+          "sha256": "6bfa59c09f0ea812937c24f5273b47620d36eb551824b64968cdaf7591004ab2"
+        }
+      ]
+    },
+    {
+      "number": 21,
+      "original": {
+        "width": 1467,
+        "height": 1072,
+        "aspectRatio": 1.36847,
+        "bytes": 2713630,
+        "sha256": "add7e0730812b7e2d6f68f14dc1484dd7c630d2f8f12ff7b51dc8f614e1eb3f5"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 234,
+          "src": "pages/021-320.aa8075d1.webp",
+          "bytes": 15518,
+          "sha256": "aa8075d117f82e923e9d3e04f0c44218119d8c56a92a80574ee7f9c6bfedec3e"
+        },
+        {
+          "width": 960,
+          "height": 702,
+          "src": "pages/021-960.3997034d.webp",
+          "bytes": 147762,
+          "sha256": "3997034d977c8dd3b2d65d76851a9b2843fe490686ddf878382fa8f8bd4fd396"
+        },
+        {
+          "width": 1467,
+          "height": 1072,
+          "src": "pages/021-1467.54af00fd.webp",
+          "bytes": 295522,
+          "sha256": "54af00fd0e75b425139566c1e9f703898e66770c6b656e4043e5fb1a2954e7e7"
+        }
+      ]
+    },
+    {
+      "number": 22,
+      "original": {
+        "width": 1467,
+        "height": 1072,
+        "aspectRatio": 1.36847,
+        "bytes": 2707574,
+        "sha256": "7cdc68cbc43af1bed14a04e581f106710097dea10bb15d53ace993366b1edb72"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 234,
+          "src": "pages/022-320.eaa4cbf5.webp",
+          "bytes": 16390,
+          "sha256": "eaa4cbf57c26f1f324ba92a5f2330f17553b102d4023790592f930484dfe0a3b"
+        },
+        {
+          "width": 960,
+          "height": 702,
+          "src": "pages/022-960.2d10fac9.webp",
+          "bytes": 146356,
+          "sha256": "2d10fac994fd3ea53e89008bafe21a2ebea5ca61fb97091da83f57edc50f6c42"
+        },
+        {
+          "width": 1467,
+          "height": 1072,
+          "src": "pages/022-1467.fd603465.webp",
+          "bytes": 297266,
+          "sha256": "fd603465802bec7ddc519d88a9d4726b7b83911d1ec9fa7294f888034b3d7bfc"
+        }
+      ]
+    },
+    {
+      "number": 23,
+      "original": {
+        "width": 1473,
+        "height": 1068,
+        "aspectRatio": 1.379213,
+        "bytes": 2818609,
+        "sha256": "aef46d4d1d7196140ff2e6b9f759b2504deed0e7b419edae8b46ed79b7058a74"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 232,
+          "src": "pages/023-320.26ef6f43.webp",
+          "bytes": 17534,
+          "sha256": "26ef6f4370c754fc62b9f0644a5aefe8e14ace248acf46fcfb8bca0e12982b65"
+        },
+        {
+          "width": 960,
+          "height": 696,
+          "src": "pages/023-960.66180e79.webp",
+          "bytes": 162546,
+          "sha256": "66180e79027948ef0faf49355b0ebabbabe0ad7f310c6f92471006a1211d02e7"
+        },
+        {
+          "width": 1473,
+          "height": 1068,
+          "src": "pages/023-1473.58c4278f.webp",
+          "bytes": 326592,
+          "sha256": "58c4278f8290a214d5a353faf43ca7f44e1761906b36dae0dd2faf834f88238f"
+        }
+      ]
+    },
+    {
+      "number": 24,
+      "original": {
+        "width": 1473,
+        "height": 1068,
+        "aspectRatio": 1.379213,
+        "bytes": 2785543,
+        "sha256": "ee9e207d86f1288c4afe5c4afd20fe87edb07811810adb4d82ae399d9bf22e80"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 232,
+          "src": "pages/024-320.4b1c89cf.webp",
+          "bytes": 18214,
+          "sha256": "4b1c89cf5265b21d45a2f17e04bd9ea2cb3df08cf4a4f6ea8d0830fc3173002f"
+        },
+        {
+          "width": 960,
+          "height": 696,
+          "src": "pages/024-960.7ea3c461.webp",
+          "bytes": 136282,
+          "sha256": "7ea3c4612918cfef7db44dc8b0a77cba59377b37051cf75840d5853166805220"
+        },
+        {
+          "width": 1473,
+          "height": 1068,
+          "src": "pages/024-1473.ba4d6df5.webp",
+          "bytes": 263358,
+          "sha256": "ba4d6df593a5afd4cc0311c4fe1fd28db1a119eadf5e4e7e02ae832fcc6d0d10"
+        }
+      ]
+    },
+    {
+      "number": 25,
+      "original": {
+        "width": 1473,
+        "height": 1068,
+        "aspectRatio": 1.379213,
+        "bytes": 2757264,
+        "sha256": "7730e45a24a346fbebf8e70d9623ebbeaf5c7752a6901120ea54fa36e351031d"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 232,
+          "src": "pages/025-320.4dd245e0.webp",
+          "bytes": 17918,
+          "sha256": "4dd245e079af8d4f0fd827a92632d9eae7b89fb78fcea2db8ca06adb192454f5"
+        },
+        {
+          "width": 960,
+          "height": 696,
+          "src": "pages/025-960.c3cbafad.webp",
+          "bytes": 153628,
+          "sha256": "c3cbafad6a7a485448ff09b4ba66ff59f313c325e460a6c7ecc046aa67be542c"
+        },
+        {
+          "width": 1473,
+          "height": 1068,
+          "src": "pages/025-1473.234585fb.webp",
+          "bytes": 305864,
+          "sha256": "234585fb392933c3586d62ae9b1be5f89eacaae003c32854e3cf645cf4908867"
+        }
+      ]
+    },
+    {
+      "number": 26,
+      "original": {
+        "width": 1473,
+        "height": 1068,
+        "aspectRatio": 1.379213,
+        "bytes": 2783686,
+        "sha256": "6e6a53fec595d5a6c231c8a252df90a22efbe1b75400df4abbbe4f4705498052"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 232,
+          "src": "pages/026-320.49eceeb8.webp",
+          "bytes": 17188,
+          "sha256": "49eceeb8db80293d4a6437529b0545112ffb5a4028f1fffc12a3af4f10f4ceff"
+        },
+        {
+          "width": 960,
+          "height": 696,
+          "src": "pages/026-960.12129080.webp",
+          "bytes": 161010,
+          "sha256": "12129080dce8f1206f695e27ff0f0f3c4479adfa93d73396f2c690a323710cc0"
+        },
+        {
+          "width": 1473,
+          "height": 1068,
+          "src": "pages/026-1473.5f69b534.webp",
+          "bytes": 320870,
+          "sha256": "5f69b534ba6f2cdcfbeac13eab3d160de2699742da980d19ef8edc20c2dbf518"
+        }
+      ]
+    },
+    {
+      "number": 27,
+      "original": {
+        "width": 1473,
+        "height": 1068,
+        "aspectRatio": 1.379213,
+        "bytes": 2847501,
+        "sha256": "119a3bfc182573a55b5f9468b9aa279203216f7ddae98814a2d0013586344014"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 232,
+          "src": "pages/027-320.c106db91.webp",
+          "bytes": 19374,
+          "sha256": "c106db9128c5d773b1f0cf0654784f3d9cb7df60907682b6551c41c0ae0d8773"
+        },
+        {
+          "width": 960,
+          "height": 696,
+          "src": "pages/027-960.a9271c19.webp",
+          "bytes": 168324,
+          "sha256": "a9271c193f5ba11f8022020d4ce10eff285f4ee49ea826dd3ac4304f0eac5eb6"
+        },
+        {
+          "width": 1473,
+          "height": 1068,
+          "src": "pages/027-1473.901128f9.webp",
+          "bytes": 332156,
+          "sha256": "901128f9e0a9b7a3bdfc43b4896b4774d3b8484f478ca72deedd5c3f2fe6e3ab"
+        }
+      ]
+    },
+    {
+      "number": 28,
+      "original": {
+        "width": 1473,
+        "height": 1068,
+        "aspectRatio": 1.379213,
+        "bytes": 2716769,
+        "sha256": "bfb33899e68f81867b86bda9b401979a419de82c29b8cd7ee9e75efffc19f623"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 232,
+          "src": "pages/028-320.28b9618a.webp",
+          "bytes": 15430,
+          "sha256": "28b9618aa20c0c5fc46307074a5f2396f5e10b91f8258da94ceade9df4b5d336"
+        },
+        {
+          "width": 960,
+          "height": 696,
+          "src": "pages/028-960.c6478545.webp",
+          "bytes": 149712,
+          "sha256": "c64785451b562407bb2df7c1fbc472ddd4c5bddf23fbc2733cef5811a331ad84"
+        },
+        {
+          "width": 1473,
+          "height": 1068,
+          "src": "pages/028-1473.305f416f.webp",
+          "bytes": 305832,
+          "sha256": "305f416f9230753239ed479e0f336d4dc17b7e10cc9d6699810d7132111bbad1"
+        }
+      ]
+    },
+    {
+      "number": 29,
+      "original": {
+        "width": 1473,
+        "height": 1068,
+        "aspectRatio": 1.379213,
+        "bytes": 2583805,
+        "sha256": "5ebd9be6355852d2294e64f92a000d38149a41bddef6393c64343a90a7fae0f7"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 232,
+          "src": "pages/029-320.f4284537.webp",
+          "bytes": 13286,
+          "sha256": "f42845374487a8bdc38f0ce51724a2a82462e9eb076cb3f58832ad9617003c91"
+        },
+        {
+          "width": 960,
+          "height": 696,
+          "src": "pages/029-960.c14f5d13.webp",
+          "bytes": 131178,
+          "sha256": "c14f5d13d4c5ab8bd8e728c7f266447f7462d02918213fbf4b2ed78ab797e413"
+        },
+        {
+          "width": 1473,
+          "height": 1068,
+          "src": "pages/029-1473.43dd643e.webp",
+          "bytes": 274224,
+          "sha256": "43dd643ec6299ba9870dd0cc7d9b55d9586ba0306401ed0619ece92e659f1924"
+        }
+      ]
+    },
+    {
+      "number": 30,
+      "original": {
+        "width": 1473,
+        "height": 1068,
+        "aspectRatio": 1.379213,
+        "bytes": 2709818,
+        "sha256": "8e29e7f498e2218f2aab36845ad6a576527d725c9f86dcc0def2bc6c38dcd8c3"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 232,
+          "src": "pages/030-320.c611ff72.webp",
+          "bytes": 13854,
+          "sha256": "c611ff726788d58b8919c9041504a97b078f63946b61fcac32f3318b03cb2afb"
+        },
+        {
+          "width": 960,
+          "height": 696,
+          "src": "pages/030-960.e9928be7.webp",
+          "bytes": 147804,
+          "sha256": "e9928be71072629686c9daab742f7888e364f7ce25d6dc0413cc1e7087520992"
+        },
+        {
+          "width": 1473,
+          "height": 1068,
+          "src": "pages/030-1473.e5e84469.webp",
+          "bytes": 295128,
+          "sha256": "e5e84469aea2151989559b06227623a042588711ae2e470027e96daa0927e465"
+        }
+      ]
+    },
+    {
+      "number": 31,
+      "original": {
+        "width": 1473,
+        "height": 1068,
+        "aspectRatio": 1.379213,
+        "bytes": 2546783,
+        "sha256": "eedb2bb07c39275f67426071d67201963d084d7d16ecb1a258b9f48089da4163"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 232,
+          "src": "pages/031-320.548fdecd.webp",
+          "bytes": 13018,
+          "sha256": "548fdecd38277a9524988cf2e3cb012a8723792befd314a9e75a2840bc72043b"
+        },
+        {
+          "width": 960,
+          "height": 696,
+          "src": "pages/031-960.61355a16.webp",
+          "bytes": 119454,
+          "sha256": "61355a1655d514b7041b9d654694dd257175b4079e7664a2cd40a8f5b70879d4"
+        },
+        {
+          "width": 1473,
+          "height": 1068,
+          "src": "pages/031-1473.87277960.webp",
+          "bytes": 239014,
+          "sha256": "872779603ad5694247b2b4490dbeb6b2251170948738745b96e220c0c9f405e4"
+        }
+      ]
+    },
+    {
+      "number": 32,
+      "original": {
+        "width": 1473,
+        "height": 1068,
+        "aspectRatio": 1.379213,
+        "bytes": 2697742,
+        "sha256": "3dc49c6e04b9eab4305a820cdbbc9940205f4f846d38cf220a5fae92da7fbf89"
+      },
+      "sources": [
+        {
+          "width": 320,
+          "height": 232,
+          "src": "pages/032-320.9d286019.webp",
+          "bytes": 15096,
+          "sha256": "9d2860195259d76c69855718e2fd51f2f5216b2251fd47b883d3ce1a5e4aa3c7"
+        },
+        {
+          "width": 960,
+          "height": 696,
+          "src": "pages/032-960.a8dcb827.webp",
+          "bytes": 142576,
+          "sha256": "a8dcb827afbbd9154ad272c97985caf9c8df6f5c4e4a24db714f55d8b3ac9c8b"
+        },
+        {
+          "width": 1473,
+          "height": 1068,
+          "src": "pages/032-1473.7ecc5cfd.webp",
+          "bytes": 281254,
+          "sha256": "7ecc5cfd5c3c0165cfb9e016978be00c8d5ec6aae0d05882a240ef4e7f9f6725"
+        }
+      ]
+    }
+  ]
+}

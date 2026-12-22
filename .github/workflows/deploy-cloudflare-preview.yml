@@ -18,7 +18,7 @@ jobs:
   build-and-deploy-preview:
     runs-on: ubuntu-latest
     env:
-      VITE_DISABLE_PWA: ${{ github.ref_name == 'content/jianpi-014' && '1' || '0' }}
+      VITE_DISABLE_PWA: ${{ (github.ref_name == 'content/jianpi-014' || github.ref_name == 'preview/folio-v2') && '1' || '0' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -42,6 +42,9 @@ jobs:
       - name: Media pipeline unit tests
         run: pnpm run media:test
 
+      - name: Import pinned production external books
+        run: pnpm run external-books:production
+
       - name: Media production scan (no upload, no source rewrite)
         run: pnpm run media:prepare
         env:
@@ -63,7 +66,7 @@ jobs:
         run: |
           set -euo pipefail
           grep -q 'noindex,nofollow' dist/index.html
-          grep -q 'noindex,nofollow' dist/blogs/shared-thinking/matter-awakens/index.html
+          grep -q 'noindex,nofollow' dist/blogs/shared-thinking/matter-awakens.html
           grep -q 'Disallow: /' dist/robots.txt
 
       - name: Write preview provenance
@@ -111,8 +114,8 @@ jobs:
             HEADERS="$(curl -fsSI "$PREVIEW_URL/" || true)"
             BODY="$(curl -fsS "$PREVIEW_URL/" || true)"
             SOURCE_SHA="$(curl -fsS "$PREVIEW_URL/preview-source-sha.txt" || true)"
-            if printf '%s\n' "$HEADERS" | grep -qi '^x-robots-tag:.*noindex' \
-              && printf '%s\n' "$BODY" | grep -q 'noindex,nofollow' \
+            if grep -qi '^x-robots-tag:.*noindex' <<< "$HEADERS" \
+              && grep -q 'noindex,nofollow' <<< "$BODY" \
               && [ "$SOURCE_SHA" = "$GITHUB_SHA" ]; then
               echo "Verified $PREVIEW_URL at $GITHUB_SHA"
               exit 0

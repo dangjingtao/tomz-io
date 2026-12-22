@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Doc } from "./mira-docs-adapter";
+import type { Doc } from "./publication-data";
 import { buildDocumentContext } from "./document-context";
 
 function doc(overrides: Partial<Doc>): Doc {
@@ -11,7 +11,7 @@ function doc(overrides: Partial<Doc>): Doc {
     description: "",
     group: "文档",
     order: 1,
-    source: "",
+    body: "",
     headings: [],
     ...overrides,
   } as Doc;

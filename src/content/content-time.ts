@@ -1,8 +1,3 @@
-import {
-  contentTimes,
-  type GeneratedContentTimeEntry,
-} from "./content-times.generated";
-
 export type ContentTimePrecision = "date" | "datetime";
 
 export type ResolvedContentTime = {
@@ -28,19 +23,6 @@ function toSiteIso(value?: string): string | undefined {
   return shifted.toISOString().replace(/Z$/, "+08:00");
 }
 
-function timeEntry(sourcePath: string): GeneratedContentTimeEntry | undefined {
-  return contentTimes[sourcePath.replace(/^\/+/, "")];
-}
-
-export function resolveContentTime(sourcePath: string): ResolvedContentTime {
-  const entry = timeEntry(sourcePath);
-  return {
-    publishedAt: entry?.publishedAt,
-    publishedPrecision: entry?.publishedPrecision,
-    modifiedAt: entry?.modifiedAt,
-  };
-}
-
 export function latestModifiedAt(values: Array<string | undefined>): string | undefined {
   return values
     .filter((value): value is string => Boolean(value && !Number.isNaN(Date.parse(value))))
@@ -53,6 +35,10 @@ export function contentTimeSortValue(value?: string): number {
   if (dateOnly) return Date.parse(`${dateOnly}T00:00:00+08:00`);
   const parsed = Date.parse(value);
   return Number.isNaN(parsed) ? 0 : parsed;
+}
+
+export function contentDay(value?: string): string | undefined {
+  return normalizedDateOnly(value) ?? toSiteIso(value)?.slice(0, 10);
 }
 
 export function formatContentTime(value?: string): string | undefined {
@@ -69,8 +55,4 @@ export function formatContentTime(value?: string): string | undefined {
   if (!match) return undefined;
   const [, year, month, day, hour, minute] = match;
   return `${year}年${Number(month)}月${Number(day)}日 ${hour}:${minute}`;
-}
-
-export function normalizedContentModifiedAt(sourcePath: string): string | undefined {
-  return timeEntry(sourcePath)?.modifiedAt;
 }

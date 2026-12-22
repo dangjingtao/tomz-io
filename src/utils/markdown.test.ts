@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { renderMarkdown } from "./markdown";
-import { slug } from "./slug";
+import { slugify as slug } from "@uichat-mira/folio";
 
 describe("renderMarkdown heading ids", () => {
   it("uses the shared slug contract for rendered heading anchors", () => {

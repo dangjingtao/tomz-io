@@ -1,6 +1,8 @@
+import { load } from "cheerio";
+import { routeFile as outputFile } from "./route-file.mjs";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { basename, dirname, relative, resolve } from "node:path";
-import { parseMiraDoc } from "@uichat-mira/docs";
+import { parseFolioDoc } from "@uichat-mira/folio";
 import policy from "../site-policy.json" with { type: "json" };
 
 const root = process.cwd();
@@ -32,13 +34,10 @@ function routeFor(sourcePath, doc) {
   return path || "/";
 }
 
-function routeFile(route) {
-  if (route === "/") return resolve(distRoot, "index.html");
-  return resolve(distRoot, route.replace(/^\//, ""), "index.html");
-}
+const routeFile = (route) => outputFile(distRoot, route);
 
 function routeUrl(route) {
-  return `${siteUrl}${expectedBase}${route === "/" ? "/" : `${route}/`}`;
+  return `${siteUrl}${expectedBase}${route}`;
 }
 
 function parseBookManifest(path) {
@@ -95,7 +94,7 @@ const visibleRoutes = new Set(["/", "/about"]);
 const docsByRoute = new Map();
 for (const file of markdownFiles(pagesRoot)) {
   const sourcePath = relative(pagesRoot, file).replace(/\\/g, "/");
-  const doc = parseMiraDoc(sourcePath, readFileSync(file, "utf8"));
+  const doc = parseFolioDoc(sourcePath, readFileSync(file, "utf8"));
   const merge = dataString(doc.data, "merge");
   const mergeIndex = dataString(doc.data, "mergeIndex") === "true";
   if (merge && !mergeIndex) continue;
@@ -109,6 +108,9 @@ if (existsSync(aboutFile)) {
   const aboutHtml = readFileSync(aboutFile, "utf8");
   if (!/<h1[^>]*>你好，我是 Tomz。<\/h1>/.test(aboutHtml) ||
       !aboutHtml.includes(`<link rel="canonical" href="${routeUrl("/about")}">`) ||
+      !aboutHtml.includes("慕思") ||
+      !aboutHtml.includes(`src="${expectedBase}/musi-avatar.jpg"`) ||
+      !aboutHtml.includes(`href="${expectedBase}/authors/musi"`) ||
       !aboutHtml.includes("知薇") ||
       !aboutHtml.includes(`src="${expectedBase}/zhiwei-avatar.webp"`) ||
       !aboutHtml.includes(`href="${expectedBase}/weekly"`)) {
@@ -134,6 +136,16 @@ for (const file of [indexPath, notFoundPath, sitemapPath, robotsPath, ...(pwaDis
 
 if (existsSync(indexPath)) {
   const html = readFileSync(indexPath, "utf8");
+  const fonts = load(html)('link#site-fonts[rel="stylesheet"]').attr("href");
+  const url = fonts && new URL(fonts, siteUrl);
+  if (!url || url.origin !== "https://fonts.googleapis.cn" ||
+      !url.searchParams.getAll("family").some((family) => family.startsWith("Noto Serif SC:")) ||
+      url.searchParams.has("text") || url.searchParams.get("display") !== "swap") {
+    failures.push("首页应加载在线 Noto Serif SC，不按站内文字裁剪");
+  }
+  if (readdirSync(distRoot, { recursive: true }).some((file) => /\.(?:woff2?|otf|ttf)$/i.test(file))) {
+    failures.push("构建产物不应包含本地字体");
+  }
   if (!html.includes(`<link rel="canonical" href="${siteUrl}${expectedBase}/">`)) failures.push("首页 canonical 缺失或 base 不正确");
   if (!html.includes('property="og:site_name" content="Tomz Dang"')) failures.push("首页缺少个人站 Open Graph 站点信息");
   if (!html.includes('type="application/ld+json"')) failures.push("首页缺少 JSON-LD");
@@ -149,20 +161,61 @@ if (existsSync(notFoundPath)) {
   if (!html.includes('content="noindex,nofollow"')) failures.push("404 页面没有 noindex,nofollow");
 }
 
-const blogEntry = [...docsByRoute.entries()].find(([route]) => route.startsWith("/blogs/"));
-if (blogEntry) {
-  const [route, doc] = blogEntry;
-  const file = routeFile(route);
-  if (existsSync(file)) {
-    const html = readFileSync(file, "utf8");
-    if (!html.includes('class="article-header"')) failures.push(`博客静态页缺少文章头: ${route}`);
-    if (!html.includes("post-meta post-meta-article")) failures.push(`博客静态页缺少作者、日期和分类信息: ${route}`);
-    if (!html.includes("author-signature")) failures.push(`博客静态页缺少作者署名区: ${route}`);
-    if (!html.includes('class="top-nav docs-header seo-static-header"')) failures.push(`博客静态页缺少站点导航: ${route}`);
-    if (doc.date && !html.includes(String(doc.date))) failures.push(`博客静态页缺少发布日期: ${route}`);
-    if (doc.group && !html.includes(String(doc.group))) failures.push(`博客静态页缺少文章分类: ${route}`);
+const archiveFile = routeFile("/blogs");
+if (existsSync(archiveFile)) {
+  const index = load(readFileSync(archiveFile, "utf8"));
+  const articles = new Set(index(".writing-archive .folio-entry-link").map((_, link) => index(link).attr("href")).get());
+  for (const [route, doc] of docsByRoute) {
+    if (!route.startsWith("/blogs/") || doc.status === "draft" || doc.data.draft) continue;
+    if (doc.group !== "归档" && !articles.has(expectedBase + route)) failures.push(`博客静态列表缺少文章: ${route}`);
+    const file = routeFile(route);
+    if (!existsSync(file)) continue;
+    const $ = load(readFileSync(file, "utf8"));
+    const body = $(".folio-markdown[data-article-body]");
+    if ($("main article.folio-doc-page > h1").text() !== doc.title || $("main h1").length !== 1) failures.push(`博客标题与正文不一致: ${route}`);
+    if (body.length !== 1 || !body.text().trim()) failures.push(`博客静态正文缺失或重复: ${route}`);
+    if (!$(".reading-meta .reading-authors a[rel=author]").length || !$(".reading-meta time[datetime]").length) failures.push(`博客缺少署名链接或日期: ${route}`);
+    if (!$(".author-signature").length || !$("[data-folio-header]").length) failures.push(`博客缺少落款或导航: ${route}`);
+    if (doc.date && !doc.data.publishedAt && !$(".reading-meta").text().includes(String(doc.date))) failures.push(`博客缺少发布日期: ${route}`);
+    if (doc.group && $(".reading-column").text() !== doc.group) failures.push(`博客分类错误: ${route}`);
+    if (!doc.cover && !doc.data.image && $(".reading-cover").length) failures.push(`纯文字文章不应使用替代题图: ${route}`);
+    if ($(".reading-subscribe a").length !== 2) failures.push(`博客缺少订阅链接: ${route}`);
   }
 }
+
+// A magazine remains navigable with JavaScript disabled, including on a subpath.
+const weeklyArchive = load(readFileSync(routeFile("/weekly"), "utf8"));
+const covers = new Set(weeklyArchive(".journal-front, .journal-collection a.folio-entry").map((_, a) =>
+  weeklyArchive(a).attr("href")).get());
+let issueCount = 0, storyCount = 0;
+for (const [route, doc] of docsByRoute) {
+  if (!route.startsWith("/weekly/") || doc.status === "draft" || doc.data.draft) continue;
+  const issue = route.match(/^\/weekly\/\d+/)?.[0];
+  if (!issue || !existsSync(routeFile(route))) continue;
+  const $ = load(readFileSync(routeFile(route), "utf8"));
+  const body = $("[data-article-body]");
+  if ($("main h1").length !== 1 || body.length !== 1 || !body.text().trim()) failures.push("见π静态阅读器缺失或重复 " + route);
+  if (!$(".reading-meta [rel=author]").length || !$("time[data-content-time=published]").length) failures.push("见π缺少署名或日期 " + route);
+  const ids = new Set(body.find("[id]").map((_, el) => $(el).attr("id")).get());
+  for (const link of $(".folio-toc a").toArray()) {
+    const target = $(link).attr("href")?.slice(1);
+    if (!ids.has(target)) failures.push("见π目录锚点缺失 " + route + "#" + target);
+  }
+  if (route === issue) {
+    issueCount++;
+    if (!covers.has(expectedBase + route)) failures.push("见π缺少往期入口 " + route);
+    const jacket = $(".journal-plate img").attr("src");
+    if (!jacket || body.find("img").toArray().some((img) => $(img).attr("src") === jacket)) failures.push("见π封面缺失或重复 " + route);
+  } else {
+    storyCount++;
+    const back = $(".reading-tools a").attr("href")?.split("#")[0];
+    if (back !== expectedBase + issue) failures.push("见π返回目标错误 " + route);
+    for (const link of $(".folio-page-nav a").toArray()) {
+      if (!$(link).attr("href")?.startsWith(expectedBase + issue + "/")) failures.push("见π文章翻页跨期 " + route);
+    }
+  }
+}
+console.log("见π静态阅读校验", issueCount, "期", storyCount, "篇");
 
 const projectEntries = [...docsByRoute.entries()].filter(([route]) =>
   route.startsWith("/projects/"),
@@ -290,8 +343,13 @@ if (pwaDisabled) {
   }
 } else if (existsSync(serviceWorkerPath)) {
   const serviceWorker = readFileSync(serviceWorkerPath, "utf8");
-  if (!serviceWorker.includes("about\\/origin")) {
-    failures.push("PWA navigation fallback 未排除 /about/origin，旧域 301 可能被 Service Worker 吞掉");
+  // The origin resolves navigations, redirects and real 404s. The only
+  // offline HTML is a prior successful request for the same public URL.
+  if (/NavigationRoute|createHandlerBoundToURL|url:["'][^"'?]+\.html|assets\/(?:mermaid|cytoscape|katex|Ideas)/.test(serviceWorker)) {
+    failures.push("PWA 不能用首页替代导航、预缓存 HTML 或下载按需资源");
+  }
+  if (!serviceWorker.includes("NetworkFirst") || !serviceWorker.includes("tomz-public-reading-" + expectedBase + "/")) {
+    failures.push("PWA 缺少本作用域的联网优先阅读缓存");
   }
 }
 

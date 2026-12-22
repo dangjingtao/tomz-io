@@ -10,7 +10,7 @@ describe("registered author identities", () => {
     expect(normalizeAuthorKey("__proto__")).toBeUndefined();
   });
   it("retains existing identities", () => {
-    for (const key of ["tomz", "mira", "t-zt", "simon-willison"]) {
+    for (const key of ["tomz", "mira", "musi", "t-zt", "simon-willison"]) {
       expect(normalizeAuthorKey(key)).toBe(key);
     }
   });

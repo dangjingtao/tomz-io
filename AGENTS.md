@@ -40,8 +40,8 @@ docs/CONTENT_ARCHITECTURE.md 负责 Group、Tag、Book、Tag canonicalization、
 - 当前公开内容根：blogs、weekly、submissions、projects、books、works。
 - 书架由 src/pages/books/*/_book.yml 数据驱动。
 - 内容时间在构建期从 Git 历史生成，不由浏览器查询 GitHub。
-- 首页存在两个构建期派生快照：home-recent.generated.ts 与 home-focus.generated.ts。
-- 首页 AI 通过隔离 OpenCode runtime / SDK 调用 provider + model route，不由生成器自行拼接模型 HTTP endpoint；AI 失败时必须保持可构建 fallback。生产环境的 `home-recent` 不得因一次模型输出异常回退到明显陈旧的已提交快照；在 AI 配置完整但生成失败时，应优先使用当次公开事实生成确定性近期 fallback。
+- 首页近况从 Tomz 公开博客选用同篇原图与原句，无合适新稿时保留上一则。长期关注使用 home-focus.generated.ts 快照。
+- 首页 AI 通过隔离 OpenCode runtime / SDK 调用 provider + model route，不由生成器自行拼接模型 HTTP endpoint；AI 失败时必须保持可构建 fallback。
 - 站点包含 PWA / Service Worker 更新机制。
 - 站点 RSS 由静态 Article 输出生成，不维护第二套文章索引。
 - 通用正文媒体在生产构建中通过内容寻址发布到 Cloudflare R2；Git 中的 Markdown 仍是正文事实源。
@@ -51,7 +51,6 @@ docs/CONTENT_ARCHITECTURE.md 负责 Group、Tag、Book、Tag canonicalization、
 - pnpm run dev
 - pnpm test
 - pnpm run generate:content-times
-- pnpm run generate:home-recent
 - pnpm run generate:home-focus
 - pnpm run generate:rss
 - pnpm run media:test
@@ -100,7 +99,6 @@ docs/CONTENT_ARCHITECTURE.md 负责 Group、Tag、Book、Tag canonicalization、
 以下文件由脚本维护，除非任务明确针对生成机制或快照恢复，否则不要手工编辑：
 
 - src/content/content-times.generated.ts
-- src/content/home-recent.generated.ts
 - src/content/home-focus.generated.ts
 - .mira-cache/content-times.json（本地 / CI 派生缓存）
 
@@ -195,7 +193,7 @@ pnpm run verify:static-output
 
 ### 4.5 首页 AI 派生数据
 
-修改 generate-home-recent.mjs / generate-home-focus.mjs 时：
+修改 generate-home-focus.mjs 时：
 
 - 只能把脚本明确提供的公开事实交给模型；
 - 不引入私人聊天、邮件、日历等来源；

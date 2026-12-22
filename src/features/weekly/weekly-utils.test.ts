@@ -1,18 +1,29 @@
 import { describe, expect, it } from "vitest";
-import type { Doc } from "../../content/mira-docs-adapter";
+import type { Doc } from "../../content/publication";
 import {
-  weeklyDateLabel,
+  issueContents,
+  renderIssueDirectory,
+  weeklyContext,
   weeklyDisplayTitle,
   weeklyIssueNumber,
   weeklyIssuePath,
-  groupWeeklyToc,
 } from "./weekly-utils";
-
 function doc(overrides: Partial<Doc>): Doc {
   return overrides as Doc;
 }
 
 describe("weekly helpers", () => {
+  it.each(["/", "/tomz-io/"])("keeps external books readable with or without a local edition at %s", (base) => {
+    const page = doc({ body: "[书架](/books/qishu) [唐](/books/qishu/tang-after-755#read) [本地](/books/agent)" });
+    const plain = renderIssueDirectory(page, base, []);
+    expect(plain).toContain('href="https://tomz.io/books/qishu/"');
+    expect(plain).toContain('href="https://tomz.io/books/qishu/tang-after-755/#read"');
+    expect(plain).toContain('href="' + base + 'books/agent"');
+    const full = renderIssueDirectory(page, base, [{ path: "/books/qishu" }]);
+    expect(full).toContain('href="' + base + 'books/qishu/tang-after-755#read"');
+    expect(full).not.toContain("https://tomz.io/books/qishu");
+  });
+
   it("derives a weekly article's issue from its containing directory", () => {
     expect(weeklyIssueNumber(doc({ root: "weekly", directory: "009", order: 3 }))).toBe(9);
     expect(weeklyIssueNumber(doc({ root: "weekly", directory: "009/feature", issue: 8, order: 3 }))).toBe(9);
@@ -29,40 +40,50 @@ describe("weekly helpers", () => {
     expect(weeklyDisplayTitle(doc({ title: "周刊 8 - 一周观察" }))).toBe("一周观察");
     expect(weeklyDisplayTitle(doc({ title: "没有编号的标题" }))).toBe("没有编号的标题");
   });
-
-  it("normalizes Chinese calendar dates for magazine display", () => {
-    expect(weeklyDateLabel("2026年9月3日")).toBe("2026.09.03");
-    expect(weeklyDateLabel("2026-09-03")).toBe("2026-09-03");
-    expect(weeklyDateLabel()).toBe("");
-  });
 });
-
-describe("weekly table of contents", () => {
-  it("keeps older H2-only articles and issue categories navigable", () => {
-    const toc = groupWeeklyToc([
-      { id: "cover", text: "封面文章", depth: 2 },
-      { id: "history", text: "历史一页", depth: 2 },
-    ]);
-    expect(toc.map((group) => group.heading.id)).toEqual(["cover", "history"]);
-    expect(toc.every((group) => group.children.length === 0)).toBe(true);
+describe("Magazine sequencing", () => {
+  const make = (path: string, body = "") =>
+    doc({
+      headings: [],
+      root: "weekly",
+      path,
+      directory: path.split("/")[2],
+      body,
+      issue: Number(path.split("/")[2]),
+      cover: "/front.svg",
+    });
+  const first = make("/weekly/005"),
+    last = make("/weekly/007");
+  const issue = make(
+    "/weekly/006",
+    "## 封面文章\n\n### [甲](/weekly/006/z)\n\n![原封面](/front.svg)\n\n[全文](/weekly/006/z) · [来源](https://external.test)\n\n[另一篇](https://tomz.io/weekly/006/a#para)\n\n![画作](/art.svg)",
+  );
+  const a = make("/weekly/006/a"),
+    z = make("/weekly/006/z");
+  const docs = [first, a, z, last, issue];
+  it("moves just the jacket and preserves links, descriptions and other artwork", () => {
+    const { body, jacketAlt, stories } = issueContents(issue, docs);
+    expect(jacketAlt).toBe("原封面");
+    expect(body).toBe(issue.body.replace("![原封面](/front.svg)", ""));
+    expect(stories).toEqual([z, a]);
   });
-
-  it("nests H3 arguments under their actual H2 chapter", () => {
-    const toc = groupWeeklyToc([
-      { id: "system", text: "源代码失去中心地位", depth: 2 },
-      { id: "review", text: "代码审查", depth: 3 },
-      { id: "tests", text: "单元测试", depth: 3 },
-      { id: "cost", text: "Token 为王", depth: 2 },
-      { id: "tokens", text: "Token 的门槛", depth: 3 },
-    ]);
-    expect(toc).toHaveLength(2);
-    expect(toc[0].children.map((item) => item.id)).toEqual(["review", "tests"]);
-    expect(toc[1].children.map((item) => item.id)).toEqual(["tokens"]);
+  it("ignores teaser order when a later story has a linked heading", () => {
+    const front = {
+      ...issue,
+      body: "[预告](/weekly/006/a)\n\n## 开篇\n\n### [甲](/weekly/006/z)\n\n### [乙](/weekly/006/a)",
+      headings: [
+        { id: "start", text: "开篇", depth: 2 },
+        { id: "first", text: "甲", depth: 3 },
+        { id: "other", text: "乙", depth: 3 },
+      ],
+    } as Doc;
+    expect(weeklyContext(a, [front, a, z])).toMatchObject({ previous: z, returnTo: "/weekly/006#other" });
   });
-
-  it("does not lose an orphan H3 when older Markdown omits a parent chapter", () => {
-    const toc = groupWeeklyToc([{ id: "reference", text: "参考", depth: 3 }]);
-    expect(toc).toHaveLength(1);
-    expect(toc[0].heading.id).toBe("reference");
+  it("respects the editor's order and does not cross an issue boundary", () => {
+    expect(weeklyContext(z, docs)).toMatchObject({ previous: undefined, next: a });
+    expect(weeklyContext(a, docs)).toMatchObject({ previous: z, next: undefined });
+    expect(weeklyContext(issue, docs)).toMatchObject({ previous: first, next: last });
+    expect(weeklyContext(first, docs)?.previous).toBeUndefined();
+    expect(weeklyContext(last, docs)?.next).toBeUndefined();
   });
 });

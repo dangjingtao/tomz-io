@@ -1,7 +1,7 @@
 import { githubProfileUrl } from '../site.config';
 import { authorProfiles, resolveAuthorAvatar } from '../content/author-profiles';
-import type { AuthorKey, Doc } from '../content/mira-docs-adapter';
-import { appBase, docHref } from './paths';
+import type { AuthorKey, Doc } from '../content/publication';
+import { folioStaticHref } from '@uichat-mira/folio';
 
 function uniqueAuthors(authors?: AuthorKey[]) {
   return [...new Set((authors || []).filter(Boolean))] as AuthorKey[];
@@ -15,13 +15,14 @@ export function getDocAuthorLabel(doc: Doc) {
   if (authors.length === 1) return authorProfiles[authors[0]].name;
   return authors.map((author) => authorProfiles[author].name).join(" × ");
 }
-export function getDocAuthorAvatars(doc: Doc) {
+export function getDocAuthorAvatars(doc: Doc, base: string) {
   return getDocAuthors(doc).map((author) => {
     const profile = authorProfiles[author];
-    return { ...profile, avatar: resolveAuthorAvatar(profile.avatar, appBase) };
+    return { ...profile, avatar: resolveAuthorAvatar(profile.avatar, base) };
   });
 }
-export function getDocSignature(doc: Doc) {
+export function getDocSignature(doc: Doc, base = "/") {
+  const docHref = (path: string) => folioStaticHref(base, path);
   const authors = getDocAuthors(doc);
   if (authors.length > 1 || doc.writingMode === "co-authored") {
     return {
@@ -33,7 +34,7 @@ export function getDocSignature(doc: Doc) {
     };
   }
   if (authors[0] === "mira") {
-    const links = [{ label: "查看 Mira 来信 →", href: docHref("/blogs") }];
+    const links = [{ label: "查看 Mira 来信 →", href: docHref("/blogs?category=" + encodeURIComponent("Mira 来信")) }];
     if (doc.commitUrl)
       links.push({ label: "查看发布记录 →", href: doc.commitUrl });
     return {
@@ -44,10 +45,11 @@ export function getDocSignature(doc: Doc) {
       accentClassName: "is-mira",
     };
   }
-  if (authors[0] === "zhiwei") {
+  if (authors[0] === "zhiwei" || authors[0] === "musi") {
+    const profile = authorProfiles[authors[0]];
     return {
-      title: authorProfiles.zhiwei.name,
-      body: authorProfiles.zhiwei.bio,
+      title: profile.name,
+      body: profile.bio,
       links: [{ label: "阅读《见π》 →", href: docHref("/weekly") }],
       showKicker: true,
       accentClassName: "",
@@ -62,11 +64,12 @@ export function getDocSignature(doc: Doc) {
       accentClassName: "",
     };
   }
-  if (authors[0] === "t-zt") {
+  const profile = authorProfiles[authors[0]];
+  if (profile.contributor) {
     return {
-      title: authorProfiles["t-zt"].name,
-      body: authorProfiles["t-zt"].bio,
-      links: [{ label: "GitHub", href: "https://github.com/t-zt" }],
+      title: profile.name,
+      body: profile.bio,
+      links: [{ label: "GitHub", href: "https://github.com/" + authors[0] }],
       showKicker: true,
       accentClassName: "",
     };

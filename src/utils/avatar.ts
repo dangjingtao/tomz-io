@@ -1,9 +1,14 @@
-import type { SyntheticEvent } from 'react';
-import { appBase } from './paths';
+import type { SyntheticEvent } from "react";
+import { appBase } from "./paths";
 
-const localMiraAvatarUrl = `${appBase}mira-avatar.webp`;
-export function handleMiraAvatarError(event: SyntheticEvent<HTMLImageElement>) {
-  if (event.currentTarget.dataset.avatarFallbackApplied) return;
-  event.currentTarget.dataset.avatarFallbackApplied = "true";
-  event.currentTarget.src = localMiraAvatarUrl;
+function localAvatar(file: string) {
+  return (event: SyntheticEvent<HTMLImageElement>) => {
+    const image = event.currentTarget;
+    if (image.dataset.avatarFallbackApplied) return;
+    image.dataset.avatarFallbackApplied = "true";
+    image.src = appBase + file;
+  };
 }
+
+export const handleMiraAvatarError = localAvatar("mira-avatar.webp");
+export const handleTomzAvatarError = localAvatar("tomz-avatar.png");

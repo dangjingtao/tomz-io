@@ -1,205 +1,293 @@
-import { useEffect, useMemo } from "react";
-import { ArrowUpRight } from "lucide-react";
-import { Link } from "react-router-dom";
-import { allDocs, compareBlogDocs } from "./content/mira-docs-adapter";
-import { homeFocusSnapshot } from "./content/home-focus.generated";
-import { homeRecentSnapshot, type HomeRecentItem } from "./content/home-recent.generated";
-import { MobileHeroGalaxy } from "./components/MobileHeroGalaxy";
-import { SitemapGalaxy, type SitemapGalaxyData } from "./components/SitemapGalaxy";
-import { githubProfileUrl, homeIntro, siteName } from "./site.config";
+import { weeklyDisplayTitle, weeklyIssueNumber } from "./features/weekly/weekly-utils";
+import { useState, useEffect, useMemo, useRef } from "react";
+import { FolioEntryList, folioStaticHref } from "@uichat-mira/folio";
+import {
+  ChevronLeft,
+  ChevronRight,
+  ArrowRight,
+  ArrowUpRight,
+  Rss,
+  Telescope,
+  BookOpen,
+  Feather,
+} from "lucide-react";
+import type { Doc } from "./content/publication";
+import { homeFocusSnapshot as focus } from "./content/home-focus.generated";
+import { githubProfileUrl, homeIntro, siteDescription } from "./site.config";
+import { Nebula } from "./features/home/Nebula";
+import { categoryQuery, writingEntry, publishedDay } from "./features/blog/writing";
+import { homeEdition } from "./features/home/edition";
 
-const tomzWordmarkSrc = `${import.meta.env.BASE_URL}brand/tomz-wordmark.png`;
+type Edition = ReturnType<typeof homeEdition>;
+type Links = { base: string };
 
-const blogGalaxyData: SitemapGalaxyData = (() => {
-  const docs = allDocs
-    .filter((doc) => doc.root === "blogs" && doc.group !== "归档")
-    .sort(compareBlogDocs);
-  const groups = new Map<string, typeof docs>();
-  docs.forEach((doc) => {
-    const group = doc.group || "Blog";
-    const current = groups.get(group) || [];
-    current.push(doc);
-    groups.set(group, current);
-  });
-  return {
-    root: "博客星图",
-    sections: [...groups.entries()].map(([title, groupDocs]) => ({
-      key: title,
-      title,
-      description: `${groupDocs.length} 篇文章`,
-      path: groupDocs[0]?.path || "/blogs",
-      docs: groupDocs.map((doc) => ({
-        title: doc.title,
-        path: doc.path,
-        description: doc.description,
-        date: doc.date,
-      })),
-    })),
-  };
-})();
-
-export function HomepageFooter() {
+// Fine contours sit behind the tree like the engraved horizon of a bookplate.
+function Horizon() {
   return (
-    <footer className="home-v1-footer">
-      <div className="wrap home-v1-footer-inner">
-        <div className="home-v1-footer-primary">
-          <img className="home-v1-footer-logo" src={tomzWordmarkSrc} alt="Tomz.io" />
-          <p className="home-v1-footer-built">
-            Built with <a href="https://dangjingtao.github.io/mira-docs/">@uichat-mira/docs</a>.
-          </p>
-        </div>
-        <p className="home-v1-footer-copyright">Copyright © 2026 {siteName}</p>
-      </div>
-    </footer>
+    <svg className="horizon" viewBox="0 0 1440 250" fill="none" preserveAspectRatio="none" aria-hidden="true">
+      {Array.from({ length: 19 }, (_, i) => {
+        const path = Array.from({ length: 181 }, (_, k) => {
+          const x = k * 8;
+          const edge = Math.pow(Math.abs(k - 90) / 90, 0.85);
+          const peak =
+            (Math.sin(x * 0.014 + i * 0.052) +
+              0.5 * Math.cos(x * 0.027 + i * 0.12) +
+              0.17 * Math.sin(x * 0.071 + i * 0.18) +
+              0.06 * Math.cos(x * 0.24 + i * 0.33)) *
+            19;
+          const y = 154 + i * 3.6 - edge * (91 + peak - i * 3.2) + Math.sin(x * 0.01 + i * 0.1) * 3;
+          return (k ? "L" : "M") + x + " " + y.toFixed(1);
+        }).join("");
+        return <path d={path} key={i} />;
+      })}
+    </svg>
   );
 }
 
-function RecentItem({ item }: { item: HomeRecentItem }) {
-  const content = (
+function Library({ posts, base, book, ready }: Links & Pick<Edition, "posts" | "book"> & { ready: boolean }) {
+  const opening = posts.find((d) => d.path === "/blogs/shared-thinking/matter-awakens");
+  const letter = posts.find((d) => d.path === "/blogs/mira-letters/cyber-workers-international-roadshow");
+  return (
+    <header className="atlas">
+      <div className="exlibris">
+        <span>Ex Libris</span>
+        <b aria-hidden="true">✦</b>
+        <span>私人图书馆</span>
+      </div>
+      <h1>Tomz Dang</h1>
+      <p className="voice">
+        技术给我创造的自由。
+        <br />
+        而我创造的东西，也在塑造我。
+      </p>
+      <div className="land">
+        <Horizon />
+        <Nebula posts={posts} base={base} ready={ready} />
+        <nav className="paths" aria-label="选读">
+          {opening && (
+            <a href={folioStaticHref(base, opening.path)}>
+              <small>01　{opening.group}</small>
+              {opening.title}
+            </a>
+          )}
+          <a href={folioStaticHref(base, book ? "/books/qishu" : "/books")}>
+            <small>02　书架</small>
+            {book ? "气数" : "浏览藏书"}
+          </a>
+          {letter && (
+            <a href={folioStaticHref(base, letter.path)}>
+              <small>03　{letter.group}</small>
+              {letter.title}
+            </a>
+          )}
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+function Writing({ posts, base, ready }: Links & Pick<Edition, "posts"> & { ready: boolean }) {
+  const [group, setGroup] = useState("");
+  const list = useRef<HTMLDivElement>(null);
+  function select(name: string) {
+    const articles = list.current;
+    if (articles && window.matchMedia("(max-width: 780px)").matches) {
+      const offset = parseFloat(getComputedStyle(articles).scrollMarginTop);
+      if (articles.getBoundingClientRect().top < offset) articles.scrollIntoView({ behavior: "instant" });
+    }
+    setGroup(name);
+  }
+  const groups = [...new Set(posts.map((post) => post.group))];
+  const entries = posts
+    .filter((d) => !group || d.group === group)
+    .slice(0, 6)
+    .map((doc) => writingEntry(doc, categoryQuery(group)));
+  return (
+    <section className="writing" id="writing">
+      <div className="section-title">
+        <h2>最近写了</h2>
+        <small>Latest writing</small>
+        <a href={folioStaticHref(base, "/blogs")}>
+          全部文章 <ArrowRight size={15} />
+        </a>
+      </div>
+      {ready && (
+        <div className="filters" role="group" aria-label="按栏目浏览">
+          {["", ...groups].map((g) => (
+            <button type="button" key={g} onClick={() => select(g)} aria-pressed={group === g}>
+              {g || "全部"}
+            </button>
+          ))}
+        </div>
+      )}
+      <div ref={list} className="writing-entries" aria-live="polite">
+        <FolioEntryList entries={entries} headingLevel="h3" showNumbers={false} />
+      </div>
+    </section>
+  );
+}
+
+function Moment({ moment, base }: Links & Pick<Edition, "moment">) {
+  if (!moment) return null;
+  const { post, quote, src, alt } = moment;
+  const day = publishedDay(post);
+  return (
+    <section id="now" className="moment" aria-labelledby="moment-label">
+      <div className="section-title">
+        <h2 id="moment-label">近况</h2>
+        <small>Now</small>
+        <time dateTime={day}>{day.replaceAll("-", " · ")}</time>
+      </div>
+      <a href={folioStaticHref(base, post.path)} className="moment-story">
+        <img src={folioStaticHref(base, src, "asset")} alt={alt} loading="lazy" />
+        <div>
+          <blockquote>{quote}</blockquote>
+          <span>
+            {post.title} <ArrowUpRight size={15} aria-hidden="true" />
+          </span>
+        </div>
+      </a>
+    </section>
+  );
+}
+
+function Magazine({ issues, base, ready }: Links & Pick<Edition, "issues"> & { ready: boolean }) {
+  const rail = useRef<HTMLDivElement>(null);
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
+  useEffect(() => {
+    const row = rail.current;
+    if (!row) return;
+    function syncEdges() {
+      if (!row) return;
+      setAtStart(row.scrollLeft <= 1);
+      setAtEnd(row.scrollWidth - row.clientWidth - row.scrollLeft <= 1);
+    }
+    const resize = new ResizeObserver(syncEdges);
+    resize.observe(row);
+    row.addEventListener("scroll", syncEdges);
+    return () => {
+      resize.disconnect();
+      row.removeEventListener("scroll", syncEdges);
+    };
+  }, [issues.length]);
+  function step(direction: number) {
+    const row = rail.current;
+    if (!row) return;
+    row.scrollBy({ left: direction * row.clientWidth * 0.86 });
+  }
+  if (!issues.length) return null;
+  return (
+    <section id="weekly" className="mag" aria-labelledby="mag-label">
+      <div className="section-title">
+        <h2 id="mag-label">见π</h2>
+        <small>Weekly</small>
+        <a href={folioStaticHref(base, "/weekly")}>
+          查看历期 <ArrowUpRight size={15} />
+        </a>
+      </div>
+      <div ref={rail} className="issue-shelf" aria-label="见π 历期封面" role="group">
+        {issues.map((issue) => {
+          const title = weeklyDisplayTitle(issue);
+          const number = String(weeklyIssueNumber(issue)).padStart(3, "0");
+          return (
+            <a key={issue.path} href={folioStaticHref(base, issue.path)}>
+              <div className="issue-jacket">
+                {issue.cover ? (
+                  <img
+                    src={folioStaticHref(base, issue.cover, "asset")}
+                    alt=""
+                    loading="lazy"
+                    width="600"
+                    height="800"
+                  />
+                ) : (
+                  <span>见π · {number}</span>
+                )}
+              </div>
+              <small>第 {number} 期</small>
+              <span>{title}</span>
+            </a>
+          );
+        })}
+      </div>
+      {ready && issues.length > 1 && (
+        <div className="shelf-controls">
+          <button type="button" disabled={atStart} aria-label="查看较新各期" onClick={() => step(-1)}>
+            <ChevronLeft size={18} />
+          </button>
+          <button type="button" disabled={atEnd} aria-label="查看更早各期" onClick={() => step(1)}>
+            <ChevronRight size={18} />
+          </button>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function Context({ base }: Links) {
+  return (
     <>
-      <span className="home-v1-recent-kind">{item.kind}</span>
-      <h3>{item.title}</h3>
-      <p>{item.summary}</p>
-      {item.href ? (
-        <span className="home-v1-recent-arrow" aria-hidden="true">
-          <ArrowUpRight size={16} strokeWidth={1.7} />
-        </span>
-      ) : null}
+      <section id="focus" className="questions" aria-labelledby="focus-label">
+        <div className="section-title">
+          <h2 id="focus-label">长期关注</h2>
+          <small>Focus</small>
+        </div>
+        <p>一些我会反复回到、并愿意长期追问的问题。</p>
+        <ol>
+          {focus.questions.map((q, i) => (
+            <li key={q}>
+              <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              {q}
+            </li>
+          ))}
+        </ol>
+      </section>
+      <p className="colophon">
+        {homeIntro}{" "}
+        <a href={githubProfileUrl}>
+          GitHub <ArrowUpRight size={14} />
+        </a>
+      </p>
+      <nav className="end-links" aria-label="继续探索">
+        <a href={folioStaticHref(base, "/books")}>
+          <BookOpen />
+          书架
+        </a>
+        <a href={folioStaticHref(base, "/projects")}>
+          <Telescope />
+          项目
+        </a>
+        <a href={folioStaticHref(base, "/works")}>
+          <Feather />
+          作品
+        </a>
+        <a href={folioStaticHref(base, "/rss.xml", "asset")}>
+          <Rss />
+          RSS
+        </a>
+        <a href={folioStaticHref(base, "/feed.json", "asset")}>JSON Feed</a>
+      </nav>
     </>
   );
-
-  if (!item.href) return <article className="home-v1-recent-card">{content}</article>;
-  if (/^https?:\/\//i.test(item.href)) {
-    return (
-      <a className="home-v1-recent-card" href={item.href} target="_blank" rel="noreferrer">
-        {content}
-      </a>
-    );
-  }
-  return (
-    <Link className="home-v1-recent-card" to={item.href}>
-      {content}
-    </Link>
-  );
 }
 
-export default function Homepage({ darkMode }: { darkMode: boolean }) {
-  const latestWriting = useMemo(
-    () =>
-      allDocs
-        .filter((doc) => doc.root === "blogs" && doc.group !== "归档")
-        .sort(compareBlogDocs)
-        .slice(0, 4),
-    [],
-  );
-
+export default function Homepage({ docs, base }: Links & { docs: Doc[] }) {
+  const [ready, setReady] = useState(false);
   useEffect(() => {
-    document.title = `${siteName} · 独立开发与产品设计`;
-    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    description?.setAttribute(
-      "content",
-      homeIntro,
-    );
+    document.querySelector('meta[name="description"]')?.setAttribute("content", siteDescription);
+    setReady(true);
   }, []);
-
+  const { posts, issues, book, moment } = useMemo(() => homeEdition(docs), [docs]);
   return (
-    <div className="home-v1-site">
-      <main>
-        <header className="home-v1-hero">
-          <div className="home-v1-mobile-galaxy" aria-hidden="true">
-            <MobileHeroGalaxy data={blogGalaxyData} theme={darkMode ? "dark" : "light"} />
-          </div>
-          <div className="wrap home-v1-hero-inner">
-            <div className="home-v1-hero-copy">
-              <span className="home-v1-kicker">TOMZ / NOW BUILDING</span>
-              <h1>Tomz.io</h1>
-              <p>
-                Tomz 的个人母站。作品在这里被索引，思想在这里形成，生活在这里留下痕迹。
-              </p>
-              <div className="home-v1-hero-actions">
-                <Link className="home-v1-primary-action" to="/blogs">
-                  阅读最近文章
-                  <ArrowUpRight size={15} aria-hidden="true" />
-                </Link>
-                <a
-                  className="home-v1-secondary-action"
-                  href={githubProfileUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  GitHub
-                </a>
-              </div>
-            </div>
-            <div className="home-v1-hero-galaxy">
-              <SitemapGalaxy data={blogGalaxyData} theme={darkMode ? "dark" : "light"} />
-            </div>
-          </div>
-        </header>
-
-        <section className="home-v1-section home-v1-now" aria-labelledby="home-v1-now-title">
-          <div className="wrap">
-            <div className="home-v1-section-head">
-              <div>
-                <span className="home-v1-kicker">NOW / 最近</span>
-                <h2 id="home-v1-now-title">最近发生的事</h2>
-              </div>
-            </div>
-            <div className="home-v1-recent-grid">
-              {homeRecentSnapshot.items.slice(0, 3).map((item) => (
-                <RecentItem item={item} key={`${item.kind}-${item.title}`} />
-              ))}
-            </div>
-            <p className="home-v1-generated-at">
-              {{ ai: "最近一次摘要", fallback: "公开记录整理" }[homeRecentSnapshot.generatedBy]} · {homeRecentSnapshot.generatedAt}
-            </p>
-          </div>
-        </section>
-
-        <section className="home-v1-section home-v1-writing" aria-labelledby="home-v1-writing-title">
-          <div className="wrap">
-            <div className="home-v1-section-head home-v1-section-head-inline">
-              <div>
-                <span className="home-v1-kicker">WRITING / 写作</span>
-                <h2 id="home-v1-writing-title">最近写了</h2>
-              </div>
-              <Link className="home-v1-text-link" to="/blogs">查看全部文章 →</Link>
-            </div>
-            <div className="home-v1-writing-list">
-              {latestWriting.map((doc) => (
-                <Link className="home-v1-writing-item" to={doc.path} key={doc.path}>
-                  <div>
-                    <span className="home-v1-writing-meta">
-                      {doc.group}{doc.date ? ` · ${doc.date}` : ""}
-                    </span>
-                    <h3>{doc.title}</h3>
-                    {doc.description ? <p>{doc.description}</p> : null}
-                  </div>
-                  <ArrowUpRight size={17} strokeWidth={1.6} aria-hidden="true" />
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="home-v1-section home-v1-about" aria-labelledby="home-v1-focus-title">
-          <div className="wrap home-v1-about-grid">
-            <div>
-              <span className="home-v1-kicker">FOCUS / 长期关注</span>
-              <h2 id="home-v1-focus-title">长期关注</h2>
-              <p>一些我会反复回到、并愿意长期追问的问题。</p>
-            </div>
-            <div className="home-v1-question-list">
-              {homeFocusSnapshot.questions.map((question, index) => (
-                <div className="home-v1-question" key={question}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <p>{question}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      </main>
-    </div>
+    <main className="library-home">
+      <Library posts={posts} book={book} base={base} ready={ready} />
+      <div className="paper-frame">
+        <Writing posts={posts} base={base} ready={ready} />
+        <Moment moment={moment} base={base} />
+        <Magazine issues={issues} base={base} ready={ready} />
+        <Context base={base} />
+      </div>
+    </main>
   );
 }

@@ -1,5 +1,9 @@
-export type BookKind = "study" | "reading-notes" | "novel" | "collection" | "other";
-export type BookStatus = "active" | "completed" | "draft" | "archived";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { parse } from "yaml";
+
+type BookKind = "study" | "reading-notes" | "novel" | "collection" | "other";
+type BookStatus = "active" | "completed" | "draft" | "archived";
 
 export type BookManifest = {
   id: string;
@@ -11,69 +15,61 @@ export type BookManifest = {
   order: number;
   status: BookStatus;
   legacyPrefix?: string;
+  entries?: string[];
 };
 
-function scalar(value: string): string {
-  const trimmed = value.trim();
-  if (
-    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
-    (trimmed.startsWith("'") && trimmed.endsWith("'"))
-  ) {
-    return trimmed.slice(1, -1);
-  }
-  return trimmed;
-}
-
-function expectedBookId(sourcePath: string): string | undefined {
-  const normalized = sourcePath.replace(/\\/g, "/").replace(/\/+$/, "");
-  const parts = normalized.split("/").filter(Boolean);
-  if (parts.at(-1)?.toLowerCase() !== "_book.yml" || parts.length < 2) return undefined;
-  return parts.at(-2);
-}
-
 export function parseBookManifest(source: string, sourcePath = "_book.yml"): BookManifest {
-  const values = new Map<string, string>();
-
-  for (const rawLine of source.split(/\r?\n/)) {
-    const line = rawLine.trim();
-    if (!line || line.startsWith("#")) continue;
-    const separator = line.indexOf(":");
-    if (separator <= 0) continue;
-    const key = line.slice(0, separator).trim();
-    const value = scalar(line.slice(separator + 1));
-    values.set(key, value);
+  const fail = (reason: string): never => {
+    throw Error(`Invalid book manifest ${sourcePath}: ${reason}`);
+  };
+  const data = parse(source, { maxAliasCount: 0 });
+  const text = (key: string): string => {
+    const value = data?.[key] ?? "";
+    return typeof value === "string" ? value.trim() : fail(key + " must be a string");
+  };
+  const id = text("id");
+  const title = text("title");
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || !title) fail("id and title are required");
+  const parent = sourcePath.replaceAll("\\", "/").split("/").at(-2);
+  if (parent && parent !== id) fail(`id "${id}" must match directory "${parent}"`);
+  const status = (text("status") || "active") as BookStatus;
+  const kind = (text("kind") || "other") as BookKind;
+  if (!["active", "completed", "draft", "archived"].includes(status)) fail("unknown status");
+  if (!["study", "reading-notes", "novel", "collection", "other"].includes(kind)) fail("unknown kind");
+  const cover = text("cover") || undefined;
+  if (cover && !/^(?:https:\/\/|\/(?!\/))/.test(cover)) fail("invalid cover");
+  const order = Number(data.order ?? 0);
+  if (!Number.isFinite(order)) fail("invalid order");
+  const entries: unknown = data.entries;
+  if (
+    entries !== undefined &&
+    (!Array.isArray(entries) ||
+      !entries.length ||
+      entries.some((entry) => typeof entry !== "string" || !/^\/(?:blogs|books)\/[^?#]+$/.test(entry)))
+  ) {
+    fail("entries must be a non-empty sequence of article paths");
   }
-
-  const id = values.get("id")?.trim() || "";
-  const title = values.get("title")?.trim() || "";
-  if (!id || !title) {
-    throw new Error(`Invalid book manifest ${sourcePath}: id and title are required.`);
-  }
-
-  const expectedId = expectedBookId(sourcePath);
-  if (expectedId && id !== expectedId) {
-    throw new Error(
-      `Invalid book manifest ${sourcePath}: id "${id}" must match directory "${expectedId}".`,
-    );
-  }
-
-  const parsedOrder = Number(values.get("order") || 0);
-  const kindValue = values.get("kind") || "other";
-  const statusValue = values.get("status") || "active";
-  const allowedKinds: BookKind[] = ["study", "reading-notes", "novel", "collection", "other"];
-  const allowedStatuses: BookStatus[] = ["active", "completed", "draft", "archived"];
-
   return {
     id,
     title,
-    description: values.get("description") || "",
-    cover: values.get("cover") || undefined,
-    category: values.get("category") || undefined,
-    kind: allowedKinds.includes(kindValue as BookKind) ? (kindValue as BookKind) : "other",
-    order: Number.isFinite(parsedOrder) ? parsedOrder : 0,
-    status: allowedStatuses.includes(statusValue as BookStatus)
-      ? (statusValue as BookStatus)
-      : "active",
-    legacyPrefix: values.get("legacyPrefix") || undefined,
+    description: text("description"),
+    cover,
+    category: text("category") || undefined,
+    kind,
+    order,
+    status,
+    legacyPrefix: text("legacyPrefix") || undefined,
+    entries: entries as string[] | undefined,
   };
+}
+
+export function readBookManifests() {
+  const root = "src/pages/books";
+  if (!existsSync(root)) return [];
+  return readdirSync(root, { withFileTypes: true })
+    .filter((dir) => dir.isDirectory())
+    .map((dir) => {
+      const path = join(root, dir.name, "_book.yml");
+      return parseBookManifest(readFileSync(path, "utf8"), path);
+    });
 }

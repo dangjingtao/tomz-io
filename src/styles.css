@@ -3,6 +3,7 @@
     }
 
     html {
+      --song: "Noto Serif SC", "Noto Serif", "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
       scroll-behavior: smooth;
       scrollbar-gutter: stable;
       scrollbar-width: thin;
@@ -128,13 +129,13 @@
       padding: 0 32px;
     }
 
-    section {
+    :where(#tomz-page) section {
       padding: var(--sp-section) 0;
       border-bottom: 1px solid var(--hairline);
     }
 
     @media (max-width:700px) {
-      section {
+      :where(#tomz-page) section {
         padding: 64px 0;
       }
 
@@ -926,7 +927,7 @@
     }
 
     /* footer */
-    footer {
+    :where(#tomz-page) footer {
       background: var(--surface-dark);
       color: var(--on-dark);
       padding: 20px 0;
@@ -984,9 +985,9 @@
 
 .share-button{display:inline-flex;align-items:center;gap:7px;margin-top:18px}
 
-@media(min-width:821px){.share-button{display:none!important}}
+@media(min-width:821px){.share-button:not(.reading-tools *){display:none!important}}
 .docs-mobile-bar,.mobile-docs-overlay,.mobile-page-toc{display:none}
-    footer h5 {
+    :where(#tomz-page) footer h5 {
       font-size: 12px;
       text-transform: uppercase;
       letter-spacing: .05em;
@@ -994,13 +995,13 @@
       margin: 0 0 12px;
     }
 
-    footer ul {
+    :where(#tomz-page) footer ul {
       list-style: none;
       margin: 0;
       padding: 0;
     }
 
-    footer li {
+    :where(#tomz-page) footer li {
       margin-bottom: 8px;
       font-size: 14px;
       color: rgba(250, 249, 245, .85);
@@ -1181,6 +1182,6 @@
 }
 
 /* Claude theme component overrides: keep Markdown and shared chrome on the same semantic palette. */
-.top-nav{background:var(--canvas);backdrop-filter:none}
+
 
 .docnav li a{border-radius:var(--r-sm)}

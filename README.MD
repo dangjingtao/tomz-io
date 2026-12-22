@@ -11,7 +11,7 @@ Tomz Dang 的个人主站，也是一个长期维护的个人出版空间。
 - Vite
 - React 19
 - TypeScript
-- @uichat-mira/docs / MiraDocs
+- @uichat-mira/folio / Folio
 - Tailwind CSS 4
 - vite-plugin-pwa
 - Cloudflare Pages
@@ -37,11 +37,11 @@ src/pages/
 ~~~text
 Markdown / _book.yml
         ↓
-@uichat-mira/docs
+@uichat-mira/folio
         ↓
-src/content/mira-docs-adapter.ts
+src/content/publication.ts
         ↓
-React 页面 + MiraDocs 静态输出
+React 页面 + Folio 静态输出
         ↓
 内容时间 / canonical / JSON-LD / sitemap / RSS
         ↓
@@ -54,7 +54,7 @@ Cloudflare Pages → tomz.io
 
 - **内容时间**：构建期从 Git 历史生成 publishedAt / modifiedAt 结果，不使用文件 mtime 冒充修改时间。
 - **书架**：每本书使用 src/pages/books/<id>/_book.yml，书目与页面由数据驱动，不在 React 中维护固定书单。
-- **首页 AI 摘要**：home-recent 与 home-focus 在构建期生成；AI 不可用时保留已提交快照或使用确定性 fallback，不能因为模型故障把首页构建打空。
+- **首页** 近况从 Tomz 的公开博客摘取原图和原句。《见π》按期展示封面。长期关注由 home-focus 在构建期生成，AI 不可用时沿用已提交的快照。发布前自动生成标题和引文用的宋体子集。
 - **静态 SEO / RSS**：公开正文同时生成静态 HTML、canonical、JSON-LD、sitemap 与 RSS；RSS 从最终 Article 输出派生，不维护第二套文章清单。
 - **正文媒体**：生产构建会把通用正文媒体以内容哈希发布到 R2，并只在 CI 工作区替换为 `assets.tomz.io` 引用；Git 中的 Markdown 仍是正文事实源。
 - **PWA**：站点带 manifest、Service Worker 与更新提示。
@@ -75,7 +75,7 @@ pnpm run dev
 
 ~~~bash
 pnpm test
-pnpm run verify:mira-docs
+pnpm run verify:folio
 pnpm run build
 pnpm run build:github-pages
 pnpm run verify:static-output
@@ -101,13 +101,11 @@ pnpm run build 的核心顺序是：
 
 ~~~text
 generate:content-times
-→ verify:mira-docs
-→ generate:home-recent
+→ verify:folio
 → generate:home-focus
 → tsc -b
 → vite build
-→ apply-content-times-to-static
-→ generate:rss
+→ generate:rss → generate:book-catalog → generate:json-feed → generate:feed-discovery → generate:search
 ~~~
 
 因此，构建不是单纯的前端 bundle。它同时承担内容校验、首页派生数据、内容时间、静态 SEO、RSS 与最终页面生成。
@@ -144,7 +142,7 @@ AI 输出只能总结脚本提供的公开事实。私聊、邮件、日历等�
 - main push 触发 .github/workflows/deploy-cloudflare-pages.yml。
 - 生产构建使用完整 Git 历史，以保证内容时间推算一致。
 - 生产部署先扫描正文媒体、上传缺失的内容寻址对象到 R2，再构建并通过 Wrangler 发布到 Cloudflare Pages 项目 tomz-io。
-- PR 通过 .github/workflows/verify.yml 验证单测、媒体扫描、MiraDocs、root build、GitHub Pages build 与静态输出。
+- PR 通过 .github/workflows/verify.yml 验证单测、媒体扫描、Folio、root build、GitHub Pages build 与静态输出。
 - AI Review 由 `.github/workflows/ai-review-fallback.yml` 提供统一门禁：CodeRabbit 正常时采用兔子结论；兔子限流 / 不可用时自动复用已配置的 OpenAI-compatible 自定义模型。门禁实现从受信任的 base revision 执行，只读取 PR diff，不执行 PR 分支代码。
 - 模型适配集中在 `.github/ai-review.config.json`。当前 MiniMax M3 preset 会设置 `temperature=1.0`、`top_p=0.95`、`thinking.type=disabled`，并额外清理遗留 `<think>` 块；可用 `AI_REVIEW_PROVIDER` 显式覆盖自动识别。
 - GitHub Pages 不是当前生产宿主，主要保留为兼容和回归验证目标。
@@ -163,14 +161,13 @@ src/
 
 scripts/
 ├── generate-content-times.mjs
-├── generate-home-recent.mjs
 ├── generate-home-focus.mjs
 ├── generate-rss.mjs
-├── apply-content-times-to-static.mjs
+├── generate-search.mjs
 ├── media-pipeline/
 └── comic-pipeline/
 
-mira-docs-static.ts             # MiraDocs 静态页面 / SEO 输出
+folio-static.ts             # Folio 静态页面 / SEO 输出
 site-policy.json                # 站点身份与稳定策略
 ~~~
 

@@ -1,160 +1,122 @@
-import { useEffect, useState } from "react";
+import { useEffect, lazy, Suspense } from "react";
+import { siteUrl, siteDescription, pageDescriptions } from "./site.config";
+import { openSearch, syncNavigation } from "./shell";
 import NotFoundPage from "./components/NotFoundPage";
 import PwaUpdatePrompt from "./components/PwaUpdatePrompt";
-import SearchOverlay from "./components/SearchOverlay";
-import SiteHeader from "./components/SiteHeader";
-import { allDocs } from "./content/mira-docs-adapter";
-import {
-  blogNavCategories,
-  githubUrl,
-  siteAreas,
-  siteNav,
-  siteTitle,
-  tomzMarkSrc,
-} from "./content/site-model";
-import { bookEntries, books } from "./content/bookshelf";
+import { allDocs, catalog } from "./content/publication-data";
+import { siteAreas, siteTitle } from "./content/site-model";
+import { Channels, channelTitles } from "./features/library/Channels";
+
+import { ArticlePage, BlogListPage } from "./features/blog/BlogPages";
+import { buildDocumentContext } from "./content/document-context";
 import AboutPage from "./features/about/AboutPage";
 import BookshelfHub from "./features/bookshelf/BookshelfHub";
-import { AreaPage, DocPage } from "./features/content/ContentPages";
-import DocsLayout from "./features/docs/DocsLayout";
+
 import WeeklyPublication from "./features/weekly/WeeklyPublication";
-import Homepage, { HomepageFooter } from "./Homepage";
+import Homepage from "./Homepage";
 import { Route, Routes, useLocation } from "react-router-dom";
-import type { ThemeName } from "./types/site";
 import { getPageTitle } from "./utils/page-title";
-import { appBase } from "./utils/paths";
+import { appBase, decodedPathname } from "./utils/paths";
 import { handleMiraAvatarError } from "./utils/avatar";
 
-const themeOptions: { name: ThemeName; label: string }[] = [
-  { name: "claude", label: "Claude" },
-  { name: "apple", label: "Apple" },
-  { name: "supabase", label: "Supabase" },
-];
-
+const titles = channelTitles(catalog);
+const Ideas = lazy(() => import("./features/library/Ideas"));
+const blogs = siteAreas.find((a) => a.key === "blogs")!;
 function RoutedApp() {
   const location = useLocation();
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [query, setQuery] = useState("");
-  const [themeName] = useState<ThemeName>(() => {
-    if (typeof window === "undefined") return "claude";
-    const saved = window.localStorage.getItem("mira-color-theme");
-    return themeOptions.some((theme) => theme.name === saved)
-      ? (saved as ThemeName)
-      : "claude";
-  });
-  const [darkMode, setDarkMode] = useState(() => {
-    if (typeof window === "undefined") return false;
-    const saved = window.localStorage.getItem("mira-theme");
-    return saved
-      ? saved === "dark"
-      : window.matchMedia("(prefers-color-scheme: dark)").matches;
-  });
+  const path = decodedPathname(location.pathname);
+  const doc = catalog.byPath.get(path);
+  const book = doc?.root === "books" ? catalog.books.find((b) => b.id === doc.book) : undefined;
 
   useEffect(() => {
-    document.documentElement.dataset.theme = themeName;
-    window.localStorage.setItem("mira-color-theme", themeName);
-  }, [themeName]);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", darkMode);
-    window.localStorage.setItem("mira-theme", darkMode ? "dark" : "light");
-  }, [darkMode]);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [location.pathname]);
-
-  useEffect(() => {
-    document.title = `${getPageTitle(location.pathname, allDocs, siteAreas, books)} · ${siteTitle}`;
-  }, [location.pathname]);
-
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        setSearchOpen(true);
+    syncNavigation(location.pathname);
+    // Folio renders code blocks as plain pre elements. Give keyboard users
+    // access to the overflowing lines without adding stops for short snippets.
+    const blocks = document.querySelectorAll<HTMLElement>("main pre");
+    const update = () => {
+      for (const block of blocks) {
+        if (block.scrollWidth > block.clientWidth) block.tabIndex = 0;
+        else block.removeAttribute("tabindex");
       }
-      if (event.key === "Escape") setSearchOpen(false);
     };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+    const observer = new ResizeObserver(update);
+    for (const block of blocks) observer.observe(block);
+    return () => observer.disconnect();
+  }, [location.pathname]);
 
-  const openSearch = () => {
-    setQuery("");
-    setSearchOpen(true);
-  };
-  const closeSearch = () => setSearchOpen(false);
-  const toggleTheme = () => setDarkMode((value) => !value);
-  const navIsWide = location.pathname !== "/";
+  useEffect(() => {
+    const anchor = location.hash && document.getElementById(decodedPathname(location.hash.slice(1)));
+    if (anchor) anchor.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [location.pathname, location.hash, location.search]);
+
+  useEffect(() => {
+    document.title = `${titles[location.pathname] ?? getPageTitle(location.pathname, allDocs, siteAreas, catalog.books)} · ${siteTitle}`;
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) canonical.href = siteUrl + appBase.replace(/\/$/, "") + path;
+    if (doc || titles[path] || pageDescriptions[path] || path === "/") {
+      const description =
+        doc?.description ||
+        catalog.books.find((b) => b.path === path)?.description ||
+        catalog.authors.find((a) => a.href === path)?.profile.bio ||
+        pageDescriptions[path] || siteDescription;
+      document.querySelector('meta[name="description"]')?.setAttribute("content", description);
+    }
+  }, [location.pathname, doc, path]);
 
   return (
     <>
-      <SiteHeader
-        nav={siteNav}
-        blogNavCategories={blogNavCategories}
-        githubUrl={githubUrl}
-        tomzMarkSrc={tomzMarkSrc}
-        appBase={appBase}
-        onSearch={openSearch}
-        onToggleTheme={toggleTheme}
-        darkMode={darkMode}
-        wide={navIsWide}
-      />
       <Routes>
-        <Route path="/" element={<Homepage darkMode={darkMode} />} />
-        <Route path="/about" element={<AboutPage base={appBase} onMiraAvatarError={handleMiraAvatarError} />} />
-        <Route path="/weekly/*" element={<WeeklyPublication />} />
-        <Route path="/books" element={<BookshelfHub />} />
-        {books.map((book) => (
-          <Route
-            key={`book-${book.id}`}
-            path={`/books/${book.id}`}
-            element={<BookshelfHub bookId={book.id} />}
-          />
-        ))}
-        {books.flatMap((book) =>
-          bookEntries(book.id).map((entry) => {
-            const entrySlug = entry.path.split("/").filter(Boolean)[2];
-            return (
-              <Route
-                key={entry.path}
-                path={entry.path}
-                element={<BookshelfHub bookId={book.id} entrySlug={entrySlug} />}
-              />
-            );
-          }),
-        )}
-        <Route element={<DocsLayout siteAreas={siteAreas} />}>
-          {siteAreas
-            .filter((area) => area.key !== "books" && area.key !== "weekly")
-            .map((area) => (
-              <Route
-                key={area.key}
-                path={`/${area.key}`}
-                element={<AreaPage area={area} />}
-              />
-            ))}
-          {allDocs
-            .filter((doc) => doc.root !== "books" && doc.root !== "weekly")
-            .map((doc) => (
-              <Route
-                key={doc.path}
-                path={doc.path}
-                element={<DocPage path={doc.path} />}
-              />
-            ))}
-        </Route>
-        <Route path="*" element={<NotFoundPage onSearch={openSearch} />} />
-      </Routes>
-      <HomepageFooter />
-      {searchOpen && (
-        <SearchOverlay
-          query={query}
-          setQuery={setQuery}
-          onClose={closeSearch}
+        <Route path="/" element={<Homepage docs={allDocs} base={appBase} />} />
+        <Route
+          path="/about"
+          element={<AboutPage base={appBase} onMiraAvatarError={handleMiraAvatarError} />}
         />
-      )}
+        <Route path="/weekly/*" element={<WeeklyPublication />} />
+        <Route
+          path="/blogs"
+          element={
+            <main className="writing-page">
+              <BlogListPage area={blogs} />
+            </main>
+          }
+        />
+        <Route
+          path="/ideas"
+          element={
+            <Suspense fallback={<main className="writing-page channel">思想星图…</main>}>
+              <Ideas index={catalog} />
+            </Suspense>
+          }
+        />
+        {Object.keys(titles)
+          .filter((path) => path !== "/ideas")
+          .map((path) => (
+            <Route key={path} path={path} element={<Channels path={path} base={appBase} index={catalog} />} />
+          ))}
+        <Route
+          path="*"
+          element={
+            doc ? (
+              book ? (
+                <BookshelfHub key={doc.path} entry={doc} book={book} base={appBase} library={catalog} />
+              ) : (
+                <main className="writing-page">
+                  <ArticlePage
+                    key={doc.path}
+                    doc={doc}
+                    {...(doc.root === "blogs" || doc.root === "weekly"
+                      ? {}
+                      : buildDocumentContext(doc, allDocs))}
+                  />
+                </main>
+              )
+            ) : (
+              <NotFoundPage onSearch={openSearch} />
+            )
+          }
+        />
+      </Routes>
       <PwaUpdatePrompt />
     </>
   );

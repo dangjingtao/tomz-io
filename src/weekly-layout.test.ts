@@ -1,50 +1,56 @@
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { describe, expect, it } from "vitest";
+import { expect, it } from "vitest";
+import { load } from "cheerio";
+import { parseFolioDoc } from "@uichat-mira/folio";
+import { publicDocuments } from "./content/publication";
+import { staticWeeklyArchive, staticReading } from "./publishing/blog";
 
-const weeklyCss = readFileSync(fileURLToPath(new URL("./weekly.css", import.meta.url)), "utf8");
-const indexCss = readFileSync(fileURLToPath(new URL("./weekly-index.css", import.meta.url)), "utf8");
-
-describe("Weekly publication layout contract", () => {
-  it("uses a 1216px publication frame aligned with the PC navigation content", () => {
-    expect(weeklyCss).toMatch(/\.weekly-frame\s*\{width:min\(calc\(100% - 64px\),1216px\)/);
-  });
-
-  it("keeps issue indexes aligned with the desktop chapter sidebar", () => {
-    expect(indexCss).toMatch(/\.weekly-issue-index-layout\s*\{[^}]*grid-template-columns:minmax\(0,800px\) minmax\(220px,260px\);\s*justify-content:space-between/);
-    expect(indexCss).toMatch(/@media\(max-width:920px\)/);
-    expect(indexCss).toMatch(/@media\(min-width:921px\)/);
-    expect(indexCss).toMatch(/\.weekly-index-markdown>ol\{max-width:min\(100%,840px\)/);
-    expect(indexCss).toMatch(/\.weekly-index-markdown>p:has\(>img:only-child\)\{max-width:min\(100%,960px\)/);
-    expect(indexCss).not.toMatch(/\.weekly-index-markdown>p:first-child:has\(>img:only-child\)\{max-width:min\(100%,560px\)/);
-    expect(indexCss).toMatch(/\.weekly-reading-grid\s*\{[^}]*max-width:100%/);
-  });
-
-  it("uses the same reading-link style with and without adjacent source links", () => {
-    // In issue indexes, [阅读全文] and [阅读全文] · [原文] must share one treatment.
-    expect(indexCss).toMatch(/\.weekly-index-markdown>p:has\(>a:first-child\)\{/);
-    expect(indexCss).toMatch(/\.weekly-index-markdown>p:has\(>a:first-child\) a:first-child\{/);
-    expect(indexCss).not.toMatch(/\.weekly-index-markdown>p:has\(>a:only-child\)/);
-  });
-
-  it("keeps the article and desktop TOC columns within the magazine frame", () => {
-    expect(weeklyCss).toMatch(/\.weekly-issue-layout\s*\{[^}]*grid-template-columns:minmax\(0,800px\) minmax\(220px,260px\);\s*justify-content:space-between;gap:clamp\(36px,5vw,72px\)/);
-    expect(weeklyCss).toMatch(/\.weekly-aside\s*\{[^}]*position:sticky;top:88px/);
-  });
-
-  it("keeps article and TOC columns fluid on compact desktop widths", () => {
-    expect(weeklyCss).toMatch(/@media\(min-width:921px\) and \(max-width:1144px\)\{\s*\.weekly-issue-layout\{\s*grid-template-columns:minmax\(0,1fr\) minmax\(220px,260px\)/);
-    expect(indexCss).toMatch(/@media\(min-width:921px\) and \(max-width:1144px\)\{\s*\.weekly-issue-index-layout\{\s*grid-template-columns:minmax\(0,1fr\) minmax\(220px,260px\)/);
-  });
-
-  it("uses a full-height mobile TOC below the site and page navigation", () => {
-    expect(weeklyCss).toMatch(/\.weekly-mobile-subnav\s*\{[^}]*position:sticky;top:64px/);
-    expect(weeklyCss).toMatch(/\.weekly-mobile-subnav-panel\s*\{[^}]*position:fixed;inset:112px 0 0/);
-    expect(weeklyCss).toMatch(/\.weekly-mobile-subnav-panel\[hidden\]\{display:none\}/);
-  });
-
-  it("keeps existing tablet and mobile frame overrides", () => {
-    expect(weeklyCss).toMatch(/@media\(max-width:920px\)\s*\{\s*\.weekly-frame\{width:min\(calc\(100% - 40px\),820px\)\}/);
-    expect(weeklyCss).toMatch(/@media\(max-width:700px\)\s*\{\s*\.weekly-frame\{width:calc\(100% - 32px\)\}/);
-  });
+const issue = "weekly/004/index.md",
+  story = "weekly/004/start.md";
+const sources = [
+  parseFolioDoc(
+    issue,
+    "---\ntitle: 见π 004｜这一期\nauthor: [mira, tomz]\nwrittenBy: mira | tomz\nissue: 4\ncover: /front.webp\n---\n![本期封面](/front.webp)\n\n## 开篇\n\n### [起点](/weekly/004/start)\n\n[阅读全文](/weekly/004/start) · [原文](https://example.org/)",
+  ),
+  parseFolioDoc(
+    story,
+    "---\ntitle: 起点\nauthor: tomz\nwrittenBy: tomz\nissue: 4\n---\n# 起点\n\n## 记忆\n\n### 旧事\n\n不重复标题。",
+  ),
+  parseFolioDoc(
+    "weekly/003/index.md",
+    "---\ntitle: 上期\nissue: 3\nauthor: tomz\nwrittenBy: tomz\ncover: /old.webp\n---\n## 观察",
+  ),
+];
+const docs = publicDocuments(sources, {
+  [issue]: { publishedAt: "2026-09-18" },
+  [story]: { publishedAt: "2026-09-18" },
 });
+it.each(["/", "/tomz-io/"])(
+  "renders the native shelf, issue and article at %s without JavaScript",
+  (base) => {
+    const shelf = load(staticWeeklyArchive(docs, base));
+    expect(shelf(".journal-front").attr("href")).toBe(base + "weekly/004");
+    expect(shelf(".folio-entry-list--shelf a.folio-entry").attr("href")).toBe(base + "weekly/003");
+    expect(shelf(".folio-entry-cover").attr("src")).toBe(base + "old.webp");
+    expect(shelf(".journal-imprint time").attr("datetime")).toBe("2026-09-18");
+    const $ = load(staticReading(docs.find((d) => d.path === "/weekly/004")!, docs, base));
+    expect($("main h1").text()).toBe("这一期");
+    expect(
+      $(".reading-meta a[rel=author]")
+        .map((_, el) => $(el).text())
+        .get(),
+    ).toEqual(["Mira", "Tomz Dang"]);
+    expect($("img[src$='front.webp']")).toHaveLength(1);
+    expect($(".journal-jacket").attr("src")).toBe(base + "front.webp");
+    expect($(".journal-copy h3 a.md-anchor").attr("aria-label")).toBe("链接到 起点");
+    expect($(".folio-article-mobile-toc summary").text()).toBe("本期目录");
+    expect($(".folio-article-layout > .folio-toc .folio-toc__list--nested a").text()).toBe("起点");
+    expect($("[data-article-body] a[href='https://example.org/']").text()).toBe("原文");
+    expect($("[data-article-body] a[href$='/start']").last().attr("href")).toBe(base + "weekly/004/start");
+    const page = load(staticReading(docs.find((d) => d.path.endsWith("/start"))!, docs, base));
+    expect(page("h1")).toHaveLength(1);
+    expect(page(".reading-tools a").attr("href")).toBe(base + "weekly/004#起点");
+    expect(page(".folio-toc__list--nested a")).toHaveLength(2);
+    expect(page(".folio-markdown[data-article-body]").text()).toContain("不重复标题。");
+    expect(page(".reading-cover, .journal-jacket")).toHaveLength(0);
+  },
+);

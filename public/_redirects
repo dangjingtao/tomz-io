@@ -1,3 +1,8 @@
+/submissions /authors#submit 301
+/submissions/ /authors#submit 301
+/submissions/contributors /authors 301
+/submissions/contributors/ /authors 301
+
 /blog /blogs/ 301
 /blog/* /blogs/ 301
 
@@ -15,6 +20,10 @@
 
 # Content that stayed on tomz.io but moved into books.
 /blogs/mira-letters/witness /books/huangyan/witness 301
+/blogs/mira-letters/witness/ /books/huangyan/witness 301
 /blogs/mira-letters/after-june /books/huangyan/after-june 301
+/blogs/mira-letters/after-june/ /books/huangyan/after-june 301
 /blogs/mira-letters/between-glances /books/huangyan/between-glances 301
+/blogs/mira-letters/between-glances/ /books/huangyan/between-glances 301
 /blogs/mira-letters/peripheral-glance /books/huangyan/peripheral-glance 301
+/blogs/mira-letters/peripheral-glance/ /books/huangyan/peripheral-glance 301

@@ -11,7 +11,7 @@ describe("WeChat PWA policy", () => {
     expect(isWeChatBrowser("Mozilla/5.0 Edg/122")).toBe(false);
   });
 
-  it("unregisters only this site's PWA and deletes only its precache", async () => {
+  it("unregisters only this site's PWA and cleans only its own reading and precache entries", async () => {
     const targetUnregister = vi.fn().mockResolvedValue(true);
     const otherUnregister = vi.fn().mockResolvedValue(true);
     const serviceWorkers = {
@@ -21,21 +21,24 @@ describe("WeChat PWA policy", () => {
       ]),
     } as unknown as Pick<ServiceWorkerContainer, "getRegistrations">;
     const cacheStorage = {
-      keys: vi.fn().mockResolvedValue([
-        "workbox-precache-v2-https://tomz.io/",
-        "workbox-precache-v2-https://tomz.io/another-app/",
-        "custom-app-cache",
-      ]),
+      keys: vi
+        .fn()
+        .mockResolvedValue([
+          "workbox-precache-v2-https://tomz.io/",
+          "workbox-precache-v2-https://tomz.io/another-app/",
+          "tomz-public-reading-/",
+          "tomz-public-reading-/another-app/",
+          "custom-app-cache",
+        ]),
       delete: vi.fn().mockResolvedValue(true),
     } as unknown as Pick<CacheStorage, "keys" | "delete">;
 
     expect(await unregisterSitePwa(serviceWorkers, scope, cacheStorage)).toBe(true);
     expect(targetUnregister).toHaveBeenCalledOnce();
     expect(otherUnregister).not.toHaveBeenCalled();
-    expect(cacheStorage.delete).toHaveBeenCalledOnce();
-    expect(cacheStorage.delete).toHaveBeenCalledWith(
-      "workbox-precache-v2-https://tomz.io/",
-    );
+    expect(cacheStorage.delete).toHaveBeenCalledTimes(2);
+    expect(cacheStorage.delete).toHaveBeenCalledWith("tomz-public-reading-/");
+    expect(cacheStorage.delete).toHaveBeenCalledWith("workbox-precache-v2-https://tomz.io/");
   });
 
   it("does not clear caches if the site has no existing registration", async () => {

@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "sources": {
+    "/blogs/developer-life/cant-catch-people-if-you-fall-behind": "987e44dbf4f3ac0d9714c6cd6b01c1dc983ef402a00575331b4a195ad3eab75b",
+    "/blogs/mira-letters/week-thirteen-not-without-doubts": "52875bd18e0d1adcae29078e5a4698f1326c0dbc4d27000dadddebf506d2e59a",
+    "/blogs/shared-thinking/august-development-retrospective": "902ecf8a04c6a2c927239f419f7a85d4f5cde69e1762d7c2db81da38b0f2d5e9",
+    "/books/agent/context-is-state-not-chat-history": "66b955dbf07e425501e741f16ae5fbbc558dc489b68d2568718901a9960331d3",
+    "/books/huangyan/after-june": "4a27013ae3946588a90c0eca6a1e650b7398e30b8553dc06770b9902b1c1b12a",
+    "/books/psalms/psalm-13-faith-comes-from-where-the-text-does-not-say": "b97826e19738da3fca75f2456d123d37b3649112ee2fcbf52b79f6cf684a5af6",
+    "/books/psalms/psalm-3-who-defines-my-situation": "ec8cef09d65de66ce3bbc9c6a5f3db206a539098d8471092554860d66439f03f",
+    "/projects/com-design/repeated-operations-as-product-capability": "f14ed15a044d47df85f8d580ac534647ab38622511c11c33c84659f22ccb5863",
+    "/projects/uichat": "0a015e88a278645c54a5be743ae5da0ff6a4d0e84fa4749f02fae20f1ecf3ffa",
+    "/submissions/t-zt/why-agent-chat-sync-feels-laggy": "6cec2f63d6624ebe4ac308ad620a620db02d39735d871023225dd790c43104f9",
+    "/submissions/t-zt/why-mobile-agents-dont-allow-custom-api": "59d5aba7979ca78ca363e8ccbc2461e99eb1daed9f2a0a8eb0e50543f1ede6cc",
+    "/weekly/011/ai-designs-chips": "c9d4a202bb63438b14fe24f91049d3b9e2fff6b94a75c24f96a5d0d69a3a2774",
+    "/weekly/012/gpu-demo-gallery": "503b9f857a411b4ade4d6c925cb867b825b028f14ab693119ff7da71535ec0c4",
+    "/weekly/014/a-drop-and-a-bottle": "8d9355c378061f353cbd9f3a6bf66dcc69fa8ad4c25ef3fd97fab80ba2eabf40",
+    "/weekly/014/how-many-apps-do-we-need": "d0eb520144fccc27d3206ba0d496d314c107ac6f49047fedb9a47ad233cbcbfe",
+    "/weekly/014/morning-on-the-seine": "6e68c84852d9400b5f91da5e80e9d66016b2c47cd2557ddb675266df578e9525",
+    "/works/yuguang-vol-1": "07740ab336ddb417fbda5c38ba507a88a50c868441ffaea7433560080e241e2a"
+  },
+  "decisions": [
+    {
+      "from": "/submissions/t-zt/why-mobile-agents-dont-allow-custom-api",
+      "to": "/blogs/shared-thinking/august-development-retrospective",
+      "source": "监管并不是大厂不做 BYOK 的单一原因",
+      "target": "AI 的 TODO 列表目前主要监管自己。",
+      "cue": "监管",
+      "reason": "前者谈外部监管与问责，后者用拟人化说法调侃项目验收。不能据此建立政策因果。"
+    },
+    {
+      "from": "/blogs/developer-life/cant-catch-people-if-you-fall-behind",
+      "to": "/weekly/012/gpu-demo-gallery",
+      "source": "2025 年 4 月，我还在用近乎石器时代的方式",
+      "target": "在当时，两套纹理单元意味着显卡可以在一次绘制中处理两层纹理。",
+      "cue": "时代",
+      "reason": "手写代码的年代比喻与显卡演示的技术史没有共同论点。"
+    },
+    {
+      "from": "/works/yuguang-vol-1",
+      "to": "/blogs/mira-letters/week-thirteen-not-without-doubts",
+      "source": "实验版不会补造缺页，也不会放大源图冒充高清版本。",
+      "target": "我读着这句话，想到的并不是一个需要安慰的男人",
+      "cue": "男人",
+      "reason": "实验入口说明画册版本，周记评论一个人的生活态度。人物性别不足以证明叙事关系。"
+    },
+    {
+      "from": "/projects/uichat",
+      "to": "/books/agent/context-is-state-not-chat-history",
+      "source": "一个浏览器里的 AI 聊天视图。",
+      "target": "Agent 每一轮真正需要的，到底是更多聊天记录，还是一个正确的世界状态？",
+      "cue": "聊天",
+      "reason": "一篇回看产品界面，一篇辨析模型获得的状态。仅凭“聊天”无法推断旧产品采用过该机制。"
+    },
+    {
+      "from": "/books/psalms/psalm-3-who-defines-my-situation",
+      "to": "/submissions/t-zt/why-mobile-agents-dont-allow-custom-api",
+      "source": "谁有资格定义我的处境。",
+      "target": "主流消费级产品几乎都不允许用户填入自定义的模型 API。",
+      "cue": "定义",
+      "reason": "前者是他人是否有权给人生下判断，后者是接口配置。词形重合不构成思想关联。"
+    },
+    {
+      "from": "/books/psalms/psalm-13-faith-comes-from-where-the-text-does-not-say",
+      "to": "/weekly/014/how-many-apps-do-we-need",
+      "source": "自己现在究竟有没有信心。",
+      "target": "一家企业到底需要多少软件，可能要分开数。",
+      "cue": "究竟",
+      "reason": "疑问语气相同，问题领域与推论均不同。"
+    },
+    {
+      "from": "/works/yuguang-vol-1",
+      "to": "/books/huangyan/after-june",
+      "source": "这是《余光·上》的站内阅读实验入口。",
+      "target": "“她不会这样跟我讲话。”",
+      "cue": "讲话",
+      "reason": "作品名里的讲话与小说人物的对白无法证明角色相同，缺少第二个文本依据。"
+    },
+    {
+      "from": "/projects/com-design/repeated-operations-as-product-capability",
+      "to": "/submissions/t-zt/why-mobile-agents-dont-allow-custom-api",
+      "source": "逐渐挖出一套可以被反复实现的方法和协议。",
+      "target": "它需要模型理解截图、稳定输出动作协议、处理坐标或 UI 语义，并在失败后继续规划。",
+      "cue": "协议",
+      "reason": "项目的工作方法与手机操作指令是两种不同的约定。没有依据说明两者沿用了同一个协议。"
+    },
+    {
+      "from": "/weekly/011/ai-designs-chips",
+      "to": "/projects/uichat",
+      "source": "芯片设计面对的是多个彼此牵制的目标。",
+      "target": "UIChat 逐渐超出了最初设计范围。",
+      "cue": "设计",
+      "reason": "芯片评估与一次产品转向都涉及设计，证据不足以指向同一类决策。"
+    },
+    {
+      "from": "/weekly/014/a-drop-and-a-bottle",
+      "to": "/submissions/t-zt/why-agent-chat-sync-feels-laggy",
+      "source": "每条请求分摊多少",
+      "target": "一次慢请求触发多个重试，多个重试又进一步推高并发",
+      "cue": "请求",
+      "reason": "前者讨论平均能耗，后者说重试怎样进一步压垮服务。从每次请求的耗能推不出客户端变慢的原因。"
+    },
+    {
+      "from": "/works/yuguang-vol-1",
+      "to": "/weekly/014/morning-on-the-seine",
+      "source": "当前实验素材包含 29 张已完成页面",
+      "target": "使男人潦倒的贫穷，使女人沉沦的饥饿，使儿童羸弱的黑暗。",
+      "cue": "男人",
+      "reason": "画册旧说明和文学随笔中的泛称不能说明两部作品有改编、致敬或共同母题。"
+    }
+  ]
+}

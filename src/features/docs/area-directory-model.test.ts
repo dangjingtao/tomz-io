@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import type { Doc } from "../../content/mira-docs-adapter";
+import type { Doc } from "../../content/publication-data";
 import type { SiteArea } from "../../types/site";
 
-vi.mock("../../content/mira-docs-adapter", () => ({
+vi.mock("../../content/publication-data", () => ({
   compareDocs: (
     left: { order: number; directory: string; path: string },
     right: { order: number; directory: string; path: string },
@@ -23,7 +23,7 @@ function doc(overrides: Partial<Doc>): Doc {
     description: "",
     group: "文档",
     order: 1,
-    source: "",
+    body: "",
     headings: [],
     ...overrides,
   } as Doc;
