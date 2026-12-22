@@ -248,7 +248,7 @@ export function Channels({ index, path, base }: Props) {
             </div>
             <h1>作者名录</h1>
           </div>
-          <Link to="#submit">如何投稿 ↓</Link>
+          <Link to="/authors#submit">如何投稿 ↓</Link>
         </header>
       )}
       {(selected ? [selected] : index.authors.filter((a) => a.profile.listed !== false)).map((a) => (

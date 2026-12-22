@@ -42,6 +42,7 @@ for (const { index } of publications) {
   originals.set(path, byline);
 }
 const authors = page("/authors");
+assert.deepEqual(links(authors, 'main a[href$="#submit"]'), [base + "/authors#submit"]);
 const profiles = links(authors, ".writer h2 a");
 assert(profiles.includes(base + "/authors/musi"));
 assert(profiles.includes(base + "/submissions/t-zt"));

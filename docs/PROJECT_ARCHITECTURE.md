@@ -66,7 +66,7 @@ Tomz / Mira 的持续写作。Blog Group 是正文自身的一级内容性质。
 | 标题与正文 | 宋体标题、无衬线正文。长文 18px、行高 2，单期导读 17px、行高 2 | 长文 17px、行高 1.95，导读 16px。博客居中起题，杂志左对齐 |
 | 层级与交互 | 桌面单期用线分栏目，篇目用留白。历期相邻板块只保留一道分隔。陶土色标出期号、阅读入口和当前项，键盘焦点留轮廓 | 使用相同颜色变量。深色模式提高强调色亮度，减少动态效果时关闭封面浮动 |
 
-字号与宽度的实际值由 `src/homepage.css`、`src/blog-list.css`、`src/features/blog/reading.css`、`src/weekly.css` 维护。杂志正文标题与引文额外用字单独分片，不加入博客的常用字分片。
+字号与宽度的实际值由 `src/homepage.css`、`src/blog-list.css`、`src/features/blog/reading.css`、`src/weekly.css` 维护。杂志和博客共用全站在线字体。
 
 ### submissions
 
