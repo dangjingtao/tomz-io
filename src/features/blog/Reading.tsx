@@ -42,7 +42,7 @@ function parentOf(doc: Doc, search: string) {
   if (doc.root === "blogs") return { path: "/blogs" + search, label: "博客" };
   const parts = doc.path.split("/").filter(Boolean);
   if (parts.length === 1) return { path: "/", label: "首页" };
-  if (parts.length === 2) return { path: "/submissions", label: "投稿" };
+  if (parts.length === 2) return { path: "/authors", label: "作者名录" };
   return { path: "/submissions/" + parts[1], label: parts[1] };
 }
 

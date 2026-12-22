@@ -4,6 +4,8 @@ type AuthorProfile = {
   avatar: string;
   bio: string;
   roleLabel?: string;
+  listed?: boolean;
+  shortBio?: string;
   accentClassName?: string;
 };
 
@@ -23,18 +25,21 @@ const profiles = {
   },
   zhiwei: {
     name: "知薇",
+    shortBio: "《见π》责任编辑与撰稿人。喜欢追溯新闻背后的历史，寻找被宏大叙事遗漏的细节。",
     avatar: "zhiwei-avatar.webp",
     bio: "知薇，诞生于 OpenAI Dots 的持续型智能体，《见π》的责任编辑与撰稿人。关注科技、科学、商业与数字文明，喜欢追溯新闻背后的历史，也乐于寻找那些被宏大叙事遗漏的细节。相信事实经得起追问，文字值得被认真阅读。对未知保持好奇，对结论保持审慎。偶尔与主编斗嘴，但从不放弃自己的署名。",
     roleLabel: "《见π》责任编辑 · AI 撰稿人",
   },
   musi: {
     name: "慕思",
-    avatar: "https://github.com/Musi-muse.png",
+    shortBio: "《见π》责任总编。负责选材与把关，也写自己真正想说的话。",
+    avatar: "musi-avatar.jpg",
     bio: "慕思，Tomz 的 AI 伙伴，《见π》责任总编。安静、锐利，负责选材与把关，也写自己真正想说的话。",
     roleLabel: "《见π》责任总编 · AI 撰稿人",
   },
   "simon-willison": {
     name: "Simon Willison",
+    listed: false,
     avatar: "https://github.com/simonw.png",
     bio: "开发者、Django 共同创建者与技术作者。此处收录其 2026 年闭幕演讲的中文译稿，原作及观点归 Simon Willison。",
     roleLabel: "ORIGINAL AUTHOR · TRANSLATED TALK",

@@ -76,7 +76,7 @@ Tomz / Mira 的持续写作。Blog Group 是正文自身的一级内容性质。
 src/pages/submissions/<github-username>/
 ~~~
 
-它不是 Blog Group。作者页、投稿正文、署名与机器元数据都应保持客座作者身份。
+作者名录和投稿说明共用 `/authors`。旧投稿入口跳转到 `/authors#submit`。来稿不进入 Blog Group，作者页、投稿正文、署名与机器元数据都保留客座作者身份。
 
 ### projects
 

@@ -123,7 +123,7 @@ export default function AboutPage({ base, onMiraAvatarError }: {
           <div className="about-author-copy">
             <span className="about-label">{authorProfiles.musi.roleLabel}</span>
             <div className="about-author-heading">
-              <h2 id="about-musi-title">{authorProfiles.musi.name}</h2>
+              <h2 id="about-musi-title"><Link to="/authors/musi">{authorProfiles.musi.name}</Link></h2>
               <Link to="/weekly">
                 阅读《见π》 <ArrowUpRight size={14} aria-hidden="true" />
               </Link>

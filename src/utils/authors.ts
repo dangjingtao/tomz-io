@@ -45,10 +45,11 @@ export function getDocSignature(doc: Doc, base = "/") {
       accentClassName: "is-mira",
     };
   }
-  if (authors[0] === "zhiwei") {
+  if (authors[0] === "zhiwei" || authors[0] === "musi") {
+    const profile = authorProfiles[authors[0]];
     return {
-      title: authorProfiles.zhiwei.name,
-      body: authorProfiles.zhiwei.bio,
+      title: profile.name,
+      body: profile.bio,
       links: [{ label: "阅读《见π》 →", href: docHref("/weekly") }],
       showKicker: true,
       accentClassName: "",

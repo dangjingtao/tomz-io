@@ -37,14 +37,7 @@ export function wrapPage(body: string, pathname: string, base: string, docs: Fol
     };
   });
   const about = [
-    { label: "作者名录", href: "/authors", group: "作者", description: "按署名查找作品" },
-    {
-      label: "客座作者",
-      href: "/submissions/contributors",
-      group: "作者",
-      description: "作者介绍与已发表的文章",
-    },
-    { label: "投稿", href: "/submissions", group: "参与", description: "投稿方式、署名与编辑规则" },
+    { label: "作者与投稿", href: "/authors", description: "按作者读作品，了解如何投稿" },
   ];
   const menus = {
     blogs: {
@@ -62,7 +55,7 @@ export function wrapPage(body: string, pathname: string, base: string, docs: Fol
         eyebrow: "ABOUT",
         title: "关于 Tomz.io",
         overviewLabel: "关于 Tomz.io",
-        description: "认识 Tomz、Mira 与知薇。",
+        description: "认识 Tomz、Mira、慕思和知薇。",
       },
       activeMatch: ["/submissions", "/authors"],
       children: about,

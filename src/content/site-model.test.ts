@@ -45,7 +45,10 @@ describe("site model", () => {
     expect(links.map((_, el) => $(el).find("a").first().attr("href")).get()).toEqual(
       ["blogs", "weekly", "works", "projects", "books", "about"].map((path) => appBase + path),
     );
-    expect($(".folio-mobile-panel a[href='/tomz-io/submissions']").length).toBe(1);
+    for (const nav of [".folio-desktop-nav", ".folio-mobile-panel"]) {
+      expect($(nav).find("a[href='/tomz-io/authors']").text()).toContain("作者与投稿");
+      expect($(nav).find("a[href^='/tomz-io/submissions']")).toHaveLength(0);
+    }
   });
 
   it("counts only public blog groups and shows a single archive entry", () => {
@@ -81,9 +84,9 @@ describe("site model", () => {
         $(selector)
           .map((_, el) => $(el).text())
           .get(),
-      ).toEqual(["对话与书信", "独立写作", "作者", "参与"]);
+      ).toEqual(["对话与书信", "独立写作"]);
     }
-    expect($(".folio-nav-menu__entry small")).toHaveLength(6);
+    expect($(".folio-nav-menu__entry small")).toHaveLength(4);
     expect($(".folio-nav-menu__entry[href$=authors]")).toHaveLength(1);
   });
 });

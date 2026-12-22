@@ -134,6 +134,32 @@
 .writer p {
   max-width: 38em;
 }
+.writers {
+  max-width: 810px;
+}
+.writers .writer {
+  align-items: center;
+  gap: clamp(18px, 4vw, 42px);
+  padding-block: clamp(24px, 3.5vw, 36px);
+}
+.writers .writer p {
+  margin-block: 8px 12px;
+}
+.writers .submission {
+  border-top: 1px solid var(--hairline);
+  padding-top: 40px;
+  line-height: 1.9;
+}
+.submission details {
+  margin-top: 24px;
+}
+.submission summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+.submission details a {
+  color: var(--copper);
+}
 .channel-entries {
   list-style: none;
   padding: 0;
@@ -332,7 +358,8 @@
     gap: 22px;
     align-items: start;
   }
-  .writer {
+  .writers .writer {
+    align-items: start;
     grid-template-columns: 58px minmax(0, 1fr);
     gap: 18px;
   }

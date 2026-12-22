@@ -1,3 +1,8 @@
+/submissions /authors#submit 301
+/submissions/ /authors#submit 301
+/submissions/contributors /authors 301
+/submissions/contributors/ /authors 301
+
 /blog /blogs/ 301
 /blog/* /blogs/ 301
 

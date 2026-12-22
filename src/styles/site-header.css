@@ -45,6 +45,7 @@ html.folio-scope[data-theme] {
 }
 /* Short Chinese labels need room for both of Folio's 14rem columns. */
 .folio-scope .folio-nav-menu__panel { width: 40rem; }
+.folio-scope .folio-nav-menu__panel:has(.folio-nav-menu__group:only-child) { width: 23rem; }
 .folio-scope .folio-nav-menu__head > a {
   padding: 4px 0;
   font: 600 21px/1.4 var(--font-display);

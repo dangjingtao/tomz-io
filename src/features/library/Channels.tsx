@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { folioStaticHref } from "@uichat-mira/folio";
+import { submission } from "./submission";
+import { FolioMarkdown, folioStaticHref } from "@uichat-mira/folio";
 import type { ReactNode } from "react";
 import { archives, type Library } from "../../content/library";
 import { type Doc } from "../../content/publication";
@@ -249,10 +250,10 @@ export function Channels({ index, path, base }: Props) {
             </div>
             <h1>作者名录</h1>
           </div>
-          <Link to="/submissions">投稿 ↗</Link>
+          <Link to="#submit">如何投稿 ↓</Link>
         </header>
       )}
-      {(selected ? [selected] : index.authors).map((a) => (
+      {(selected ? [selected] : index.authors.filter((a) => a.profile.listed !== false)).map((a) => (
         <article className="writer" key={a.id}>
           <img src={resolveAuthorAvatar(a.profile.avatar, base)} alt="" width="96" height="96" />
           <div>
@@ -263,7 +264,7 @@ export function Channels({ index, path, base }: Props) {
                 <Link to={a.href}>{a.label}</Link>
               </h2>
             )}
-            <p>{a.profile.bio}</p>
+            <p>{selected ? a.profile.bio : a.profile.shortBio ?? a.profile.bio}</p>
             {!selected && (
               <Link className="begin" to={a.href}>
                 {a.entries.length} 篇作品 →
@@ -272,7 +273,21 @@ export function Channels({ index, path, base }: Props) {
           </div>
         </article>
       ))}
-      {selected && <Entries items={selected.entries} />}
+      {selected ? (
+        <Entries items={selected.entries} />
+      ) : (
+        <section id="submit" className="submission" aria-labelledby="submit-title">
+          <h2 id="submit-title">投稿</h2>
+          <p>
+            欢迎写下你的亲历和判断。在投稿目录下用你的 GitHub 用户名建一个文件夹，放入稿件并提交 Pull Request。刊出时保留你的署名。
+          </p>
+          <a className="begin" href="https://github.com/dangjingtao/tomz-io/tree/main/src/pages/submissions">去 GitHub 投稿 ↗</a>
+          <details>
+            <summary>Tomz 的投稿说明</summary>
+            <FolioMarkdown as="div" source={submission} options={{ staticBase: base }} />
+          </details>
+        </section>
+      )}
     </main>
   );
 }

@@ -109,7 +109,8 @@ if (existsSync(aboutFile)) {
   if (!/<h1[^>]*>你好，我是 Tomz。<\/h1>/.test(aboutHtml) ||
       !aboutHtml.includes(`<link rel="canonical" href="${routeUrl("/about")}">`) ||
       !aboutHtml.includes("慕思") ||
-      !aboutHtml.includes("https://github.com/Musi-muse.png") ||
+      !aboutHtml.includes(`src="${expectedBase}/musi-avatar.jpg"`) ||
+      !aboutHtml.includes(`href="${expectedBase}/authors/musi"`) ||
       !aboutHtml.includes("知薇") ||
       !aboutHtml.includes(`src="${expectedBase}/zhiwei-avatar.webp"`) ||
       !aboutHtml.includes(`href="${expectedBase}/weekly"`)) {

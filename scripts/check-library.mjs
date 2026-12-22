@@ -29,11 +29,26 @@ for (const { index } of publications) {
   );
   const byline = names.map((id) => base + (id === "t-zt" ? "/submissions/" : "/authors/") + id);
   assert.deepEqual(links($, "main .reading-authors:first a"), byline, path);
+  const credits = $("main .reading-authors:first a").map((_, el) => $(el).text().trim()).get();
+  const schema = $('script[type="application/ld+json"]')
+    .map((_, el) => JSON.parse($(el).text()).author)
+    .get();
+  assert.deepEqual(schema.map((author) => author.name), credits, path);
+  const authorMeta = $('meta[name="author"]').attr("content");
+  if (authorMeta) assert.equal(authorMeta, credits.join(" × "), path);
   originals.set(path, byline);
 }
 const authors = page("/authors");
 const profiles = links(authors, ".writer h2 a");
-for (const href of profiles) {
+assert(profiles.includes(base + "/authors/musi"));
+assert(profiles.includes(base + "/submissions/t-zt"));
+assert(!profiles.includes(base + "/authors/simon-willison"));
+assert.equal(authors("#submit details").length, 1);
+assert(links(authors, "#submit > a").includes("https://github.com/dangjingtao/tomz-io/tree/main/src/pages/submissions"));
+// A translated work keeps its original byline even when the speaker is unlisted.
+const bylines = new Set([...originals.values()].flat());
+for (const href of bylines) {
+  if (href !== base + "/authors/simon-willison") assert(profiles.includes(href), href);
   if (href === base + "/submissions/t-zt") continue;
   const profile = page(href.slice(base.length));
   const expected = [...originals]
@@ -75,7 +90,7 @@ for (const path of ["/archive", "/ideas"]) {
     else
       assert(
         originals.has(url) ||
-          profiles.includes(url) ||
+          bylines.has(url) ||
           url === base + "/ideas" ||
           url === base + "/archive" ||
           url === base + "/submissions/t-zt",

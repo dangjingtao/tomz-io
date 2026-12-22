@@ -90,7 +90,10 @@ try {
       "/projects",
       "/works",
       "/books",
-      "/submissions",
+      "/weekly/015",
+      "/authors",
+      "/authors/musi",
+      "/submissions/t-zt",
       "/about",
     ]) {
       const res = await page.goto(url + path);
@@ -119,11 +122,16 @@ try {
             box.x <= center && center <= box.x + box.width && box.y >= button.y + button.height,
             JSON.stringify({ desktopWidth, button, box }),
           );
-          const groups = panel.locator(".folio-nav-menu__group");
-          assert.equal(await groups.count(), 2);
-          const left = await groups.first().boundingBox();
-          const right = await groups.last().boundingBox();
-          assert(left && right && left.y === right.y && left.x + left.width <= right.x);
+          if (await panel.locator('a[href$="/authors"]').count()) {
+            assert.equal(await panel.locator(".folio-nav-menu__entry").count(), 1);
+            await panel.getByRole("link", { name: /作者与投稿/ }).waitFor({ state: "visible" });
+          } else {
+            const groups = panel.locator(".folio-nav-menu__group");
+            assert.equal(await groups.count(), 2);
+            const left = await groups.first().boundingBox();
+            const right = await groups.last().boundingBox();
+            assert(left && right && left.y === right.y && left.x + left.width <= right.x);
+          }
           await page.keyboard.press("Escape");
           assert.equal(await header.locator("details[open]").count(), 0);
           assert(await panel.isHidden());
@@ -137,7 +145,12 @@ try {
       for (const group of await mobileGroups.all()) {
         const summary = group.locator("summary");
         await summary.click();
-        assert.equal(await group.locator(".folio-mobile-group__label:visible").count(), 2);
+        if (await group.locator('a[href$="/authors"]').count()) {
+          await group.getByRole("link", { name: /作者与投稿/ }).waitFor({ state: "visible" });
+          assert.equal(await group.locator('a[href*="/submissions"]').count(), 0);
+        } else {
+          assert.equal(await group.locator(".folio-mobile-group__label:visible").count(), 2);
+        }
         await summary.click();
       }
       await header.locator("[data-folio-action=search]:visible").click();
@@ -170,6 +183,15 @@ try {
   assert(await groups.last().evaluate((el) => el.open));
   await mobile.keyboard.press("Escape");
   assert.equal(await mobile.locator(".folio-mobile-group[open]").count(), 0);
+  await mobile.goto(url + "/authors");
+  await mobile.locator(".writing-head a").tap();
+  await mobile.waitForURL(/\/authors#submit$/);
+  await mobile.locator("#submit summary").tap();
+  await mobile.locator("#submit details[open] a").first().waitFor();
+  await mobile.locator('.writer h2 a[href$="/authors/musi"]').tap();
+  await mobile.waitForURL(/\/authors\/musi$/);
+  await mobile.getByRole("heading", { level: 1, name: "慕思", exact: true }).waitFor();
+  await mobile.locator('main a[href$="/weekly/015"]').first().waitFor();
   await mobile.goto(url + "/");
   const filters = mobile.locator(".library-home .filters");
   await filters.locator("button").first().waitFor();
