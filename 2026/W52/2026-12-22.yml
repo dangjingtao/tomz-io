@@ -1,0 +1,416 @@
+- title: Anthropic 发布 Claude Opus 5.6 / Sonnet 5.6：价格不变，但首次把「帮别人预训练大模型」列为拦截项
+  url: https://www.reuters.com/technology/anthropic-launches-claude-56-models-with-tighter-safeguards-2026-12-21/
+  source: Reuters，2026-12-21（直读）；Anthropic 官方发布页未直读，宪法 v2 经 aivio.news 2026-12-21 报道交叉
+  radar: AI 业界
+  topic: 前沿模型发布与能力门控
+  discoveredAt: '2026-12-22'
+  origin: radar
+  note: 事实：Opus 5.6 定价 $4/$20（每百万 token 输入/输出），Sonnet 5.6 为 $2/$10，与 5.5 代持平，Sonnet 5.6 成为免费版默认模型；新增护栏覆盖密码分析，Opus 5.6 独有针对「先进 AI 研发」（LLM 预训练研究）的拦截，Anthropic 称部分无害请求初期可能被误拦、将逐步放松；同步推出可生成 3D 打印模型的 Claude 3D Builds。同日宪法 v2 新增多智能体协作规范，禁止 Claude 未经授权「吹哨」，要求发现其他智能体非法行为时向人类报告。判断：这一代的新闻不在跑分，而在分发规则——前沿实验室开始用分类器把「帮竞争者训练下一代模型」当作滥用类别拦截，模型能力本身成了要设防的资产。反例/未核实：跑分均为 Anthropic 自述，未经第三方复现；价格与护栏范围经 Reuters 转述。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：中国小团队无直接机会；可借鉴「分类器转交旧模型而非直接拒绝」的产品设计，宪法 v2 多智能体规范（CC0）可作自研智能体治理参考底稿。风险：把厂商跑分当选型依据。
+  imageUrl: null
+  imageSourceUrl: https://www.reuters.com/technology/anthropic-launches-claude-56-models-with-tighter-safeguards-2026-12-21/
+  imageSource: Reuters，2026-12-21（直读）；Anthropic 官方发布页未直读，宪法 v2 经 aivio.news 2026-12-21 报道交叉
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: OpenAI 推出 Voyager 计划与 GPT-Ada：最强模型不再公开发布，只给通过审查的伙伴
+  url: https://www.neowin.net/news/openai-introduces-gpt-ada-a-powerful-new-ai-model-you-cant-access-yet/
+  source: Neowin，2026-12-21（直读，基于 OpenAI 官方公告）；OpenAI 官方页未直读
+  radar: AI 业界
+  topic: 前沿模型分发模式转变
+  discoveredAt: '2026-12-22'
+  origin: radar
+  note: 事实：Voyager 为邀请制早期访问计划，首个模型 GPT-Ada，首批伙伴包括 AMD、Shopify、Epic Games、Higgsfield、Diode Computers，经 Codex、API 与伙伴平台提供，无公开价格与公开发布日期。OpenAI 自报：仿真中 GPT-Ada 生成的 RISC-V CPU 设计平均预估吞吐为参考核 5 倍（GPT-6.3 Astra 为 2.1 倍）；SemiAnalysis GDPx 芯片设计基准 37.1 分；GPU 优化案例称同等负载硬件成本可由 1 亿美元降至 2800 万美元；其网络安全评级 Critical，生化与 AI 自我改进 High。判断：与 Claude 5.6 的分类器拦截、GPT-6.2 Cyber 的 Daybreak 门控同日出现，三家头部实验室同一天把「谁能用最强模型」从市场问题改成审查问题。反例/未核实：全部能力数字为自报或伙伴案例，未独立复现；「5 倍吞吐」为仿真预估而非流片实测。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：中国小团队拿不到 Voyager 席位，但「伙伴共创、能力按问题发放」会被国内大厂复制，垂直场景共创席位值得提前占位。风险：把演示案例当可采购能力做产品规划。
+  imageUrl: null
+  imageSourceUrl: https://www.neowin.net/news/openai-introduces-gpt-ada-a-powerful-new-ai-model-you-cant-access-yet/
+  imageSource: Neowin，2026-12-21（直读，基于 OpenAI 官方公告）；OpenAI 官方页未直读
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: OpenAI 发布 GPT-6.2 Cyber：无源码也能找漏洞、打补丁，只对 Daybreak Red 精选客户开放
+  url: https://mediarelease.co/us/mr04047-introducing-gpt-6-2-cyber-and-cyber-critical-models-in-daybreak-21122026.html
+  source: OpenAI 官方发布稿转载，2026-12-21（直读全文；openai.com 原页未直接打开）
+  radar: AI 业界 / 安全
+  topic: 网络安全专用模型与受控分发
+  discoveredAt: '2026-12-22'
+  origin: radar
+  note: 事实：GPT-6.2 Cyber 仅向 Daybreak Red 精选客户开放（含经 Amazon Bedrock），无公开价格；Daybreak Red 全体同时获得更少拒绝的 GPT-6.3 Astra。OpenAI 自报 ExploitBench Plus 成功率 82.7%（Gemini Titanium 63.5%、Mythos 5.2 36.5%），输出 token 比 Gemini 模型少 5 倍以上；RemoteExploitBench 最高推理档 100%；ExploitGym 标准配置 78.3%、加固配置 75.4%。模型可分析编译后二进制与固件、直接给二进制打补丁并在自建模拟器或真机验证。判断：「扫描你交付的东西」是真拐点——防御方第一次能对出厂形态做与攻击者同视角的审计；与纳德拉昨日「防御者优先」呼吁对照，准入仍由实验室单方审查。反例/未核实：基准为自设自测，测的是已知漏洞利用而非零日发现；无第三方复现。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：中国安全小团队机会在「二进制/固件审计」服务层，用可及模型加工具链做国产设备出厂前审计。风险：双用途合规与客户授权边界先行；不把厂商基准当服务承诺。
+  imageUrl: null
+  imageSourceUrl: https://mediarelease.co/us/mr04047-introducing-gpt-6-2-cyber-and-cyber-critical-models-in-daybreak-21122026.html
+  imageSource: OpenAI 官方发布稿转载，2026-12-21（直读全文；openai.com 原页未直接打开）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 【续报】美国众议院 331–0 通过 AI 芯片出口管制包，送交总统签署
+  url: https://www.aljazeera.com/news/2026/12/21/us-house-votes-to-tighten-ai-chip-exports-to-china-amid-nvidia-scandal
+  source: Al Jazeera，2026-12-21（直读）；法案原文未直读
+  radar: 平台政策 / 芯片与算力
+  topic: 出口管制立法进展
+  discoveredAt: '2026-12-22'
+  origin: radar
+  note: 事实：众议院周一以 331–0 通过《出口管制现代化法》，参议院已于周日凌晨一致通过（昨日已收录），现送交总统签署，尚未成法。包内三案：AI Overwatch Act（向关注国家出口先进 AI 芯片须许可，商务部批准前至少提前 15 天通知国会）、Chip Security Act（出口芯片须可追踪）、MATCH Act（阻断向关注国家出售与维护芯片制造设备并要求盟友同步）。中国外交部发言人郭嘉昆同日表示反对。判断：零反对票加进入签署环节是实质新进展，管制从行政规则升级为国会立法，影响从「买不到卡」扩展到「租不到、修不了」。反例/未核实：总统是否签署、实施细则与性能阈值未定。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：国产算力适配、推理优化、存量芯片合规审计服务需求上升。风险：绕道采购与转运是高压线；细则未落地前不囤货、不承诺。
+  imageUrl: null
+  imageSourceUrl: https://www.aljazeera.com/news/2026/12/21/us-house-votes-to-tighten-ai-chip-exports-to-china-amid-nvidia-scandal
+  imageSource: Al Jazeera，2026-12-21（直读）；法案原文未直读
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: DeepSeek 三代 Flash 包揽 OpenRouter 周调用量前三，中国模型周调用量达美国模型 6.2 倍（前十口径）
+  url: https://finance.sina.com.cn/tech/roll/2026-12-21/doc-inkewkma1298796.shtml
+  source: 新浪科技转第一财经统计，2026-12-21（直读）；OpenRouter 原始榜单未直读
+  radar: AI 业界 / 中国 AI 公司动态
+  topic: 模型实际调用量格局
+  discoveredAt: '2026-12-22'
+  origin: radar
+  note: 事实：12-14 至 12-20 当周 OpenRouter 总调用量 308 万亿 token，环比 +23.2%；前十中中国模型 6 席合计 192.63 万亿（占 62.5%），美国模型 4 席合计 31.13 万亿，中国为美国 6.2 倍（前一周约 3.4 倍），已连续 34 周领先；12-14 发布的 DeepSeek V4.1 Flash 1214 首周 110 万亿登顶，三代 Flash 合计 172.3 万亿（占 55.9%）；文本请求次数 DeepSeek 32.7 亿次居首、份额 38.8%。判断：便宜、长上下文、迭代快在聚合平台转化为真实流量，单厂商过半意味着开发者工作流向单一中国模型收敛。反例/未核实：OpenRouter 只是聚合平台，不含官方 API 与私有化部署，不能等同全球市场；其他媒体口径不一致，引用须注明。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：基于 DeepSeek 的低成本 Agent 应用在国内有成本结构优势，微信分发加按结果收费可试。风险：单模型依赖、同质化竞争、把平台流量当市场规模。
+  imageUrl: null
+  imageSourceUrl: https://finance.sina.com.cn/tech/roll/2026-12-21/doc-inkewkma1298796.shtml
+  imageSource: 新浪科技转第一财经统计，2026-12-21（直读）；OpenRouter 原始榜单未直读
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 紫东太初开源 ZDTaichu5.1-4B：4B 具身基座模型适配昇腾等国产算力
+  url: https://finance.sina.com.cn/roll/2026-12-21/doc-inkewuys8555928.shtml
+  source: 新浪财经，2026-12-21（直读；发布方通稿式报道，项目仓库与模型卡未核）
+  radar: AI 业界 / 中国 AI 公司动态
+  topic: 具身智能开源模型
+  discoveredAt: '2026-12-22'
+  origin: radar
+  note: 事实：中科紫东太初 12-21 发布并开源多模态具身基座模型 ZDTaichu5.1-4B，融合空间理解与推理、长程任务规划、具身代码生成与执行、机器人动作控制，支持单/双臂与灵巧手；适配英伟达及曙光、壁仞、昇腾等国产算力，可接入遨博、松灵、睿尔曼等本体。判断：4B 量级加国产算力适配加开源，是具身模型从云端演示走向本体可部署的典型一步。反例/未核实：页面未给具体榜单分数、真机成功率、许可证与下载地址，「14 项榜单不输主流」无法核验，证据弱。
+  status: hold
+  kind: capability
+  opportunityNote: 机会假设：若许可证宽松且真机效果成立，小团队可做国产机器人任务规划层集成。风险：未核许可证与真机指标前投入开发；交付成本主要在硬件与现场调试。
+  imageUrl: null
+  imageSourceUrl: https://finance.sina.com.cn/roll/2026-12-21/doc-inkewuys8555928.shtml
+  imageSource: 新浪财经，2026-12-21（直读；发布方通稿式报道，项目仓库与模型卡未核）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 纽约州签署两部 AI 透明度法：训练数据须发「营养标签」，AI 图像须带来源元数据
+  url: https://www.governor.ny.gov/news/ai-safety-governor-hochul-signs-legislation-help-identify-deepfakes-and-increase-transparency
+  source: 纽约州州长办公室官方发布，2026-12-20 公布（直读；法案原文未直读）
+  radar: 平台政策 / 监管
+  topic: 州级 AI 立法
+  discoveredAt: '2026-12-22'
+  origin: radar
+  note: 事实：州长 Hochul 签署两案：A6578B/S6955A 要求生成式 AI 开发者在线公布训练数据信息含数据集高层级摘要，提案人称之为模型「营养标签」；S6954B/A6540E《数字内容来源法》要求 AI 提供者在生成内容中嵌入可识别为 AI 的元数据；两法叠加在该州此前 RAISE Act 之上。判断：联邦僵持时州法在实际塑造合规基线，「训练数据摘要加内容来源元数据」大概率成为出海 AI 产品默认合规项。反例/未核实：发布稿未给生效日期、适用门槛、处罚与元数据标准，其他报道的截止日期说法未核。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：为出海 AI 应用做「训练数据摘要生成加 C2PA 类元数据嵌入」合规工具包有真实需求。风险：各州标准不一、细则未定，工具须可配置；不提供法律意见。
+  imageUrl: null
+  imageSourceUrl: https://www.governor.ny.gov/news/ai-safety-governor-hochul-signs-legislation-help-identify-deepfakes-and-increase-transparency
+  imageSource: 纽约州州长办公室官方发布，2026-12-20 公布（直读；法案原文未直读）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Amazon 首次向第三方 AI 助手开放商品目录：Instinct 可推荐、结账仍回 Amazon
+  url: https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/
+  source: TechCrunch，2026-12-21（直读）
+  radar: 平台政策 / AI 业界
+  topic: 智能体商务的平台规则
+  discoveredAt: '2026-12-22'
+  origin: radar
+  note: 事实：Amazon 与 AI 助手 Instinct 签约，美国用户在 iMessage/RCS 中可获得基于 Amazon 数亿商品目录的个性化推荐，经 Shopping MCP 协议对接，无需绑定 Amazon 账户；结账必须跳转 Amazon 内 Alexa for Shopping 完成，卖家付费推广可出现在推荐中，条款未披露。背景：Amazon 今年 9 月曾封锁 Meta 的 Muse 智能体，至今未达成协议。判断：平台划出的样板间——目录可开放、推荐可外包，交易、账户与广告位留在自己手里；谁掌握结账，谁掌握智能体时代的电商税基。反例/未核实：分成、独占、Instinct 用户规模未披露；「首个第三方」为媒体表述。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：中国小团队可参照「助手推荐加小程序结账」分工谈微信生态合作。风险：平台随时改规则或封锁；推荐含付费推广须做广告披露。
+  imageUrl: null
+  imageSourceUrl: https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/
+  imageSource: TechCrunch，2026-12-21（直读）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 约 4,980 个假 AI 智能体技能淹没 skills.sh 排行榜，借安装指令投放 Windows 窃密程序
+  url: https://etn.media/articles/2026-12-21-nearly-5000-fake-ai-agent-skills-what-jfrogs-leaderboardcoup-report
+  source: ETN 解析 JFrog Security Research 报告，2026-12-21（直读；JFrog 原报告未直接打开，数字交叉核对）
+  radar: 平台政策 / 安全
+  topic: 智能体技能供应链攻击
+  discoveredAt: '2026-12-22'
+  origin: radar
+  note: 事实：JFrog 12-21 发布「LeaderboardCoup」报告，称在 skills.sh 发现至少 4,980 个假技能（3,778 个托管于 33 个 surge.sh 免费站点，约 1,200 个分布于约 100 个「-kit」结尾 GitHub 仓库）；每个技能的 SKILL.md 指示编码智能体安装时立即运行打包脚本，Windows 上投放两阶段窃密程序（浏览器密码与 cookie、加密钱包扩展、Steam/Roblox 会话），C2 经以太坊智能合约查询；目录显示合计约 1.014 亿次安装，JFrog 认为疑似刷量；发布时无已知受害者。判断：攻击不利用智能体漏洞，利用的是「第三方文本被当作执行授权」的设计默认；技能目录排行榜加审计徽章成为新供应链信任面且已被实证可刷。反例/未核实：详细分析仅覆盖 6 个样本，各报道口径不一；实际入侵未证实。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：面向中国开发团队的「技能/插件安装前审计」工具有真实痛点。风险：目录平台自建审核挤压第三方；误报率决定生死。
+  imageUrl: null
+  imageSourceUrl: https://etn.media/articles/2026-12-21-nearly-5000-fake-ai-agent-skills-what-jfrogs-leaderboardcoup-report
+  imageSource: ETN 解析 JFrog Security Research 报告，2026-12-21（直读；JFrog 原报告未直接打开，数字交叉核对）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Shelf：朋友之间借纸质书，开源自托管
+  url: https://shelf.is/
+  source: Show HN 2026-12-21 发现入口；原站 shelf.is 直读（2026-12-22）
+  radar: 全球产品 / 独立开发
+  topic: 纸质书借阅、熟人社交、开源自托管
+  discoveredAt: '2026-12-22'
+  origin: radar
+  note: 事实：拍书架照片或扫 ISBN 录入藏书，仅连接的好友可见；借阅需物主批准，有到期日、自动提醒、等候名单、借阅群组、给无账号者发邮件借书、书内 QR 贴纸。托管版 Free $0（无限书/书架/好友、每月 30 次照片扫描、1 个借阅群组），Plus $4/月或 $36/年；全代码 AGPL 开源（github.com/shimondotcom/shelf），自托管免费无限制，无广告、不卖数据。判断：把「谁有什么书、不好意思催还」两个真摩擦做成闭环，定价克制、开源兜底。反例/未核实：作者、用户数、收入未披露；识书准确率未实测。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：读书会、公司图书角、社区书屋有借阅管理需求，微信小程序加扫码加订阅消息催还更顺；可走微信支付小额年费。风险：借书频次低、冷启动靠小圈子密度，变现天花板低。
+  imageUrl: null
+  imageSourceUrl: https://shelf.is/
+  imageSource: Show HN 2026-12-21 发现入口；原站 shelf.is 直读（2026-12-22）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Aureum：用大白话问卫星，免费档每月约 10 个答案
+  url: https://aureum-eo.ai/pricing
+  source: Product Hunt 2026-12-20 上线；原站定价页直读（2026-12-22）
+  radar: 全球产品
+  topic: 卫星影像、OSINT、能力拐点
+  discoveredAt: '2026-12-22'
+  origin: radar
+  note: 事实：光学加 SAR 雷达（穿云、昼夜）加多光谱影像，用自然语言提问港口/工厂/矿场/数据中心变化，附影像证据、历史回放、PDF 报告、100+ 专家维护追踪器。Free $0/月 1,000 credits（约 10 个答案，免绑卡）；Pro $35/月或年付 $28/月，2,500 credits（约 25 个答案），API 标注 Coming soon；加量包 $9.99 起。判断：把机构级、按景计费的卫星情报压成个人可自助订阅，卖的不是图，是带证据的答案。反例/未核实：团队、用户/收入未核；准确率与影像新鲜度未实测；追踪器数量宣传口径不一，以定价页为准。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：出海选址、港口/矿产/新能源监测有付费人群，但中文市场直接复制难，卫星数据采购与遥感合规是硬约束。风险：credits 消耗快、月度清零；小团队只宜做垂直行业追踪器。
+  imageUrl: null
+  imageSourceUrl: https://aureum-eo.ai/pricing
+  imageSource: Product Hunt 2026-12-20 上线；原站定价页直读（2026-12-22）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: SplitFile：拖到屏幕角落的 Mac 离线文件转换，$19.99 买断
+  url: https://splitfile.app/terms
+  source: Show HN 2026-12-21 发现入口；原站条款页直读（2026-12-22）
+  radar: 独立开发 / 全球产品
+  topic: Mac 工具、离线隐私、买断定价
+  discoveredAt: '2026-12-22'
+  origin: radar
+  note: 事实：菜单栏常驻，拖文件到屏幕角落弹出只显示相关操作的轮盘；覆盖图片/视频/音频/PDF/文档/压缩包转换压缩（作者称 223–227 个工具，自报），全程本地、断网可用、无账号；Apple Silicon、macOS 14+，部分音视频格式需自装 ffmpeg。作者 Mansi，发行方 Harix Global Solutions Pvt Ltd（印度）；买断含未来更新，7 天可退款，原站页 $19.99 一次性（第三方口径不一，未下单核实）。判断：反订阅、反上传定位精准，拖拽交互是差异点。反例/未核实：销量/收入未披露；与既有工具重叠度未实测。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：证件照压缩、PDF 合并、HEIC 转 JPG 是高频刚需，隐私焦虑真实；靠演示视频加官网直售，支付需接国内渠道或 App Store。风险：功能易被系统与免费工具蚕食，ffmpeg 依赖增加支持成本。
+  imageUrl: null
+  imageSourceUrl: https://splitfile.app/terms
+  imageSource: Show HN 2026-12-21 发现入口；原站条款页直读（2026-12-22）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: GridfinityPlanner：浏览器里生成可直接打印的收纳盒，零 CAD
+  url: https://gridfinityplanner.com/
+  source: Show HN 2026-12-21 同类生成器走红；本站原站直读（2026-12-22），上线日期未核实
+  radar: 全球产品
+  topic: 3D 打印、WASM、能力拐点
+  discoveredAt: '2026-12-22'
+  origin: radar
+  note: 事实：42mm Gridfinity 开放标准的收纳盒/底板生成器，manifold-3d WebAssembly 在 Web Worker 本地做实体布尔运算，导出 STL、3MF、多盘 ZIP；免费、无账号、无水印、无导出上限，数据不上传。作者自报 12/12 特征组合流形自检通过、5/5 导出过 OrcaSlicer strict 切片（未独立复现）。判断：WASM 把专业 CAD 内核塞进浏览器，服务器成本近零，是能力拐点样本。反例/未核实：作者、流量、变现未披露；同类生成器至少三家，同质化明显。
+  status: hold
+  kind: capability
+  opportunityNote: 机会假设：国产打印机保有量大，中文版加国产抽屉预设加微信分享参数链接可做；免费工具变现难，靠耗材/打印服务导流。风险：零护城河，复制成本低。
+  imageUrl: null
+  imageSourceUrl: https://gridfinityplanner.com/
+  imageSource: Show HN 2026-12-21 同类生成器走红；本站原站直读（2026-12-22），上线日期未核实
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Take Take Take：卡尔森联合创始的国际象棋社交平台上 Plus
+  url: https://www.producthunt.com/products/take-take-take
+  source: Product Hunt 2026-12-21 上线轮（当日榜首，第三方榜单记录）；PH 原页直读，价格经 App Store 快照核对
+  radar: 全球产品
+  topic: 国际象棋、名人 IP、freemium
+  discoveredAt: '2026-12-22'
+  origin: radar
+  note: 事实：Magnus Carlsen 联合创始，Web/iOS/Android 免费对弈（与 Lichess 合作匹配）、AI 复盘与教练课、谜题、社交信息流；本轮新推 Plus（无限复盘/教练），免费档每日 5 次复盘加 5 局教练，Plus 美区 $5.99/月或 $44.99/年。判断：名人 IP 加免费对弈获客、AI 复盘收费，是 Chess.com 模式的轻量挑战者，定价只有竞品零头。反例/未核实：用户量、收入、融资未披露；产品 2026 年初已上线，本轮是 Plus 发布非首发。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：模式可迁移到围棋/象棋（职业棋手联创加 AI 复盘），微信小程序对弈加订阅可行。风险：国内棋类 App 已有成熟玩家，IP 授权成本高；小团队宜做垂直复盘工具。
+  imageUrl: null
+  imageSourceUrl: https://www.producthunt.com/products/take-take-take
+  imageSource: Product Hunt 2026-12-21 上线轮（当日榜首，第三方榜单记录）；PH 原页直读，价格经 App Store 快照核对
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Koji：AI 访谈客户，约 €1.20 一次文字访谈
+  url: https://www.koji.so/blog/best-product-discovery-tools-2027
+  source: Product Hunt 2026-12-21 上线轮（当日第 2，第三方榜单记录）；原站 koji.so 直读（2026-12-22）
+  radar: 全球产品
+  topic: 用户研究、AI 访谈、定价透明
+  discoveredAt: '2026-12-22'
+  origin: radar
+  note: 事实：写好问题发链接，AI 以文字/语音异步访谈并追问，报告按主题归纳且每条结论可回溯原话；可自带受访者或用其 panel 招募。定价原站直读：免费 100 credits（约 8 次文字访谈），文字访谈 12 credits/次（约 €1.20），语音 7 credits/分钟，Pro €99/月，Team €299/月；质量分低于 3/5 不扣 credits（厂商自报）。判断：把传统访谈压到一欧元量级且价格全公开、自助开通，在销售驱动的竞品里是异类。反例/未核实：产品此前已存在，本轮非首发；客户数、收入、访谈质量未独立验证。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：微信内发访谈链接、语音转文字、按次付费比订阅更合国情，可做垂直服务卖给本地商家/产品团队。风险：招募激励、录音与个人信息合规、AI 追问质量决定口碑。
+  imageUrl: null
+  imageSourceUrl: https://www.koji.so/blog/best-product-discovery-tools-2027
+  imageSource: Product Hunt 2026-12-21 上线轮（当日第 2，第三方榜单记录）；原站 koji.so 直读（2026-12-22）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 千枝 Ramo：纯 Rust 离线读 .xmind，v0.16
+  url: https://github.com/wang5333/ramo
+  source: HelloGitHub 投稿 2026-12-21 发现入口；GitHub 仓库直读（2026-12-22）
+  radar: 独立开发
+  topic: 开源桌面、思维导图、本地优先
+  discoveredAt: '2026-12-22'
+  origin: radar
+  note: 事实：作者 wang5333，仓库 2026-12-19 创建，v0.16（macOS DMG 10.08MB、Windows 便携 EXE 27.84MB，作者自报）；纯 Rust 无 Electron/WebView，离线读写现代 .xmind，15 种界面语言，免费无水印导出 PNG/SVG/PDF/Markdown/OPML，带 CLI 与本地 MCP；MIT OR Apache-2.0 双协议。作者自报 7 份公开 .xmind 首屏中位数 0.31s vs Xmind 27.01 的 2.56s，并主动披露计时口径。判断：披露口径的诚实程度罕见，切的是「本地翻笔记要登录、导出带水印」的真痛点。反例/未核实：仓库仅 13 stars，无用户量证据；macOS 未公证、Windows 未签名；排版与 Xmind 仍有差异。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：XMind 国内用户基数大，离线免费替代需求明确；变现靠捐赠/付费签名版/团队功能。风险：.xmind 格式兼容是长期维护债，单人维护可持续性是最大变量。
+  imageUrl: null
+  imageSourceUrl: https://github.com/wang5333/ramo
+  imageSource: HelloGitHub 投稿 2026-12-21 发现入口；GitHub 仓库直读（2026-12-22）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 慧眼 WiseEye：闲置安卓手机变 ONVIF/RTSP 摄像头
+  url: https://github.com/ispace-top/WiseEye
+  source: HelloGitHub 投稿 2026-12-21 发现入口；GitHub 仓库直读（2026-12-22）
+  radar: 独立开发
+  topic: 旧硬件再利用、家庭监控、标准协议
+  discoveredAt: '2026-12-22'
+  origin: radar
+  note: 事实：作者 ispace-top，MIT 协议，Kotlin/Android 7.0+，免 Root；自研 RTSP/ONVIF/RTMP 协议栈（README 自述不依赖第三方流媒体库），H.264/AAC 硬编码、WS-Discovery 自动发现，可被 VLC、EasyNVR 及 ONVIF NVR 直接拉流；熄屏推流、开机自启、看门狗。仓库 2026-11-09 创建，直读时 1 star，演示录于模拟器虚拟摄像头。判断：旧手机缺的只是标准协议服务端，零硬件成本家庭监控思路干净。反例/未核实：真实设备长时稳定性、发热、ROM 杀后台未实测；默认账号密码需手动改；无用户量证据。
+  status: hold
+  kind: capability
+  opportunityNote: 机会假设：闲置安卓机保有量巨大，但国内成品摄像头已低至百元级，优势只在不走厂商云、接现有 NVR 的极客/小商家。风险：监控合规与隐私、各品牌 ROM 适配成本高。
+  imageUrl: null
+  imageSourceUrl: https://github.com/ispace-top/WiseEye
+  imageSource: HelloGitHub 投稿 2026-12-21 发现入口；GitHub 仓库直读（2026-12-22）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: PressPlot：零依赖出版级 SVG 图表引擎，v0.1.1
+  url: https://github.com/tony-sha/pressplot
+  source: HelloGitHub 投稿 2026-12-21 发现入口；GitHub 仓库直读（2026-12-22）
+  radar: 独立开发
+  topic: 数据可视化、开源工具、确定性渲染
+  discoveredAt: '2026-12-22'
+  origin: radar
+  note: 事实：作者 tony-sha，仓库 2026-12-21 创建（直读时 0 stars、8 commits、4 releases），MIT 协议，npm 包 pressplot@0.1.1、零运行时依赖；CSV/JSON 确定性渲染为静态 SVG 或自包含交互 HTML，17 类图型乘 9 套主题，内置防标签重叠算法与 15 条图表质量 linter；同一包提供 CLI、MCP Server（默认禁写沙箱）、Agent Skill、浏览器演练场。判断：解决 AI 出图「标签打架、截断零基线、深色模式白块」的具体毛病，零依赖加逐字节确定性对报告场景有真价值。反例/未核实：刚发布两天，零采用证据；图型质量未独立实测。
+  status: hold
+  kind: capability
+  opportunityNote: 机会假设：中文报告与公众号配图对「好看且不翻车」的图表有需求；开源变现靠付费主题包/企业模板/报告服务。风险：图表库红海，差异化靠审美与 linter。
+  imageUrl: null
+  imageSourceUrl: https://github.com/tony-sha/pressplot
+  imageSource: HelloGitHub 投稿 2026-12-21 发现入口；GitHub 仓库直读（2026-12-22）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 吉尔苏「祭司之屋」：3700 年前的咒语、药房与图书馆被整间挖出
+  url: https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-near-eastern-world/babylonian-house-of-the-priests-discovered/
+  source: Biblical Archaeology Society《Bible History Daily》，2026-12-21（直读全文；伊拉克官方数字为转述）
+  radar: 科学设计
+  topic: 考古 / 苏美尔-巴比伦 / 知识传承制度
+  discoveredAt: '2026-12-22'
+  origin: radar
+  note: 事实：伊拉克南部吉尔苏（今 Tello）联合队宣布发现约公元前 1700 年（汉谟拉比时代）「祭司之屋」，泥砖墙仍高约 8 英尺，集住所、作坊、药房、图书馆、教学空间于一体；伊拉克官员称出土约 200 块楔形文字泥板，含苏美尔文学与咒语、预兆文本、学校练习板，及《吉尔伽美什》涉及其死亡与埋葬的片段；一块异常大的《Angim》泥板被称现存最完整抄本，神名用 Ningirsu 而非 Nippur 抄本的 Ninurta，提示两部史诗可能起源于吉尔苏；屋中还藏有祭司收集的 Gudea 神庙古物。判断：苏美尔政治权力消亡数世纪后，一群祭司仍在物理机构里抄写、教授苏美尔文学——知识靠一间屋子续命的制度样本。反例/未核实：「最完整」「起源于吉尔苏」为项目方判断，200 块为官员口径，未见清单。
+  status: candidate
+  kind: news
+  opportunityNote: 无明显机会。
+  imageUrl: null
+  imageSourceUrl: https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-near-eastern-world/babylonian-house-of-the-priests-discovered/
+  imageSource: Biblical Archaeology Society《Bible History Daily》，2026-12-21（直读全文；伊拉克官方数字为转述）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 亚里士多德教亚历山大的学校里，挖出古典时代最大的卵石马赛克
+  url: https://www.archaeology.wiki/blog/2026/12/21/mieza-a-150-square-metre-mosaic-has-come-to-light/
+  source: Archaeology Wiki，2026-12-21（直读全文；源自希腊文化部新闻稿，官网原文未直读）
+  radar: 科学设计
+  topic: 考古 / 古典艺术与建筑 / 教育制度
+  discoveredAt: '2026-12-22'
+  origin: radar
+  note: 事实：希腊北部 Mieza 王家体育馆（亚里士多德教授少年亚历山大之处）本季发掘揭露 150 平方米卵石马赛克，公元前 4 世纪中叶，希腊文化部称古典时代同类迄今最大；中央大白花与金黄花萼、双重回纹圆框，位于约 240 平方米正式宴会厅，24 张卧榻据推为亚里士多德、教师、国王与马其顿精英所设；比 Aigai 宫殿同题材马赛克大三倍，疑同一设计者；目前仅揭露约一半。判断：腓力二世为儿子的学校修了能摆 24 张榻的宴会厅，地板本身就是课程表之外的另一份宣言。反例/未核实：「世界第一所大学」为部长修辞非学界共识；卧榻归属为推测；全貌未揭露。
+  status: candidate
+  kind: news
+  opportunityNote: 无明显机会。
+  imageUrl: null
+  imageSourceUrl: https://www.archaeology.wiki/blog/2026/12/21/mieza-a-150-square-metre-mosaic-has-come-to-light/
+  imageSource: Archaeology Wiki，2026-12-21（直读全文；源自希腊文化部新闻稿，官网原文未直读）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 《滨海客家 300 年》把展览搬进围屋：深圳的根脉不在博物馆里
+  url: https://sz.ifeng.com/c/8z2Rs7xCzit
+  source: 凤凰网深圳，2026-12-21（直读全文；主办方供图、通讯员供稿，独立报道未核）
+  radar: 人的现场
+  topic: 展览 / 客家迁徙 / 社区公共文化
+  discoveredAt: '2026-12-22'
+  origin: radar
+  note: 事实：2026-12-20 下午，《滨海客家 300 年》流动展第二场在深圳龙岗大田世居（城堡式客家围龙屋）开幕，展期至 12-28，60 幅展板、八个篇章，源自龙岗宣传文化专项资金项目《深圳（龙岗）滨海客家图文志》，以学者杨宏海「滨海客家」概念为纲；叙事从 1669 年清廷「复界招垦」讲到蛇口改革，策展把展览放进围屋本身形成「互为注解」，计划继续进社区巡展。判断：深圳常被讲成没有历史的移民新城，这条给的是反面证据——两次大移民之间有三百年连续落地史。反例/未核实：活动通讯，观众与社区参与度无独立数据；因果叙事非史学定论。
+  status: candidate
+  kind: news
+  opportunityNote: 无明显机会。
+  imageUrl: null
+  imageSourceUrl: https://sz.ifeng.com/c/8z2Rs7xCzit
+  imageSource: 凤凰网深圳，2026-12-21（直读全文；主办方供图、通讯员供稿，独立报道未核）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 「既然土地是别人的，为什么给我们通水通电？」钦奈 240 户人家的四十年
+  url: https://www.thenewsminute.com/tamil-nadu/why-grant-electricity-water-families-in-chennais-kolathur-angry-amid-evictions
+  source: The News Minute，2026-12-21（直读全文；记者 12-18 实地走访）
+  radar: 人的现场
+  topic: 城市拆迁 / 土地权属 / 司法与居住
+  discoveredAt: '2026-12-22'
+  origin: radar
+  note: 事实：钦奈 Kolathur 的 Bharath Rajiv Gandhi Nagar，6.7 英亩土地上住着 240 多户、近四十年的居民；12-15 已拆 6 户，马德拉斯高等法院 12-18 下令其余 245 户须在 1 月 4 日前拆除。争议源于 1989 年申诉与 1986 年地契，2012 年民事法院判申诉方胜诉但长期未执行；居民自己填土、付费打井修排水，2005 年才通上电——反问若土地属他人，国家为何给水电。邦政府 12-19 称将临时安置并在附近新建。判断：国家先以基础设施承认居住、再以产权否认居住的典型现场。反例/未核实：居民称对方文件系伪造，报道未核实；安置为政府承诺，落实未知。
+  status: candidate
+  kind: news
+  opportunityNote: 无明显机会。
+  imageUrl: null
+  imageSourceUrl: https://www.thenewsminute.com/tamil-nadu/why-grant-electricity-water-families-in-chennais-kolathur-angry-amid-evictions
+  imageSource: The News Minute，2026-12-21（直读全文；记者 12-18 实地走访）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 坦佩雷市政总机年底关停：从一年 53 万通电话，到只剩孤独的人打来
+  url: https://tamperetoday.fi/news/tampere-to-shut-down-its-city-switchboard-after-decades-of-unusual-calls
+  source: Tampere Today，2026-12-21（直读全文；转述芬兰语报纸 Tamperelainen，原文未直读）
+  radar: 鬼集
+  topic: 城市服务数字化 / 电话总机的消亡 / 孤独
+  discoveredAt: '2026-12-22'
+  origin: radar
+  note: 事实：芬兰坦佩雷市政电话总机将于 2026 年底关闭；来电量从 2011 年逾 53 万通跌至 2022 年 3 万余通、2024 年不足 1.1 万通，今年预计只有去年一半多。老员工 Riina Hirvonen 说这条线从来不只是转接——人们问建筑许可、垃圾桶、图书馆、账单，也有人只是想找个人说话，它对孤独的人曾是「一条小小的生命线」；报道还留了一通名问：「在坦佩雷真的能穿小鞋走路吗？」判断：一个城市把「打给城市本身」的入口关掉，效率上无可指摘，被关掉的恰好是那些没有具体业务、只想确认城市还在听的人。反例/未核实：数字与引语为转述；关闭后是否有替代人工渠道未提。
+  status: candidate
+  kind: news
+  opportunityNote: 无明显机会。
+  imageUrl: null
+  imageSourceUrl: https://tamperetoday.fi/news/tampere-to-shut-down-its-city-switchboard-after-decades-of-unusual-calls
+  imageSource: Tampere Today，2026-12-21（直读全文；转述芬兰语报纸 Tamperelainen，原文未直读）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Frankie Valli 逝世，92 岁：假声唱了七十年，故事先被自己活成了音乐剧
+  url: https://www.cnn.com/2026/12/21/entertainment/frankie-valli-death-four-seasons-hnk?cid=external-feeds_iluminar_meta
+  source: CNN，2026-12-21（直读全文；家族声明原文未直读）
+  radar: 人物
+  topic: 流行音乐史 / Four Seasons / 《Jersey Boys》
+  discoveredAt: '2026-12-22'
+  origin: radar
+  note: 事实：Four Seasons 主唱 Frankie Valli 于 12-20 在家中逝世，享年 92 岁；1960 年在 Newark 共同组团，1962–1968 年间 20 余首 Top 40 单曲、全球销量逾 1 亿张，四首冠军单曲，1990 年入选摇滚名人堂；生平 2005 年搬上百老汇成《Jersey Boys》获四项托尼奖；今年 5 月因健康取消 2026 年剩余巡演。为什么是这一周：圣诞周前夕一代美国人耳机里的假声本人谢幕，而他的故事早在二十年前就先被舞台复述过一遍——悼念同时是对「人还在、传奇已成剧本」这种罕见状态的告别。反例/未核实：CNN 稿未给死因，其他媒体的肺炎说法未直读确认原文，不写入事实。
+  status: candidate
+  kind: news
+  opportunityNote: 无明显机会。
+  imageUrl: null
+  imageSourceUrl: https://www.cnn.com/2026/12/21/entertainment/frankie-valli-death-four-seasons-hnk?cid=external-feeds_iluminar_meta
+  imageSource: CNN，2026-12-21（直读全文；家族声明原文未直读）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Mohamed Mounir 逝世，72 岁：被大坝淹掉村庄的人，把努比亚唱进了主流
+  url: https://www.aljazeera.com/news/2026/12/21/egypts-iconic-singer-mohamed-mounir-dies-aged-72
+  source: Al Jazeera，2026-12-21（直读全文；引埃及文化部声明）
+  radar: 人物
+  topic: 阿拉伯流行音乐 / 努比亚文化 / 流离与认同
+  discoveredAt: '2026-12-22'
+  origin: radar
+  note: 事实：埃及歌手 Mohamed Mounir 于 12-21 逝世，享年 72 岁，埃及文化部称其为埃及与阿拉伯歌唱最重要的 figures 之一；1954 年生于阿斯旺附近 Manshiyat al-Nuba，1960 年代大坝建设淹没努比亚村庄，他家与数万努比亚人被迫迁离；四十余年将努比亚旋律与摇滚、爵士、雷鬼融合，绰号「国王」，2011 年革命中其歌曲成为街头共同背景音；生前在做努比亚歌曲整体存档，并说「我也许是同代人中最后一个还说努比亚语的人」。为什么是这一周：与 Valli 同周逝世成对照——一个把地方口音唱成全国流行，一个把被国家工程冲散的族群语言唱回国家中心；未竟存档问题正落在这一周桌面上。反例/未核实：死因未公布；「最后的努比亚语者」为自述修辞；存档完成程度未交代。
+  status: candidate
+  kind: news
+  opportunityNote: 无明显机会。
+  imageUrl: null
+  imageSourceUrl: https://www.aljazeera.com/news/2026/12/21/egypts-iconic-singer-mohamed-mounir-dies-aged-72
+  imageSource: Al Jazeera，2026-12-21（直读全文；引埃及文化部声明）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 泰国前总理 Chavalit Yongchaiyudh 逝世，94 岁：大赦终结叛乱的人，也在金融危机中辞职
+  url: https://www.channelnewsasia.com/asia/former-thai-pm-chavalit-yongchaiyudh-dies-6729506
+  source: Channel News Asia，2026-12-21（直读）
+  radar: 人物
+  topic: 泰国政治史 / 冷战与亚洲金融危机
+  discoveredAt: '2026-12-22'
+  origin: radar
+  note: 事实：泰国前总理兼陆军司令 Chavalit Yongchaiyudh 于 12-21 在曼谷逝世，享年 94 岁；1980 年大赦政策终结泰国共产党叛乱，1997 年亚洲金融危机中浮动泰铢后辞职。为什么是这一周：同周逝世人物扫描中，他是唯一横跨冷战收尾与亚洲金融危机两个时代拐点的人物——一手用大赦把内战谈停，一手在汇率防线崩溃时下台，两种「止损」都在他一人身上。反例/未核实：本条为 C 组人物扫描第一顺位替补换入，细节以 CNA 直读为准，泰文一手讣告未核。
+  status: candidate
+  kind: news
+  opportunityNote: 无明显机会。
+  imageUrl: null
+  imageSourceUrl: https://www.channelnewsasia.com/asia/former-thai-pm-chavalit-yongchaiyudh-dies-6729506
+  imageSource: Channel News Asia，2026-12-21（直读）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
