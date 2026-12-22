@@ -106,7 +106,7 @@ src/pages/books/<book-id>/
 
 `prepare:site` 在 Folio 校验后运行 `generate:library --infer`。星图复用首页的 OpenCode 配置、结构化输出适配器和隔离运行时，独立判断是否需要推理。`HOMEPAGE_AI_FORCE` 只影响首页。日常开发、测试和未配置密钥的预览只核验已提交或本地缓存的关联。
 
-`scripts/ideas/publications.mjs` 从本次公开出版物提取证据，排除周刊目录和投稿者索引。首次构建从全库挑选最多两对作品。此后只为新增或证据变化的作品各选至多两对，排除已有链接、已核验的关联及已否决的组合。没有变化和待处理项时不请求模型。每次构建最多提交一批两对，超出的留待后续构建。模型只收到标题和每篇至多四句原文，返回取舍、原句编号、主题、问题与理由。构建器从原文取句，校验作品、引文和固定链接后才发布推断。请求超时（45 秒）或校验失败会保留原有有效证据，失败项重新排队，下次只尝试一对。
+`scripts/ideas/publications.mjs` 从本次公开出版物提取证据，排除周刊目录和投稿者索引。首次构建从全库挑选最多两对作品。此后只为新增或证据变化的作品各选至多两对，排除已有链接、已核验的关联及已否决的组合。没有变化和待处理项时不请求模型。每次构建最多提交一批两对，超出的留待后续构建。模型只收到标题和每篇至多四句原文，返回取舍、原句编号、主题、问题与理由。构建器从原文取句，校验作品、引文和固定链接后才发布推断。请求超时或校验失败会保留原有有效证据，失败项重新排队，下次只尝试一对。
 
 生产工作流通过 Actions Cache 复用 `.mira-cache/ideas-build/state.json`，其中只有公开作品指纹、候选标记与采纳或否决结果。缓存失效后从仓库快照重新开始。构建不会回写 Git。若需长期保留新关联，在构建后运行 `pnpm run ideas:update dist <batch.json>` 检查审阅过的批次，显式加 `--apply` 才更新 `src/content/ideas.json`。独立的 `pnpm run ideas:index` 仍可更新本地检索索引。
 
@@ -188,7 +188,7 @@ modifiedAt  = 正文源最近一次真实 Git 修改
 
 ### 5.3 AI 协议
 
-首页和星图生成器共用模型通道，均不直接维护 provider endpoint。生产构建会安装与 Mira Organization AI Review 同版本的隔离 OpenCode runtime / SDK，由共享适配器 `scripts/homepage-ai-opencode.mjs` 创建 OpenCode session，并用 `provider + model` route 发起请求。
+首页和星图生成器共用模型通道，均不直接维护 provider endpoint。两处单次推理的时限均为 120 秒。每次启动 OpenCode 只监听本机回环地址，并通过 SDK 的 `port: 0` 自动选择可用端口。生产构建会安装与 Mira Organization AI Review 同版本的隔离 OpenCode runtime / SDK，由共享适配器 `scripts/homepage-ai-opencode.mjs` 创建 OpenCode session，并用 `provider + model` route 发起请求。
 
 当前生产 route：
 

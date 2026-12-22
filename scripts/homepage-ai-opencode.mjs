@@ -75,8 +75,8 @@ async function disposeOpenCode(instance, timeoutMs = 5_000) {
   instance.server?.close?.();
 }
 
-// The homepage AI enriches optional content; a stalled upstream must not block deployment.
-export async function withHomepagePromptDeadline(task, timeoutMs = 45_000) {
+// Bound each inference request for both the homepage and the idea map.
+export async function withHomepagePromptDeadline(task, timeoutMs = 120_000) {
   const controller = new AbortController();
   let timeoutId;
   const deadline = new Promise((_, reject) => {
@@ -101,7 +101,6 @@ export async function runHomepageStructuredPrompt({
   prompt,
   schema,
   retryCount = 1,
-  promptTimeoutMs,
 }) {
   const missing = missingHomepageAiConfiguration();
   if (missing.length > 0) return null;
@@ -136,6 +135,8 @@ export async function runHomepageStructuredPrompt({
 
     instance = await sdk.createOpencode({
       hostname: "127.0.0.1",
+      // Let OpenCode choose a free port when a previous generator still owns 4096.
+      port: 0,
       timeout: 15_000,
       config: {
         model: `${route.provider}/${route.model}`,
@@ -192,7 +193,7 @@ export async function runHomepageStructuredPrompt({
         schema,
         retryCount,
       },
-    }, { signal }), promptTimeoutMs);
+    }, { signal }));
 
     return structuredOutputFrom(result);
   } finally {

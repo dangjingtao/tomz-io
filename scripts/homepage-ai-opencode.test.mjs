@@ -1,7 +1,26 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { withHomepagePromptDeadline } from "./homepage-ai-opencode.mjs";
 
 describe("optional homepage AI prompt deadline", () => {
+  it("gives each request two minutes before aborting", async () => {
+    vi.useFakeTimers();
+    try {
+      let signal;
+      const result = withHomepagePromptDeadline((requestSignal) => {
+        signal = requestSignal;
+        return new Promise(() => {});
+      });
+      const expired = expect(result).rejects.toThrow("opencode_prompt_timeout:120000ms");
+      await vi.advanceTimersByTimeAsync(119_999);
+      expect(signal.aborted).toBe(false);
+      await vi.advanceTimersByTimeAsync(1);
+      await expired;
+      expect(signal.aborted).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("preserves successful structured output without aborting the request", async () => {
     let observedSignal;
     const value = await withHomepagePromptDeadline(async (signal) => {

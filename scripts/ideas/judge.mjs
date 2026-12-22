@@ -60,7 +60,6 @@ export async function judge(items) {
     prompt,
     schema,
     retryCount: 0,
-    promptTimeoutMs: 45000,
   });
 }
 
