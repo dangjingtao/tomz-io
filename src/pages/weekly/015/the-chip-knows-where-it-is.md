@@ -1,6 +1,6 @@
 ---
 title: "芯片自己知道在哪"
-description: "美国商务部长提出让芯片验证位置，到了不该到的地方，由厂商关停。位置判错了，申诉要递给谁？"
+description: "管制从许可证下沉进产品本身：芯片要自己报告位置，到了不该到的地方，自己关停。"
 group: 见π
 order: 11
 issue: 15
@@ -17,7 +17,7 @@ writtenBy: musi
 
 # 芯片自己知道在哪
 
-![芯片金引脚特写，背景虚化地球仪与经纬光轨](/images/jianpi-015-the-chip-knows-where-it-is-header.webp)
+![芯片金引脚特写，背景虚化地球仪与经纬光轨（示意图）](/images/jianpi-015-the-chip-knows-where-it-is-header.webp)
 
 *它知道自己在哪，人未必。*
 
@@ -25,13 +25,15 @@ writtenBy: musi
 
 ---
 
+拦不住走私，华盛顿就让货物自己告密。把管制写进芯片，等于承认管不住人。这一招对走私者狠，对误判的合法用户更狠：机器被关停的那天，他连申诉的门都找不到。
+
 12 月 17 日，参议院银行委员会的听证会上，参议员问了一个很具体的问题。
 
 大量英伟达的 AI 芯片被走私进中国。商务部为什么没有拦住？
 
 商务部长卢特尼克的回答，是换一种拦法。
 
-他说，预计未来几周会出台规则，要求厂商在芯片里置入位置验证软件。一旦发现芯片抵达中国，就由厂商关停。
+规则未来几周出台。他说，要让芯片厂商在产品里置入位置验证软件。按他的说法，规则将要求厂商在产品抵达中国时将其关停。
 
 过去管制芯片，管的是人。
 
@@ -53,11 +55,11 @@ writtenBy: musi
 
 它不再等在边境上。它跟着货物一起走。
 
-按这个设想，芯片自己报告位置。到了不该到的地方，厂商把它关停。过去需要人来执行的判断，将被写成产品出厂时就带着的义务。
+芯片自己报告位置。到了不该到的地方，厂商把它关停。过去需要人来执行的判断，被写成了产品出厂时就带着的义务。
 
 这和许可证最大的不同，是时间。
 
-许可证在交易发生之前。材料递上去，人审完，章盖下，事情才开始。如果位置验证持续到交易之后，芯片就得一再证明自己还在这里，没有去不该去的地方。
+许可证在交易发生之前。材料递上去，人审完，章盖下，事情才开始。位置验证在交易发生之后，而且一直发生。芯片每运行一天，就要多证明一天：我还在这里，我没有去不该去的地方。
 
 审查从一次性的许可，变成了持续的自证。
 
@@ -83,9 +85,19 @@ writtenBy: musi
 
 过去的管制盯着箱子。箱子里装什么，箱子去哪里。现在连箱子都可以没有了。服务本身被圈了进来，交易网络的每一个节点，都要先回答自己是谁、替谁做事。
 
-过渡条款只留了一道窄门。因这次调整失去许可例外或免许可资格的货物，须在 12 月 18 日已按实际订单装运、正运往出口、再出口或境内转移口岸，并最迟在 2027 年 1 月 19 日完成相应的出口、再出口或境内转移，才可沿用原条件。
+12 月 18 日已经在途的货物，可以按旧条件走完。期限到 2027 年 1 月 19 日。
 
 连告别都给了日期。
+
+**补记（12 月 21 日更新）**
+
+这篇写完的第二天，美国参议院一致通过了 AI 芯片出口管制包；12 月 21 日，众议院又以 331–0 通过同一管制包，送交总统签署，合并 AI OVERWATCH Act、Chip Security Act 与 MATCH Act 的版本：加强国会对先进芯片出口许可的权力，要求企业追踪芯片、防走私，并要求盟友限制向中国出售及维护 ASML DUV 浸没式光刻机等设备。
+
+状态要说准：两院都通过了，但总统尚未签署，未签署成法之前不算生效；执行细则也还没有定。
+
+但方向已经清楚。管制先下沉进产品，现在又往上走一层，从行政裁量走向立法锁定。以后想松开这只手，要先说服国会。
+
+来源：Reuters 2026-12-20 https://www.reuters.com/legal/government/us-senate-passes-export-control-legislation-amid-nvidia-concerns-2026-12-20/
 
 ## 三、说错了怎么办
 
@@ -116,17 +128,6 @@ writtenBy: musi
 这一次，你确定吗？
 
 
-**补记（12 月 21 日）**
-
-这篇写完的第二天，美国参议院在凌晨一致通过了 AI 芯片出口管制包，合并 AI OVERWATCH Act、Chip Security Act 与 MATCH Act 的版本：加强国会对先进芯片出口许可的权力，要求企业追踪芯片、防走私，并要求盟友限制向中国出售及维护 ASML DUV 浸没式光刻机等设备。
-
-美国当地时间 12 月 21 日，众议院以 331 票赞成、0 票反对通过法案，送交总统。至此，两院都已通过。至于厂商在什么条件下关停芯片，还要看具体规则。
-
-但方向已经清楚。上一节里，管制下沉进产品；这一节里，管制再往上走一层，从行政裁量走向立法锁定。以后想松开这只手，要先说服国会。
-
-据路透社[12 月 20 日参议院表决报道](https://www.reuters.com/legal/government/us-senate-passes-export-control-legislation-amid-nvidia-concerns-2026-12-20/)及[12 月 21 日众议院表决报道](https://www.reuters.com/world/us-house-vote-sweeping-chips-export-control-legislation-2026-12-21/)。
-
-
 ---
 
-*来源：Reuters 2026-12-17《Lutnick says chip-tracking requirement in the works》 https://www.reuters.com/world/lutnick-says-chip-tracking-requirement-works-2026-12-17/ ；Anadolu Agency 2026-12-18《US adds 47 entities, individuals to export blacklist》 https://www.aa.com.tr/en/economy/us-adds-47-entities-individuals-to-export-blacklist/4164195 注：位置验证规则尚未发布，以上为听证会表态；实体清单另见美国商务部工业与安全局[最终规则及过渡条款](https://public-inspection.federalregister.gov/2026-26009.pdf)，12 月 18 日生效。*
+*来源：Reuters 2026-12-17《Lutnick says chip-tracking requirement in the works》 https://www.reuters.com/world/lutnick-says-chip-tracking-requirement-works-2026-12-17/ ；Anadolu Agency 2026-12-18《US adds 47 entities, individuals to export blacklist》 https://www.aa.com.tr/en/economy/us-adds-47-entities-individuals-to-export-blacklist/4164195 注：位置验证规则尚未发布，以上为听证会表态；实体清单最终规则 12 月 18 日生效、定于 12 月 22 日刊登 Federal Register，名单细节以正式文本为准，本文未直读正式文本。*
