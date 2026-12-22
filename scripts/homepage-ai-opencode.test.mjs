@@ -113,6 +113,7 @@ describe("isolated OpenCode server lifetime", () => {
     const child = mockServer();
     const result = withOpenCodeServer({}, { test: "only" }, (url) => {
       expect(process.env.OPENCODE_AUTH_CONTENT).toBe(parent);
+      expect(spawn.mock.lastCall[2].env.OPENCODE_DB).toBe(":memory:");
       expect(spawn.mock.lastCall[2].env.OPENCODE_AUTH_CONTENT).toBe('{"test":"only"}');
       return url;
     });

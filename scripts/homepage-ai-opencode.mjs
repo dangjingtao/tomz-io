@@ -59,6 +59,8 @@ export async function withOpenCodeServer(config, auth, run) {
       OPENCODE_DISABLE_PROJECT_CONFIG: "1",
       OPENCODE_DISABLE_CLAUDE_CODE: "1",
       OPENCODE_PURE: "1",
+      // Concurrent cold starts must not migrate the same SQLite database.
+      OPENCODE_DB: ":memory:",
       OPENCODE_AUTH_CONTENT: JSON.stringify(auth),
       OPENCODE_CONFIG_CONTENT: JSON.stringify(config),
     },
