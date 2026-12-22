@@ -18,6 +18,9 @@ const links = ($, selector) =>
     .get();
 const entries = ".channel-entries li>div>a";
 const originals = new Map();
+const contributors = new Set(
+  publications.flatMap(({ index }) => index.path.match(/^\/submissions\/([^/]+)\//)?.[1] ?? []),
+);
 
 for (const { index } of publications) {
   const $ = page(index.path);
@@ -27,7 +30,7 @@ for (const { index } of publications) {
   const names = (Array.isArray(value) ? value : String(value).split(/[|,，]/)).map((id) =>
     id.trim().toLowerCase(),
   );
-  const byline = names.map((id) => base + (id === "t-zt" ? "/submissions/" : "/authors/") + id);
+  const byline = names.map((id) => base + (contributors.has(id) ? "/submissions/" : "/authors/") + id);
   assert.deepEqual(links($, "main .reading-authors:first a"), byline, path);
   const credits = $("main .reading-authors:first a").map((_, el) => $(el).text().trim()).get();
   const schema = $('script[type="application/ld+json"]')
@@ -49,8 +52,14 @@ assert(links(authors, "#submit > a").includes("https://github.com/dangjingtao/to
 const bylines = new Set([...originals.values()].flat());
 for (const href of bylines) {
   if (href !== base + "/authors/simon-willison") assert(profiles.includes(href), href);
-  if (href === base + "/submissions/t-zt") continue;
   const profile = page(href.slice(base.length));
+  const data = JSON.parse(profile('script[type="application/ld+json"]').first().text());
+  assert.equal(data["@type"], "ProfilePage", href);
+  assert.equal(data.mainEntity.name, profile("main h1").text().trim(), href);
+  if (href.startsWith(base + "/submissions/")) {
+    assert(profile("main").text().includes("免责声明"), href);
+    assert(links(profile, "main a").includes("https://github.com/" + href.split("/").pop()), href);
+  }
   const expected = [...originals]
     .filter(
       ([path, ids]) => ids.includes(href) && !/^\/submissions(?:\/[^/]+)?$/.test(path.slice(base.length)),
@@ -92,8 +101,7 @@ for (const path of ["/archive", "/ideas"]) {
         originals.has(url) ||
           bylines.has(url) ||
           url === base + "/ideas" ||
-          url === base + "/archive" ||
-          url === base + "/submissions/t-zt",
+          url === base + "/archive",
         url,
       );
   }

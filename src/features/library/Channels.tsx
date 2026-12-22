@@ -22,9 +22,7 @@ export const channels: Record<string, string> = {
 export function channelTitles(index: Library) {
   return {
     ...channels,
-    ...Object.fromEntries(
-      index.authors.filter((a) => a.href.startsWith("/authors/")).map((a) => [a.href, a.label]),
-    ),
+    ...Object.fromEntries(index.authors.map((a) => [a.href, a.label])),
     ...Object.fromEntries(index.books.map((b) => [b.path, b.title])),
   };
 }
@@ -265,6 +263,9 @@ export function Channels({ index, path, base }: Props) {
               </h2>
             )}
             <p>{selected ? a.profile.bio : a.profile.shortBio ?? a.profile.bio}</p>
+            {selected && a.profile.contributor && (
+              <a className="begin" href={"https://github.com/" + a.id}>@{a.id} ↗</a>
+            )}
             {!selected && (
               <Link className="begin" to={a.href}>
                 {a.entries.length} 篇作品 →
@@ -274,7 +275,15 @@ export function Channels({ index, path, base }: Props) {
         </article>
       ))}
       {selected ? (
-        <Entries items={selected.entries} />
+        <>
+          {selected.profile.contributor && <h2 id="来稿">来稿</h2>}
+          <Entries items={selected.entries} />
+          {selected.profile.contributor && (
+            <p>
+              <strong>免责声明：</strong> 本页用于客座作者介绍与文章索引。客座文章中的观点与结论由作者本人负责，不代表 Tomz.io、Tomz 或 Mira 的立场。
+            </p>
+          )}
+        </>
       ) : (
         <section id="submit" className="submission" aria-labelledby="submit-title">
           <h2 id="submit-title">投稿</h2>

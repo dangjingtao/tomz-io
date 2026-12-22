@@ -5,6 +5,7 @@ type AuthorProfile = {
   bio: string;
   roleLabel?: string;
   listed?: boolean;
+  contributor?: boolean;
   shortBio?: string;
   accentClassName?: string;
 };
@@ -46,6 +47,7 @@ const profiles = {
   },
   "t-zt": {
     name: "t-zt",
+    contributor: true,
     avatar: "https://avatars.githubusercontent.com/u/194352280?v=4",
     bio: "Mira Mobile 的主要维护人，十八年前计协老会长。",
     roleLabel: "GUEST CONTRIBUTOR",

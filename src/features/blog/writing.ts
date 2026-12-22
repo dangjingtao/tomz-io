@@ -12,9 +12,9 @@ export function publishedDay(doc: Doc) {
 }
 
 export function authorLink(id: AuthorKey) {
-  const label = authorProfiles[id].name;
-  const href = id === "t-zt" ? "/submissions/t-zt" : "/authors/" + id;
-  return { label, href };
+  const profile = authorProfiles[id];
+  const href = (profile.contributor ? "/submissions/" : "/authors/") + id;
+  return { label: profile.name, href };
 }
 export function writingEntry(doc: Doc, search = "") {
   const meta = doc.author.flatMap((id, i) => [...(i ? [" × "] : []), authorLink(id)]);

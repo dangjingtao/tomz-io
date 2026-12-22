@@ -64,11 +64,12 @@ export function getDocSignature(doc: Doc, base = "/") {
       accentClassName: "",
     };
   }
-  if (authors[0] === "t-zt") {
+  const profile = authorProfiles[authors[0]];
+  if (profile.contributor) {
     return {
-      title: authorProfiles["t-zt"].name,
-      body: authorProfiles["t-zt"].bio,
-      links: [{ label: "GitHub", href: "https://github.com/t-zt" }],
+      title: profile.name,
+      body: profile.bio,
+      links: [{ label: "GitHub", href: "https://github.com/" + authors[0] }],
       showKicker: true,
       accentClassName: "",
     };

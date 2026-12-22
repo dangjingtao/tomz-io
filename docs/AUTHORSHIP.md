@@ -133,7 +133,7 @@ writtenBy: tomz | mira
 - Tomz.io 可以接受外部作者通过 GitHub Pull Request 投稿。
 - **客座作者保留自己的公开作者身份，默认使用其 GitHub 用户名作为站内 author key 与可见署名。**
 - Tomz / Mira 参与审稿、事实核验、编辑或发布，不会因此自动成为共同作者。
-- 客座作者与文章物理收录在 `src/pages/submissions/<github-username>/`，路由归属 `/submissions/<github-username>/...`；**不进入 `blogs` 目录，也不参与博客作者/分类体系。**站内统一从 作者名录（`/authors`） 浏览作者和投稿说明。每位来稿作者保留自己的二级页与来稿列表。
+- 客座作者与文章物理收录在 `src/pages/submissions/<github-username>/`，路由归属 `/submissions/<github-username>/...`；**不进入 `blogs` 目录，也不参与博客作者/分类体系。**站内统一从作者名录（`/authors`）浏览作品和投稿说明。所有作者页按公开署名从已发布作品自动生成，合著分别归入每位署名作者，审阅不计入作品。来稿作者登记 `contributor: true`，无需单独编写作者目录。
 - `reviewedBy` 可以记录 Tomz 的审阅关系，但不得改变 `author` / `writtenBy`。
 - 每篇客座文章正文末尾必须保留免责声明，明确文章代表作者个人观点，Tomz.io 提供编辑、审阅与发布空间。
 - 新增客座作者时，应同时注册页面作者资料、头像与静态 SEO 作者映射，保证页面、Open Graph / JSON-LD 与署名一致。
