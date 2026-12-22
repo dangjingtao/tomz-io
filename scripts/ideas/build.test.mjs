@@ -39,18 +39,19 @@ const accept = (id) => ({
   title: "谁会记得第一次写下的日期？",
   reason: "两篇文章在各自的记录中留下了同一天，放在一起可以追问日期背后是谁在保存记忆。",
 });
-const decide = (items) => ({ results: items.map((_, id) => (id === 0 ? accept(id) : { id, keep: false })) });
+const decide = () => ({ results: [accept(0)] });
 
 describe("incremental public idea inference", () => {
   it("bounds cold start and never drains the archive, even after negative decisions", async () => {
     const input = make();
-    const prompt = vi.fn(decide);
+    const prompt = vi.fn(decide).mockReturnValueOnce({ results: [{ id: 0, keep: false }] });
     const first = await update({ ...input, prompt });
     expect(first.decisions).toHaveLength(2);
     expect(first.decisions.filter((d) => d.row)).toHaveLength(1);
     expect(first.pending).toEqual([]);
     const next = await update({ ...input, prompt, previous: first });
-    expect(prompt).toHaveBeenCalledTimes(1);
+    expect(prompt).toHaveBeenCalledTimes(2);
+    expect(prompt.mock.calls.map(([pairs]) => pairs.length)).toEqual([1, 1]);
     expect(next).toEqual(first);
     expect(JSON.stringify(prompt.mock.calls[0][0])).not.toContain("/甲/");
     expect(JSON.stringify(next)).not.toContain("paragraphs");
@@ -83,19 +84,56 @@ describe("incremental public idea inference", () => {
     expect(failed.decisions).toHaveLength(0);
     const malformed = await update({
       ...input,
-      prompt: (items) => ({ results: items.map(() => accept(0)) }),
+      prompt: () => ({ results: [accept(0), accept(0)] }),
     });
     expect(malformed.pending).toEqual(failed.pending);
-    const part = await update({ ...input, previous: malformed, prompt: decide });
+    const partial = vi.fn(decide).mockReturnValueOnce({ results: [accept(1)] });
+    const part = await update({ ...input, previous: malformed, prompt: partial });
+    expect(partial).toHaveBeenCalledTimes(2);
     expect(part.decisions).toHaveLength(1);
     expect(part.pending).toHaveLength(1);
-    const fixed = await update({ ...input, previous: part, prompt: decide });
+    const retry = vi.fn(decide);
+    const fixed = await update({ ...input, previous: part, prompt: retry });
+    expect(retry).toHaveBeenCalledTimes(1);
+    expect(retry.mock.calls[0]).toEqual(partial.mock.calls[0]);
     expect(fixed.decisions).toHaveLength(2);
     expect(fixed.pending).toHaveLength(0);
     const next = await update({ ...make(10), previous: fixed, prompt: () => null });
     expect(next.decisions).toEqual(fixed.decisions);
     expect(next.pending).toHaveLength(1);
   });
+  it("starts both single-pair prompts before either settles and retries only the timed-out pair", async () => {
+    const input = make();
+    const stalled = Promise.withResolvers();
+    const prompt = vi.fn(decide).mockImplementationOnce(() => stalled.promise);
+    const first = update({ ...input, prompt });
+    expect(prompt).toHaveBeenCalledTimes(2);
+    const [[left], [right]] = prompt.mock.calls;
+    expect(left).toHaveLength(1);
+    expect(right).toHaveLength(1);
+    expect(left).not.toEqual(right);
+    stalled.reject(Error("opencode_prompt_timeout:120000ms"));
+    const state = await first;
+    expect(state.pending).toHaveLength(1);
+    expect(state.decisions).toHaveLength(1);
+    expect(state.decisions[0].row.source).toBe(right[0].a.lines[0]);
+    const retry = vi.fn(decide);
+    const last = await update({ ...input, prompt: retry, previous: state });
+    expect(retry.mock.calls).toEqual([[left]]);
+    expect(last.decisions).toHaveLength(2);
+    expect(last.pending).toEqual([]);
+  });
+
+  it("keeps plan order even when the second prompt finishes first", async () => {
+    const first = Promise.withResolvers();
+    const prompt = vi.fn(decide).mockImplementationOnce(() => first.promise);
+    const state = update({ ...make(), prompt });
+    first.resolve(decide());
+    expect((await state).decisions.map((d) => d.row.source)).toEqual(
+      prompt.mock.calls.map(([[pair]]) => pair.a.lines[0]),
+    );
+  });
+
   it("reevaluates moved works even when title and text stay identical", async () => {
     const input = make();
     const first = await update({ ...input, prompt: decide });
@@ -112,7 +150,7 @@ describe("incremental public idea inference", () => {
     let previous = await update({ ...make(4), prompt: decide });
     const prompt = vi.fn(decide);
     for (let i = 0; i < 4; i++) previous = await update({ ...input, prompt, previous });
-    expect(prompt.mock.calls.map(([rows]) => rows.length)).toEqual([2, 2, 2, 2]);
+    expect(prompt.mock.calls.map(([rows]) => rows.length)).toEqual(Array(8).fill(1));
     expect(previous.decisions).toHaveLength(10);
   });
   it("rejects altered quotes, forged IDs and conflicts with curated links", async () => {

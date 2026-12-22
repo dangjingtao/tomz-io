@@ -78,7 +78,6 @@ export function plan(docs, previous, { decisions, locked, pinned }) {
   const revisions = [...docs.values()].map(fingerprint);
   const known = new Set(previous?.revisions);
   const pending = new Map(previous?.pending?.map((id, i) => [id, i]));
-  const capacity = previous?.retrySingle ? 1 : limit;
   const changed = new Set([...docs.values()].filter((d) => !known.has(fingerprint(d))).map((d) => d.path));
   if (!changed.size && !pending.size) return { revisions, items: [], later: [] };
   const { pairs } = recall(docs, prepare(docs).snapshot.features);
@@ -99,8 +98,8 @@ export function plan(docs, previous, { decisions, locked, pinned }) {
       a.pair.rank - b.pair.rank ||
       b.pair.score - a.pair.score,
   );
-  // One diverse opening batch. Later, shortlist at most two readings per changed
-  // work, including incoming hits. Carry overflow and failed batches across builds.
+  // Prefer distinct works on cold start. Later, shortlist at most two readings
+  // per changed work, including incoming hits. Keep overflow for later builds.
   const items = [],
     used = new Map(),
     later = [];
@@ -111,9 +110,9 @@ export function plan(docs, previous, { decisions, locked, pinned }) {
     const passages = evidence(item.pair, docs);
     if (!passages.a.lines.length || !passages.b.lines.length) continue;
     for (const p of paths) used.set(p, (used.get(p) ?? 0) + 1);
-    if (items.length === capacity) later.push(item.stamp);
+    if (items.length === limit) later.push(item.stamp);
     else items.push({ ...item, passages });
-    if (!previous && items.length === capacity) break;
+    if (!previous && items.length === limit) break;
   }
   return { items, revisions, later };
 }
@@ -123,31 +122,34 @@ export async function update({ docs, previous, current, saved, lookup, prompt = 
   const { items, revisions, later } = plan(docs, previous, basis);
   const { decisions, pinned } = basis;
   const start = performance.now();
-  let added = 0,
-    failed = false;
-  if (items.length) {
-    try {
-      const answer = await prompt(items.map((item) => item.passages));
-      const batch = decode(answer, items);
-      for (const d of batch) if (d.row) check(d.row, lookup, pinned);
-      for (const d of batch) {
-        decisions.set(key(d), d);
-        if (d.row) added++;
-      }
-    } catch (error) {
-      const reason = String(error?.message ?? "");
+  // plan caps this at two. Validate in isolation, then commit in stable plan order.
+  const results = await Promise.allSettled(
+    items.map(async (item) => {
+      const answer = await prompt([item.passages]);
+      const [decision] = decode(answer, [item]);
+      if (decision.row) check(decision.row, lookup, pinned);
+      return decision;
+    }),
+  );
+  let added = 0;
+  const pending = [...later];
+  for (const [index, result] of results.entries()) {
+    if (result.status === "rejected") {
+      const reason = String(result.reason?.message ?? "");
       const safe =
-        /^(?:verdict_[a-z_]+|structured_output_[a-z_]+|opencode_prompt_timeout:\d+ms|model_error:APIError:status=\w+:retryable=\w+)$/.test(
+        /^(?:verdict_[a-z_]+|structured_output_[a-z_]+|opencode_prompt_timeout:\d+ms|opencode_server_failed|opencode_startup_timeout|model_error:APIError:status=\w+:retryable=\w+)$/.test(
           reason,
         )
           ? reason
           : "model_unavailable";
       log("deferred " + safe);
-      failed = true;
+      pending.push(items[index].stamp);
+      continue;
     }
+    const decision = result.value;
+    decisions.set(key(decision), decision);
+    if (decision.row) added++;
   }
-  // Split a failed batch on the next build, and rotate failures behind queued work.
-  const pending = failed ? [...later, ...items.map((i) => i.stamp)] : later;
   log(
     "cold=" +
       !previous +
@@ -162,7 +164,7 @@ export async function update({ docs, previous, current, saved, lookup, prompt = 
       " modelMs=" +
       Math.round(performance.now() - start),
   );
-  return { version: revision, revisions, pending, retrySingle: failed, decisions: [...decisions.values()] };
+  return { version: revision, revisions, pending, decisions: [...decisions.values()] };
 }
 
 export async function enrich({ lookup, corpus, current, saved, infer }) {
