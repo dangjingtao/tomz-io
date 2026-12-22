@@ -174,7 +174,7 @@ modifiedAt  = 正文源最近一次真实 Git 修改
 
 《见π》读取各期索引，以最新一期开头，按期号排列封面和主题。精选篇目仍可在各期内阅读。
 
-`pnpm run generate:song` 读取标题、引文、界面文字和长期关注快照，从固定版本的 Noto Serif SC 生成按 Unicode 范围加载的 WOFF2 字体。构建时运行，开发中修改内容可重新执行。
+全站通过 Google Fonts 加载在线字体。中文标题使用 Noto Serif SC，希腊字母 π 由 Noto Serif 补充。样式表或字体文件加载失败时，从 .cn 切换到 .com 一次，离线时使用系统字体。构建不扫描文稿收集字形，不裁剪或打包字体。
 
 ### 5.2 长期关注：home-focus
 
@@ -225,7 +225,6 @@ generate:content-times
 → verify:folio
 → generate:library --infer
 → generate:home-focus
-→ generate:song
 → tsc -b
 ~~~
 
@@ -440,7 +439,6 @@ PR 另有统一 AI Review Gate；其 provider / fallback 规则以当前 `.githu
 构建派生：
 
 - `src/content/content-times.generated.ts`
-- `src/song.generated/`
 - `src/content/home-focus.generated.ts`
 - `src/content/library.generated.json` 和 `src/content/sky.generated.json`
 - `.mira-cache/ideas-build/state.json`

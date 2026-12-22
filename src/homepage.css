@@ -1,7 +1,5 @@
-@import "./song.generated/song.css";
 /* Use the shared site palette and typefaces inside the Folio shell. */
 .library-home {
-  --song: "Tomz Song", "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
   --copper: #9e4f33;
   --measure: 930px;
 }

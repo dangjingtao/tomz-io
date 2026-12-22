@@ -1,7 +1,7 @@
 import { lexer } from "marked";
 import type { FolioDoc } from "@uichat-mira/folio";
 
-// Shared by the homepage and the display-font build. Keep complete sentences verbatim.
+// Keep complete sentences verbatim.
 export function momentFromArticle(post: Pick<FolioDoc, "body" | "cover">) {
   if (!post.cover && !post.body.includes("![")) return;
   const blocks = lexer(post.body);

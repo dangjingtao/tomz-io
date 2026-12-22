@@ -51,7 +51,6 @@ docs/CONTENT_ARCHITECTURE.md 负责 Group、Tag、Book、Tag canonicalization、
 - pnpm run dev
 - pnpm test
 - pnpm run generate:content-times
-- pnpm run generate:song
 - pnpm run generate:home-focus
 - pnpm run generate:rss
 - pnpm run media:test
@@ -100,7 +99,6 @@ docs/CONTENT_ARCHITECTURE.md 负责 Group、Tag、Book、Tag canonicalization、
 以下文件由脚本维护，除非任务明确针对生成机制或快照恢复，否则不要手工编辑：
 
 - src/content/content-times.generated.ts
-- src/song.generated/
 - src/content/home-focus.generated.ts
 - .mira-cache/content-times.json（本地 / CI 派生缓存）
 

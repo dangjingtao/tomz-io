@@ -103,7 +103,6 @@ pnpm run build 的核心顺序是：
 generate:content-times
 → verify:folio
 → generate:home-focus
-→ generate:song
 → tsc -b
 → vite build
 → generate:rss → generate:book-catalog → generate:json-feed → generate:feed-discovery → generate:search
@@ -162,7 +161,6 @@ src/
 
 scripts/
 ├── generate-content-times.mjs
-├── generate-song.mjs
 ├── generate-home-focus.mjs
 ├── generate-rss.mjs
 ├── generate-search.mjs

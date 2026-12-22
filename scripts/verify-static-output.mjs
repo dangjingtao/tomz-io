@@ -136,6 +136,16 @@ for (const file of [indexPath, notFoundPath, sitemapPath, robotsPath, ...(pwaDis
 
 if (existsSync(indexPath)) {
   const html = readFileSync(indexPath, "utf8");
+  const fonts = load(html)('link#site-fonts[rel="stylesheet"]').attr("href");
+  const url = fonts && new URL(fonts, siteUrl);
+  if (!url || url.origin !== "https://fonts.googleapis.cn" ||
+      !url.searchParams.getAll("family").some((family) => family.startsWith("Noto Serif SC:")) ||
+      url.searchParams.has("text") || url.searchParams.get("display") !== "swap") {
+    failures.push("首页应加载在线 Noto Serif SC，不按站内文字裁剪");
+  }
+  if (readdirSync(distRoot, { recursive: true }).some((file) => /\.(?:woff2?|otf|ttf)$/i.test(file))) {
+    failures.push("构建产物不应包含本地字体");
+  }
   if (!html.includes(`<link rel="canonical" href="${siteUrl}${expectedBase}/">`)) failures.push("首页 canonical 缺失或 base 不正确");
   if (!html.includes('property="og:site_name" content="Tomz Dang"')) failures.push("首页缺少个人站 Open Graph 站点信息");
   if (!html.includes('type="application/ld+json"')) failures.push("首页缺少 JSON-LD");

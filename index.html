@@ -9,6 +9,22 @@
   <meta name="application-name" content="tomz.io" />
   <meta name="creator" content="Tomz Dang" />
   <meta name="publisher" content="Tomz Dang" />
+  <link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+  <link id="site-fonts" rel="stylesheet" media="(scripting: none)" onload="this.media='all'"
+    href="https://fonts.googleapis.cn/css2?family=Cormorant+Garamond:wght@400..600&amp;family=JetBrains+Mono:wght@400..500&amp;family=Noto+Serif:wght@200..900&amp;family=Noto+Serif+SC:wght@200..900&amp;family=Public+Sans:wght@400..700&amp;display=swap" />
+  <script>
+    // Load without blocking the first paint. Retry once if the stylesheet or a font fails.
+    (() => {
+      const fonts = document.getElementById("site-fonts");
+      function useAlternateHost() {
+        fonts.removeEventListener("error", useAlternateHost);
+        document.fonts.removeEventListener("loadingerror", useAlternateHost);
+        fonts.href = fonts.href.replace("fonts.googleapis.cn/", "fonts.googleapis.com/");
+      }
+      fonts.addEventListener("error", useAlternateHost);
+      document.fonts.addEventListener("loadingerror", useAlternateHost);
+    })();
+  </script>
   <link rel="me" href="https://github.com/dangjingtao" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />

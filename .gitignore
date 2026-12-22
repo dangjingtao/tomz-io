@@ -44,9 +44,6 @@ Thumbs.db
 .codex-captures/
 .codex-vite.*.log
 
-# Build-time Noto Serif SC subsets
-/src/song.generated/
-
 # Validated library manifests and reading trails
 /src/content/library.generated.json
 /src/content/sky.generated.json

@@ -5,9 +5,8 @@
   "type": "module",
   "scripts": {
     "generate:content-times": "node scripts/generate-content-times.mjs",
-    "dev": "npm run generate:library && npm run generate:content-times && npm run generate:song && vite",
+    "dev": "npm run generate:library && npm run generate:content-times && vite",
     "test": "npm run generate:library && vitest run && vitest run --config scripts/vitest-json-feed.config.mjs",
-    "generate:song": "node scripts/generate-song.mjs",
     "generate:home-focus": "node scripts/generate-home-focus.mjs",
     "generate:rss": "node scripts/generate-rss.mjs",
     "generate:json-feed": "node scripts/generate-json-feed.mjs",
@@ -15,7 +14,7 @@
     "generate:book-catalog": "node scripts/generate-book-catalog.mjs",
     "verify:content-times": "node scripts/verify-content-times.mjs",
     "verify:static-output": "node scripts/verify-static-output.mjs && node scripts/verify-legacy-mira-redirects.mjs && node scripts/verify-rss.mjs && node scripts/verify-content-times.mjs && node scripts/check-book-catalog-contract.mjs && node scripts/verify-json-feed.mjs && node scripts/verify-feed-discovery.mjs && node scripts/check-library.mjs",
-    "prepare:site": "npm run generate:content-times && npm run verify:folio && npm run generate:library -- --infer && npm run generate:home-focus && npm run generate:song && tsc -b",
+    "prepare:site": "npm run generate:content-times && npm run verify:folio && npm run generate:library -- --infer && npm run generate:home-focus && tsc -b",
     "media:prepare": "node scripts/media-pipeline/prepare.mjs",
     "media:publish": "node scripts/media-pipeline/publish-r2.mjs",
     "media:apply": "node scripts/media-pipeline/apply.mjs",
@@ -38,9 +37,6 @@
     "ideas:update": "node scripts/ideas/update.mjs"
   },
   "dependencies": {
-    "@fontsource/cormorant-garamond": "^5.2.11",
-    "@fontsource/jetbrains-mono": "^5.2.8",
-    "@fontsource/public-sans": "^5.2.7",
     "@uichat-mira/folio": "0.6.0",
     "highlight.js": "^11.11.1",
     "lucide-react": "^1.24.0",
@@ -53,7 +49,6 @@
     "workbox-window": "^7.4.1"
   },
   "devDependencies": {
-    "@fontsource-variable/noto-serif-sc": "5.3.2",
     "@tailwindcss/vite": "^4.3.2",
     "@types/node": "^26.1.1",
     "@types/react": "^19.2.2",
@@ -65,7 +60,6 @@
     "pagefind": "1.6.0",
     "playwright-core": "1.66.1",
     "sharp": "^0.35.3",
-    "subset-font": "2.10.0",
     "tailwindcss": "^4.3.2",
     "typescript": "^5.9.3",
     "vite": "^7.2.2",

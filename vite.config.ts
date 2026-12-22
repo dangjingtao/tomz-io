@@ -232,7 +232,7 @@ export default defineConfig(({ mode }) => {
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           cleanupOutdatedCaches: true,
           navigateFallback: null,
-          globPatterns: ["assets/index-*.{js,css}", "assets/workbox-window*.js", "assets/*.{woff,woff2}", "brand/*.{png,svg,ico}"],
+          globPatterns: ["assets/index-*.{js,css}", "assets/workbox-window*.js", "brand/*.{png,svg,ico}"],
           // A previously read, public page may reopen without a connection.
           // No navigation fallback, no HTML precache and no timeout that
           // could mask a slow but valid redirect, revision or real 404.

@@ -3,6 +3,7 @@
     }
 
     html {
+      --song: "Noto Serif SC", "Noto Serif", "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
       scroll-behavior: smooth;
       scrollbar-gutter: stable;
       scrollbar-width: thin;
