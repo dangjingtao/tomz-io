@@ -29,5 +29,3 @@ console.log(
   "works. Withheld:",
   verified.stale,
 );
-// As for home-focus, an already disposed SDK server can hold the CLI event loop open.
-process.exit(0);

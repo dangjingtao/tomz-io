@@ -188,7 +188,7 @@ modifiedAt  = 正文源最近一次真实 Git 修改
 
 ### 5.3 AI 协议
 
-首页和星图生成器共用模型通道，均不直接维护 provider endpoint。两处单次推理的时限均为 120 秒。每次启动 OpenCode 只监听本机回环地址，并通过 SDK 的 `port: 0` 自动选择可用端口。生产构建会安装与 Mira Organization AI Review 同版本的隔离 OpenCode runtime / SDK，由共享适配器 `scripts/homepage-ai-opencode.mjs` 创建 OpenCode session，并用 `provider + model` route 发起请求。
+首页和星图生成器共用模型通道，均不直接维护 provider endpoint。两处单次推理的时限均为 120 秒。共享适配器为每次调用单独启动 `opencode serve --hostname=127.0.0.1 --port=0`，只对子进程设置运行配置和认证信息。SDK 的 `createOpencodeClient` 连接实际分配的回环端口。调用结束或启动失败时，适配器等待自己启动的进程退出。子进程收到 SIGTERM 两秒后还未退出时，适配器用 SIGKILL 结束该进程。生产构建会安装与 Mira Organization AI Review 同版本的隔离 OpenCode runtime / SDK，由共享适配器 `scripts/homepage-ai-opencode.mjs` 创建 OpenCode session，并用 `provider + model` route 发起请求。
 
 当前生产 route：
 
