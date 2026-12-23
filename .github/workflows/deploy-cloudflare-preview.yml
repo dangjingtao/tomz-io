@@ -3,6 +3,7 @@ name: Cloudflare Branch Preview
 on:
   push:
     branches:
+      - "dev"
       - "content/**"
       - "preview/**"
   workflow_dispatch:
