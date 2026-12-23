@@ -22,7 +22,11 @@
 .writing-kicker:before {content:"";width:32px;border-top:1px solid;opacity:.6;}
 .writing-head h1 {margin:16px 0;font:500 clamp(52px,5vw,70px)/1.18 var(--song);letter-spacing:.035em;}
 .writing-head p {margin:0;color:var(--muted);font-size:16px;line-height:1.8;}
-.writing-orbit {width:38%;flex:none;color:var(--copper);}
+/* The existing engraving belongs to the blog masthead, behind its copy. */
+.writing-archive > .writing-head {position:relative;isolation:isolate;}
+.writing-archive > .writing-head > div {position:relative;z-index:1;min-width:0;}
+.writing-archive .writing-orbit {position:absolute;z-index:0;right:0;top:46%;transform:translateY(-50%);width:min(64%,560px);max-height:calc(100% - 22px);height:auto;color:var(--copper);opacity:.48;pointer-events:none;}
+.dark .writing-archive .writing-orbit {opacity:.42;}
 .writing-filters {position:sticky;top:var(--folio-header-height);z-index:8;display:flex;justify-content:space-between;align-items:center;
   min-height:52px;background:var(--canvas);border-block:1px solid var(--hairline);font-size:14px;color:var(--muted);}
 .writing-filters>nav,.writing-filters summary {display:flex;align-items:center;gap:30px;}
@@ -67,7 +71,7 @@
 @media(max-width:700px) {
   .writing-archive {padding-bottom:48px;}
   .writing-head {position:relative;padding:38px 0 26px;}
-  .writing-orbit {position:absolute;right:0;top:27px;width:46%;max-height:110px;}
+  .writing-archive .writing-orbit {width:82%;opacity:.40;}
   .writing-head h1 {font-size:46px;margin:13px 0 16px;}
   .writing-head p {font-size:14px;text-wrap:pretty;}
   .writing-kicker {font-size:10px;}
@@ -89,5 +93,4 @@
   .writing-filters {font-size:12px;}
   .writing-filters>nav {gap:9px;}
   .writing-filters summary {gap:2px;}
-  .writing-orbit {top:37px;}
 }
