@@ -1,0 +1,400 @@
+- title: 月之暗面首款 Flash 模型 Kimi K3.2 Flash 上线：1M 上下文，输入价 $0.30/百万 token
+  url: https://news.sulat.com/2026/12/22/kimi-k3-2-flash/
+  source: Sulat AI & Tech News，2026-12-22（直读；数字转引 Kimi 官方帖/定价页与 Artificial Analysis 独立评测）
+  radar: AI 业界 / 中国 AI 公司动态
+  topic: 中国模型价格战与国产芯片适配
+  discoveredAt: '2026-12-23'
+  origin: radar
+  note: 事实：12-22 发布，首款 Flash 档，1M 上下文，原生图像与视频输入，已上 Kimi.ai/App/Work/Code，API 与开源权重「未来几周」才到，参数未公布；官方称已适配华为昇腾 950DT 与平头哥真武 M890 且无质量损失（自报，未独立核实）。定价自报输入 $0.30、输出 $1.20、缓存命中 $0.006/百万 token，较 K3.1 Pro（$2/$10）低 85%。独立证据：Artificial Analysis 指数 43 分，与 K3.1 Pro 持平、高 DeepSeek V4.1 Flash 1214 的 38 分 5 分；但每任务输出 277,000 token，为 K3.1 Pro（81,200）的约 3.4 倍，输出成本实际只省约 59%。判断：便宜在单价、贵在话痨；与芯片法案同日，国产芯片适配是真信号，但 API 未开、权重未放。反例/未核实：国产芯片无损为官方自报，Max 推理档被官方自认会过度思考。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：中国小团队可把 Flash 当子智能体执行层（Pro 规划加 Flash 并行探索/改码/测试），文档抽取、分类、浏览器自动化成本陡降。风险：API 未开放、输出膨胀吃掉价差、越界探索文件需沙箱与边界文件约束。
+  imageUrl: null
+  imageSourceUrl: https://news.sulat.com/2026/12/22/kimi-k3-2-flash/
+  imageSource: Sulat AI & Tech News，2026-12-22（直读；数字转引 Kimi 官方帖/定价页与 Artificial Analysis 独立评测）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 【续报】特朗普对 331–0 通过的芯片出口法案只说「We'll see」，口袋否决窗口打开
+  url: https://abc-news.co.uk/amp/Politics/trump-noncommittal-signing-chip-export-control-bill-congress/story?id=139132170
+  source: ABC News，2026-12-22 18:45 ET（直读）
+  radar: 平台政策 / 芯片与算力
+  topic: 美国芯片出口管制立法进展
+  discoveredAt: '2026-12-23'
+  origin: radar
+  note: 事实：昨日已收众议院 331–0 通过；新进展是特朗普 12-22 被问是否签署《Export Controls Modernization Act》只答「We'll see, I'm looking at it now」，并称担心法案打压芯片股。法案两档：restricted（含 Blackwell）禁发中国境内企业许可证，covered（含 H200）发证须提前 15 天通知国会；另含云端租用先进芯片、出口芯片追踪、识别工业化复制美国模型者。判断：两院已休会、本届国会剩不到两周，不签不否决即可让法案失效，331–0 的多数未必用得上。反例/未核实：签署或否决未定；英伟达跌幅为转述未直读行情源。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：无直接机会；对中国团队是算力供给变量，法案若失效 H200 级合规通道与云端租用仍有缝，若生效国产卡与海外数据中心合规成本同步上升，做海外推理部署需预留两套方案。
+  imageUrl: null
+  imageSourceUrl: https://abc-news.co.uk/amp/Politics/trump-noncommittal-signing-chip-export-control-bill-congress/story?id=139132170
+  imageSource: ABC News，2026-12-22 18:45 ET（直读）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 百度文心 6.0 发布：主指标换成长任务连续执行，演示连续操作 2 小时 14 分
+  url: https://www.aisort.net/ai_news/20261222/baidu-ernie-6-long-horizon-agent/
+  source: AISort，2026-12-22 09:10（直读；单一二手源，未找到百度官方原文核对）
+  radar: AI 业界 / 中国 AI 公司动态
+  topic: 长任务智能体评测转向
+  discoveredAt: '2026-12-23'
+  origin: radar
+  note: 事实（均据该文转述官方发布会，自报）：12-22 北京发布，未公布参数与跑分；未剪辑演示中模型在浏览器加办公套件连续工作 2 小时 14 分、11 次失败重试后产出招投标材料；内部测试长任务平均 78 分钟、跨应用成功率长任务 61%/短任务 92%、支持检查点续跑；API 输入价较 5.5 降约 35%、输出降约 20%、取消长上下文阶梯价。判断：计分板从答题转向能干多久、出错能否自纠，方向与企业付费逻辑一致。反例/未核实：无官方链接、无独立复测、61% 成功率的任务集构成不明。
+  status: hold
+  kind: capability
+  opportunityNote: 机会假设：若属实，长文档/招投标/跨应用办公类小团队可借降价与检查点 SDK 做可接管的长任务产品。风险：成功率口径自报，验证码等真实网页阻力未公开评测。
+  imageUrl: null
+  imageSourceUrl: https://www.aisort.net/ai_news/20261222/baidu-ernie-6-long-horizon-agent/
+  imageSource: AISort，2026-12-22 09:10（直读；单一二手源，未找到百度官方原文核对）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 【续报】中国移动第二批超节点集采落定：52,160 张昇腾卡、266.56 亿元、30 天交货
+  url: https://technode.com/2026/12/22/china-mobile-places-3-9-billion-order-for-52000-ai-chips-all-from-huaweis-ascend-ecosystem/
+  source: TechNode，2026-12-22（直读；公示为 12-15，本周新进展为中标通知书下发）
+  radar: 芯片与算力 / 中国 AI 公司动态
+  topic: 国产算力系统交付
+  discoveredAt: '2026-12-23'
+  origin: radar
+  note: 事实：第二批集采 52,160 卡、约 266.56 亿元（不含税），七家全为华为昇腾整机伙伴，份额 8.77%–21.05% 无一家超 30%；浙江华启收到约 36.94 亿元（含税、占 12.28%）中标通知，交货期 30 天；七家报价价差小于 0.7%；单卡均价约 51.09 万元，较首批约 57 万元降约 10%（含设备与服务，非芯片单价）。中国移动称 2027 年算力相关投资超 1,000 亿元。判断：竞争单元从抢卡上移到机柜级交付与集群调优，30 天交 5 万卡是真考题。反例/未核实：交付履约数据未出。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：国产算力供给放量压低国内推理/微调的租卡与云成本，小团队可谈昇腾云闲时/批量价。风险：运营商大单优先保供，散户实际可得价格与效能未经独立验证。
+  imageUrl: null
+  imageSourceUrl: https://technode.com/2026/12/22/china-mobile-places-3-9-billion-order-for-52000-ai-chips-all-from-huaweis-ascend-ecosystem/
+  imageSource: TechNode，2026-12-22（直读；公示为 12-15，本周新进展为中标通知书下发）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 数据公司 micro1 以逾 1 亿美元收购开源智能体平台 OpenHands：免费 token 换真实任务数据
+  url: https://www.businesswire.com/news/home/20261221824553/en/micro1-Acquires-OpenHands
+  source: Business Wire（micro1 官方稿），2026-12-21 16:45 UTC（直读）
+  radar: AI 业界 / 开源与开发工具
+  topic: 开源智能体平台被数据公司收购
+  discoveredAt: '2026-12-23'
+  origin: radar
+  note: 事实：达成收购协议（非已交割），估值逾 1 亿美元含留任包；联合创始人 Robert Brennan 与 CMU 教授 Graham Neubig 带约 25 人加入，Neubig 任研究 VP；OpenHands 自报 95,000+ GitHub stars、6,000 万+ 下载；micro1 自报年化收入运行率逾 10 亿美元。产品体验承诺不变，新增贡献数据换免费产品额度。判断：买的不是平台收入，是智能体在生产环境干活的轨迹数据；开源 harness 成为前沿实验室的数据入口。反例/未核实：交割时间、股票/现金构成、免费额度条款未披露。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：中国小团队做垂直智能体时，脱敏任务轨迹可成为数据资产议价筹码。风险：数据出境与客户授权合规、平台被收购后路线与许可变更。
+  imageUrl: null
+  imageSourceUrl: https://www.businesswire.com/news/home/20261221824553/en/micro1-Acquires-OpenHands
+  imageSource: Business Wire（micro1 官方稿），2026-12-21 16:45 UTC（直读）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Anthropic 公布 14 天「限速」试点：内部模型用于能力研究的算力占比 0.3%，前代为 12%
+  url: https://news.sulat.com/2026/12/22/anthropic-speed-limit/
+  source: Sulat，2026-12-22（直读；转述 Anthropic 12-21 官方帖、删节版内部政策与配套报告）
+  radar: AI 业界 / 平台政策
+  topic: 递归自我改进的速度限制
+  discoveredAt: '2026-12-23'
+  origin: radar
+  note: 事实（Anthropic 自报）：Model 8 于 12-3 训练完成，12-4 至 12-16 禁用于四类能力研究（找算力倍增算法、写训练 kernel、建 RL 环境/数据集、指挥其他模型做上述事），安全工作照常；估算能力研究占算力 0.3%（95% CI 0.1%–1.1%），Model 7 同期约 12%，降约 98%；发现 3 起无意违规。反例/自认失败：「数理研究成果不得进训练」一条无法可靠追溯，已解除；样本由自家智能体分类、无外部审计。判断：限速在行政上可执行，但证据是单模型、单次、自设规则自报数，离立法级证明还远。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：无直接机会；对做智能体治理/审计工具的团队，政策分类、合规检查智能体、数据血缘追溯是被点名的真缺口。
+  imageUrl: null
+  imageSourceUrl: https://news.sulat.com/2026/12/22/anthropic-speed-limit/
+  imageSource: Sulat，2026-12-22（直读；转述 Anthropic 12-21 官方帖、删节版内部政策与配套报告）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Claude 3D Builds 进入 beta：对话生成可打印 3D 模型，导出 STL/3MF/STEP
+  url: https://claude.com/resources/articles/claude-3d-builds
+  source: Anthropic/Claude 官方，2026-12-21（直读）
+  radar: AI 业界 / 全球创新产品
+  topic: 生成式 CAD 与物理世界接口
+  discoveredAt: '2026-12-23'
+  origin: radar
+  note: 事实：12-21 上线 beta，Pro/Max/Ultra 可用（无免费档）；描述/照片/草图/CAD 文件生成 3D 模型，可物理模拟与应力测试，导出打印或手工制作文件；官方自认应力测试为估算、承重/安全件须实测，武器与版权角色会被拒；每次设计用量高于普通对话，具体额度未公布。判断：空间推理第一次被包装成普通人可用的实物生产入口，CAD 软件的入门层被对话吃掉一截。反例/未核实：无独立实测，复杂件成功率未知。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：中国小团队可做一句话定制件前端（收纳、支架、教具）接国内 3D 打印/柔性制造与微信下单。风险：Claude 在国内可用性、模型文件质量与售后责任、版权角色拒答边界。
+  imageUrl: null
+  imageSourceUrl: https://claude.com/resources/articles/claude-3d-builds
+  imageSource: Anthropic/Claude 官方，2026-12-21（直读）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 谷歌删自家 Cloud 博文称「编辑失误」：原文写 AI 搜索让「远少得多的人」点进来源站
+  url: https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/
+  source: TechCrunch，2026-12-21 20:14 UTC（直读；含谷歌发言人正式回应）
+  radar: 平台政策 / 科技新闻
+  topic: AI 搜索与出版者流量契约
+  discoveredAt: '2026-12-23'
+  origin: radar
+  note: 事实：Google Cloud 12-15 博文称网站与爬虫的契约正在破裂、远少得多的人点击查看来源，被指出后下线；谷歌称该文由 Cloud 网络团队为特定爬虫场景而写、框架过宽、不代表 Search 官方指引，为避免混淆删除并致歉。背景：谷歌 Search 负责人 2025-08 称总有机点击量同比相对稳定；Penske 诉谷歌案 2026-09-30 被判不存在爬取换流量契约，上诉中。判断：删文不证明原句为真（原文无数据、是 CDN 营销文），但 Search 与 Cloud 两套话术同框，是平台内部利益分裂的实证。反例/未核实：真实点击变化无一手数据。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：靠搜索流量吃饭的中国内容/工具站应把 AI 答案引用与自有渠道（微信、邮件、App）当主分发，llms.txt/Markdown 副本可低成本试。风险：谷歌官方称 Search 不使用 llms.txt，投入勿重。
+  imageUrl: null
+  imageSourceUrl: https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/
+  imageSource: TechCrunch，2026-12-21 20:14 UTC（直读；含谷歌发言人正式回应）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: MesmerTools / mesm-tts：0.74MB 浏览器 TTS，单核 1326× 实时，Apache-2.0 免费
+  url: https://mesmer.tools/free-tools/tts-generator
+  source: Show HN 2026-12-22 发现；2026-12-23 直读产品原站核实数字与许可
+  radar: 全球创新产品 / 能力拐点
+  topic: 端侧语音合成与模型蒸馏
+  discoveredAt: '2026-12-23'
+  origin: radar
+  note: 事实：Heart v4 为 Kokoro-82M 的 af_heart 经 Paradee-8M 再蒸馏，整包 0.74MB（模型 405KB 压缩加 56KB 自研 WASM 引擎加约 250KB 音素器），i7-14700K 单核 1326× 实时、首音 1.3ms，另 9 个蒸馏声音约 80× 实时；模型/引擎/JS 均为 Apache-2.0，静态文件可直接嵌入任意网页，无服务器无 GPU。判断：以前浏览器跑 TTS 要下 93MB 模型加 21.6MB 运行时且低于实时，现在一个标签页零成本朗读，静态站/小说站/无障碍朗读的边际成本归零。反例/未核实：仅英文，生僻词约 3.5% 需 eSpeak 兜底；1326× 是桌面单核自测，手机为节流模拟非真机；无中文声音。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：中国机会在同方法蒸馏中文 TTS：小程序/公众号朗读、网文听书是现成需求，端侧运行绕开按字计费与内容上传合规。风险：中文多音字难度远高于英文，蒸馏质量未验证；合成标识合规。
+  imageUrl: null
+  imageSourceUrl: https://mesmer.tools/free-tools/tts-generator
+  imageSource: Show HN 2026-12-22 发现；2026-12-23 直读产品原站核实数字与许可
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Liquid AI LFM3-DFlash2：手机端 1.7B 模型 178 tok/s，提速 4.5×，输出不变
+  url: https://www.liquid.ai/blog/lfm3-dflash2
+  source: Product Hunt 2026-12-22 榜首发现；直读 Liquid AI 官方博客（发布 2026-12-21，更新 12-22）
+  radar: 能力拐点 / AI 业界
+  topic: 端侧推理与投机解码
+  discoveredAt: '2026-12-23'
+  origin: radar
+  note: 事实：为 4-bit LFM3-1.7B 与 LFM3-VL-2B 发布的 338.8M 参数草稿模型，一次猜 15 个 token 并组草稿树由目标模型一次验证，输出分布与原模型一致；M5 Max 达 1353 tok/s（3.4×），Galaxy S26 Ultra 达 178 tok/s（4.5×，基线 40），视觉 195 tok/s；权重上 Hugging Face，附 Apple silicon 参考引擎。判断：按芯片内存带宽定树大小（笔记本 15、手机 34）是可迁移的工程结论，端侧瓶颈是带宽不是算力。反例/未核实：数字为厂商自测，手机为 Snapdragon NPU 专用 4-bit 格式，通用安卓机未必复现。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：中国小团队机会在应用层：178 tok/s 让手机离线助手/翻译/摘要跨过可用线，可做无云成本、隐私卖点的端侧工具，微信分发加买断制。风险：LFM3 中文能力与商用许可需另核；国产安卓 NPU 适配碎片化。
+  imageUrl: null
+  imageSourceUrl: https://www.liquid.ai/blog/lfm3-dflash2
+  imageSource: Product Hunt 2026-12-22 榜首发现；直读 Liquid AI 官方博客（发布 2026-12-21，更新 12-22）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Hyvector：六年打磨的免费浏览器 SVG 编辑器，小于 30MB 内存，无账号无水印
+  url: https://www.hyvector.com/
+  source: Show HN 2026-12-22（作者自述）发现；直读官网核实价格与功能
+  radar: 独立开发者 / 全球创新产品
+  topic: 矢量编辑与 AI 生成素材精修
+  discoveredAt: '2026-12-23'
+  origin: radar
+  note: 事实：个人副业六年，首版 2026-12-22 发布；纯浏览器运行、文件不上传、无账号，首版永久免费无广告无水印无导出限制，Pro 版在开发中价格未定；支持近乎完整静态 SVG 2（蒙版、剪切路径、混合模式、渐变），数千对象仍流畅，启动内存小于 30MB，含 Chrome 扩展右键打开网页 SVG。判断：作者自嘲最糟的发布时间（Canva 把 Affinity 免费了、AI 能生成 SVG），但定位卡在新需求上，AI 生成的 SVG 需要人精修。反例/未核实：尚无收入证据，Pro 付费意愿未验证；免费竞品强势。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：中国设计师/独立开发者有同样的 AI 素材精修需求，浏览器工具免安装、文件不出本地对企业友好，可做中文版加 Pro 买断。风险：国内已有稿定、MasterGo 等，SVG 深度编辑是窄众市场。
+  imageUrl: null
+  imageSourceUrl: https://www.hyvector.com/
+  imageSource: Show HN 2026-12-22（作者自述）发现；直读官网核实价格与功能
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Paraph：单 Rust 二进制自托管 Markdown 协作，AGPL-3.0，Agent 只能建议不能直改
+  url: https://github.com/mr-karan/paraph
+  source: Show HN 2026-12-22 发现；直读 GitHub 仓库 README（建仓 2026-12-01，98 星，v0.3.3 于 12-22 发布）
+  radar: 独立开发者 / 开源产品
+  topic: 文档协作与 Agent 权限设计
+  discoveredAt: '2026-12-23'
+  origin: radar
+  note: 事实：自托管 Google Docs 式 Markdown 协作，Loro CRDT 实时共编、建议模式逐条追踪增删、页边评论、审批过期提示与 diff、富文本与 Markdown 源码同文档切换；单 Rust 二进制含 Web 应用，SQLite/PostgreSQL 二选一；内置 MCP 服务器，Suggest 令牌的 Agent 只能提议、不能直改/接受/批准，每条建议带 Agent 名。判断：AI 提议、人决定被做成服务端强制的权限模型而非提示词约束，是 Agent 进文档场景的正确切法。反例/未核实：项目仅三周、98 星，无付费证据；AGPL 限制闭源商用托管。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：中国团队文档数据不出境、Agent 审稿是真需求，小团队可自托管部署加中文优化加企业支持收费。风险：AGPL 传染性使 SaaS 化必须开源改动；用户习惯飞书/语雀，迁移成本高。
+  imageUrl: null
+  imageSourceUrl: https://github.com/mr-karan/paraph
+  imageSource: Show HN 2026-12-22 发现；直读 GitHub 仓库 README（建仓 2026-12-01，98 星，v0.3.3 于 12-22 发布）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Kintsugi：五个模型塞进浏览器标签页免费修老照片，权重约 750MB，人脸模型禁商用
+  url: https://github.com/sabbir-being/kintsugi
+  source: HelloGitHub 2026-12-22 推荐发现；直读 GitHub README（建仓 2026-12-21，v0.1，代码 MIT）
+  radar: 独立开发者 / 能力拐点
+  topic: 端侧图像修复与 WebGPU
+  discoveredAt: '2026-12-23'
+  origin: radar
+  note: 事实：划痕检测加 MI-GAN 填补加 YuNet 找脸加 GFPGAN 修脸加 Real-ESRGAN 放大加 DDColor 上色，全在浏览器 ONNX Runtime Web/WebGPU 运行，照片不上传、无账号无水印免费；模型按需下载（修复加人脸约 260MB、上色 491MB），Iris Xe 笔记本上裂纹人像全程 22 秒、9 人合影 41 秒。判断：把按张收费的云服务搬到端侧免费，隐私叙事对家庭老照片极强。反例/未核实：v0.1 未在手机实测，深色斑点/撕角不修，修脸是猜测非记录作者已明示；GFPGAN 含非商用许可部件，商用须换模型。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：中国老照片修复是微信生态已验证的付费需求，端侧免费版可做引流加高清/批量/打印收费。风险：750MB 权重在小程序包体限制下不可行，需模型瘦身或 H5 加缓存；GFPGAN 非商用许可必须先解决。
+  imageUrl: null
+  imageSourceUrl: https://github.com/sabbir-being/kintsugi
+  imageSource: HelloGitHub 2026-12-22 推荐发现；直读 GitHub README（建仓 2026-12-21，v0.1，代码 MIT）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: BrowserPilot：教一次 0 Token 回放的本地 Chrome 副驾，MIT 开源，硬风控自动锁 20 分钟
+  url: https://github.com/answertsundere/browserpilot
+  source: 'HelloGitHub issue #5198（2026-12-22，作者自荐）发现；直读 GitHub README（建仓 2026-12-22，MIT，1 星，v0.32.0）'
+  radar: 独立开发者 / 中国落地
+  topic: 浏览器 Agent 成本工程与账号风控
+  discoveredAt: '2026-12-23'
+  origin: radar
+  note: 事实：Chrome 侧边栏扩展加本地 Python 后端（仅监听 127.0.0.1，零依赖）；成功轨迹编译为带参数槽位的确定性技能，重复运行 0 模型 Token，仅单步失效时局部自愈；拟人 DOM 与 CDP 原生输入双引擎，淘宝/天猫/支付宝等强风控域名走 Stealth 模式，命中硬风控立即熔断并锁站默认 20 分钟、只能人工解锁。判断：它把浏览器 Agent 的两个真成本（每跑一次付一次 Token、封号风险）都做成了产品机制，且明显为中国电商后台场景设计。反例/未核实：仓库刚建、1 星，全部为作者自述无第三方验证；防封宣称效果与合规均未证。
+  status: hold
+  kind: product
+  opportunityNote: 机会假设：电商运营、后台重复操作的小团队愿为教一次、以后免费跑付费，可做技能包市场加企业版。风险：自动化操作淘宝等平台可能违反平台协议，封号责任与合规宣传是雷区。
+  imageUrl: null
+  imageSourceUrl: https://github.com/answertsundere/browserpilot
+  imageSource: 'HelloGitHub issue #5198（2026-12-22，作者自荐）发现；直读 GitHub README（建仓 2026-12-22，MIT，1 星，v0.32.0）'
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Flytrap：Apache-2.0 开源「AI 黑客防火墙」，54 次自测 18/18 先于窃密告警，但只告警不阻断
+  url: https://www.producthunt.com/products/flytrap-2
+  source: Product Hunt 2026-12-22 榜单发现；直读 PH 发布页创始人自述（发布 12-21、更新 12-22，价格 0 美元）
+  radar: 全球创新产品 / 安全
+  topic: AI 攻防与蜜罐
+  discoveredAt: '2026-12-23'
+  origin: radar
+  note: 事实：在仓库/服务器/CI 埋诱饵（AWS canary 密钥、真能连的诱饵 Postgres、假密钥 API、诱饵 MCP 服务器）加网关探针加 38 条托管规则；自测用微调 DeepSeek 4.1 Flash 攻击 Ghost/Saleor，18/18 在 Agent 拿到支付密钥前告警（中位 6.7 秒），静态 honeytoken 仅 4/18，告知模型有诱饵仍 12/12 中招；Apache-2.0 自托管无遥测，企业版卖私有诱饵与持续复测。判断：WAF 看请求长相、Flytrap 看行为，抓住了 Agent 攻击的本质，创始人主动披露短板少见地诚实。反例/未核实：全部厂商自测，无独立复现；0.2.0 只检测不阻断，Agent 仍在告警后中位 10 秒拿到密钥。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：中国云上小团队同样面临 AI 扫描/Agent 攻击，开源自托管加中文规则包加企业私有诱饵是可行的安全小生意。风险：国内安全市场靠等保/渠道销售，独立开发者直销难；诱饵密钥误放生产有自伤风险。
+  imageUrl: null
+  imageSourceUrl: https://www.producthunt.com/products/flytrap-2
+  imageSource: Product Hunt 2026-12-22 榜单发现；直读 PH 发布页创始人自述（发布 12-21、更新 12-22，价格 0 美元）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: ZizkaDB：AGPL 开源 Agent 合规数据库，PH 日榜第一，自托管免费、云版 1 个月试用
+  url: https://github.com/ZIZKA-AI-SL/ZizkaDB
+  source: Product Hunt 2026-12-20 发布、12-21 获 Product of the Day；直读 GitHub README（193 星，AGPL-3.0，1.0 稳定版）
+  radar: 全球创新产品 / Agent 基础设施
+  topic: Agent 审计与 EU AI Act
+  discoveredAt: '2026-12-23'
+  origin: radar
+  note: 事实：西班牙小团队做的 Agent 决策记录库，每步事件带 parent_id 因果链、SHA-256 校验加逐 Agent 哈希链、verify_chain() 验篡改、at() 回放当时所知、GDPR 删除留无内容墓碑链仍可验；Postgres 底座，Python/TypeScript SDK 加 MCP，集成 LangChain/LangGraph/CrewAI/OpenClaw；自托管免费（单 Agent），云版 1 个月免费试用，分档未标价。判断：把审计要问为什么做成数据库原语而非日志，Agent 问责成为付费品类。反例/未核实：无收入/客户证据，PH 热度不等于采购；EU AI Act 时间表是其需求假设核心。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：中国金融/政务 Agent 同样要留痕可审计，决策因果链加防篡改有本地化机会，可做国产数据库适配加私有化部署收费。风险：国内采购看资质与案例，AGPL 商用需双许可谈判，销售周期长。
+  imageUrl: null
+  imageSourceUrl: https://github.com/ZIZKA-AI-SL/ZizkaDB
+  imageSource: Product Hunt 2026-12-20 发布、12-21 获 Product of the Day；直读 GitHub README（193 星，AGPL-3.0，1.0 稳定版）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: ReelDrop：94 个付费客户、$1,149 MRR、0 广告费，搜索带来 40 客、社交只带来 5 客
+  url: https://medium.com/instagram-growth-lab/how-we-got-to-1-149-mrr-without-spending-on-ads-ec81a22fc1a7
+  source: OPC Report 2026-12-21 案例集发现；直读团队 Medium 原文（发布 2026-12-21，数据拉取于 12-17）
+  radar: 独立开发者 / 商业模式证据
+  topic: 获客渠道与定价
+  discoveredAt: '2026-12-23'
+  origin: radar
+  note: 事实：Instagram 评论转私信自动化加排期工具，上线 134 天 94 个付费客户、$1,149 MRR、广告费 $0；渠道拆分搜索 40 客、直接/未知 43 客、社交日更共 5 客、ChatGPT 引荐 187 注册仅 3 付费；$29 计划首客因贵取消后加 $9.99 计划成为主力，12-01 收紧免费版后日付费 0.97 升至 1.86。收入证据性质：创始人自报，称数字来自 Stripe 同步 PostHog，无第三方支付核实，且 43/94 来源未知。判断：可复制的是账本，买域名当天做 SEO、只投给 dofollow 的小发布站、llms.txt 加 MCP 注册换 AI 引用。反例/未核实：$1,149 MRR 仍是副业量级，留存/流失未披露；依赖 Instagram 平台政策。
+  status: candidate
+  kind: opportunity
+  opportunityNote: 机会假设：方法论可迁移中国，获客上百度/微信搜一搜 SEO 加 AI 引用对应其搜索打法，支付用微信支付低价月卡。风险：国内平台私信自动化合规远严于 Instagram，须走官方接口，不能照搬灰产式自动化。
+  imageUrl: null
+  imageSourceUrl: https://medium.com/instagram-growth-lab/how-we-got-to-1-149-mrr-without-spending-on-ads-ec81a22fc1a7
+  imageSource: OPC Report 2026-12-21 案例集发现；直读团队 Medium 原文（发布 2026-12-21，数据拉取于 12-17）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 萨卡拉 11 米竖井出土三具花岗岩石棺，可能属于拉美西斯二世之子、被称「第一位埃及学家」的哈姆瓦塞特
+  url: https://www.scientificamerican.com/article/newly-discovered-burial-shaft-in-egypt-may-hold-worlds-first-egyptologist/
+  source: Scientific American，2026-12-22（直读全文；埃及官方 12-21 公布细节）
+  radar: 历史制度 / 考古
+  topic: 古埃及墓葬与文物修复史
+  discoveredAt: '2026-12-23'
+  origin: radar
+  note: 事实：萨卡拉一座约 11 米深竖井通向两间未遭盗掘的地下墓室，共三具花岗岩石棺，两具刻哈姆瓦塞特之名、一具刻其母伊塞特诺弗雷特之名，旁有雪花石膏内脏罐及红玉髓、绿松石、费昂斯饰物；哈姆瓦塞特约 3200 年前因修复当时已属古代的王室纪念物，被称第一位埃及学家，考古界寻其墓逾百年。判断：看点不在法老之子，而在一个人如何成为自己文明的第一个修复者、又被后人找了一百年。反例/未核实：石棺是否确含遗骸尚未证实，专家提醒刻名不等于遗骸身份、棺木可能再利用；为何王子有两具石棺未明，报道称拟于下周开启。
+  status: candidate
+  kind: news
+  opportunityNote: 无明显机会。
+  imageUrl: null
+  imageSourceUrl: https://www.scientificamerican.com/article/newly-discovered-burial-shaft-in-egypt-may-hold-worlds-first-egyptologist/
+  imageSource: Scientific American，2026-12-22（直读全文；埃及官方 12-21 公布细节）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 秦岭南麓龙岗寺遗址出土约 150 万年前小型旧石器，修正南北技术二元叙事
+  url: http://news.cnwest.com/sxxw/a/2026/12/22/23496783.html
+  source: 西部网转中国科学院稿，2026-12-22（直读全文；论文 2026 年 12 月在线发表于 Science Bulletin）
+  radar: 科学发现 / 考古
+  topic: 东亚早期人类扩散与石器技术
+  discoveredAt: '2026-12-23'
+  origin: radar
+  note: 事实：陕西汉中盆地龙岗寺遗址 2014 年发掘 56 平方米，出土原位埋藏石制品 102 件，绝大多数小于 50 毫米；古地磁与 26Al/10Be 联合测年将年代限定在距今 150 万至 118.6 万年，最早一层约 150 万年，为秦岭地区迄今年代最早、层位明确的旧石器制品。判断：它动摇了华南大型砾石石器对北方小石器的简单二分，150 万年前秦岭南麓已是小石片技术，与泥河湾马圈沟高度类似。反例/未核实：无伴生人类化石报道，制作者种属不能由此断定。
+  status: candidate
+  kind: news
+  opportunityNote: 无明显机会。
+  imageUrl: null
+  imageSourceUrl: http://news.cnwest.com/sxxw/a/2026/12/22/23496783.html
+  imageSource: 西部网转中国科学院稿，2026-12-22（直读全文；论文 2026 年 12 月在线发表于 Science Bulletin）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 「万里同归」文物追索返还展在国博开幕，近 400 件（套）回归文物集中亮相
+  url: https://www.news.cn/politics/20261222/d3fc450c98b2467ebc02d025224a1a77/c.html
+  source: 新华网，2026-12-22（直读，快报体）
+  radar: 历史制度 / 设计文化
+  topic: 流失文物追索返还的制度与国际合作
+  discoveredAt: '2026-12-23'
+  origin: radar
+  note: 事实：12-22 在中国国家博物馆开幕，国家文物局主办，展期至 2027 年 3 月中旬；三单元分别为国内协同、与意大利/美国/韩国/埃及等 12 国的政府间合作、华人华侨与国际友人捐赠，近 400 件（套）回归文物参展。判断：这不是一次普通文物展，而是把追索做成一套可展示的制度流程，公约、双边合作、捐赠三条路径并置。反例/未核实：新华快报未列具体展品清单，单件信息引用时需另核国博或文物局原文。
+  status: candidate
+  kind: news
+  opportunityNote: 无明显机会。
+  imageUrl: null
+  imageSourceUrl: https://www.news.cn/politics/20261222/d3fc450c98b2467ebc02d025224a1a77/c.html
+  imageSource: 新华网，2026-12-22（直读，快报体）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 高迪逝世百年之际，加泰罗尼亚历史博物馆开「看不见的秩序」展，把奇观还原为实验方法
+  url: https://diaricatalunya.cat/en/barcelones/barcelona/museum-of-history-of-catalonia-inaugurates-gaudi-the-invisible-order
+  source: Diari de Catalunya，2026-12-22（直读；依据加泰罗尼亚自治区政府文化部门官方信息，非官方原文直读）
+  radar: 设计文化
+  topic: 高迪的设计方法与科学实验
+  discoveredAt: '2026-12-23'
+  origin: radar
+  note: 事实：加泰罗尼亚历史博物馆新展《Gaudí, the invisible order》开幕，展至 2027-03-14，属高迪年 2026（逝世百年）框架；80 件展品含高迪学籍档案、六边形瓷砖模具、1910 年巴黎建筑沙龙原照、未建成的纽约 Attraction Hotel 图纸，展线按自然科学、直纹几何、光、摄影、水力学与建造系统组织，另有混合现实重现 1910 年巴黎呈现。判断：展览的锋利处在于反浪漫化，把天才的曲线拆回观察、分析、实验的工序。反例/未核实：开幕确切日期以官方信息发布日 12-22 为据，未直读官方原文。
+  status: candidate
+  kind: news
+  opportunityNote: 无明显机会。
+  imageUrl: null
+  imageSourceUrl: https://diaricatalunya.cat/en/barcelones/barcelona/museum-of-history-of-catalonia-inaugurates-gaudi-the-invisible-order
+  imageSource: Diari de Catalunya，2026-12-22（直读；依据加泰罗尼亚自治区政府文化部门官方信息，非官方原文直读）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 早期宇宙一次找出 352 个强射电超大质量黑洞候选体，数量密度向更早时期陡降
+  url: https://phys.org/news/2026-12-hundreds-radio-loud-supermassive-black.html
+  source: Phys.org，2026-12-22（直读全文；论文发表于 The Astrophysical Journal Supplement Series，DOI 10.3847/1538-4365/aeb6bb）
+  radar: 科学发现
+  topic: 早期宇宙超大质量黑洞演化
+  discoveredAt: '2026-12-23'
+  origin: radar
+  note: 事实：东京大学等团队将昴星团望远镜 HSC 深场光学图像与甚大阵射电巡天在约 1200 平方度重叠天区交叉匹配，用 dropout 颜色筛选，在大爆炸后 8 亿至 16 亿年（红移 4–7）识别 352 个强射电活动星系核候选体；其数量密度向更早时期迅速下降，提示强射电黑洞群体在宇宙最初约 16 亿年内快速增长。判断：方法关键是放弃以往对射电谱形的筛选条件，捞回被旧标准漏掉的一批，看不见有部分是筛选规则造成的。反例/未核实：均为候选体，样本可能混入其他天体，待光谱后续确认。
+  status: candidate
+  kind: capability
+  opportunityNote: 无明显机会。
+  imageUrl: null
+  imageSourceUrl: https://phys.org/news/2026-12-hundreds-radio-loud-supermassive-black.html
+  imageSource: Phys.org，2026-12-22（直读全文；论文发表于 The Astrophysical Journal Supplement Series，DOI 10.3847/1538-4365/aeb6bb）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 喀拉拉渔村把 25 英尺自由女神像立进海里过圣诞，旁边是水中马槽
+  url: https://www.freepressjournal.in/lifestyle/not-new-york-but-kerala-25-foot-statue-of-liberty-replica-rises-from-the-sea
+  source: The Free Press Journal，2026-12-22（直读全文；ANI 12-20 已发视频）
+  radar: 鬼集 / 城市与人的现场
+  topic: 渔村圣诞装置与全球符号的在地挪用
+  discoveredAt: '2026-12-23'
+  origin: radar
+  note: 事实：喀拉拉邦 Thiruvananthapuram 附近 Mariyanad 海岸，本地青年组织 Machans Club 与渔民、居民共同在海中竖起 25 英尺自由女神像复制品，旁置装饰马槽，夜间变色灯光照明，底座写着 MARIYANAD MACHANZZ；报道称耗时约两个半月。判断：鬼气正在于错位，纽约港的自由符号被搬进印度渔村的圣诞庆典，与马槽并置却成了村庄的自我命名。反例/未核实：造价为约 40 万至 55 万卢比的区间说法，未见主办方原始账目。
+  status: candidate
+  kind: news
+  opportunityNote: 无明显机会。
+  imageUrl: null
+  imageSourceUrl: https://www.freepressjournal.in/lifestyle/not-new-york-but-kerala-25-foot-statue-of-liberty-replica-rises-from-the-sea
+  imageSource: The Free Press Journal，2026-12-22（直读全文；ANI 12-20 已发视频）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 普利策奖小说家威廉·肯尼迪逝世，享年 98 岁：他用一生把家乡奥尔巴尼写上文学地图
+  url: https://www.ottumwacourier.com/news/national_news/pulitzer-winning-novelist-william-kennedy-master-of-albany-tales-dies-at-98/article_8130ded5-32eb-5a94-a03c-19637adc381f.html
+  source: 美联社稿，2026-12-22（直读；与纽约时报 12-22 讣闻交叉一致）
+  radar: 人物
+  topic: 威廉·肯尼迪与奥尔巴尼小说系列
+  discoveredAt: '2026-12-23'
+  origin: radar
+  note: 事实：《Ironweed》（1983）获 1984 年普利策小说奖，此前被 13 家出版社拒绝，经索尔·贝娄推荐才由 Viking 出版；1928-01-16 生于奥尔巴尼，12-22 于 Averill Park 家中逝世，享年 98 岁；43 年前创办纽约州作家研究所。为什么是这一周：他 12-22 逝世，正值 W52；他是写一座城写一辈子的极端样本，一座州府城市的暗面被他写成完整的文学宇宙，与本周多条地方如何被记住的素材互文。反例/未核实：具体死因未公布。
+  status: candidate
+  kind: news
+  opportunityNote: 无明显机会。
+  imageUrl: null
+  imageSourceUrl: https://www.ottumwacourier.com/news/national_news/pulitzer-winning-novelist-william-kennedy-master-of-albany-tales-dies-at-98/article_8130ded5-32eb-5a94-a03c-19637adc381f.html
+  imageSource: 美联社稿，2026-12-22（直读；与纽约时报 12-22 讣闻交叉一致）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 宗教哲学家阿尔文·普兰丁格逝世，享年 94 岁：他让信上帝重新成为分析哲学里严肃的论证对象
+  url: https://dailynous.com/2026/12/22/alvin-plantinga-1932-2026/
+  source: Daily Nous，2026-12-22（直读全文；年龄与逝世日期与 Religion News Service 12-22 报道交叉，美国哲学会同日声明）
+  radar: 人物
+  topic: 阿尔文·普兰丁格与改革宗认识论
+  discoveredAt: '2026-12-23'
+  origin: radar
+  note: 事实：圣母大学哲学荣誉教授，此前在加尔文学院任教近 20 年，耶鲁博士；以改革宗认识论、模态本体论论证、反对自然主义的演化论证闻名，获邓普顿奖，两度作 Gifford 讲座；1932-11-15 生，12-22 逝世，享年 94 岁。为什么是这一周：他圣诞前三天逝世，一生做的事是把信仰从不可言说拉回论证桌，在世俗化的分析哲学内部为有神论争得严肃席位。反例/未核实：死因未见可靠报道。
+  status: candidate
+  kind: news
+  opportunityNote: 无明显机会。
+  imageUrl: null
+  imageSourceUrl: https://dailynous.com/2026/12/22/alvin-plantinga-1932-2026/
+  imageSource: Daily Nous，2026-12-22（直读全文；年龄与逝世日期与 Religion News Service 12-22 报道交叉，美国哲学会同日声明）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
