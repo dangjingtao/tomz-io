@@ -1,0 +1,416 @@
+- title: 智谱 GLM-5.4 开放 754B 权重，许可证门槛同日从 100 亿美元降到 10 亿美元
+  url: https://huggingface.co/zai-org/GLM-5.4
+  source: Z.ai / Hugging Face 官方仓库，2026-12-23（许可证原文同仓 LICENSE，15:32 UTC 更新）
+  radar: AI 业界 / 中国 AI 公司动态
+  topic: 开放权重与许可证控制
+  discoveredAt: '2026-12-24'
+  origin: radar
+  note: 事实：754B 总参数、约 32B 激活（vLLM recipe 口径，另有报道称约 41B，需复核）；1,048,576 token 上下文、最高 128K 输出；MXFP8 权重约 780GB、BF16 约 1.5TB；支持 SGLang/vLLM/TokenSpeed/Transformers，但发布日 vLLM 仍需专用容器、无稳定版。许可证非 MIT/Apache：一般商用、微调、再分发允许，但运营 MaaS 且关联方连续 12 个月收入超 10 亿美元者商用前须经 Z.ai 安全审查，该门槛发布后约 4 小时由 100 亿美元降至 10 亿美元。判断：中国旗舰模型转入开放权重，同时用许可证把大型 MaaS 转售者单独圈住，开放与控制并存。反例/未核实：性能为 Z.ai/vLLM 自报，无独立统一评测；780GB 使开源不等于小团队可自托管；模型卡标 text-generation 但权重含视觉编码器。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：基于 GLM 做垂直 coding/agent 产品、量化与推理优化、私有化集成。风险：算力门槛、专用推理栈未稳定、规模化 MaaS 的许可证审查不确定。
+  imageUrl: null
+  imageSourceUrl: https://huggingface.co/zai-org/GLM-5.4
+  imageSource: Z.ai / Hugging Face 官方仓库，2026-12-23（许可证原文同仓 LICENSE，15:32 UTC 更新）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 【续报】芯片法案：参议院用假期短会堵口袋否决，特朗普称只应限制最先进芯片
+  url: https://www.reuters.com/legal/government/after-nvidia-scandal-trump-must-sign-veto-or-ignore-ai-chip-export-restrictions-2026-12-23/
+  source: Reuters，2026-12-23
+  radar: 平台政策 / 芯片与算力
+  topic: 美国芯片出口管制立法进展
+  discoveredAt: '2026-12-24'
+  origin: radar
+  note: 事实：法案 12-21 已送达特朗普，签署/否决期限 2027-01-01；若不行动且国会能接收否决，法案不经签署成为法律。参议院计划假期短会，正为防止 pocket veto。特朗普除「We will see」外，据 WSJ 访谈批评法案伤害美国芯片业与对华关系，主张只限制英伟达最先进芯片。Reuters 另报中国正考虑法案生效后广泛限制稀土出口（消息源，非官方宣布）。判断：结局推进为三条可观察路径——1-01 自动生效、正式否决后赶在 1-03 前两院三分之二推翻、或程序性死亡。反例/未核实：截至报道未签署未否决；短会能否在宪法意义上完全排除口袋否决仍有争议。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：国产/合规推理算力、模型效率优化、供应链替代需求增强。风险：稀土与设备反制扩大到普通硬件，政策未定不宜按单一结局备货。
+  imageUrl: null
+  imageSourceUrl: https://www.reuters.com/legal/government/after-nvidia-scandal-trump-must-sign-veto-or-ignore-ai-chip-export-restrictions-2026-12-23/
+  imageSource: Reuters，2026-12-23
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 英特尔 Crescent Island 获中国客户逾 200 万颗购买承诺，尚无三巨头正式订单
+  url: https://www.scmp.com/tech/tech-war/article/3378992/bytedance-alibaba-tencent-pledge-buy-2-million-intel-ai-chips-nvidia-falters?utm_source=bloggersminds.com&utm_medium=referral&utm_campaign=outbound_links
+  source: Reuters 报道、SCMP 转载，2026-12-22
+  radar: 芯片与算力 / AI 业界
+  topic: 中国推理算力第二供应商
+  discoveredAt: '2026-12-24'
+  origin: radar
+  note: 事实：字节、阿里、腾讯等承诺合计购买 200 万颗以上 Crescent Island（GPU D-Series），单价据消息源 8,000–11,000 美元，承诺价值约 160–220 亿美元；英特尔称年供货可超 50 万颗、目标 100 万颗，量产预计 2027 年二季度；定位为英伟达 RTX Pro 5500（约 11,400 美元、已暂停对华发货）的替代。口径须分开：报道称主要中国云厂商已下单，但三巨头尚无 firm orders，不能写成 200 万颗已签约；英特尔只确认依法服务全球客户，三家公司未回应。判断：英伟达留下的推理真空第一次出现可量化的第二供应商承接规模。反例/未核实：无正式定价与独立性能测试，芯片法案若生效英特尔同样面临审查。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：非 CUDA 推理栈迁移、异构调度、国产/英特尔平台适配服务。风险：2027 年才量产、软件生态与真实 TCO 未验证、政策可使承诺作废。
+  imageUrl: null
+  imageSourceUrl: https://www.scmp.com/tech/tech-war/article/3378992/bytedance-alibaba-tencent-pledge-buy-2-million-intel-ai-chips-nvidia-falters?utm_source=bloggersminds.com&utm_medium=referral&utm_campaign=outbound_links
+  imageSource: Reuters 报道、SCMP 转载，2026-12-22
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: OpenAI 把内部 PR/CI/安全审查 Agent 做成 Agents API 预置模板
+  url: https://developers.openai.com/api/docs/guides/agents-api/configuration
+  source: OpenAI 官方文档，2026-12-23 加入 Agents API beta
+  radar: AI 业界 / 开发工具
+  topic: 内部工程工作流产品化
+  discoveredAt: '2026-12-24'
+  origin: radar
+  note: 事实：openai-code-review-v1、openai-ci-v1、openai-security-v1 三模板，各带模型、指令与只读 GitHub 工具，默认无 sandbox、凭据放 vault；代码审查需 PR URL 与快照信息，CI 诊断需仓库与已完成 Actions run ID，安全审查需调用方提供 diff 与允许读取路径（工具不能自行抓 PR diff）；单 session 可覆盖模型/推理强度/子 Agent，但不能编辑保存的预置配置。判断：竞争从模型 API 延伸到可直接接入的审查流程。反例/未核实：只读意味着不能合并、批准、重试 CI 或改代码；官方未公布准确率/误报率，预置定价未核实。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：GitHub/Gitee/国内代码平台的审查、CI 归因、安全回归垂直服务与私有化版本。风险：OpenAI 模板低价捆绑压价通用层，国内代码与日志数据出境合规。
+  imageUrl: null
+  imageSourceUrl: https://developers.openai.com/api/docs/guides/agents-api/configuration
+  imageSource: OpenAI 官方文档，2026-12-23 加入 Agents API beta
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: CNNIC：中国生成式 AI 用户 7.11 亿，普及率首次过半
+  url: https://www3.xinhuanet.com/20261223/629e2d8047bc456daab27b289d3bc0bc/c.html
+  source: 新华社转 CNNIC 第 58 次《中国互联网络发展状况统计报告》，2026-12-23 发布，数据截至 2026-09
+  radar: AI 业界 / 中国市场
+  topic: 中国 AI 普及率分水岭
+  discoveredAt: '2026-12-24'
+  origin: radar
+  note: 事实：生成式 AI 用户 7.11 亿，较 2025-12 增 1.09 亿（+18.1%），普及率 50.6%（占总人口口径）；网民 11.34 亿、互联网普及率 80.7%；报告称重点行业 AI 整体渗透率突破 80%。另据同日央视/CNNIC 口径，截至 2026-10 累计 1,245 款生成式 AI 服务完成备案、955 款应用/功能完成登记。判断：官方口径下 AI 从尝鲜进入常态使用。反例/未核实：稿中未给出抽样方法、活跃与去重口径，用户规模不等于月活或付费用户；行业渗透率测度未展开。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：中老年、语音/免安装入口、AI 辅助消费与办公等低门槛场景。风险：把 7.11 亿误读为可触达市场，备案、内容安全与平台入口成本仍高。
+  imageUrl: null
+  imageSourceUrl: https://www3.xinhuanet.com/20261223/629e2d8047bc456daab27b289d3bc0bc/c.html
+  imageSource: 新华社转 CNNIC 第 58 次《中国互联网络发展状况统计报告》，2026-12-23 发布，数据截至 2026-09
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 面壁 MiniCPM-o 5.5 开放 API：边听边看边说边调用工具，但权重未放
+  url: https://github.com/OpenBMB/MiniCPM-V
+  source: OpenBMB/面壁智能官方 GitHub，2026-12-23
+  radar: AI 业界 / 中国 AI 公司动态
+  topic: 全双工全模态实时交互
+  discoveredAt: '2026-12-24'
+  origin: radar
+  note: 事实：35B-A3B MoE；OmniAgent-Flow 以时分复用安排思考与工具调用，目标不打断持续音视频对话；LES 2.0 自报端侧内存由 42.4GiB 降至 7.58GiB、P95 帧级决策延迟由 2.28 秒降至 0.88 秒；同步推出可连接 Codex/Claude Code 等 harness 的 CPM-o Desktop。当前开放 API 与体验平台，仓库明示权重、代码与部署指南 coming soon，不能写成已开源权重。判断：实时交互瓶颈从会说话转到说话时还能不能做事。反例/未核实：「全球首个原生全双工」与超越豆包/GPT-Live 均为厂商评测，无独立复测；API 定价未核实。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：客服、陪练、现场巡检、桌面副驾等持续感知场景。风险：API 依赖、权重与许可证未落地、实时音视频隐私与录制合规。
+  imageUrl: null
+  imageSourceUrl: https://github.com/OpenBMB/MiniCPM-V
+  imageSource: OpenBMB/面壁智能官方 GitHub，2026-12-23
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 商汤 SenseNova Decision 4B 开源：不生成文本，只输出概率与坐标
+  url: https://huggingface.co/sensenova/SenseNova-Decision-4B
+  source: 商汤 Hugging Face 官方模型卡，2026-12-23 发布
+  radar: AI 业界 / 开源模型
+  topic: 决策模型与 Agent 路由
+  discoveredAt: '2026-12-24'
+  origin: radar
+  note: 事实：4B 多模态决策模型，文本/图像/视频输入，256K 上下文；一次前向输出 1–255 个候选的概率分布、真假概率、1–10 级评分、bounding box 或视频起止时间，不做自回归文本生成。BF16 权重 9.09GB，Apache-2.0；Q8 GGUF 标示 12-24 可用，预计显存略超 6GB、可跑 RTX 3060 8GB。判断：把模型从生成器收缩为可校准的路由器/裁判，正对 Agent 系统的分类、选工具、放行/拦截。反例/未核实：Decision Index 分数与延迟为商汤自有评测自报，未独立复现；模型卡自承小物体、短事件易漏检，高概率不保证正确。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：本地私有化的意图路由、内容审核、质检定位、工具选择中间件，6GB 显存小团队真能部署。风险：与规则/小分类器相比的增益需在自有数据上验证。
+  imageUrl: null
+  imageSourceUrl: https://huggingface.co/sensenova/SenseNova-Decision-4B
+  imageSource: 商汤 Hugging Face 官方模型卡，2026-12-23 发布
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 白宫备忘录：不立新 AI 法，用现有法律追责开发者与使用者
+  url: https://www.wvlt.tv/2026/12/22/facing-ai-fears-trump-task-force-says-new-memo-it-will-enforce-laws-protect-americans/
+  source: AP 报道白宫 Super Intelligence Force 备忘录，2026-12-22 公开
+  radar: 平台政策 / AI 治理
+  topic: 旧法新用式 AI 执法
+  discoveredAt: '2026-12-24'
+  origin: radar
+  note: 事实：19 页备忘录由 FTC 主席 Andrew Ferguson 牵头，按儿童家庭、欺诈金融、网络攻击与关键基础设施、国家安全四类风险逐机构列出现有执法权：DOJ 12 类既有措施、FTC 可查 AI 性能/安全虚假宣称、财政部可与 4,600 家金融机构协同、IRS 查 AI 避税、商务部限制外国获取先进模型。备忘录不创设新监管者、许可、测试义务或申报期限，但保留过渡期可能需要新授权。判断：与芯片法案对照——硬件出口走向成文收紧，模型治理走旧法新用，责任同时压向部署者/使用者。反例/未核实：这是执法立场文件不是法规，Agent 自主行为责任归属等空白未填。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：出海团队把宣称证据、订阅条款、儿童数据、AI 语音外呼做成合规产品。风险：误以为无新法等于无监管，FTC 现有执法可直接落到营销与产品宣称。
+  imageUrl: null
+  imageSourceUrl: https://www.wvlt.tv/2026/12/22/facing-ai-fears-trump-task-force-says-new-memo-it-will-enforce-laws-protect-americans/
+  imageSource: AP 报道白宫 Super Intelligence Force 备忘录，2026-12-22 公开
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 摩尔线程预告 S6000 与「庐山」：十万卡训练与大显存图形卡，规格未公布
+  url: https://aiforefront.cn/article/cn-qbitai-518942
+  source: 量子位，2026-12-23 报道摩尔线程 MDC 2026 预热海报（大会 12-29～30 北京）
+  radar: 芯片与算力 / 中国 AI 公司动态
+  topic: 国产 GPU 大规模训练叙事
+  discoveredAt: '2026-12-24'
+  origin: radar
+  note: 事实：S6000 面向智算中心大模型训练、目标支撑十万卡集群；上一代 S5000 官方口径为单体 2 万卡集群交付、夸娥万卡集群 Dense MFU 60%/MoE 40%。「庐山」基于花港架构，官方蓝图称几何性能 16 倍、光追 50 倍、AI 计算 64 倍，强调显著增强显存。目前只是海报与厂商蓝图转述：S6000 算力/显存/互联、庐山显存容量与定价均未公布，倍数对比基线未说明，无独立测试；十万卡是目标不是已交付。判断：国产 GPU 叙事从推理推向大规模训练与大显存桌面卡，值得占位等 12-29 发布。
+  status: hold
+  kind: news
+  opportunityNote: 机会假设：若庐山以消费级价格给出大显存，本地模型/AIGC 创作者硬件出现国产供给。风险：只凭海报下单、驱动与生态兼容未验证。
+  imageUrl: null
+  imageSourceUrl: https://aiforefront.cn/article/cn-qbitai-518942
+  imageSource: 量子位，2026-12-23 报道摩尔线程 MDC 2026 预热海报（大会 12-29～30 北京）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: GentleMail：把整个邮箱塞进自己的 Cloudflare 账户，$5/月不限席位
+  url: https://gentlemail.dev/
+  source: GentleMail 官网与 GitHub（Softwaiz/gentlemail），2026-12-23 Product Hunt 当日第 2
+  radar: 全球创新产品 / 开源
+  topic: 自托管企业邮箱与邮件 API
+  discoveredAt: '2026-12-24'
+  origin: radar
+  note: 事实：开源多域名 webmail+邮件 API+签名 webhook+名单/营销活动，全部跑在用户自己的 Cloudflare 账户（Workers/D1/R2/Email Routing），营销邮件经自有 Amazon SES 发送；软件免费、MIT、无 per-seat 费，成本为 Cloudflare Workers Paid $5/月不限域名/邮箱/用户（含每月前 3,000 封发送，之后 $0.35/千封），SES $0.10/千封；官网称 10 人团队月发 5,000 封约 $5.70。GitHub 快照 77 stars/18 forks，托管版计划 2027 年仅 waitlist。判断：定价结构可由 Cloudflare/SES 公开价目交叉验证。反例/未核实：需域名 DNS 托管在 Cloudflare；送达率、反垃圾、迁移成本未核实，无用户数/收入证据。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：出海小团队/独立开发者低成本企业邮箱+事务邮件+newsletter 一体化。风险：Cloudflare 国内访问与境外卡支付门槛，国内企业邮箱已免费/低价，营销邮件反垃圾与备案合规。
+  imageUrl: null
+  imageSourceUrl: https://gentlemail.dev/
+  imageSource: GentleMail 官网与 GitHub（Softwaiz/gentlemail），2026-12-23 Product Hunt 当日第 2
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Inferrax：95B MoE 塞进约 23 GiB 内存的 Mac 本地推理引擎
+  url: https://github.com/erfanzar/inferrax
+  source: 作者 dev.to 原文与 GitHub，2026-12-23 发布 v0.1.0，同日 Show HN
+  radar: 能力拐点 / 开源
+  topic: 本地大模型推理与专家缓存
+  discoveredAt: '2026-12-24'
+  origin: radar
+  note: 事实：Rust+原生 Metal 4.1、推理专用、OpenAI/Anthropic 兼容 HTTP/SSE 服务，直接 mmap 读取 MLX SafeTensors，无 Python/MLX runtime/llama.cpp；靠专家缓存（只驻留被路由到的专家）宣称 95B-A7B MoE 在约 23 GiB 统一内存运行，目标 32–36 GiB 的 Pro Mac；MIT，仅支持 Mistral Large 5、Qwen4 MoE、Qwen3.5/Qwen3-Next 三个模型家族，文本 only。反例/未核实：全部 benchmark 为作者在 M5 Max 64 GiB 上自测，作者明承未在 M1–M4 和 24–36 GiB 机器上测过，32GB 能跑是目标非实测；无独立复现，v0.1.0 单人项目。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：隐私敏感的中文开发者（尤其 Qwen 系）本地/离线大模型需求，专家缓存思路可迁移。风险：Apple Silicon 大内存门槛与维护可持续性，国内团队更可能等 llama.cpp/MLX 上游吸收该技巧。
+  imageUrl: null
+  imageSourceUrl: https://github.com/erfanzar/inferrax
+  imageSource: 作者 dev.to 原文与 GitHub，2026-12-23 发布 v0.1.0，同日 Show HN
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Bob：1.16 MB 单文件 3D 建模/渲染引擎，为 Agent 而非人设计
+  url: https://github.com/Bndrwe/bob
+  source: GitHub（Bndrwe/bob），2026-12-18 创建、12-21 到 v1.0.2，12-23 上 Product Hunt
+  radar: 全球创新产品 / 开源
+  topic: Agent 原生 3D 工具
+  discoveredAt: '2026-12-24'
+  origin: radar
+  note: 事实：3D 建模+布光+路径追踪渲染，单文件约 1.16 MB、零依赖、MIT；Agent 写短脚本、读回文本/JSON 检查部件几何、自修错误，导出 PNG/GIF/GLB/STL/OBJ；12-20 快照约 1,837 stars/168 forks。判断：体积与许可可核，为 Agent 设计的检查回路是真差异。反例/未核实：「比 Blender 快 192x」为作者自有 benchmark，独立评测指出 CPU 路径追踪 720p 需数秒到数分钟、降噪弱于 Blender；二进制以 Linux x86-64 为主，macOS/Windows 靠 Docker/WSL，Apple Silicon 需 QEMU 且有已知几何问题；迭代极快，API 稳定性未证。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：电商商品图、3D 打印、独立游戏小团队用 Agent+Bob 低成本生成可校验 3D 资产。风险：材质/资产库生态远不及 Blender，更适合流水线一环而非替代。
+  imageUrl: null
+  imageSourceUrl: https://github.com/Bndrwe/bob
+  imageSource: GitHub（Bndrwe/bob），2026-12-18 创建、12-21 到 v1.0.2，12-23 上 Product Hunt
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Recupra：诊所空号位按结果收费，填一个号 $25
+  url: https://recupra.com:443/resources/increase-medical-practice-revenue
+  source: Recupra 官网定价与案例页（2026-12-15 发布文），2026-12-23 Product Hunt 上线
+  radar: 全球创新产品 / 商业模式
+  topic: 按结果收费的医疗运营
+  discoveredAt: '2026-12-24'
+  origin: radar
+  note: 事实：面向门诊诊所的 AI 外呼/短信平台，填补取消号位、爽约重约、流失患者召回，预约写回诊所 EHR；无平台费/开通费/席位费，按结果收费——确认预约 $5、候补填号 $25、爽约挽回 $25、复诊重约 $20、流失召回 $40、行政请求自助解决 $3；官网称多数诊所月付 $1,000–3,000、回收 5–10 倍，案例为 20 名营养师诊所 2026 年 5–9 月填补 76 个取消号（可操作空号的 24%）。判断：定价表是一手可核事实，按结果收费本身是样本。反例/未核实：回收倍数与填补率均为厂商自报，无独立审计与公开评价；实时空号检测基本限于单一 EHR，通话仅英/西语。
+  status: candidate
+  kind: opportunity
+  opportunityNote: 机会假设：国内口腔/医美/体检等自费诊所同样痛于空号与爽约，按结果收费比卖软件更易成交，微信+短信+电话外呼是现成分发。风险：医疗数据合规、AI 外呼电信监管、与 HIS/预约系统对接碎片化，需先切单科室。
+  imageUrl: null
+  imageSourceUrl: https://recupra.com:443/resources/increase-medical-practice-revenue
+  imageSource: Recupra 官网定价与案例页（2026-12-15 发布文），2026-12-23 Product Hunt 上线
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: ACE-Music-V1-Flash：8 GB 显存本地生成整首歌，代码 Apache-2.0、权重限商用收入
+  url: https://github.com/ACE-Music/ACE-Music-V1-Flash
+  source: GitHub（ACE-Music/ACE-Music-V1-Flash），2026-12-11 发布，12-24 仍在 trending
+  radar: AI 业界 / 开源模型
+  topic: 本地音乐生成与权重许可证
+  discoveredAt: '2026-12-24'
+  origin: radar
+  note: 事实：12-11 发布，12-24 仍在 GitHub trending（约 +6,435 stars）；宣称 8 GB 显存本地生成整首歌；代码 Apache-2.0，但权重为限制年收入 50 万美元的 Community License，代码与权重许可分离。判断：本地整曲生成把音乐制作的边际成本压到消费级显卡，许可证分层与同日 GLM-5.4 的 MaaS 门槛互为对照。反例/未核实：发布时间在窗口外、本轮未直读模型卡核对生成质量与许可全文，收入门槛的计算口径待核。
+  status: hold
+  kind: capability
+  opportunityNote: 机会假设：短视频/游戏/播客小团队本地批量生成配乐，避开按次付费与版权素材库。风险：权重商用收入门槛、生成内容与训练数据的版权争议、中文歌词质量未验证。
+  imageUrl: null
+  imageSourceUrl: https://github.com/ACE-Music/ACE-Music-V1-Flash
+  imageSource: GitHub（ACE-Music/ACE-Music-V1-Flash），2026-12-11 发布，12-24 仍在 trending
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: reverse-api-engineer：浏览一遍网站，生成类型化 API 客户端
+  url: https://github.com/kalil0321/reverse-api-engineer
+  source: GitHub（kalil0321/reverse-api-engineer），2026-12-23 发布 v0.19.0
+  radar: 开源与开发工具
+  topic: 无 API 站点的数据接入
+  discoveredAt: '2026-12-24'
+  origin: radar
+  note: 事实：MIT、Python；浏览器（手动或 Agent 驱动）捕获网络流量为 HAR，模型据此生成 10 种语言的类型化客户端，兼容 Claude Code/Codex/Cursor/OpenCode；敏感场景有 isolated 模式（HAR 脱敏后只给本地 Ollama）；工具免费，模型调用需自备 API/订阅；快照约 8,093–8,395 stars/约 804 forks。反例/未核实：生成质量无独立评测，README 自承强反爬站点可能拦截、生成代码须人工审查；HAR 含 cookie/token 的泄露风险；逆向他人接口的 ToS/合规边界；单人维护。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：国内大量无开放 API 的政务/电商/行业站点，数据接入小团队有真实痛点，本地脱敏契合合规焦虑。风险：抓取合规（反不正当竞争、数据安全）与反爬升级，商业化更适合卖合规接入服务而非工具本身。
+  imageUrl: null
+  imageSourceUrl: https://github.com/kalil0321/reverse-api-engineer
+  imageSource: GitHub（kalil0321/reverse-api-engineer），2026-12-23 发布 v0.19.0
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: CeDesk：MIT 自托管客服台，正面替代 Zendesk
+  url: https://github.com/Cevanos/CeDesk
+  source: GitHub（Cevanos/CeDesk），2026-12-23 Show HN；仓库 2026-11-23 公开
+  radar: 全球创新产品 / 开源
+  topic: 自托管客服与 open-core
+  discoveredAt: '2026-12-24'
+  origin: radar
+  note: 事实：工单/邮件/客户门户/SLA/自动化/活动/报表，Docker 自托管（约 2 CPU+4 GB），可从 Zendesk/Freshdesk/Intercom 等导入；MIT、自托管版无功能/席位限制。AI 与在线聊天不在开源内，须连付费 Cevanos 工作区（第三方记录 $39–449/月）。反例/未核实：功能清单为 README 自述，独立梳理指出六周 902 commits 但无任何 tag/release、用户指南标 draft、前端与安全 CI 曾失败；无生产用户证据，免费替代是获客漏斗。
+  status: hold
+  kind: product
+  opportunityNote: 机会假设：出海团队被 Zendesk 按席位收费挤压，自托管+导入工具降低迁移门槛。风险：无版本发布上生产、后续 open-core 收紧；国内客服市场已被成熟厂商占据。
+  imageUrl: null
+  imageSourceUrl: https://github.com/Cevanos/CeDesk
+  imageSource: GitHub（Cevanos/CeDesk），2026-12-23 Show HN；仓库 2026-11-23 公开
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: PasteShield：发给 AI 前本机打码密钥，回复里再还原，Pro 卖 $9
+  url: https://github.com/963239327/pasteshield-secret-sanitizer
+  source: GitHub 与 Chrome Web Store，扩展 v1.2.20 于 2026-12-21 更新；HelloGitHub 2026-12-23 自荐帖为发现入口
+  radar: 独立开发者 / 开源
+  topic: AI 使用中的密钥脱敏
+  discoveredAt: '2026-12-24'
+  origin: radar
+  note: 事实：MIT 开源；VS Code/Cursor 扩展+CLI+本地 MCP server+浏览器扩展，在本机把 API key/.env/JWT/数据库 URI/内网 IP 映射为语义占位符，AI 回复粘回时一键还原；离线、无遥测（商店页声明）；免费含 14 类检测器，Pro 一次性 $9、全家桶 $19，经 Gumroad 售卖，开发者 Zhennan Lin / CraftLeaf Studio。反例/未核实：「<1ms、零云调用」为作者自述，未见独立安全审计；无下载量/收入证据；正则检测必然漏检非常规密钥格式，与各 AI 厂商自带脱敏重叠。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：国内开发者用境外 AI 时的密钥泄露焦虑真实，本机+一次性付费契合独立开发者习惯，微信支付/爱发电可替代 Gumroad。风险：免费替代多、付费转化弱，是小而美的变现样本而非大机会。
+  imageUrl: null
+  imageSourceUrl: https://github.com/963239327/pasteshield-secret-sanitizer
+  imageSource: GitHub 与 Chrome Web Store，扩展 v1.2.20 于 2026-12-21 更新；HelloGitHub 2026-12-23 自荐帖为发现入口
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Speechless：不出声读唇输入，麦克风全程关闭
+  url: https://www.producthunt.com/products/speechless-2
+  source: Product Hunt，2026-12-22/23 上线，作者 Andy Tyler 自述
+  radar: 鬼集 / 能力拐点
+  topic: 无声输入与视觉语音识别
+  discoveredAt: '2026-12-24'
+  origin: radar
+  note: 事实：免费开源 MIT，Apple Silicon Mac（macOS 14+）；按住右 Option 对摄像头做口型，本地 FLARE 视觉语音识别+标点模型离线转文字，松开粘贴到光标处，麦克风关闭、不存历史；约 1 GB 下载，research preview 版 v0.13.2。作者自承仅英文、轻声说话效果优于夸张口型；README 未公布词错误率，无独立准确率评测。反例/未核实：中文唇读模型不存在、准确率未证、需摄像头与辅助功能权限，办公室社交接受度未知。
+  status: hold
+  kind: capability
+  opportunityNote: 机会假设：开放式办公/会议中给 Agent 下指令的无声输入是真场景，本地离线契合隐私。风险：中文视觉语音识别数据与模型是硬门槛，小团队短期难复制。
+  imageUrl: null
+  imageSourceUrl: https://www.producthunt.com/products/speechless-2
+  imageSource: Product Hunt，2026-12-22/23 上线，作者 Andy Tyler 自述
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 无名客走了：克林特·伊斯特伍德 96 岁逝于卡梅尔
+  url: https://www.thenationalnews.com/arts-culture/2026/12/23/hollywood-legend-clint-eastwood-dies-aged-96/
+  source: The National，2026-12-23（引家族发言人 Susie Arons 声明）；Reuters 同日报道悼念
+  radar: 人物
+  topic: 克林特·伊斯特伍德逝世
+  discoveredAt: '2026-12-24'
+  origin: radar
+  note: 事实：1930-05-31 生于旧金山，2026-12-22 在加州卡梅尔牧场自然原因逝世，享年 96 岁，12-22 晚间由家族发言人宣布、12-23 全球报道；1960 年代以 Sergio Leone 西部片「无名客」成名，1971 年起《紧急追捕令》Dirty Harry 定型硬汉形象；导演《杀无赦》《百万美元宝贝》两度获奥斯卡最佳导演与最佳影片；1986–1988 年曾任卡梅尔市市长。为什么是这个人、为什么是这一周：他是 20 世纪后半叶美国银幕男性气质与作者导演转型最完整的样本，一人横跨西部片、警匪片、晚年伦理片近 70 年，本周逝世本身即事件。反例/未核实：具体逝世时刻与葬礼安排未公布，部分中文报道作 12-23 逝世，应以 12-22 逝世、12-23 宣布为准。
+  status: candidate
+  kind: news
+  opportunityNote: 无明显机会。
+  imageUrl: null
+  imageSourceUrl: https://www.thenationalnews.com/arts-culture/2026/12/23/hollywood-legend-clint-eastwood-dies-aged-96/
+  imageSource: The National，2026-12-23（引家族发言人 Susie Arons 声明）；Reuters 同日报道悼念
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 他让传记敢说真话：迈克尔·霍尔罗伊德 91 岁逝世
+  url: https://societyofauthors.org/2026/12/23/remembering-sir-michael-holroyd/
+  source: 英国作家协会（Society of Authors）悼念文，2026-12-23 发布；Guardian 同日经纪人确认
+  radar: 人物
+  topic: 迈克尔·霍尔罗伊德与现代文学传记
+  discoveredAt: '2026-12-24'
+  origin: radar
+  note: 事实：Sir Michael Holroyd，1935-08-27 生，2026-12-21 逝世，享年 91 岁，12-23 对外公布；代表作 Lytton Strachey 两卷传记（1967、1968）、Augustus John 与萧伯纳传记；作家协会会员逾 50 年、终身会士，1973–1983 年任协会管理委员会主席；其 Strachey 传记早期章节坦率处理同性恋议题，在英国相关行为几乎但尚未完全合法化的年代出版，改变了传记的坦率尺度；遗孀为小说家 Margaret Drabble。为什么是这一周：本周逝世公布，且正值人物扫描周；他值得收不在名气，而在方法——传记如何从颂词变成活的、好笑的、穿透的人学。反例/未核实：死因未公布。
+  status: candidate
+  kind: news
+  opportunityNote: 无明显机会。
+  imageUrl: null
+  imageSourceUrl: https://societyofauthors.org/2026/12/23/remembering-sir-michael-holroyd/
+  imageSource: 英国作家协会（Society of Authors）悼念文，2026-12-23 发布；Guardian 同日经纪人确认
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 它不打机器，它劫快递员：尘封近 70 年的 bottromycin 真靶点被找到
+  url: https://www.nature.com/articles/s41586-026-11429-z
+  source: Nature 论文，2026-12-23 在线发表，DOI 10.1038/s41586-026-11429-z；UTMB 同日解读
+  radar: 科学发现
+  topic: 被搁置抗生素的新机制
+  discoveredAt: '2026-12-24'
+  origin: radar
+  note: 事实：Bottromycin 为 1950 年代发现、后被搁置的土壤链霉菌产物；旧模型以为它结合核糖体，本研究以生化、遗传与冷冻电镜证据证明它不碰核糖体，而是楔入递送蛋白 EF-Tu 与携带甘氨酸的 tRNA 之间，把 EF-Tu 胶在核糖体上，专卡甘氨酸密码子，为首个以此机制作用的抗生素新子类；实验室中对艰难梭菌低浓度抑菌，耐药率约 1/2500 万，与已批准药 fidaxomicin 相近；人类 EF-Tu 形状不同，结构上不易被结合。判断：被时代富余淘汰的分子，因耐药危机与结构生物学进步重新入场。反例/未核实：仅实验室阶段，未做动物与人体试验，临床可用性、毒性、剂量均未知，不能写成新药问世。
+  status: candidate
+  kind: capability
+  opportunityNote: 无明显机会。
+  imageUrl: null
+  imageSourceUrl: https://www.nature.com/articles/s41586-026-11429-z
+  imageSource: Nature 论文，2026-12-23 在线发表，DOI 10.1038/s41586-026-11429-z；UTMB 同日解读
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 一光日外的回信：旅行者 1 号又开口了
+  url: https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/
+  source: NASA Science 官方博客，2026-12-22 15:21 ET 发布，12-23 更新
+  radar: 鬼集 / 科学
+  topic: 深空探测器与档案记忆
+  discoveredAt: '2026-12-24'
+  origin: radar
+  note: 事实：1977 年发射的旅行者 1 号距地约 161 亿英里（259 亿公里）、略超一光日，在星际空间；2026-11-14 起科学+工程数据双停（仅剩载波），12-08 工程遥测恢复，12-17 地面指令重启科学仪器传输，首批科学数据 12-19 抵达深空网络；随数据回传的还有三台机载计算机中两台的完整内存读出，指令子系统时钟预计已与飞行数据子系统失同步，修复排在 2027 年初；45 年前类似故障的文档帮助了此次修复。判断：一台 49 岁的机器、一天多的光行时、靠 45 年前的纸面记忆修好，档案即生命线。反例/未核实：第三台计算机读出与时钟修复未完成，不能写完全恢复正常。
+  status: candidate
+  kind: news
+  opportunityNote: 无明显机会。
+  imageUrl: null
+  imageSourceUrl: https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/
+  imageSource: NASA Science 官方博客，2026-12-22 15:21 ET 发布，12-23 更新
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 九枚时间胶囊：川渝考古的 2026 年终点名
+  url: https://www.jrcq.cn/news/177/2026-12-23/84413.html
+  source: 今日重庆网，2026-12-23 09:52；消息源为重庆市文旅委 12-22 公布的报告会评议结果
+  radar: 历史与制度
+  topic: 川渝重要考古发现年度评议
+  discoveredAt: '2026-12-24'
+  origin: radar
+  note: 事实：2026 年度川渝重要考古发现 9 项揭晓——四川丹巴罕额依（旧石器至秦汉四期叠压）、成都金沙（完整揭露一般居住区与水网，浮选出 3000 年前粟稻）、成都大湾汉墓（54 座西汉高等级墓葬）、西昌高枧古城（蜀汉木简、封泥）、广元朝天关关楼（古蜀道关隘）、重庆彭水中堡盐业（战国煮盐龙灶+淋卤设施+飞水盐井）、大足石篆山石窟寺、垫江桂溪县城（模印「咸通三年吴万安记」板瓦，唐代县城直接证据）、荣昌瓷窑里（唐宋制瓷，南北窑业交融）。判断：一张清单看尽巴蜀的盐、瓷、蜀道、县城与都邑，制度史与人的现场同框。反例/未核实：各遗址详细简报与测年数据未随报道发布，重要发现为专家评议排序非学术定论。
+  status: candidate
+  kind: history
+  opportunityNote: 无明显机会。
+  imageUrl: null
+  imageSourceUrl: https://www.jrcq.cn/news/177/2026-12-23/84413.html
+  imageSource: 今日重庆网，2026-12-23 09:52；消息源为重庆市文旅委 12-22 公布的报告会评议结果
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 平安墓里的唐镜：明日香出土 19.2 厘米云龙纹八花镜
+  url: https://newsdig.tbs.co.jp/articles/mbs/3176719
+  source: MBS 新闻（TBS NEWS DIG），2026-12-23 10:21 JST
+  radar: 历史与制度
+  topic: 唐镜与跨海物质文化
+  discoveredAt: '2026-12-24'
+  origin: radar
+  note: 事实：奈良县明日香村甘樫丘遗址平安时代墓葬中出土直径 19.2 厘米青铜镜「云龙文八花镜」，八瓣花形、中央云龙纹，推测为中国唐代制作；同类唐镜在日本以近完整形态出土为国内首次（读卖电视同日报道）；墓中另有银制发簪，推测墓主身份较高；明日香村教育委员会计划保存处理后公开展示。判断：一件器物串起唐—飞鸟—平安三段，唐镜为何葬进平安贵族墓，是贸易、赏赐还是传世珍藏。反例/未核实：墓主身份、确切年代、唐制原物与日本仿制的最终鉴定未公布，国内首次为日方媒体与发掘方说法。
+  status: candidate
+  kind: history
+  opportunityNote: 无明显机会。
+  imageUrl: null
+  imageSourceUrl: https://newsdig.tbs.co.jp/articles/mbs/3176719
+  imageSource: MBS 新闻（TBS NEWS DIG），2026-12-23 10:21 JST
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 伯利恒的圣诞：朝圣者回来了，失业率还在 60%
+  url: https://www.jpost.com/christianworld/article-919161
+  source: Jerusalem Post，2026-12-23 17:32（以色列时间）；朝圣数字引圣地守护者朝圣办公室
+  radar: 城市与人的现场
+  topic: 伯利恒圣诞与朝圣经济
+  discoveredAt: '2026-12-24'
+  origin: radar
+  note: 事实：以色列当局 12-22 宣布西岸巴勒斯坦基督徒可获许可进入以色列圣地参加圣诞礼拜，伯利恒周边延长通关时间，以军预计数万名访客但未公布新增许可数量。背景数字：登记朝圣者 2026-08 为 2,950 人、10 月 15,951 人、11 月 17,627 人，三个月近六倍；但 2023 年为 487,510 人、2024 年 54,733 人。伯利恒地区失业率主教 William Shomali 称约 60%（以军评估口径为 2025 年 35.3%，两数并存）；马槽广场圣诞树 12-05 点亮，圣诞市集三年来首次回归。判断：回暖与谷底两个事实同时成立，朝圣即援助的人话版本。反例/未核实：许可实际发放数与圣诞当周最终访客数未公布，失业率两口径差异未解释。
+  status: candidate
+  kind: news
+  opportunityNote: 无明显机会。
+  imageUrl: null
+  imageSourceUrl: https://www.jpost.com/christianworld/article-919161
+  imageSource: Jerusalem Post，2026-12-23 17:32（以色列时间）；朝圣数字引圣地守护者朝圣办公室
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 玻璃开花：冬宫补齐新艺术运动的最后五间房
+  url: https://mostnews.org/en/posts/five-final-art-nouveau-halls-will-open-at-the-hermitage-general-staff-building-on-december-23
+  source: Most News 转 Interfax，2026-12-23；馆长 Mikhail Piotrovsky 向 Interfax 介绍
+  radar: 设计文化
+  topic: 冬宫新艺术运动常设展
+  discoveredAt: '2026-12-24'
+  origin: radar
+  note: 事实：圣彼得堡冬宫总参谋部大楼常设展「新艺术运动时代的艺术·1880s–1910s」12-23 开放最后五厅，与去年 12 月先开的两厅合为七厅完整叙事；展品为 19–20 世纪之交欧洲与俄国流派的陶瓷、珠宝、家具、挂毯，玻璃为重头——Émile Gallé、Louis Comfort Tiffany、René Lalique 等人的花瓶、台灯、首饰；不少玻璃器为莫斯科藏家近年捐赠/转让后重新展出。判断：一个曾想重设计现代生活全部物件的风格，在总参谋部大楼里用七间房讲完，藏品来源本身就是制度史。反例/未核实：未检索到冬宫官网五厅开放的英文一手页面，开放细节靠 Interfax 转述，展品总数未公布。
+  status: candidate
+  kind: news
+  opportunityNote: 无明显机会。
+  imageUrl: null
+  imageSourceUrl: https://mostnews.org/en/posts/five-final-art-nouveau-halls-will-open-at-the-hermitage-general-staff-building-on-december-23
+  imageSource: Most News 转 Interfax，2026-12-23；馆长 Mikhail Piotrovsky 向 Interfax 介绍
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
