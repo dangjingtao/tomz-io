@@ -298,6 +298,8 @@ RSS 不维护第二套文章清单，而是从最终静态 HTML 中的 canonical
 
 修改 PWA 时必须注意旧 HTML shell 引用已被清理的 hashed assets 这一类发布风险。
 
+公开正文的首次阅读和站内 SPA 翻页均通过 Workbox 已有的 NetworkFirst 阅读缓存保留 HTML（最多 30 页、14 天）；不预缓存全站、不缓存带查询参数的页面，微信内嵌浏览器与禁用 PWA 的预览正常跳过。离线仅保证已成功缓存的正文可重开，不保证所有外部媒体资源可用。线上请求仍以真实响应为准，包括 404。修改此机制后运行 `pnpm run check:offline`，再以 `EXPECTED_BASE=tomz-io` 检查 GitHub Pages 构建。
+
 ## 10. 生产部署
 
 生产入口：

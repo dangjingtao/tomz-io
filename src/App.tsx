@@ -18,6 +18,7 @@ import { Route, Routes, useLocation, useNavigationType } from "react-router-dom"
 import { getPageTitle } from "./utils/page-title";
 import { appBase, decodedPathname } from "./utils/paths";
 import { handleMiraAvatarError } from "./utils/avatar";
+import { isWeChatBrowser } from "./utils/wechat-pwa";
 
 const titles = channelTitles(catalog);
 const Ideas = lazy(() => import("./features/library/Ideas"));
@@ -81,6 +82,33 @@ function RoutedApp() {
     window.addEventListener("scroll", remember, { passive: true });
     return () => window.removeEventListener("scroll", remember);
   }, [location.key, location.pathname, location.hash, location.search, navigationType]);
+
+  useEffect(() => {
+    if (!doc || location.search || import.meta.env.DEV ||
+        import.meta.env.VITE_DISABLE_PWA === "1" ||
+        isWeChatBrowser(navigator.userAgent) || !("serviceWorker" in navigator)) return;
+    const worker = navigator.serviceWorker;
+    const url = new URL(appBase + doc.path.slice(1), window.location.origin);
+    // A directly navigated document intercepted by the worker is already
+    // admitted by NetworkFirst. React Router's same-document links are not.
+    const initial = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    if (initial?.workerStart && new URL(initial.name).pathname === url.pathname) return;
+    const admit = () => {
+      if (!navigator.onLine || !worker.controller) return;
+      // Workbox's native CACHE_URLS message uses the existing bounded reading
+      // cache and its NetworkFirst policy, not a second offline store.
+      worker.controller.postMessage({
+        type: "CACHE_URLS",
+        payload: { urlsToCache: [[url.href, {
+          mode: "same-origin", credentials: "omit", redirect: "error",
+          headers: { "X-Tomz-Public-Reading": "1", Accept: "text/html" },
+        }]] },
+      });
+    };
+    if (worker.controller) admit();
+    else worker.addEventListener("controllerchange", admit, { once: true });
+    return () => worker.removeEventListener("controllerchange", admit);
+  }, [doc, location.search]);
 
   useEffect(() => {
     document.title = `${titles[location.pathname] ?? getPageTitle(location.pathname, allDocs, siteAreas, catalog.books)} · ${siteTitle}`;

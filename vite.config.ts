@@ -229,9 +229,11 @@ export default defineConfig(({ mode, command }) => {
           // could mask a slow but valid redirect, revision or real 404.
           runtimeCaching: [
             {
-              urlPattern: ({ request, url, sameOrigin }) => {
+              urlPattern: ({ request, url, sameOrigin, event }) => {
                 const root = new URL(".", self.location.href).href;
-                if (!sameOrigin || request.mode !== "navigate" || url.search || !url.href.startsWith(root))
+                const readingMessage = event?.type === "message" && request.mode === "same-origin" &&
+                  request.credentials === "omit" && request.headers.get("X-Tomz-Public-Reading") === "1";
+                if (!sameOrigin || (request.mode !== "navigate" && !readingMessage) || url.search || !url.href.startsWith(root))
                   return false;
                 if (request.headers.has("Authorization")) return false;
                 return /^(blogs|weekly|submissions|projects|books|works)\/[^.?#]+$/.test(
