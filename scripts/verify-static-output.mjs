@@ -1,8 +1,8 @@
 import { load } from "cheerio";
 import { routeFile as outputFile } from "./route-file.mjs";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { basename, dirname, relative, resolve } from "node:path";
-import { parseFolioDoc } from "@uichat-mira/folio";
+import { relative, resolve } from "node:path";
+import { books, docsByRoute, excluded } from "./public-sources.mjs";
 import policy from "../site-policy.json" with { type: "json" };
 
 const root = process.cwd();
@@ -22,64 +22,10 @@ function markdownFiles(directory) {
   });
 }
 
-function dataString(data, key) {
-  const value = data[key];
-  if (Array.isArray(value)) return value.length ? String(value[0]) : undefined;
-  if (value == null || value === "") return undefined;
-  return String(value);
-}
-
-function routeFor(sourcePath, doc) {
-  const path = doc.path;
-  return path || "/";
-}
-
 const routeFile = (route) => outputFile(distRoot, route);
 
 function routeUrl(route) {
   return `${siteUrl}${expectedBase}${route}`;
-}
-
-function parseBookManifest(path) {
-  const values = new Map();
-  for (const rawLine of readFileSync(path, "utf8").split(/\r?\n/)) {
-    const line = rawLine.trim();
-    if (!line || line.startsWith("#")) continue;
-    const separator = line.indexOf(":");
-    if (separator <= 0) continue;
-    const key = line.slice(0, separator).trim();
-    let value = line.slice(separator + 1).trim();
-    if (
-      (value.startsWith('"') && value.endsWith('"')) ||
-      (value.startsWith("'") && value.endsWith("'"))
-    ) {
-      value = value.slice(1, -1);
-    }
-    values.set(key, value);
-  }
-  const id = values.get("id") || "";
-  const expectedId = basename(dirname(path));
-  if (id && id !== expectedId) {
-    throw new Error(
-      `Invalid book manifest ${path}: id "${id}" must match directory "${expectedId}".`,
-    );
-  }
-
-  return {
-    id,
-    title: values.get("title") || "",
-    legacyPrefix: values.get("legacyPrefix") || "",
-  };
-}
-
-function bookManifests() {
-  if (!existsSync(booksRoot)) return [];
-  return readdirSync(booksRoot, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => resolve(booksRoot, entry.name, "_book.yml"))
-    .filter(existsSync)
-    .map(parseBookManifest)
-    .filter((book) => book.id && book.title);
 }
 
 const failures = [];
@@ -90,17 +36,9 @@ for (const category of removedBlogCategories) {
   if (existsSync(resolve(pagesRoot, "blogs", category))) failures.push(`已删除博客分类仍存在: ${category}`);
 }
 
-const visibleRoutes = new Set(["/", "/about"]);
-const docsByRoute = new Map();
-for (const file of markdownFiles(pagesRoot)) {
-  const sourcePath = relative(pagesRoot, file).replace(/\\/g, "/");
-  const doc = parseFolioDoc(sourcePath, readFileSync(file, "utf8"));
-  const merge = dataString(doc.data, "merge");
-  const mergeIndex = dataString(doc.data, "mergeIndex") === "true";
-  if (merge && !mergeIndex) continue;
-  const route = routeFor(sourcePath, doc);
-  visibleRoutes.add(route);
-  docsByRoute.set(route, doc);
+const visibleRoutes = new Set(["/", "/about", ...docsByRoute.keys()]);
+for (const doc of excluded) {
+  if (existsSync(routeFile(doc.path))) failures.push(`非公开内容生成了静态页面: ${doc.path}`);
 }
 
 const aboutFile = routeFile("/about");
@@ -238,7 +176,6 @@ for (const [route, doc] of projectEntries) {
   }
 }
 
-const books = bookManifests();
 if (!books.length) {
   failures.push("没有找到 Book Manifest");
 } else {
@@ -309,6 +246,9 @@ if (existsSync(sitemapPath)) {
   for (const route of visibleRoutes) {
     const url = routeUrl(route);
     if (!sitemap.includes(`<loc>${url}</loc>`)) failures.push(`sitemap 缺少路由: ${route}`);
+  }
+  for (const doc of excluded) {
+    if (sitemap.includes(`<loc>${routeUrl(doc.path)}</loc>`)) failures.push(`非公开内容进入 sitemap: ${doc.path}`);
   }
   for (const book of books) {
     for (const route of ["/books", `/books/${book.id}`]) {

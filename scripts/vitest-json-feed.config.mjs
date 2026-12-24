@@ -8,6 +8,7 @@ export default defineConfig({
       "scripts/homepage-ai-opencode.test.mjs",
       "scripts/generate-home-focus.test.mjs",
       "scripts/public-sources.test.mjs",
+      "scripts/verify-share-images.test.mjs",
       "scripts/ideas/build.test.mjs",
     ],
   },
