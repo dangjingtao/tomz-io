@@ -65,3 +65,38 @@ it("exports public timestamps but keeps hidden source history in the build cache
     expect(cache).toHaveProperty([path]);
   }
 }));
+
+it("generates legacy aliases only for canonical public book chapters, including newly published material", () => fixture((cwd) => {
+  const root = join(cwd, "src/pages/books");
+  const write = (path, content) => {
+    const file = join(root, path);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, content);
+  };
+  const chapter = (path, metadata = "") =>
+    write(path, `---\ntitle: Fixture\n${metadata}\n---\n# Fixture\n`);
+  write("open/_book.yml", "id: open\ntitle: Open\nstatus: active\nlegacyPrefix: /old/open\n");
+  write("closed/_book.yml", "id: closed\ntitle: Closed\nstatus: draft\nlegacyPrefix: /old/closed\n");
+  chapter("open/index.md");
+  chapter("open/README.md");
+  chapter("open/draft.md", "draft: true");
+  chapter("open/deleted.md", "status: deleted");
+  chapter("open/nested/detail.md");
+  chapter("open/essay.md", "merge: book-essay\nmergeIndex: true");
+  chapter("open/fragment.md", "merge: book-essay");
+  const getRules = () => {
+    const result = spawnSync(process.execPath, ["--input-type=module", "-e", `
+      import { bookLegacyRedirects, docsByRoute } from ${JSON.stringify(sourceModule)};
+      console.log(JSON.stringify({ rules: bookLegacyRedirects, routes: [...docsByRoute.keys()] }));
+    `], { cwd, encoding: "utf8" });
+    expect(result.status, result.stderr).toBe(0);
+    const { rules, routes } = JSON.parse(result.stdout);
+    for (const rule of rules) expect(routes).toContain(rule.split(" ")[1]);
+    return rules.sort();
+  };
+  const expected = (slugs) => slugs.flatMap(slug => ["", "/"].map(suffix =>
+    `/old/open/${slug}${suffix} /books/open/${slug} 301`)).sort();
+  expect(getRules()).toEqual(expected(["chapter", "essay", "nested/detail"]));
+  chapter("open/draft.md");
+  expect(getRules()).toEqual(expected(["chapter", "draft", "essay", "nested/detail"]));
+}));

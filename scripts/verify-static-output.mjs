@@ -2,7 +2,7 @@ import { load } from "cheerio";
 import { routeFile as outputFile } from "./route-file.mjs";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { relative, resolve } from "node:path";
-import { books, docsByRoute, excluded } from "./public-sources.mjs";
+import { bookLegacyRedirects, books, docsByRoute, excluded } from "./public-sources.mjs";
 import policy from "../site-policy.json" with { type: "json" };
 
 const root = process.cwd();
@@ -199,6 +199,14 @@ if (!books.length) {
     if (!redirects.includes(rule)) failures.push(`缺少 Mira 文档永久重定向: ${rule}`);
   }
 
+  const redirectRules = new Set(redirects.split(/\r?\n/));
+  for (const rule of bookLegacyRedirects) {
+    const [legacyRoute, entryRoute] = rule.split(" ");
+    if (!redirectRules.has(rule)) failures.push(`缺少永久重定向: ${rule}`);
+    if (!existsSync(routeFile(entryRoute))) failures.push(`重定向目标未生成: ${entryRoute}`);
+    if (existsSync(routeFile(legacyRoute.replace(/\/$/, "")))) failures.push(`旧 Blog 静态正文仍存在: ${legacyRoute}`);
+  }
+
   for (const book of books) {
     const bookRoute = `/books/${book.id}`;
     const bookFile = routeFile(bookRoute);
@@ -231,12 +239,6 @@ if (!books.length) {
       if (!html.includes('"author"')) failures.push(`迁移条目 JSON-LD 缺少 author: ${entryRoute}`);
       const doc = docsByRoute.get(entryRoute);
       if (doc?.date && !html.includes('"datePublished"')) failures.push(`迁移条目 JSON-LD 缺少 datePublished: ${entryRoute}`);
-
-      if (book.legacyPrefix) {
-        const legacyRoute = `${book.legacyPrefix}/${slug}`;
-        if (existsSync(routeFile(legacyRoute))) failures.push(`旧 Blog 静态正文仍存在: ${legacyRoute}`);
-        if (redirects && !redirects.includes(`${legacyRoute} ${entryRoute} 301`)) failures.push(`缺少永久重定向: ${legacyRoute} -> ${entryRoute}`);
-      }
     }
   }
 }

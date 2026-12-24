@@ -25,3 +25,15 @@ export const publications = selectPublications(sources, manifests);
 export const publicSourcePaths = new Set(publications.flatMap(({ sources }) => sources.map((doc) => doc.sourcePath)));
 export const docsByRoute = new Map(publications.map(({ index }) => [index.path, index]));
 export const excluded = sources.filter((doc) => !docsByRoute.has(doc.path));
+
+// Legacy prefixes are editorial migration metadata; their destinations must
+// be native published chapters, not every Markdown file in the book folder.
+export const bookLegacyRedirects = books.flatMap((book) => {
+  if (!book.legacyPrefix) return [];
+  const prefix = `/books/${book.id}/`;
+  return [...docsByRoute.keys()].filter((route) => route.startsWith(prefix)).sort()
+    .flatMap((route) => {
+      const legacy = book.legacyPrefix + "/" + route.slice(prefix.length);
+      return [`${legacy} ${route} 301`, `${legacy}/ ${route} 301`];
+    });
+});

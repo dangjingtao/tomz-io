@@ -5,7 +5,7 @@ import {
   readdirSync,
   writeFileSync,
 } from "node:fs";
-import { basename, dirname, resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
@@ -19,10 +19,7 @@ import { folio, type FolioStaticRoute } from "@uichat-mira/folio/vite";
 import { imageMetadata } from "./src/publishing/images";
 import { wrapPage } from "./src/publishing/shell";
 import { folioStaticBuild } from "./folio-static";
-import { publicSourcePaths } from "./scripts/public-sources.mjs";
-
-import { readBookManifests } from "./src/content/book-manifest";
-import { isPublicBook } from "./src/content/visibility";
+import { bookLegacyRedirects, publicSourcePaths } from "./scripts/public-sources.mjs";
 
 import {
   blogDirectoryByGroup,
@@ -36,7 +33,6 @@ import {
 
 const projectRoot = dirname(fileURLToPath(import.meta.url));
 const pagesRoot = resolve(projectRoot, "src/pages");
-const booksRoot = resolve(pagesRoot, "books");
 
 function markdownFiles(directory: string): string[] {
   if (!existsSync(directory)) return [];
@@ -85,16 +81,7 @@ function bookshelfRedirects(): Plugin {
         "/blogs/shared-thinking/why-agent-chat-sync-feels-laggy /submissions/t-zt/why-agent-chat-sync-feels-laggy 301",
         "/blogs/shared-thinking/why-agent-chat-sync-feels-laggy/ /submissions/t-zt/why-agent-chat-sync-feels-laggy 301",
       ];
-      for (const book of readBookManifests()) {
-        if (!isPublicBook(book) || !book.legacyPrefix) continue;
-        for (const file of markdownFiles(resolve(booksRoot, book.id))) {
-          const slug = basename(file).replace(/\.md$/i, "");
-          const legacy = `${book.legacyPrefix}/${slug}`;
-          const canonical = `/books/${book.id}/${slug}`;
-          lines.push(`${legacy} ${canonical} 301`);
-          lines.push(`${legacy}/ ${canonical} 301`);
-        }
-      }
+      lines.push(...bookLegacyRedirects);
 
       if (!lines.length) return;
       const output = resolve(process.cwd(), "dist/_redirects");
