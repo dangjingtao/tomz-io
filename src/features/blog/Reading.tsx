@@ -1,5 +1,4 @@
 import { Fragment, type ReactNode, type ReactEventHandler } from "react";
-import { lexer } from "marked";
 import { Link } from "react-router-dom";
 import { FolioPageNav, folioStaticHref, type FolioReaderOptions } from "@uichat-mira/folio";
 import {
@@ -23,6 +22,7 @@ import { Trails, visibleStarLinks } from "../library/Trails";
 import type { Library } from "../../content/library";
 import { ComicLaunch } from "../works/ComicLaunch";
 import { workRoute } from "../works/work";
+import { prepareReadingMedia } from "./reader-media";
 type ReadingProps = {
   index?: Library;
   doc: Doc;
@@ -44,24 +44,6 @@ function parentOf(doc: Doc, search: string) {
   if (parts.length === 1) return { path: "/", label: "首页" };
   if (parts.length === 2) return { path: "/authors", label: "作者名录" };
   return { path: "/submissions/" + parts[1], label: parts[1] };
-}
-
-// Folio rebases Markdown links and images. Authored HTML embeds keep their
-// original URLs, so scope their local media to the same deployment too.
-function readerDocument(doc: Doc, base: string) {
-  if (base === "/" || !/\s(?:src|poster)=["']\//i.test(doc.body)) return doc;
-  // Only touch HTML blocks. Code samples can contain exactly the same tags.
-  const body = lexer(doc.body)
-    .map(({ type, raw }) =>
-      type !== "html"
-        ? raw
-        : raw.replace(
-            /(\s(?:src|poster)=["'])(\/(?!\/)[^"']+)/gi,
-            (_, attr, path) => attr + folioStaticHref(base, path, "asset"),
-          ),
-    )
-    .join("");
-  return { ...doc, body };
 }
 
 export function Byline({ doc }: { doc: Doc }) {
@@ -270,7 +252,7 @@ export function readingParts({
       {...links}
     />
   );
-  const prepared = readerDocument(readingDoc, base);
+  const prepared = { ...readingDoc, body: prepareReadingMedia(readingDoc.body, base, !issue) };
   const directory = issue ? renderIssueDirectory(prepared, base, index?.books ?? []) : undefined;
   return { doc: prepared, options, beforeTitle, metadata, footer, directory };
 }

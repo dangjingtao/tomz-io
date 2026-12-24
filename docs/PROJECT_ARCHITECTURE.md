@@ -290,6 +290,8 @@ RSS 不维护第二套文章清单，而是从最终静态 HTML 中的 canonical
 
 连环画仍使用 `scripts/comic-pipeline/` 的独立发行协议，不与通用正文媒体链混用。
 
+普通文章阅读器保留第一张独立 Markdown 配图的原有加载行为，后续独立配图由浏览器按需加载。展示时仍使用 Folio 原生 Markdown 渲染与路径处理，不改稿件源文件、不覆盖作者明确编写的 HTML；期号目录沿用原有加载策略。此机制不推断未知图片尺寸或承诺离线保存所有媒体。
+
 ## 9. PWA
 
 `vite-plugin-pwa` 提供 Web App Manifest、app icons、Service Worker、旧 cache 清理与更新可用事件。

@@ -18,6 +18,7 @@
     "src/publishing/blog.tsx",
     "src/features/blog/BlogArchive.tsx",
     "src/features/blog/Reading.tsx",
+    "src/features/blog/reader-media.ts",
     "src/features/blog/writing.ts",
     "src/features/article/article-cover.ts",
     "src/components/AuthorSignature.tsx",

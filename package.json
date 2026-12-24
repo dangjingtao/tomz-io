@@ -32,6 +32,7 @@
     "generate:search": "node scripts/generate-search.mjs",
     "check:shell": "node scripts/check-shell.mjs",
     "check:offline": "node scripts/check-offline-reading.mjs",
+    "check:reading-media": "node scripts/check-reading-media.mjs",
     "verify:folio": "node scripts/verify-folio.mjs",
     "generate:library": "node scripts/generate-library.mjs",
     "ideas:index": "node scripts/ideas/experiment.mjs",
