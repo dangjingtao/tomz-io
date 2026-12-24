@@ -227,6 +227,84 @@ try {
   await mobile.waitForFunction(() =>
     document.querySelector(".folio-mobile-panel [aria-current=page]")?.textContent === "关于",
   );
+  // Browser history must restore the same entry's reading position, not
+  // just the URL. Use whichever real archive entries are present at build time.
+  await mobile.goto(url + "/archive");
+  await mobile.waitForFunction(() => history.state?.idx === 0);
+  const archiveEntries = mobile.locator(".month-list .channel-entries > li > div > a");
+  const archiveEntry = archiveEntries.nth(Math.min(13, (await archiveEntries.count()) - 1));
+  const archiveHref = await archiveEntry.getAttribute("href");
+  const frame = () => mobile.evaluate(() => new Promise(resolve =>
+    requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  const scrollY = () => mobile.evaluate(() => window.scrollY);
+  const atScroll = (y) => mobile.waitForFunction(offset => Math.abs(window.scrollY - offset) <= 5, y);
+  let historyDocuments = 0;
+  const countHistoryDocument = request => { if (request.isNavigationRequest()) historyDocuments++; };
+  mobile.on("request", countHistoryDocument);
+  await archiveEntry.scrollIntoViewIfNeeded();
+  await frame();
+  const archiveScroll = await scrollY();
+  assert(archiveScroll > 500);
+  await archiveEntry.tap();
+  await mobile.waitForURL(origin + archiveHref);
+  await atScroll(0);
+  await mobile.evaluate(() => window.scrollTo({ top: 550, behavior: "instant" }));
+  await frame();
+  const articleScroll = await scrollY();
+  assert(articleScroll > 0);
+  await mobile.goBack();
+  await mobile.waitForURL(url + "/archive");
+  await atScroll(archiveScroll);
+  await mobile.goForward();
+  await mobile.waitForURL(origin + archiveHref);
+  await atScroll(articleScroll);
+  await mobile.goBack();
+  await mobile.waitForURL(url + "/archive");
+  await atScroll(archiveScroll);
+  assert.equal(historyDocuments, 0, "history exercise must use same-document navigation");
+
+  const months = mobile.locator(".month-nav a[href^='#m-']");
+  const firstMonth = months.first();
+  const secondMonth = months.nth(1);
+  const hash = await firstMonth.getAttribute("href");
+  const secondHash = await secondMonth.getAttribute("href");
+  await firstMonth.evaluate(el => el.scrollIntoView({ behavior: "instant", block: "center" }));
+  await frame();
+  const beforeHash = await scrollY();
+  const atHeading = (fragment) => mobile.waitForFunction(value => {
+    const top = document.getElementById(value.slice(1))?.getBoundingClientRect().top;
+    return top >= 0 && top < 180;
+  }, fragment);
+  // Use the native fragment action without Playwright's auto-scrolling the
+  // link into view on repeated visits; that would change the saved test offset.
+  await firstMonth.evaluate(el => el.click());
+  await mobile.waitForURL(url + "/archive" + hash);
+  await atHeading(hash);
+  await mobile.waitForTimeout(420);
+  await mobile.evaluate(() => window.scrollTo({ top: window.scrollY + 400, behavior: "instant" }));
+  await frame();
+  const hashScroll = await scrollY();
+  await mobile.goBack();
+  await mobile.waitForURL(url + "/archive");
+  console.log("native hash back", await scrollY(), "expected", beforeHash);
+  await atScroll(beforeHash);
+  await mobile.goForward();
+  await mobile.waitForURL(url + "/archive" + hash);
+  await atScroll(hashScroll);
+  await secondMonth.evaluate(el => el.click());
+  await mobile.waitForURL(url + "/archive" + secondHash);
+  await atHeading(secondHash);
+  await firstMonth.evaluate(el => el.click());
+  await mobile.waitForURL(url + "/archive" + hash);
+  await atHeading(hash);
+  await mobile.goBack();
+  await mobile.waitForURL(url + "/archive" + secondHash);
+  await mobile.goBack();
+  await mobile.waitForURL(url + "/archive" + hash);
+  await atScroll(hashScroll);
+  mobile.off("request", countHistoryDocument);
+  console.log("Mobile reading history: back/forward, new article and repeated native hash OK");
+
   await mobile.goto(url + "/");
   const filters = mobile.locator(".library-home .filters");
   await filters.locator("button").first().waitFor();

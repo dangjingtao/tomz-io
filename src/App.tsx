@@ -1,4 +1,4 @@
-import { useEffect, lazy, Suspense } from "react";
+import { useEffect, useLayoutEffect, useRef, lazy, Suspense } from "react";
 import { siteUrl, siteDescription, pageDescriptions } from "./site.config";
 import { openSearch, syncNavigation } from "./shell";
 import NotFoundPage from "./components/NotFoundPage";
@@ -14,7 +14,7 @@ import BookshelfHub from "./features/bookshelf/BookshelfHub";
 
 import WeeklyPublication from "./features/weekly/WeeklyPublication";
 import Homepage from "./Homepage";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Route, Routes, useLocation, useNavigationType } from "react-router-dom";
 import { getPageTitle } from "./utils/page-title";
 import { appBase, decodedPathname } from "./utils/paths";
 import { handleMiraAvatarError } from "./utils/avatar";
@@ -24,6 +24,8 @@ const Ideas = lazy(() => import("./features/library/Ideas"));
 const blogs = siteAreas.find((a) => a.key === "blogs")!;
 function RoutedApp() {
   const location = useLocation();
+  const navigationType = useNavigationType();
+  const scrollPositions = useRef(new Map<string, number>());
   const path = decodedPathname(location.pathname);
   const doc = catalog.byPath.get(path);
   const book = doc?.root === "books" ? catalog.books.find((b) => b.id === doc.book) : undefined;
@@ -44,11 +46,41 @@ function RoutedApp() {
     return () => observer.disconnect();
   }, [location.pathname]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const previous = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+    return () => { window.history.scrollRestoration = previous; };
+  }, []);
+
+  useLayoutEffect(() => {
+    // BrowserRouter changes the document height between history entries.
+    // Native hash links have no router key; give each entry its own identity.
+    let key = location.key;
+    if (key === "default") {
+      const state = window.history.state ?? {};
+      key = state.tomzScrollEntry ?? `anchor-${Math.random().toString(36).slice(2)}`;
+      if (!state.tomzScrollEntry) {
+        window.history.replaceState({ ...state, tomzScrollEntry: key }, "");
+      }
+    }
+    const saved = navigationType === "POP" ? scrollPositions.current.get(key) : undefined;
     const anchor = location.hash && document.getElementById(decodedPathname(location.hash.slice(1)));
-    if (anchor) anchor.scrollIntoView();
-    else window.scrollTo(0, 0);
-  }, [location.pathname, location.hash, location.search]);
+    if (saved !== undefined) window.scrollTo({ top: saved, behavior: "instant" });
+    else if (anchor) anchor.scrollIntoView({ behavior: "instant" });
+    else window.scrollTo({ top: 0, behavior: "instant" });
+
+    const href = window.location.href;
+    const remember = () => {
+      // Native hash navigation can scroll before React commits the new route.
+      // Such an event belongs to the new entry, not the previous listener.
+      const state = window.history.state;
+      if (window.location.href === href && (state?.key ?? state?.tomzScrollEntry) === key)
+        scrollPositions.current.set(key, window.scrollY);
+    };
+    remember();
+    window.addEventListener("scroll", remember, { passive: true });
+    return () => window.removeEventListener("scroll", remember);
+  }, [location.key, location.pathname, location.hash, location.search, navigationType]);
 
   useEffect(() => {
     document.title = `${titles[location.pathname] ?? getPageTitle(location.pathname, allDocs, siteAreas, catalog.books)} · ${siteTitle}`;
