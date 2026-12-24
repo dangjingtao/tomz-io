@@ -9,6 +9,8 @@ import {
 
 const root = process.cwd();
 const outputPath = path.join(root, "src/content/home-focus.generated.ts");
+const publicSnapshotPath = path.join(root, "public/home-focus.json");
+const publishedSnapshotUrl = "https://tomz.io/home-focus.json";
 const contentRoots = [
   { root: "blogs", dir: path.join(root, "src/pages/blogs") },
   { root: "projects", dir: path.join(root, "src/pages/projects") },
@@ -106,40 +108,80 @@ async function collectEvidence() {
 }
 
 function validateQuestions(value) {
-  if (!Array.isArray(value?.questions)) {
-    throw new Error("AI response did not contain a questions array");
+  if (!Array.isArray(value?.questions) || value.questions.some((item) => typeof item !== "string")) {
+    throw new Error("AI response did not contain a string questions array");
   }
-
-  const questions = value.questions.map((item) => String(item).trim()).filter(Boolean);
+  const questions = value.questions.map((item) => item.trim());
   if (questions.length < 4 || questions.length > 6) {
     throw new Error(`AI question count out of range: ${questions.length}`);
   }
-
-  const tooLongIndex = questions.findIndex((item) => item.length > 42);
-  if (tooLongIndex >= 0) {
-    throw new Error(`AI question ${tooLongIndex + 1} is too long: ${questions[tooLongIndex].length} chars`);
+  if (questions.some((item) => !item || item.length > 42 || /[\r\n<>]/.test(item)) ||
+      new Set(questions).size !== questions.length) {
+    throw new Error("AI questions must be distinct, plain text and no longer than 42 chars");
   }
-
   return questions;
 }
 
-async function readSnapshotMeta() {
+function snapshotAgeDays(generatedAt) {
+  if (typeof generatedAt !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(generatedAt)) {
+    return Number.POSITIVE_INFINITY;
+  }
+  const timestamp = Date.parse(`${generatedAt}T00:00:00Z`);
+  if (!Number.isFinite(timestamp) || timestamp > Date.now() ||
+      new Date(timestamp).toISOString().slice(0, 10) !== generatedAt) {
+    return Number.POSITIVE_INFINITY;
+  }
+  return Math.floor((Date.now() - timestamp) / 86_400_000);
+}
+
+function validateSnapshot(value) {
+  if (value?.schemaVersion !== 1 ||
+      !["ai", "fallback"].includes(value.generatedBy) ||
+      !Number.isFinite(snapshotAgeDays(value.generatedAt))) {
+    throw new Error("Invalid home-focus snapshot");
+  }
+  return {
+    schemaVersion: 1,
+    generatedAt: value.generatedAt,
+    generatedBy: value.generatedBy,
+    questions: validateQuestions(value),
+  };
+}
+
+async function readCommittedSnapshot() {
   try {
     const source = await fs.readFile(outputPath, "utf8");
-    return {
-      generatedAt: source.match(/generatedAt:\s*["']([^"']+)["']/)?.[1] || "",
-      generatedBy: source.match(/generatedBy:\s*["']([^"']+)["']/)?.[1] || "",
-    };
+    return validateSnapshot({
+      schemaVersion: 1,
+      generatedAt: source.match(/generatedAt:\s*["']([^"']+)["']/)?.[1],
+      generatedBy: source.match(/generatedBy:\s*["']([^"']+)["']/)?.[1],
+      questions: JSON.parse(source.match(/questions:\s*(\[[\s\S]*?\])\s*as string\[\]/)?.[1] || "null"),
+    });
   } catch {
     return null;
   }
 }
 
-function snapshotAgeDays(generatedAt) {
-  if (!generatedAt) return Number.POSITIVE_INFINITY;
-  const timestamp = Date.parse(`${generatedAt}T00:00:00Z`);
-  if (Number.isNaN(timestamp)) return Number.POSITIVE_INFINITY;
-  return Math.max(0, Math.floor((Date.now() - timestamp) / 86_400_000));
+async function readPublishedSnapshot() {
+  if (process.env.CF_PAGES !== "1") return null;
+  try {
+    // The active production deployment, not a previously built candidate,
+    // is authoritative even after a deliberate Pages rollback.
+    const response = await fetch(publishedSnapshotUrl, {
+      signal: AbortSignal.timeout(5000),
+      redirect: "error",
+      headers: { Accept: "application/json", "Cache-Control": "no-cache" },
+    });
+    if (!response.ok || !/^application\/json(?:;|$)/i.test(response.headers.get("content-type") || "")) {
+      throw new Error("Published focus snapshot unavailable");
+    }
+    const content = await response.text();
+    if (Buffer.byteLength(content, "utf8") > 16384) throw new Error("Published focus snapshot too large");
+    return validateSnapshot(JSON.parse(content));
+  } catch {
+    console.warn("[home-focus] published snapshot unavailable or invalid; using committed seed");
+    return null;
+  }
 }
 
 const focusQuestionsSchema = {
@@ -203,8 +245,16 @@ function serializeSnapshot({ generatedAt, generatedBy, questions }) {
   return `export const homeFocusSnapshot = {\n  generatedAt: ${JSON.stringify(generatedAt)},\n  generatedBy: ${JSON.stringify(generatedBy)} as const,\n  questions: ${JSON.stringify(questions, null, 2)} as string[],\n};\n`;
 }
 
+async function persistSnapshot(snapshot) {
+  await fs.mkdir(path.dirname(outputPath), { recursive: true });
+  await fs.mkdir(path.dirname(publicSnapshotPath), { recursive: true });
+  await fs.writeFile(outputPath, serializeSnapshot(snapshot), "utf8");
+  // Vite copies this data-only file into the same deployment as its homepage.
+  await fs.writeFile(publicSnapshotPath, JSON.stringify(snapshot, null, 2) + "\n", "utf8");
+}
+
 async function main() {
-  const snapshotMeta = await readSnapshotMeta();
+  const snapshotMeta = await readPublishedSnapshot() || await readCommittedSnapshot();
   const ageDays = snapshotMeta ? snapshotAgeDays(snapshotMeta.generatedAt) : Number.POSITIVE_INFINITY;
 
   if (
@@ -215,6 +265,7 @@ async function main() {
     console.log(
       `[home-focus] refresh skipped; last AI snapshot=${snapshotMeta.generatedAt} ageDays=${ageDays} minimumIntervalDays=${refreshIntervalDays}`,
     );
+    await persistSnapshot(snapshotMeta);
     return;
   }
 
@@ -249,15 +300,12 @@ async function main() {
       try {
         const questions = await generateWithAi(evidence);
         if (questions) {
-          await fs.writeFile(
-            outputPath,
-            serializeSnapshot({
-              generatedAt: new Date().toISOString().slice(0, 10),
-              generatedBy: "ai",
-              questions,
-            }),
-            "utf8",
-          );
+          await persistSnapshot({
+            schemaVersion: 1,
+            generatedAt: new Date().toISOString().slice(0, 10),
+            generatedBy: "ai",
+            questions,
+          });
           console.log(
             `Homepage long-term focus generated by AI from ${evidence.length} public evidence items attempt=${attempt}/${aiMaxAttempts}.`,
           );
@@ -272,24 +320,20 @@ async function main() {
     }
   }
 
-  try {
-    await fs.access(outputPath);
+  if (snapshotMeta) {
+    await persistSnapshot(snapshotMeta);
     const reason = missing.length > 0
       ? `missing configuration: ${missing.join(", ")}`
       : failureReason || "AI returned no usable result";
-    console.log(`[home-focus] keeping committed snapshot; reason=${reason}`);
-  } catch {
-    await fs.mkdir(path.dirname(outputPath), { recursive: true });
-    await fs.writeFile(
-      outputPath,
-      serializeSnapshot({
-        generatedAt: new Date().toISOString().slice(0, 10),
-        generatedBy: "fallback",
-        questions: fallbackQuestions,
-      }),
-      "utf8",
-    );
-    console.log("[home-focus] snapshot missing; wrote deterministic fallback.");
+    console.log(`[home-focus] keeping previous snapshot; reason=${reason}`);
+  } else {
+    await persistSnapshot({
+      schemaVersion: 1,
+      generatedAt: new Date().toISOString().slice(0, 10),
+      generatedBy: "fallback",
+      questions: fallbackQuestions,
+    });
+    console.log("[home-focus] snapshot missing or invalid; wrote deterministic fallback.");
   }
 }
 

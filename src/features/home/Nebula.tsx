@@ -163,12 +163,14 @@ function useLight(field: React.RefObject<HTMLElement | null>, selected?: Star, n
     const node = field.current!;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let disposed = false;
+    let explored = false;
     function stop() {
       light.current?.destroy();
       light.current = undefined;
     }
     async function start() {
       if (reduced.matches) return stop();
+      if (!explored || light.current) return;
       try {
         const { lightField } = await import("./starlight");
         if (disposed || reduced.matches || light.current) return;
@@ -178,13 +180,25 @@ function useLight(field: React.RefObject<HTMLElement | null>, selected?: Star, n
         console.warn("Using the static star field", error);
       }
     }
+    // The resting SVG is complete on its own. Load optional WebGL only
+    // when a reader actually explores it, including touch and keyboard.
+    function explore() {
+      if (explored) return;
+      explored = true;
+      void start();
+    }
     reduced.addEventListener("change", start);
     node.addEventListener("webglcontextlost", stop, true);
-    void start();
+    node.addEventListener("pointerenter", explore);
+    node.addEventListener("pointerdown", explore);
+    node.addEventListener("focusin", explore);
     return () => {
       disposed = true;
       reduced.removeEventListener("change", start);
       node.removeEventListener("webglcontextlost", stop, true);
+      node.removeEventListener("pointerenter", explore);
+      node.removeEventListener("pointerdown", explore);
+      node.removeEventListener("focusin", explore);
       stop();
     };
   }, [field]);

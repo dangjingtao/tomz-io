@@ -44,7 +44,7 @@ export function readCorpus(directory) {
     const section = path.startsWith("/books/") ? path.split("/")[2] : path.split("/")[1];
     const tags = (node.attr("data-tags") || "").split("|").filter(Boolean);
     const summary = clean(json.description || "");
-    const work = article && (!path.startsWith("/submissions") || path.split("/").length > 3);
+    const work = article && !/^\/weekly\/\d+$/.test(path) && (!path.startsWith("/submissions") || path.split("/").length > 3);
     const { paragraphs, links, body, sourceHash } = ideaSource(node.html() || "", title, path, url);
     const date = json.datePublished?.slice(0, 10) || "";
     const hash = digest(JSON.stringify({ title, summary, tags, body, date, links }));
@@ -66,7 +66,7 @@ export function readCorpus(directory) {
   const citations = [];
   for (const doc of docs.values()) {
     // Index-to-story references are editorial structure, not citations.
-    if (!doc.work || /^\/weekly\/\d+$/.test(doc.path)) continue;
+    if (!doc.work) continue;
     const used = new Set();
     for (const link of doc.links) {
       if (!docs.get(link.to)?.work || used.has(link.to) || !link.context.includes(link.quote)) continue;

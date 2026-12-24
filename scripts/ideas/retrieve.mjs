@@ -43,13 +43,14 @@ export function prepare(docs, previous = {}) {
   const changed = new Set(),
     next = {};
   for (const doc of docs.values()) {
+    if (!doc.work) continue;
     if (cache[doc.path]?.hash === doc.hash) next[doc.path] = cache[doc.path];
     else {
       next[doc.path] = features(doc);
       changed.add(doc.path);
     }
   }
-  const deleted = Object.keys(cache).filter((path) => !docs.has(path));
+  const deleted = Object.keys(cache).filter((path) => !docs.get(path)?.work);
   return {
     snapshot: { version, features: next },
     changed,

@@ -19,7 +19,7 @@ import { resolveCoverSource } from "../article/article-cover";
 import AuthorSignature from "../../components/AuthorSignature";
 import { authorLink, readingLinks } from "./writing";
 
-import { Trails } from "../library/Trails";
+import { Trails, visibleStarLinks } from "../library/Trails";
 import type { Library } from "../../content/library";
 import { ComicLaunch } from "../works/ComicLaunch";
 import { workRoute } from "../works/work";
@@ -178,7 +178,7 @@ export function readingParts({
   const links = weekly
     ? { previous: weekly.previous, next: weekly.next, search: "", related: [] }
     : doc.root === "blogs"
-      ? readingLinks(doc, docs, category)
+      ? readingLinks(doc, docs, category, index ? visibleStarLinks(doc.path).map(({ to }) => to) : [])
       : { previous, next, search: "", related: [] };
   const parent =
     weekly && !issue

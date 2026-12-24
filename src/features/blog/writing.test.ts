@@ -1,9 +1,27 @@
 import { load } from "cheerio";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { parseFolioDoc } from "@uichat-mira/folio";
+import { library } from "../../content/library";
 import { publicDocuments } from "../../content/publication";
 import { staticArchive, staticReading } from "../../publishing/blog";
 import { archive, categoryQuery, readingLinks } from "./writing";
+
+vi.mock("../../content/library.generated.json", () => ({
+  default: {
+    books: [],
+    stars: {
+      "/blogs/second": {
+        key: "star-second",
+        links: [
+          { id: "visible-fourth", to: "/blogs/fourth", kind: "inference" },
+          { id: "visible-third", to: "/blogs/third", kind: "citation" },
+          { id: "hidden", to: "/blogs/other", kind: "inference" },
+        ],
+      },
+    },
+  },
+}));
+vi.mock("../../content/project-links.json", () => ({ default: {} }));
 
 function post(name: string, group = "来信", body = "## 小节\n\n正文") {
   return parseFolioDoc(
@@ -93,4 +111,25 @@ it("preserves authored images and literal examples in subpath builds", () => {
   expect($("[data-article-body] img").attr("src")).toBe("/tomz-io" + cover);
   expect($("iframe").attr("src")).toBe("/tomz-io/embed.html");
   expect($("code").text()).toContain(example);
+});
+
+it.each(["/", "/tomz-io/"])("excludes only displayed star destinations before filling related reading under %s", (base) => {
+  const other = { ...first, path: "/blogs/other", publishedAt: "2026-06-29" };
+  const fallback = { ...first, path: "/blogs/fallback", publishedAt: "2026-06-28" };
+  const all = [...docs, other, fallback];
+  const index = library(all);
+  const $ = load(staticReading(second, all, base, undefined, undefined, index));
+  const links = (selector: string) => $(selector).map((_, a) => $(a).attr("href")).get();
+  expect(links(".thread > div > a:first-child")).toEqual([base + "blogs/fourth", base + "blogs/third"]);
+  expect(links(".thread > div > a:last-child")).toEqual([
+    base + "ideas#read-visible-fourth",
+    base + "ideas#read-visible-third",
+  ]);
+  expect(links(".reading-related a")).toEqual([base + "blogs/other", base + "blogs/fallback"]);
+  expect(links(".folio-page-nav a")).toEqual([base + "blogs/first", base + "blogs/third"]);
+
+  const noCandidates = load(staticReading(second, docs, base, undefined, undefined, index));
+  expect(noCandidates(".reading-related")).toHaveLength(0);
+  const withoutTrails = load(staticReading(second, all, base));
+  expect(withoutTrails(".reading-related a").first().attr("href")).toBe(base + "blogs/fourth");
 });

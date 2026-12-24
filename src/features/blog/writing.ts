@@ -48,7 +48,12 @@ export function archive(docs: readonly Doc[], requested: string | null) {
 }
 
 // Archive order runs newest first. Previous leads back in time within the chosen column.
-export function readingLinks(doc: Doc, docs: readonly Doc[], category: string | null) {
+export function readingLinks(
+  doc: Doc,
+  docs: readonly Doc[],
+  category: string | null,
+  excludedPaths: readonly string[] = [],
+) {
   const all = blogPosts(docs);
   const active = category === doc.group ? category : "";
   const search = categoryQuery(active);
@@ -65,6 +70,7 @@ export function readingLinks(doc: Doc, docs: readonly Doc[], category: string | 
         d !== previous &&
         d !== next &&
         d.path !== doc.path &&
+        !excludedPaths.includes(d.path) &&
         (d.data.lang ?? "zh") === (doc.data.lang ?? "zh"),
     )
     .map((d) => ({

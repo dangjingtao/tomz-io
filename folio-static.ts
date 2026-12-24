@@ -27,8 +27,12 @@ import { contentTimes } from "./src/content/content-times.generated";
 
 import { wrapPage } from "./src/publishing/shell";
 import { imageMetadata } from "./src/publishing/images";
+import shareImages from "./src/content/share-images.json";
 
 const logo = "/brand/tomz-mark.png";
+const shareLogo = "/brand/tomz-share.png";
+// Editorially selected share art; never injected into the reader or Article.image.
+const editorialShareImages: Readonly<Record<string, string>> = shareImages;
 type StaticDoc = Doc & { authors: string[] };
 
 function collectionJsonLd(book: Book, base: string) {
@@ -195,7 +199,7 @@ function routes(context: FolioStaticBuildContext): FolioStaticRoute[] {
         ? render(base, createElement(BookEntry, { entry: doc, book, base, library: index }))
         : staticReading(doc, docs, base, previous, next, index),
       type: "article",
-      image: doc.cover,
+      image: doc.cover || editorialShareImages[doc.path],
       lastmod: doc.modifiedAt,
       jsonLd: documentJsonLd(doc, context, docs),
       doc,
@@ -218,8 +222,8 @@ export const folioStaticBuild: FolioStaticBuildOptions = {
   }),
   locale: "zh_CN",
   siteName,
-  defaultImage: logo,
-  image: imageMetadata(logo),
+  defaultImage: shareLogo,
+  image: imageMetadata(shareLogo),
   twitterCard: "summary_large_image",
   title: (route: FolioStaticRoute, config: FolioConfig): string => `${route.title} · ${config.title}`,
   sitemap: true,

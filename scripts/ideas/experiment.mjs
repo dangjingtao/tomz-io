@@ -23,7 +23,7 @@ const fresh = delta(pairs, changed, prior);
 const review = assess(docs, proposals);
 const summary = {
   sitemap: docs.size + listings.length,
-  indexed: docs.size,
+  indexed: Object.keys(snapshot.features).length,
   listingOnly: listings,
   works: work.length,
   characters: [...docs.values()].reduce((n, d) => n + d.body.length, 0),

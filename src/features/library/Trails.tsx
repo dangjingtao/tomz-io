@@ -3,6 +3,11 @@ import { FolioPageNav } from "@uichat-mira/folio";
 import { stars, type Library } from "../../content/library";
 import type { Doc } from "../../content/publication";
 
+// The footer's visible evidence links also reserve their destinations in related reading.
+export function visibleStarLinks(path: string) {
+  return stars[path]?.links.slice(0, 2) ?? [];
+}
+
 export function Trails({ doc, index }: { doc: Doc; index: Library }) {
   const star = stars[doc.path];
   const info = index.projectInfo.get(doc);
@@ -43,7 +48,7 @@ export function Trails({ doc, index }: { doc: Doc; index: Library }) {
       {star && (
         <nav className="thread" aria-label="思想星图">
           <Link to={"/ideas#" + star.key}>思想星图 · {star.links.length} 条关联 ↗</Link>
-          {star.links.slice(0, 2).map(({ to, kind, id }) => (
+          {visibleStarLinks(doc.path).map(({ to, kind, id }) => (
             <div key={id}>
               <Link to={to}>{index.byPath.get(to)!.title}</Link>
               <Link to={"/ideas#read-" + id}>{kind === "inference" ? "AI 推断" : "原文引用"} · 对照原文</Link>

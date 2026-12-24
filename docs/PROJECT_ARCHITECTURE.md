@@ -106,9 +106,9 @@ src/pages/books/<book-id>/
 
 `prepare:site` 在 Folio 校验后运行 `generate:library --infer`。星图复用首页的 OpenCode 配置、结构化输出适配器和隔离运行时，独立判断是否需要推理。`HOMEPAGE_AI_FORCE` 只影响首页。日常开发、测试和未配置密钥的预览只核验已提交或本地缓存的关联。
 
-`scripts/ideas/publications.mjs` 从本次公开出版物提取证据，排除周刊目录和投稿者索引。首次构建从全库挑选最多两对作品。此后只为新增或证据变化的作品各选至多两对，排除已有链接、已核验的关联及已否决的组合。没有变化和待处理项时不请求模型。每次构建最多并发两路，每路只提交一对作品，分别从发出推理请求起计时 300 秒。超出的候选留待后续构建。模型只收到标题和每篇至多四句原文，返回取舍、原句编号、主题、问题与理由。构建器从原文取句，校验作品、引文和固定链接后才发布推断。两路独立校验，按候选顺序写入同一份缓存。超时或校验失败的候选排到队尾，保留原有有效证据和另一路的采纳或否决结果。
+`scripts/ideas/publications.mjs` 从本次公开出版物提取证据，排除周刊目录和投稿者索引；主题标签复用站点的 canonicalization 后进入候选检索，标签变化不改变原文证据指纹。首次构建从全库挑选最多两对作品。此后只为新增或证据变化的作品各选至多两对，排除已有链接、已核验的关联及已否决的组合。没有变化和待处理项时不请求模型。每次构建最多并发两路，每路只提交一对作品，分别从发出推理请求起计时 300 秒。超出的候选留待后续构建。模型只收到标题和每篇至多四句原文，返回取舍、原句编号、主题、问题与理由。构建器从原文取句，校验作品、引文和固定链接后才发布推断。两路独立校验，按候选顺序写入同一份缓存。超时或校验失败的候选排到队尾，保留原有有效证据和另一路的采纳或否决结果。
 
-生产工作流通过 Actions Cache 复用 `.mira-cache/ideas-build/state.json`，其中只有公开作品指纹、候选标记与采纳或否决结果。缓存失效后从仓库快照重新开始。构建不会回写 Git。若需长期保留新关联，在构建后运行 `pnpm run ideas:update dist <batch.json>` 检查审阅过的批次，显式加 `--apply` 才更新 `src/content/ideas.json`。独立的 `pnpm run ideas:index` 仍可更新本地检索索引。
+生产工作流通过 Actions Cache 复用 `.mira-cache/ideas-build/state.json`，其中只有公开作品指纹、候选标记与采纳或否决结果。缓存失效后从仓库快照重新开始。构建不会回写 Git。若需长期保留新关联，在构建后运行 `pnpm run ideas:update dist <batch.json>` 检查审阅过的批次，显式加 `--apply` 才更新 `src/content/ideas.json`。独立的 `pnpm run ideas:index` 仍可更新本地检索索引；期号目录和其他非作品页面保留为公开记录，但不参与候选检索及词频统计。
 
 
 ### External Book
@@ -184,7 +184,7 @@ modifiedAt  = 正文源最近一次真实 Git 修改
 
 它从公开 blogs / projects / books 中收集证据，默认按周期刷新；`HOMEPAGE_AI_FORCE` 可以强制刷新。
 
-生产构建可以直接使用本次成功生成的结果，但生产 workflow 不直接写回受保护的 main。仓库中的已提交快照继续作为稳定 fallback；如需持久化更新，必须走仓库允许的 PR / 合并流程。
+Cloudflare Pages 构建先尝试读取当前生产站 `https://tomz.io/home-focus.json` 的版本化公开快照。该数据文件与首页在同次部署中发布，成功部署才成为后续构建的来源；预览或失败的构建不会成为正式输入。主动回滚生产部署时跟随回滚后的有效快照，不从缓存恢复较新的未采用内容。缺失、格式无效或网络不可用时保留仓库的有效种子（2026-12-22 已发布六问）；预览不需要模型密钥。保留原生成日期用于七天刷新阈值，生成失败时不改变已有问句。生产 workflow 不直接写回受保护的 main。
 
 ### 5.3 AI 协议
 
@@ -268,6 +268,8 @@ RSS 不维护第二套文章清单，而是从最终静态 HTML 中的 canonical
 书籍原生内容、客座投稿与《见π》都必须进入同一套静态 SEO / 内容时间链，而不是只在客户端能打开。
 
 《见π》期号索引的封面已经由本期 Markdown frontmatter `cover` 声明，并投影到最终静态页面的 Article JSON-LD `image`。JSON Feed 1.1 的期号条目应从**最终发布的 Article.image** 输出标准 `items[].image`，不得解析正文第一张图片或按期号猜路径；存在期号但未声明真实封面、或最终静态页面缺失有效封面时构建失败。普通文章不得被附加虚构的期号封面；媒体管线将本地图片改为 R2 URL 时，以最终静态产物为准。
+
+静态 Open Graph / Twitter 分享图使用 Folio 的 route image：已有正文封面优先；没有封面时，`src/content/share-images.json` 记录经过编辑选择的原有配图（如《见π》015 的篇章题图），其他页面使用 `/brand/tomz-share.png` 的 1200 × 630 品牌分享图。此选择不改变文章封面、正文、Article.image、订阅输出或 Git 内容时间；不自动抓取任意首图。
 
 公开书架元数据订阅的只读 JSON 派生输出详见 [Book catalog subscription](BOOK_CATALOG_SUBSCRIPTION.md)。它从已有书架 CollectionPage / ItemList 静态输出生成，不复制原始书籍正文；现有 RSS 仍负责 Article 篇章更新。
 

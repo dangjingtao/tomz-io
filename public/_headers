@@ -35,3 +35,8 @@
   Content-Type: application/json; charset=utf-8
   Cache-Control: public, max-age=300, must-revalidate
   Access-Control-Expose-Headers: ETag, Last-Modified
+
+# Published editorial snapshot is coupled to the active Pages deployment.
+/home-focus.json
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: no-cache, must-revalidate

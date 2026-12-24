@@ -13,7 +13,7 @@
     "generate:feed-discovery": "node scripts/generate-feed-discovery.mjs",
     "generate:book-catalog": "node scripts/generate-book-catalog.mjs",
     "verify:content-times": "node scripts/verify-content-times.mjs",
-    "verify:static-output": "node scripts/verify-static-output.mjs && node scripts/verify-legacy-mira-redirects.mjs && node scripts/verify-rss.mjs && node scripts/verify-content-times.mjs && node scripts/check-book-catalog-contract.mjs && node scripts/verify-json-feed.mjs && node scripts/verify-feed-discovery.mjs && node scripts/check-library.mjs",
+    "verify:static-output": "node scripts/verify-static-output.mjs && node scripts/verify-share-images.mjs && node scripts/verify-legacy-mira-redirects.mjs && node scripts/verify-rss.mjs && node scripts/verify-content-times.mjs && node scripts/check-book-catalog-contract.mjs && node scripts/verify-json-feed.mjs && node scripts/verify-feed-discovery.mjs && node scripts/check-library.mjs",
     "prepare:site": "npm run generate:content-times && npm run verify:folio && npm run generate:library -- --infer && npm run generate:home-focus && tsc -b",
     "media:prepare": "node scripts/media-pipeline/prepare.mjs",
     "media:publish": "node scripts/media-pipeline/publish-r2.mjs",

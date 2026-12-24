@@ -1,7 +1,14 @@
 import { describe, expect, it, vi } from "vitest";
 import * as ai from "../homepage-ai-opencode.mjs";
-import { restore, update } from "./build.mjs";
+import { plan, restore, update } from "./build.mjs";
 import { evidence, decode } from "./judge.mjs";
+import { publicationLookup } from "./publications.mjs";
+import { prepare, recall } from "./retrieve.mjs";
+import { readCorpus } from "./corpus.mjs";
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { routeFile } from "../route-file.mjs";
 import { digest } from "../../src/publishing/idea-source.ts";
 import { currentIdeas } from "../../src/content/idea-evidence.ts";
 
@@ -204,5 +211,83 @@ describe("incremental public idea inference", () => {
     ]) {
       expect(() => decode({ results: [{ ...accept(0), ...invalid }] }, [{ pair, passages }])).toThrow();
     }
+  });
+});
+
+describe("publication retrieval metadata", () => {
+  const publication = (tags) => {
+    const index = {
+      path: "/blogs/test/one",
+      title: "协作与证据",
+      sourcePath: "blogs/test/one.md",
+      group: "测试栏目",
+      tags,
+      description: "从实际证据出发",
+      body: "原文不会因为标签拼写改变。",
+      order: 0,
+    };
+    return { index, sources: [index] };
+  };
+  it("uses canonical topic tags, ignoring aliases, duplicates and group labels", () => {
+    const old = publication(["智能体", "Agent", "测试栏目", "多智能体", "证据"]);
+    const modern = publication(["Agent", "Multi-Agent", "证据"]);
+    const read = (p) => publicationLookup([p]).corpus({}).get(p.index.path);
+    expect(read(old).tags).toEqual(modern.index.tags);
+    expect(read(old)).toEqual(read(modern));
+    expect(old.index.tags).toEqual(["智能体", "Agent", "测试栏目", "多智能体", "证据"]);
+  });
+  it("changes retrieval features without rescheduling inference on unchanged evidence", async () => {
+    const read = (tags) => publicationLookup([publication(tags)]).corpus({});
+    const left = read(["证据"]);
+    const right = read(["证据", "运行时"]);
+    const path = publication([]).index.path;
+    expect(left.get(path).sourceHash).toBe(right.get(path).sourceHash);
+    expect(left.get(path).hash).not.toBe(right.get(path).hash);
+    const warm = prepare(right, prepare(left).snapshot);
+    expect([...warm.changed]).toEqual([path]);
+    const basis = { decisions: new Map(), locked: new Set(), pinned: new Map() };
+    const first = plan(left, undefined, basis);
+    expect(plan(right, { revisions: first.revisions, pending: [] }, basis))
+      .toEqual({ revisions: first.revisions, items: [], later: [] });
+  });
+});
+
+describe("offline idea retrieval scope", () => {
+  it("keeps weekly issue directories as readable records, not inference endpoints", () => {
+    const dist = mkdtempSync(join(tmpdir(), "idea-corpus-"));
+    try {
+      const pages = [
+        ["/", ""],
+        ["/weekly/015", '<div data-article-body><p>本期阅读目录。</p></div>'],
+        ["/weekly/015/story", '<div data-article-body><p>公开作品正文。</p></div>'],
+        ["/blogs/test/story", '<div data-article-body><p>本篇引用<a href="/weekly/015">这一期杂志目录</a>作为背景。</p></div>'],
+        ["/about", '<div class="about-page-main"><p>关于作者。</p></div>'],
+      ];
+      const origin = "https://tomz.io";
+      writeFileSync(join(dist, "sitemap.xml"), "<urlset>" + pages.map(([path]) => "<url><loc>" + origin + path + "</loc></url>").join("") + "</urlset>");
+      for (const [path, body] of pages) {
+        const file = routeFile(dist, path);
+        mkdirSync(dirname(file), { recursive: true });
+        writeFileSync(file, '<link rel="canonical" href="' + origin + path + '"><script type="application/ld+json">{"description":"公开内容"}</script><main><h1>标题</h1>' + body + "</main>");
+      }
+      const { docs, citations } = readCorpus(dist);
+      expect(docs.get("/weekly/015").body).toBe("本期阅读目录。");
+      expect(docs.get("/weekly/015").work).toBe(false);
+      expect(docs.get("/weekly/015/story").work).toBe(true);
+      expect(citations).toEqual([]);
+    } finally { rmSync(dist, { recursive: true, force: true }); }
+  });
+  it("does not let nonworks change candidate ranks and drops their prior cached features", () => {
+    const { docs } = make(6);
+    const before = prepare(docs);
+    const expected = recall(docs, before.snapshot.features).pairs;
+    const directory = { ...docs.values().next().value, path: "/weekly/015", hash: "directory" };
+    docs.set(directory.path, directory);
+    const old = prepare(docs, before.snapshot);
+    docs.set(directory.path, { ...directory, work: false });
+    const fixed = prepare(docs, old.snapshot);
+    expect(fixed.deleted).toEqual([directory.path]);
+    expect(Object.keys(fixed.snapshot.features)).toEqual(Object.keys(before.snapshot.features));
+    expect(recall(docs, fixed.snapshot.features).pairs).toEqual(expected);
   });
 });

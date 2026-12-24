@@ -1,6 +1,7 @@
 import { renderFolioMarkdown } from "@uichat-mira/folio";
 import { normalizeBookArticleSource } from "../../src/features/bookshelf/book-reader-source.ts";
 import { ideaSource, digest } from "../../src/publishing/idea-source.ts";
+import { normalizeSiteTags } from "../../src/content/tag-taxonomy.ts";
 import policy from "../../site-policy.json" with { type: "json" };
 
 // Use the same Folio visibility, merge and evidence rules before Vite emits the site.
@@ -27,7 +28,8 @@ export function publicationLookup(publications) {
   function corpus(times) {
     const docs = new Map();
     for (const { index } of publications) {
-      const { path, title, description: summary = "", tags = [] } = index;
+      const { path, title, description: summary = "" } = index;
+      const tags = normalizeSiteTags(index.tags, index.group);
       if (/^\/weekly\/\d+$/.test(path)) continue;
       const source = lookup(path);
       if (!source) continue;

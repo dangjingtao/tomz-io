@@ -1,4 +1,4 @@
-import aliases from "./tag-aliases.json";
+import aliases from "./tag-aliases.json" with { type: "json" };
 const TAG_ALIASES: Readonly<Record<string, string>> = aliases;
 
 /**

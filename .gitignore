@@ -11,6 +11,7 @@ out/
 
 # Generated content metadata
 src/content/content-times.generated.ts
+/public/home-focus.json
 
 # TypeScript
 *.tsbuildinfo
