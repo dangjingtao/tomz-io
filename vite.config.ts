@@ -24,6 +24,7 @@ import { bookLegacyRedirects, publicSourcePaths } from "./scripts/public-sources
 import {
   blogDirectoryByGroup,
   appName,
+  siteAppearance,
   seo as seoConfig,
   pageDescriptions,
   siteDescription,
@@ -165,6 +166,7 @@ export default defineConfig(({ mode, command }) => {
           title: siteName,
           description: siteDescription,
           siteUrl,
+          appearance: siteAppearance,
         },
         staticRoutes: seoConfig.enabled ? siteStaticBuild() : false,
         // Public builds must exclude hidden material before Folio serializes its virtual module.

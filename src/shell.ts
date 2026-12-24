@@ -4,9 +4,10 @@ import { allDocs } from "./content/publication-data";
 import { isFolioNavItemActive, resolveFolioNavigation } from "@uichat-mira/folio";
 import { publicationNavigation } from "./publishing/navigation";
 import { appBase } from "./utils/paths";
+import { siteAppearance } from "./site.config";
 
 export const appearance = createFolioAppearanceStore({
-  config: { appearance: { preset: "editorial", scheme: "system" } },
+  config: { appearance: siteAppearance },
 });
 const header = document.querySelector<HTMLElement>("[data-folio-header]")!;
 const source = import.meta.env.DEV

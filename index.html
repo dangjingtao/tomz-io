@@ -30,17 +30,30 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <title>Tomz Dang · 独立开发与产品设计</title>
   <script>
-    try {
-      const theme = localStorage.getItem("mira-color-theme");
-      if (["claude", "apple", "supabase"].includes(theme)) {
-        document.documentElement.dataset.theme = theme;
-      }
-      const darkMode = localStorage.getItem("folio-theme-choice") ?? localStorage.getItem("mira-theme");
-      if (darkMode === "dark" || darkMode === "light") localStorage.setItem("folio-theme-choice", darkMode);
-      if (darkMode === "dark") {
-        document.documentElement.classList.add("dark");
-      }
-    } catch {}
+    // Match Folio's native appearance store before deferred app code loads.
+    // A missing or invalid saved choice follows the operating system.
+    (() => {
+      const root = document.documentElement;
+      let choice;
+      try {
+        const theme = localStorage.getItem("mira-color-theme");
+        if (["claude", "apple", "supabase"].includes(theme)) root.dataset.theme = theme;
+        const saved = localStorage.getItem("folio-theme-choice");
+        if (saved === "dark" || saved === "light") choice = saved;
+        else if (saved === null) {
+          const legacy = localStorage.getItem("mira-theme");
+          if (legacy === "dark" || legacy === "light") {
+            localStorage.setItem("folio-theme-choice", legacy);
+            choice = legacy;
+          }
+        }
+      } catch {}
+      const scheme = choice ?? root.dataset.folioTheme ??
+        (window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      root.dataset.folioTheme = scheme;
+      root.style.colorScheme = scheme;
+      root.classList.toggle("dark", scheme === "dark");
+    })();
   </script>
 </head>
 <body>

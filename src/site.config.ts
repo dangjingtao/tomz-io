@@ -14,6 +14,9 @@ export const siteNavigation = [
 ] as const;
 
 
+// Folio owns appearance; the static renderer and native store share one preset.
+export const siteAppearance = { preset: "editorial", scheme: "system" } as const;
+
 export const siteName = policy.siteName;
 export const appName = policy.appName;
 export const siteUrl = policy.siteUrl;

@@ -21,6 +21,70 @@ try {
   ]);
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM || "/usr/bin/chromium" });
   const url = origin + base;
+  // Compare the server-rendered first frame with the native Folio store.
+  // Block just the app entry until the static CSS and inline bootstrap run.
+  for (const [system, saved, legacy, brand, denied] of [
+    ["dark", null, null],
+    ["dark", "light", null, "apple"],
+    ["light", "dark", null, "supabase"],
+    ["light", null, "dark"],
+    ["dark", "stale-choice", null],
+    ["dark", null, null, null, true],
+  ]) {
+    const firstPaint = await browser.newPage({
+      viewport: { width: 390, height: 844 }, colorScheme: system, serviceWorkers: "block",
+    });
+    await firstPaint.addInitScript(({ saved, legacy, brand, denied }) => {
+      if (saved) localStorage.setItem("folio-theme-choice", saved);
+      if (legacy) localStorage.setItem("mira-theme", legacy);
+      if (brand) localStorage.setItem("mira-color-theme", brand);
+      if (denied) Storage.prototype.getItem = () => { throw new Error("Storage denied"); };
+    }, { saved, legacy, brand, denied });
+    let release;
+    const gate = new Promise((resolve) => { release = resolve; });
+    await firstPaint.route("**/*", async (req) => {
+      const target = new URL(req.request().url());
+      if (target.origin !== origin) return req.abort();
+      if (/\/assets\/index-[^/]+\.js$/.test(target.pathname)) await gate;
+      return req.continue();
+    });
+    try {
+      await firstPaint.goto(url + "/", { waitUntil: "commit" });
+      await firstPaint.waitForFunction(() => document.querySelector("main") &&
+        getComputedStyle(document.body).getPropertyValue("--canvas").trim());
+      const snapshot = () => firstPaint.evaluate(() => {
+        const root = document.documentElement;
+        const css = getComputedStyle(document.body);
+        return {
+          scheme: root.dataset.folioTheme,
+          preset: root.dataset.folioPreset,
+          brand: root.dataset.theme,
+          dark: root.classList.contains("dark"),
+          canvas: css.backgroundColor,
+          ink: css.color,
+          code: css.getPropertyValue("--folio-code-bg").trim(),
+          colorScheme: css.colorScheme,
+        };
+      });
+      const initial = await snapshot();
+      await firstPaint.evaluate(() => { window.__firstMain = document.querySelector("main"); });
+      release();
+      await firstPaint.waitForFunction(() => window.__firstMain !== document.querySelector("main"));
+      await firstPaint.waitForTimeout(250);
+      const mounted = await snapshot();
+      assert.deepEqual(initial, mounted, "First paint and mounted appearance differ: " + JSON.stringify({ system, saved, legacy }));
+      assert.equal(mounted.scheme, ["light", "dark"].includes(saved) ? saved : legacy || system);
+      assert.equal(mounted.brand, brand || "claude");
+      const opposite = system === "dark" ? "light" : "dark";
+      await firstPaint.emulateMedia({ colorScheme: opposite });
+      const expectedAfter = ["light", "dark"].includes(saved) ? saved : legacy || opposite;
+      await firstPaint.waitForFunction((expected) => document.documentElement.dataset.folioTheme === expected, expectedAfter);
+      console.log("First-paint appearance", system, saved, legacy, brand, denied, initial.scheme, initial.canvas);
+    } finally {
+      release();
+      await firstPaint.close();
+    }
+  }
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block" });
   page.setDefaultTimeout(7000);
   const errors = [],

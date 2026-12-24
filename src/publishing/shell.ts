@@ -3,6 +3,7 @@ import { renderFolioStaticHeader, renderFolioStaticFooter } from "@uichat-mira/f
 import { publicationNavigation } from "./navigation";
 import {
   siteName,
+  siteAppearance,
   siteDescription,
   githubProfileUrl,
 } from "../site.config";
@@ -10,6 +11,7 @@ import {
 export function wrapPage(body: string, pathname: string, base: string, docs: FolioDoc[]) {
   const config: FolioConfig = {
     title: siteName,
+    appearance: siteAppearance,
     description: siteDescription,
     github: githubProfileUrl,
     navigation: publicationNavigation(docs),
