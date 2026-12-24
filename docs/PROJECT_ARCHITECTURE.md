@@ -41,6 +41,8 @@ React 页面
 
 适配层统一 route / root / directory、作者字段、Tag canonicalization、Book 归属、内容时间、headings 与 merged content。不要在不同页面组件重新发明一套内容解析逻辑。
 
+发布构建与分支预览在 Folio Vite 插件序列化清单之前，使用现有公开出版物选择结果的 sourcePath 白名单（保留合并稿的所有公开片段）；仅公开文稿的时间索引进入客户端，完整 Git 时间缓存仍留在构建工作区。隐藏文稿及其期号子稿、隐藏书籍不会进入公开 JavaScript。本地开发服务保留实时文件变更读取，不是对外发布环境；public/ 内的静态资源仍会按原合同复制，未公开素材不应存放于此。
+
 顶部公开导航由 `src/site.config.ts` 的 `siteNavigation` 提供单一真相源；运行时 Header、Folio 静态页面以及 Vite 生成的静态首页 / 书架都消费同一配置，不应再维护平行导航数组。
 
 ## 3. 六个内容根

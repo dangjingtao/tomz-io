@@ -22,5 +22,6 @@ const sources = markdownFiles(pagesRoot).map((file) =>
   parseFolioDoc(relative(pagesRoot, file).replaceAll("\\", "/"), readFileSync(file, "utf8")),
 );
 export const publications = selectPublications(sources, manifests);
+export const publicSourcePaths = new Set(publications.flatMap(({ sources }) => sources.map((doc) => doc.sourcePath)));
 export const docsByRoute = new Map(publications.map(({ index }) => [index.path, index]));
 export const excluded = sources.filter((doc) => !docsByRoute.has(doc.path));

@@ -19,6 +19,7 @@ import { folio, type FolioStaticRoute } from "@uichat-mira/folio/vite";
 import { imageMetadata } from "./src/publishing/images";
 import { wrapPage } from "./src/publishing/shell";
 import { folioStaticBuild } from "./folio-static";
+import { publicSourcePaths } from "./scripts/public-sources.mjs";
 
 import { readBookManifests } from "./src/content/book-manifest";
 import { isPublicBook } from "./src/content/visibility";
@@ -150,7 +151,7 @@ function siteStaticBuild() {
   };
 }
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, command }) => {
   // Cloudflare Pages injects CF_PAGES=1. Treat it as a root deployment even if
   // an external build setting accidentally invokes the github-pages mode.
   // GitHub Actions does not set CF_PAGES, so the repository base remains intact.
@@ -179,7 +180,10 @@ export default defineConfig(({ mode }) => {
           siteUrl,
         },
         staticRoutes: seoConfig.enabled ? siteStaticBuild() : false,
-        exclude: (sourcePath) => /(^|\/)README\.md$/i.test(sourcePath),
+        // Public builds must exclude hidden material before Folio serializes its virtual module.
+        // The local serve manifest remains live for file changes; publicDocuments still filters it.
+        exclude: (sourcePath) => /(^|\/)README\.md$/i.test(sourcePath) ||
+          (command === "build" && !publicSourcePaths.has(sourcePath)),
       }),
       blogDirectoryCheck(),
       react(),

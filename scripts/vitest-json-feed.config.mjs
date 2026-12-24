@@ -7,6 +7,7 @@ export default defineConfig({
       "scripts/generate-feed-discovery.test.mjs",
       "scripts/homepage-ai-opencode.test.mjs",
       "scripts/generate-home-focus.test.mjs",
+      "scripts/public-sources.test.mjs",
       "scripts/ideas/build.test.mjs",
     ],
   },
