@@ -1,6 +1,8 @@
 import { createFolioAppearanceStore, enhanceFolioHeader } from "@uichat-mira/folio/shell";
 import { createFolioSearch, createPagefindSource, createFolioDocsSource } from "@uichat-mira/folio/search";
 import { allDocs } from "./content/publication-data";
+import { isFolioNavItemActive, resolveFolioNavigation } from "@uichat-mira/folio";
+import { publicationNavigation } from "./publishing/navigation";
 import { appBase } from "./utils/paths";
 
 export const appearance = createFolioAppearanceStore({
@@ -31,19 +33,21 @@ function keepMobileTarget(event: Event) {
 mobilePanel.addEventListener("pointerdown", keepMobileTarget);
 mobilePanel.addEventListener("focusin", keepMobileTarget);
 
+const navigationItems = resolveFolioNavigation(publicationNavigation(allDocs), allDocs);
+
 export function syncNavigation(path: string) {
   header.classList.toggle("folio-header--interior", path !== "/");
-  const section = path.split("/")[1];
-  for (const link of header.querySelectorAll<HTMLElement>(
-    "li > a, summary.folio-nav-menu__trigger, summary.folio-mobile-group__trigger, nav > a",
+  // Folio emits the same top-level controls for both viewports. Do not
+  // highlight individual dropdown links just because their section matches.
+  for (const control of header.querySelectorAll<HTMLElement>(
+    ".folio-desktop-nav__list > li > a, .folio-desktop-nav__list > li > details > summary, " +
+    ".folio-mobile-panel > nav > a, .folio-mobile-panel > nav > details > summary",
   )) {
-    const anchor = link instanceof HTMLAnchorElement ? link : link.parentElement?.querySelector("a");
-    if (!anchor) continue;
-    const target = anchor.pathname.slice(appBase.length).split("/")[0];
-    const active = target === (section === "submissions" ? "about" : section);
-    link.classList.toggle("active", active);
-    if (active) link.setAttribute("aria-current", "page");
-    else link.removeAttribute("aria-current");
+    const item = navigationItems.find((entry) => entry.label === control.textContent?.trim());
+    const active = !!item && isFolioNavItemActive(item, path);
+    control.classList.toggle("active", active);
+    if (active) control.setAttribute("aria-current", "page");
+    else control.removeAttribute("aria-current");
   }
 }
 

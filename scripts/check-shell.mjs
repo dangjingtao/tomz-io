@@ -2,6 +2,7 @@ import { chromium } from "playwright-core";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import assert from "node:assert/strict";
+import { load } from "cheerio";
 
 const dir = process.argv[2] ?? "dist";
 const base = process.env.EXPECTED_BASE ? "/tomz-io" : "";
@@ -85,6 +86,8 @@ try {
     for (const path of [
       "/",
       "/blogs",
+      "/archive",
+      "/ideas",
       "/weekly",
       "/weekly/014",
       "/projects",
@@ -100,6 +103,16 @@ try {
       assert.equal(res.status(), 200);
       await page.locator("#tomz-page > *").first().waitFor({ state: "attached" });
       await page.locator("[data-folio-action=theme]").first().waitFor({ state: "attached" });
+      // The static publication and client shell must agree on the active
+      // top-level section, including routes outside the section's own prefix.
+      const $ = load(await res.text());
+      for (const nav of [".folio-desktop-nav", ".folio-mobile-panel"]) {
+        const current = `${nav} [aria-current=page]`;
+        const expected = $(current).map((_, elem) => $(elem).text().trim()).get();
+        assert.deepEqual(await page.locator(current).allTextContents().then(
+          (labels) => labels.map((label) => label.trim()),
+        ), expected, `Current section differs: ${path} ${nav}`);
+      }
       assert(
         await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
         path + " overflow " + width,
@@ -114,6 +127,13 @@ try {
         for (const trigger of await triggers.all()) {
           await trigger.click();
           const panel = trigger.locator("..").locator(".folio-nav-menu__panel");
+          // Capture geometry only once Folio's opening transition settles.
+          // Sequential bounds during the animation can describe different frames.
+          await panel.evaluate(async (element) => {
+            await Promise.all(element.getAnimations({ subtree: true }).map(
+              (animation) => animation.finished.catch(() => {}),
+            ));
+          });
           const box = await panel.boundingBox();
           const button = await trigger.boundingBox();
           const center = button.x + button.width / 2;
@@ -128,8 +148,9 @@ try {
           } else {
             const groups = panel.locator(".folio-nav-menu__group");
             assert.equal(await groups.count(), 2);
-            const left = await groups.first().boundingBox();
-            const right = await groups.last().boundingBox();
+            const [left, right] = await groups.evaluateAll((elements) =>
+              elements.map((element) => element.getBoundingClientRect().toJSON()),
+            );
             assert(left && right && left.y === right.y && left.x + left.width <= right.x);
           }
           await page.keyboard.press("Escape");
@@ -192,6 +213,20 @@ try {
   await mobile.waitForURL(/\/authors\/musi$/);
   await mobile.getByRole("heading", { level: 1, name: "慕思", exact: true }).waitFor();
   await mobile.locator('main a[href$="/weekly/015"]').first().waitFor();
+  const activeSections = async () => mobile.locator(
+    ".folio-mobile-panel [aria-current=page]",
+  ).allTextContents();
+  assert.deepEqual(await activeSections(), ["关于"]);
+  await mobile.locator('main a[href$="/weekly/015"]').first().tap();
+  await mobile.waitForURL(url + "/weekly/015");
+  await mobile.waitForFunction(() =>
+    document.querySelector(".folio-mobile-panel [aria-current=page]")?.textContent === "见π",
+  );
+  await mobile.goBack();
+  await mobile.waitForURL(url + "/authors/musi");
+  await mobile.waitForFunction(() =>
+    document.querySelector(".folio-mobile-panel [aria-current=page]")?.textContent === "关于",
+  );
   await mobile.goto(url + "/");
   const filters = mobile.locator(".library-home .filters");
   await filters.locator("button").first().waitFor();

@@ -1,0 +1,63 @@
+import type { FolioDoc, FolioNavigationItem } from "@uichat-mira/folio";
+import { siteNavigation, blogDirectoryByGroup } from "../site.config";
+
+// Both the static Folio shell and client route highlighting use this policy.
+export function publicationNavigation(docs: readonly FolioDoc[]): FolioNavigationItem[] {
+  const counts = new Map<string, number>();
+  for (const doc of docs) {
+    if (
+      doc.path.startsWith("/blogs/") &&
+      doc.group &&
+      doc.group !== "归档" &&
+      doc.status !== "draft" &&
+      !doc.data.draft
+    )
+      counts.set(doc.group, (counts.get(doc.group) ?? 0) + 1);
+  }
+  const groups = docs.length ? [...counts.keys()] : Object.keys(blogDirectoryByGroup);
+  const columns: Record<string, { group: string; description: string }> = {
+    开发者生活: { group: "独立写作", description: "做产品、写代码的日常" },
+    共同思考: { group: "对话与书信", description: "Tomz 与 Mira 的讨论" },
+    "Mira 来信": { group: "对话与书信", description: "Mira 的独立随笔" },
+  };
+  const blogs = groups.map((label) => {
+    const column = columns[label];
+    const count = counts.get(label);
+    return {
+      label,
+      href: "/blogs?category=" + encodeURIComponent(label),
+      group: column?.group ?? "独立写作",
+      description: [column?.description, count && count + " 篇"].filter(Boolean).join(" · "),
+    };
+  });
+  const about = [
+    { label: "作者与投稿", href: "/authors", description: "按作者读作品，了解如何投稿" },
+  ];
+  const menus = {
+    blogs: {
+      panel: {
+        eyebrow: "BLOG GARDEN",
+        title: "文章归档",
+        overviewLabel: "文章归档",
+        description: "关于产品、工程，以及人与 AI 的一些记录。",
+      },
+      activeMatch: ["/ideas", "/archive"],
+      children: blogs,
+    },
+    about: {
+      panel: {
+        eyebrow: "ABOUT",
+        title: "关于 Tomz.io",
+        overviewLabel: "关于 Tomz.io",
+        description: "认识 Tomz、Mira、慕思和知薇。",
+      },
+      activeMatch: ["/submissions", "/authors"],
+      children: about,
+    },
+  };
+  return siteNavigation.map(({ key, label, path }) => ({
+    label,
+    href: path,
+    ...(key === "blogs" || key === "about" ? menus[key] : {}),
+  }));
+}
