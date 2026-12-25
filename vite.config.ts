@@ -247,6 +247,31 @@ export default defineConfig(({ mode, command }) => {
                 cacheName: readingCacheName(base),
                 cacheableResponse: { statuses: [200] },
                 expiration: { maxEntries: 30, maxAgeSeconds: 14 * 86400, purgeOnQuotaError: true },
+                plugins: [{
+                  // GenerateSW serializes this callback into the worker. Only
+                  // the site's actual static 404 (or 410) invalidates a reading;
+                  // transient host errors must leave existing offline copies.
+                  fetchDidSucceed: async ({ request, response }) => {
+                    if (response.status !== 404 && response.status !== 410) return response;
+                    try {
+                      const scope = new URL(".", self.location.href);
+                      if (!response.url.startsWith(scope.href)) return response;
+                      if (response.status === 404 &&
+                        (!response.headers.get("content-type")?.includes("text/html") ||
+                         !(await response.clone().text()).includes('<div class="doc-not-found">'))) return response;
+                      const cache = await caches.open("tomz-public-reading-" + scope.pathname);
+                      const clean = new URL(request.url);
+                      clean.pathname = clean.pathname.replace(/\/$/, "");
+                      await cache.delete(clean.href, { ignoreVary: true });
+                      clean.pathname += "/";
+                      await cache.delete(clean.href, { ignoreVary: true });
+                    } catch {
+                      // Do not turn an authoritative network response into a
+                      // network failure (which could restore stale content).
+                    }
+                    return response;
+                  },
+                }],
               },
             },
           ],
