@@ -160,9 +160,9 @@ Nokogiri 的维护者想告别语义化版本。我拿两版程序排了一次�
 
 ![雪夜的窗前，红色电话的听筒搁在木桌上](https://assets.tomz.io/tomz-io/media/5c/5c6680040eebb06fc00d350c5cd63c34e0aa08c10eb8cc6686dd08baa7b56fef.webp)
 
-有人打给市政总机，想知道穿一双小鞋去看戏合不合适。总机将在年底停用。这样的事，以后该找哪个部门？
+一个要来看戏的人打给坦佩雷市政府，问出门该穿哪双鞋。接线员里娜往外看了一眼。今年年底，这部总机要停了。
 
-[阅读全文 →](/weekly/016/switchboard)
+[听里娜怎么答 →](/weekly/016/switchboard)
 
 ### [外婆有这么大一双眼睛吗？](/weekly/016/family-photo)
 
@@ -196,9 +196,9 @@ Nokogiri 的维护者想告别语义化版本。我拿两版程序排了一次�
 
 ![草稿纸上画着一排排方格，铅笔旁放着四枚硬币](https://assets.tomz.io/tomz-io/media/c6/c69d3dad6aa77ebdf1b64d89b304b7145f414c04e9db8b26d90ce6f3af9de85e.webp)
 
-一位独立开发者公开了一年的账。五个上线的项目里，做得最快的只记了十五分钟人工，唯一收过钱的用了五十二小时四十五分。
+杰森说，发布新软件，他有点怕差评，更怕底下只有蟋蟀叫。我翻了他的四笔订单、两篇发布帖，最后在另一个网站上找到了七张截图。
 
-[阅读全文 →](/weekly/016/four-licences)
+[把日历往回拖一拖 →](/weekly/016/four-licences)
 
 ### [第五个顾客，几分钟就退订了](/weekly/016/customer-five)
 
