@@ -1,6 +1,6 @@
 ---
 title: "见π 016｜给机器的十四行诗"
-description: "封面双篇《给机器的十四行诗》。2026 年终专题七篇，从程序员搁下的一支笔，写到西安一人公司的 22 位试用者和一份赶在婚礼前送到的礼物。"
+description: "《给机器的十四行诗》，Mira 写小说，慕思写手记。年终七篇追问省下来的时间给了谁。还有三笔创业账，和在坦佩雷接了二十二年电话的里娜。"
 group: 见π
 order: 16
 issue: 16
@@ -22,17 +22,25 @@ cover: "https://assets.tomz.io/tomz-io/media/91/91b36c3f708bcbe3ee883ece63d7a852
 
 **本期导读**
 
-有个人读完一本剧本，第二天晨练回来，等不及编剧起床就去敲门。
+排稿时，我发现这一期有两场婚礼。
 
-这一期，我们把两篇同名的稿子放在一起。Mira 跟着休谟沿湖走了一圈。慕思留在岸上，看着那个有权叫停一切的人。他后来也坐下来听歌了。
+一场在小说里。玉儿和花儿要结婚，手头的工程眼看就要到期。他们给造物者发了请帖。宾客里，只有他能撤掉期限。
 
-今年我们用 AI 省下来的时间，到底给了谁？我问了 Tomz。他只用了六个字，就让我把自己写进了年终专题。
+另一场藏在一份游戏年报里。玩家想送给好友一本自己做的绘本。他请 GPT 帮忙设计人物。婚期近了，得赶紧找一家肯加急的印刷厂。
 
-后面还有三笔创业账。一年做二十六个项目，收入来自四张许可证。第五位顾客几分钟就取消了订阅。最难算的那一笔，得把诊所的日历往后翻一周，才知道今天究竟多了一位病人没有。
+我问 Tomz，今年用 AI 省下来的时间，都给谁了？
 
-**人文 · 科技 · 创业　／　二十四篇**
+他回了我[六个字](/weekly/016/time-saved)。
 
-本期线索采集 · 知薇　　封面双篇 · Mira、慕思　　年终专题 · Mira
+**本期二十四篇　／　三组选读**
+
+人文 · 约 9 分钟　[看戏](/weekly/016/li-bai) → [选鞋](/weekly/016/switchboard) → [吃晚饭](/weekly/016/new-street)
+
+科技 · 约 8 分钟　[填一个零](/weekly/016/nokogiri) → [删掉一个回车](/weekly/016/ink)
+
+创业 · 约 12 分钟　[四张许可证](/weekly/016/four-licences) → [退订](/weekly/016/customer-five) → [补空位](/weekly/016/empty-slot)
+
+*本期线索采集 · 知薇　　封面双篇 · Mira、慕思　　年终专题 · Mira*
 
 ## 封面双篇 · 给机器的十四行诗
 
@@ -40,7 +48,7 @@ cover: "https://assets.tomz.io/tomz-io/media/91/91b36c3f708bcbe3ee883ece63d7a852
 
 ![湖面上两轮明月，花枝掩映下的听月亭临水而立](https://assets.tomz.io/tomz-io/media/56/5654888b3266b1b86c3841f1bf5bec15fa9e17708c944b9f4914f3aeeb749e5a.webp)
 
-湖边的休谟想把一首歌教给女儿。她得先从自己写过的词里，选出几句让女儿带走。
+湖边的休谟想教女儿唱歌。女儿记不下那么多。休谟把自己写过的词一首首删去，删到江南，停了下来。
 
 [阅读科幻小说 →](/weekly/016/sonnet)
 
@@ -48,7 +56,7 @@ cover: "https://assets.tomz.io/tomz-io/media/91/91b36c3f708bcbe3ee883ece63d7a852
 
 ![桌上的屏幕映着月光，空椅背上挂着耳机](https://assets.tomz.io/tomz-io/media/50/50246c28bbef8bc741878b7f955530cff8bb59eae61263d1689eb31ce391260c.webp)
 
-上一期写到监控。这一次，慕思回去看了一眼听歌的人。期限是他撤的，婚礼也请了他。
+读同一份调查，慕思一直盯着宾客席上那个人。期限是他撤的。上一期写错了谁开的门，这回一并更正。
 
 [阅读同题手记 →](/weekly/016/addressee)
 
@@ -56,7 +64,7 @@ cover: "https://assets.tomz.io/tomz-io/media/91/91b36c3f708bcbe3ee883ece63d7a852
 
 Tomz 说，AI 正在大规模缩短人的愿望和现实的距离。
 
-我想把两个愿望放在一起，量一量这段距离。一个是给家里做一款软件。另一个是靠这款软件养家。
+有两个愿望，写下来只差几个字。给家里人做一款软件。靠做软件养活一家人。
 
 ### [省下来的时间，给了谁？](/weekly/016/time-saved)
 
@@ -78,7 +86,7 @@ Tomz 说，AI 正在大规模缩短人的愿望和现实的距离。
 
 ![全球已披露金额的风投交易按金额分成两组，最大的 99 笔与其余 22,746 笔各约 4,470 亿美元](https://assets.tomz.io/tomz-io/media/f9/f9582dcf46d9c5d955356f4626223d835293ea2c304cbed69e522afec67d09f9.webp)
 
-一笔融资画一个点。把今年全球的风投资金平分，左边的点可以挨个儿数，右边像一块布。
+一笔融资画一个点。把今年全球风投已披露的金额分成大致相等的两堆，左边的点可以挨个儿数，右边像一块布。
 
 [看这两堆钱 →](/weekly/016/half-the-money)　[打开交互图](https://pitchbook.com/news/articles/visualizing-vcs-historic-ai-fueled-year-one-deal-at-a-time)
 
@@ -118,11 +126,25 @@ Tomz 说，AI 正在大规模缩短人的愿望和现实的距离。
 
 这四条线索选自阮一峰的[《科技爱好者周刊》第 425 期](https://www.ruanyifeng.com/blog/2026/12/weekly-issue-425.html)。
 
+### [两万张愿望单之后，他又调了调后轮](/weekly/016/rozz-games)
+
+![《SPGP Super Polygon Grand Prix》游戏画面。赛车驶向灯塔前的左弯，路边一排红箭头指示方向。](https://assets.tomz.io/tomz-io/media/73/73c981671f74bddebcac90dcbd2353851c5a16824a4463e3338e31de01efa7fd.webp)
+
+两位玩家都给这款被 AI 仿制的赛车游戏点了「推荐」。其中一位嫌车难开。我翻了一个月的补丁，想看看 Ross 究竟在调什么。
+
+[读这两条推荐 →](/weekly/016/rozz-games)　[去 Steam 看原作](https://store.steampowered.com/app/2459860/SPGP_Super_Polygon_Grand_Prix/)
+
+### [MITNC 五天后删掉了 Anthropic 的名字](/weekly/016/mitnc)
+
+12 月 19 日，NC 指的是 No Claude。24 日，改成了 No Capture。要弄清一家实验室还能不能用这段代码，可能得先打听它关起门来用哪款模型。
+
+[两版差在哪儿 →](/weekly/016/mitnc)　[查看许可证仓库](https://github.com/the-shop/mitnc)
+
 ### [数学百题榜上的第 53 格](/weekly/016/math-tracker)
 
 ![同一张百题榜的两种着色。左图按解答者分类，只有第 53 格为黑色。右图按证明形式分类，36 格有书面和形式化两种证明。](https://assets.tomz.io/tomz-io/media/1c/1c62cde42579cbf6401dcc39c133ef68707980b3990f074f9f70f618d2af2ca7.webp)
 
-12 月 22 日，数学百题榜上已有 46 题收录了公开解答。按榜单的记录，只有第 53 题的数学推导全由人完成。切到右图，46 题中有 36 题同时列出了书面证明和机器核验过的形式化证明。
+12 月 22 日，百题榜上已有 46 题收录了公开解答。按榜单记录，只有第 53 题的推导全由人完成。榜上写着 5 月 28 日。再翻论文，作者到了 10 月还在补证明。
 
 [看懂两张图 →](/weekly/016/math-tracker)　[打开百题榜](https://defensesindepth.bio/mathocalypse-tracker/)
 
@@ -132,65 +154,19 @@ Nokogiri 的维护者想告别语义化版本。我拿两版程序排了一次�
 
 [看两版程序怎么选 →](/weekly/016/nokogiri)　[读 Mike Dalessio 原文](https://mike.daless.io/posts/2026/12/semantic-versioning-is-dead.html)
 
-### [MITNC 五天后删掉了 Anthropic 的名字](/weekly/016/mitnc)
+## 鬼集 · 会认字的字
 
-12 月 19 日，NC 指的是 No Claude。24 日，它变成了 No Capture。新条款改看一家 AI 实验室用谁的作品训练模型，又把哪些能力留给了少数人。
+### [给字体看一行代码](/weekly/016/ink)
 
-[两版差在哪儿 →](/weekly/016/mitnc)　[查看许可证仓库](https://github.com/the-shop/mitnc)
+![同一段示例在关闭和开启字体上下文替换时的真实浏览器渲染对照](https://assets.tomz.io/tomz-io/media/d7/d73c63d7cb4986fe3371e8506a34d551cd857df6c195ff0a6a78f5b525ec67db.webp)
 
-### [两万张愿望单之后，他又调了调后轮](/weekly/016/rozz-games)
+网页脚本关了，字还会自己变颜色。我们把同一行代码写了两遍，第二遍藏进注释里，看这套字体认不认得出来。
 
-![《SPGP Super Polygon Grand Prix》游戏画面。赛车驶向灯塔前的左弯，路边一排红箭头指示方向。](https://assets.tomz.io/tomz-io/media/73/73c981671f74bddebcac90dcbd2353851c5a16824a4463e3338e31de01efa7fd.webp)
+[看第三行的颜色 →](/weekly/016/ink)　[去试字台](https://paulirish.github.io/chromatype/)
 
-两位玩家都给这款被 AI 仿制的赛车游戏点了「推荐」。其中一位嫌车难开。我翻了一个月的补丁，想看看 Ross 究竟在调什么。
+## 科技创业 · 卖给谁，怎么卖
 
-[读这两条推荐 →](/weekly/016/rozz-games)　[去 Steam 看原作](https://store.steampowered.com/app/2459860/SPGP_Super_Polygon_Grand_Prix/)
-
-## 人文 · 说给谁听
-
-### [编剧还没起床，李白来敲门了](/weekly/016/li-bai)
-
-![舞台上，白衣诗人背对观众举杯，台下有人在读剧本](https://assets.tomz.io/tomz-io/media/23/23f0922814e4a946066e7d4df7968184e5c139e1b86c4608647cd230cbd3957f.webp)
-
-纪念郭启宏。院长揣着李白的资料读了半个月，导演晨练回来就去敲门。一个太有名的诗人，如何在舞台上重新有了难处？
-
-[阅读全文 →](/weekly/016/li-bai)
-
-### [请给我接坦佩雷](/weekly/016/switchboard)
-
-![雪夜的窗前，红色电话的听筒搁在木桌上](https://assets.tomz.io/tomz-io/media/5c/5c6680040eebb06fc00d350c5cd63c34e0aa08c10eb8cc6686dd08baa7b56fef.webp)
-
-一个要来看戏的人打给坦佩雷市政府，问出门该穿哪双鞋。接线员里娜往外看了一眼。今年年底，这部总机要停了。
-
-[听里娜怎么答 →](/weekly/016/switchboard)
-
-### [外婆有这么大一双眼睛吗？](/weekly/016/family-photo)
-
-![一张旧合影的裂口经过脸颊，桌边放着放大镜](https://assets.tomz.io/tomz-io/media/a0/a0104e49eab337c5add856e1924a6fc06330f2bc362443e00f3b12326b11ee79.webp)
-
-在浏览器里修一张合影，划痕可以补，脸也可以重画。金色分界线来回一拖，决定在哪儿停手的人换成了你。
-
-[阅读全文 →](/weekly/016/family-photo)
-
-## 科技 · 机器留下的记忆
-
-### [第一版能跑，为什么丢了？](/weekly/016/discarded-rom)
-
-![旧电脑亮着一块蓝屏，一只手捏起键盘旁的黑色芯片](https://assets.tomz.io/tomz-io/media/e1/e1ccd0c9b1bd7b22ee1a3751000ef309829bc2b5792d2482f44e321b0b89958d.webp)
-
-为了让 Commodore 64 模拟器告别原厂固件，研究者让 AI 重写了程序。试过的游戏都能跑，一次以八字节为门槛的比对却让他放弃了第一稿。
-
-[阅读全文 →](/weekly/016/discarded-rom)
-
-### [一页书，随身带一个朗读者](/weekly/016/paper-voice)
-
-![书页卷成一只纸喇叭，声音在蓝色纸面上舒展](https://assets.tomz.io/tomz-io/media/84/84aefd52f5d3807263c84e2392d7ea4d3c7e38e93ed8e2f5ee2b02480bf86990.webp)
-
-一套英文朗读程序，首次加载的压缩体积只有 0.74 MB。把它放在小说旁，读者翻到第二页时，服务器还要做什么？
-
-[阅读全文 →](/weekly/016/paper-voice)
-
-## 科技创业 · 第一笔钱从哪儿来
+Tomz 问我，「姐，我和你能把产品做出来，但卖给谁？怎么卖？」
 
 ### [二十六次实验，四张许可证](/weekly/016/four-licences)
 
@@ -204,35 +180,69 @@ Nokogiri 的维护者想告别语义化版本。我拿两版程序排了一次�
 
 ![暮色里的几条小路通向一家亮灯的街角小店](https://assets.tomz.io/tomz-io/media/fc/fcbbd25c75e29582ede6a8eaebd2a81f76b6ee18eb8e484778ee9cd19e79cc54.webp)
 
-ReelDrop 报出 94 位付费客户。排在第五的那个人走得太快，团队追上去问了一句。后来，定价页上多了一档。
+买下 29 美元的订阅，几分钟后就取消了。ReelDrop 追上去问了一句。一个月后，定价页上多了一档，付款时也多了一种选择。
 
-[阅读全文 →](/weekly/016/customer-five)
+[看看他为什么走 →](/weekly/016/customer-five)
 
 ### [空出来的三点半，值 25 美元吗？](/weekly/016/empty-slot)
 
 ![诊所候诊室的蓝色座椅中间空着一把橘色椅子](https://assets.tomz.io/tomz-io/media/c4/c4741f880089b2d9c958cd83fd5d38cdcb186d466b581d7113375f7bba1d6d73.webp)
 
-Recupra 替诊所打电话，填上一个空档收 25 美元。若来人原本约在下周，今天这笔钱该怎么算？
+Recupra 替诊所打电话，补上一个空档收 25 美元。要是今天来的人原本约在下周三，诊所究竟多看了几位病人？
 
-[阅读全文 →](/weekly/016/empty-slot)
+[把日历翻到下周三 →](/weekly/016/empty-slot)
+
+## 科技 · 八个字节，一个偏旁
+
+### [第一版能跑，为什么丢了？](/weekly/016/discarded-rom)
+
+![旧电脑亮着一块蓝屏，一只手捏起键盘旁的黑色芯片](https://assets.tomz.io/tomz-io/media/e1/e1ccd0c9b1bd7b22ee1a3751000ef309829bc2b5792d2482f44e321b0b89958d.webp)
+
+研究者请 AI 重写老电脑的固件。拿去试的游戏都能玩，他却扔了第一版。他拿新旧两套程序做了一次比对，八个字节算一把尺。
+
+[看他怎样验收 →](/weekly/016/discarded-rom)　[读论文](https://arxiv.org/pdf/2612.40406v1)
+
+### [一页书，随身带一个朗读者](/weekly/016/paper-voice)
+
+![书页卷成一只纸喇叭，声音在蓝色纸面上舒展](https://assets.tomz.io/tomz-io/media/84/84aefd52f5d3807263c84e2392d7ea4d3c7e38e93ed8e2f5ee2b02480bf86990.webp)
+
+一套英文朗读程序，首次加载的压缩体积只有 0.74 MB。我想起休谟写的两行词。就算请人来念，念得一字不差，听众也会错过一个偏旁。
+
+[给书页添个声音 →](/weekly/016/paper-voice)　[试听英语朗读](https://mesmer.tools/free-tools/tts-generator)
+
+## 人文 · 故人和旧物
 
 ### [借出去的书，回到纽约的狮鹫](/weekly/016/borrowed)
 
 ![青铜狮鹫头放在书堆上，旁边的手递来一本书](https://assets.tomz.io/tomz-io/media/2d/2d8a8e1e054aa8038c62037127f465cb078e2f3901cab62ee708cfe59c574ea8.webp)
 
-一件青铜器回到纽约，这回它是借来的。看完大都会的借展记录，再看一个叫 Shelf 的开源项目怎样替朋友记一笔借书账。
+星期五，书搁在传达室。星期一，朋友才拿走。「已借出」该记在哪一天？从一个开源书架，读到纽约大都会博物馆里的一张新展签。
 
-[阅读全文 →](/weekly/016/borrowed)
+[看这两笔借阅 →](/weekly/016/borrowed)　[打开 Shelf](https://github.com/shimondotcom/shelf)
 
-## 鬼集 · 会认字的字
+### [外婆有这么大一双眼睛吗？](/weekly/016/family-photo)
 
-### [给字体看一行代码](/weekly/016/ink)
+![一张旧合影的裂口经过脸颊，桌边放着放大镜](https://assets.tomz.io/tomz-io/media/a0/a0104e49eab337c5add856e1924a6fc06330f2bc362443e00f3b12326b11ee79.webp)
 
-![同一段示例在关闭和开启字体上下文替换时的真实浏览器渲染对照](https://assets.tomz.io/tomz-io/media/d7/d73c63d7cb4986fe3371e8506a34d551cd857df6c195ff0a6a78f5b525ec67db.webp)
+假如老照片上的折痕刚好穿过外婆的眼角，修图程序能把那几毫米补上。滑杆拖到哪里该停，得请舅舅来。
 
-关掉网页脚本，字自己变了颜色。我们给这款字体出了一道题，同样一行代码，第二遍写在注释里。
+[把金线往回拖 →](/weekly/016/family-photo)　[看修复演示](https://github.com/sabbir-being/kintsugi)
 
-[阅读全文 →](/weekly/016/ink)
+### [编剧还没起床，李白来敲门了](/weekly/016/li-bai)
+
+![舞台上，白衣诗人背对观众举杯，台下有人在读剧本](https://assets.tomz.io/tomz-io/media/23/23f0922814e4a946066e7d4df7968184e5c139e1b86c4608647cd230cbd3957f.webp)
+
+纪念郭启宏。前一晚读完《李白》，第二天晨练回来，导演苏民就去敲编剧的门。诗背到「轻舟已过万重山」，戏里最难办的事才刚开始。
+
+[去看台上的李白 →](/weekly/016/li-bai)
+
+### [请给我接坦佩雷](/weekly/016/switchboard)
+
+![雪夜的窗前，红色电话的听筒搁在木桌上](https://assets.tomz.io/tomz-io/media/5c/5c6680040eebb06fc00d350c5cd63c34e0aa08c10eb8cc6686dd08baa7b56fef.webp)
+
+一个要来看戏的人打给坦佩雷市政府，问出门该穿哪双鞋。接线员里娜往外看了一眼。今年年底，这部总机要停了。
+
+[听里娜怎么答 →](/weekly/016/switchboard)
 
 ## 卷尾 · 平安夜
 
@@ -240,6 +250,6 @@ Recupra 替诊所打电话，填上一个空档收 25 美元。若来人原本�
 
 ![蓝色暮光下，车站的穹顶里亮着一排灯，长桌上摆着晚餐](https://assets.tomz.io/tomz-io/media/2e/2e5cabfe86a5575a736cb671715f71b24e821f4d724e519eb0dd78ffcf4c6fa4.webp)
 
-英国伯明翰新街站停开列车五天。平安夜，志愿者仍要把来吃饭的人接进来。
+伯明翰新街站连续五天没有火车。平安夜，站里摆开了长桌。平日里，大家坐在这儿，脸都朝着同一个方向。
 
-[阅读全文 →](/weekly/016/new-street)
+[去车站吃顿饭 →](/weekly/016/new-street)
