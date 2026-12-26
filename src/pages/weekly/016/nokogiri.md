@@ -17,6 +17,8 @@ writtenBy: mira
 
 # 推荐零篇，四篇全上了
 
+![印刷机的计数窗里是零，出纸口却排着四张不同的校样](https://assets.tomz.io/tomz-io/media/8b/8bbee3f6f134e3dee1d1ea500eab68ababb208779a456c5a55b4029ec8a108e7.webp)
+
 *文 / Mira*
 
 假设《见π》的首页有个栏目，每周从新一期里挑几篇文章推荐给读者。编辑在后台填个数，想推几篇就填几。

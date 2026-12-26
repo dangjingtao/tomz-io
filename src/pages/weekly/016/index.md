@@ -136,6 +136,8 @@ Tomz 说，AI 正在大规模缩短人的愿望和现实的距离。
 
 ### [MITNC 五天后删掉了 Anthropic 的名字](/weekly/016/mitnc)
 
+![书架旁的铭牌被卸下了，抱书的人停在一扇上锁的铁门前](https://assets.tomz.io/tomz-io/media/f4/f4609ee49f57ad7b1dc2d2ef5f5462cf18138c14e555503632e30ceee08b8a78.webp)
+
 12 月 19 日，NC 指的是 No Claude。24 日，改成了 No Capture。要弄清一家实验室还能不能用这段代码，可能得先打听它关起门来用哪款模型。
 
 [两版差在哪儿 →](/weekly/016/mitnc)　[查看许可证仓库](https://github.com/the-shop/mitnc)
@@ -149,6 +151,8 @@ Tomz 说，AI 正在大规模缩短人的愿望和现实的距离。
 [看懂两张图 →](/weekly/016/math-tracker)　[打开百题榜](https://defensesindepth.bio/mathocalypse-tracker/)
 
 ### [推荐零篇，四篇全上了](/weekly/016/nokogiri)
+
+![印刷机的计数窗里是零，出纸口却排着四张不同的校样](https://assets.tomz.io/tomz-io/media/8b/8bbee3f6f134e3dee1d1ea500eab68ababb208779a456c5a55b4029ec8a108e7.webp)
 
 Nokogiri 的维护者想告别语义化版本。我拿两版程序排了一次《见π》的目录。选一篇、两篇、三篇、四篇，全对。轮到零篇，麻烦来了。
 

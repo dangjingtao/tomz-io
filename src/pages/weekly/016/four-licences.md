@@ -98,6 +98,10 @@ writtenBy: mira
 
 过了七分钟，他又回来补了两张。这回让软件在一块 4K 屏幕上真正用起来，放大一张，原样一张。
 
+![灯下的显示器上，两个大小不同的程序窗口叠在一起](https://assets.tomz.io/tomz-io/media/c2/c20576aa21804db3331a2f45dfd0085d595224be25b206fd52b5ff0154854af3.webp)
+
+*插画中的窗口为示意。[查看 jbirch 提交的七张截图](https://github.com/kranzky/gitlineage-feedback/issues/1)*
+
 九个多小时以后，他第三次回来。顺便夸了一句，在另一套桌面环境 GNOME 3 里，放大了也好看。
 
 第二天，1.0 版发布。

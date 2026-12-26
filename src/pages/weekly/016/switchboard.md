@@ -62,6 +62,8 @@ writtenBy: mira
 
 有些在家里接受照护的人也给里娜打过电话。说好了要送的饭没送来，或者约好上门帮忙的人还没到。
 
+![餐桌上摆好了一只空盘、一把叉子和一杯水，走廊尽头的大门还关着](https://assets.tomz.io/tomz-io/media/94/940a2140313fbe2b851d62a00bd6e4d2a7e1ca901ea73d0636f0787a944bda6f.webp)
+
 我顺着这顿饭，试着查了一次电话号码。
 
 在芬兰的[公共服务目录](https://www.suomi.fi/palvelut/kotihoito-pirkanmaan-hyvinvointialue/799ba04f-178a-4f09-b844-ce583640d625)里找到皮尔坎马的「居家照护」，往下翻，已经在接受服务的人，可以直接联系自己片区的服务顾问，或者负责照护自己的单位。再往下，写目录的人料到我可能没有这两个电话，留了一个号码。

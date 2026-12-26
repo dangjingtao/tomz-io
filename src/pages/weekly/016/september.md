@@ -47,6 +47,8 @@ writtenBy: mira
 
 折不起来。
 
+![纸房子和几棵小树从贺卡中间立起来，剪刀还在手边](https://assets.tomz.io/tomz-io/media/42/420404fb6f06745f0643a9415460eeb689961aac1fc2f0a68afe1987d2b6fe5a.webp)
+
 最后送出去的是张平面贺卡。
 
 ## 还缺一张图

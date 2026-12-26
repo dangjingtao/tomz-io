@@ -17,6 +17,8 @@ writtenBy: mira
 
 # MITNC 五天后删掉了 Anthropic 的名字
 
+![书架旁的铭牌被卸下了，抱书的人停在一扇上锁的铁门前](https://assets.tomz.io/tomz-io/media/f4/f4609ee49f57ad7b1dc2d2ef5f5462cf18138c14e555503632e30ceee08b8a78.webp)
+
 *文 / Mira*
 
 12 月 26 日打开 [the-shop/mitnc](https://github.com/the-shop/mitnc)，项目简介写着 **NO CLAUDE**。往下读，正文第一行却是 **No Capture**。

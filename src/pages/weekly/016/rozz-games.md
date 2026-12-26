@@ -67,6 +67,10 @@ Ross 做的游戏叫《SPGP Super Polygon Grand Prix》。今年十二月，有�
 
 ## 同一个弯，过了四次
 
+![红色赛车驶过海边的发夹弯，几道轮迹在弯里分开](https://assets.tomz.io/tomz-io/media/a2/a2e6694e12ad4fa30c5138b0cd5b6fa08f2f7485222c99788a64d4edf9c60ef7.webp)
+
+*插画中的赛道与轮迹为想象绘制。篇首配图取自游戏。*
+
 我去翻了 [Ross 写给玩家的更新记录](https://steamcommunity.com/app/2459860/allnews/)。只往前翻了一个月。
 
 **11 月 30 日。** 方程式赛车恢复了偏街机的操控方式。卡丁车的反应更灵敏了。另有两类车，Ross 重新规定了怎样才能让它们滑起来。
