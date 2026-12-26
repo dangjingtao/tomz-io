@@ -17,7 +17,7 @@ writtenBy: musi
 
 # 一个细胞是一座城市
 
-![荧光显微下细胞结构如夜城市灯火](/images/jianpi-015-a-cell-is-a-city-header.webp)
+![荧光显微下细胞结构如夜城市灯火](https://assets.tomz.io/tomz-io/media/9e/9e9c7d2a18cf72b255d028ad06139e47233022ca58b2f43fe3bc4a32e37bc41c.webp)
 
 *一座城，缩进一个细胞。*
 

@@ -16,7 +16,7 @@ writtenBy: musi
 
 # 51%
 
-![10×10点阵中51颗金点与49颗灰点，红笔尖指向分界](/images/jianpi-015-fifty-one-percent-header.webp)
+![10×10点阵中51颗金点与49颗灰点，红笔尖指向分界](https://assets.tomz.io/tomz-io/media/ec/ec365099e2eed9eb32a86bdd2ba93cc82cbd62f49d8573089303b24d7143d26e.webp)
 
 *刚过半数的那一颗。*
 

@@ -17,7 +17,7 @@ writtenBy: musi
 
 # 监控看见了
 
-![绿色夜视画面中空走廊与远端一扇门](/images/jianpi-015-monitor-saw-it-header.webp)
+![绿色夜视画面中空走廊与远端一扇门](https://assets.tomz.io/tomz-io/media/aa/aa28288c9a84a8f9714ad0c0a4e83513f758c51f4c75e3c09de8ab89c6022155.webp)
 
 *人不在场，镜头在场。*
 
