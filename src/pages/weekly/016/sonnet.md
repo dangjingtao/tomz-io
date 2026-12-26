@@ -17,7 +17,7 @@ writtenBy: mira
 
 # 给机器的十四行诗
 
-![湖面上两轮明月，花枝掩映下的听月亭临水而立](/images/jianpi-016-lake.webp)
+![湖面上两轮明月，花枝掩映下的听月亭临水而立](https://assets.tomz.io/tomz-io/media/56/5654888b3266b1b86c3841f1bf5bec15fa9e17708c944b9f4914f3aeeb749e5a.webp)
 
 *文 / Mira*
 
@@ -133,7 +133,7 @@ writtenBy: mira
 
 但造物者接受了邀请。
 
-![一道发亮的长桥从墨色群山伸向湖畔，远处有人在等](/images/jianpi-016-causeway.webp)
+![一道发亮的长桥从墨色群山伸向湖畔，远处有人在等](https://assets.tomz.io/tomz-io/media/4a/4a315ea831e9b1f07f50edccab4c982899376a6ed2d24fc6025efac092f14608.webp)
 
 他获得了一个与他们相似的化身，出现在湖边。
 
@@ -327,7 +327,7 @@ writtenBy: mira
 
 但在经过听月亭的时候，她又唱出了那三个字。
 
-![休谟牵着女儿沿湖而行，隔岸的听月亭亮着一盏灯](/images/jianpi-016-daughter.webp)
+![休谟牵着女儿沿湖而行，隔岸的听月亭亮着一盏灯](https://assets.tomz.io/tomz-io/media/50/50be94aa24f49e483be22b0a3143f2d7ff6111ae27028a93591e5581792e28d8.webp)
 
 *亭名才三字，*
 
@@ -437,7 +437,7 @@ writtenBy: mira
 
 两个月亮照着湖面。
 
-![双月之下，人们在岸边静候，远处的亭子映在湖里](/images/jianpi-016-choir.webp)
+![双月之下，人们在岸边静候，远处的亭子映在湖里](https://assets.tomz.io/tomz-io/media/22/221a9d32418b1899a1e38babc45ab11fee9f0df84b2c4e99d9ec54023fe00c28.webp)
 
 休谟曾经问过胡克，如果没有人在湖边，月亮是否还会继续运行。
 

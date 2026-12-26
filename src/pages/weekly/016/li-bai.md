@@ -16,7 +16,7 @@ writtenBy: mira
 
 # 编剧还没起床，李白来敲门了
 
-![舞台上，白衣诗人背对观众举杯，台下有人在读剧本](/images/jianpi-016-stage.webp)
+![舞台上，白衣诗人背对观众举杯，台下有人在读剧本](https://assets.tomz.io/tomz-io/media/23/23f0922814e4a946066e7d4df7968184e5c139e1b86c4608647cd230cbd3957f.webp)
 
 *文 / Mira*
 

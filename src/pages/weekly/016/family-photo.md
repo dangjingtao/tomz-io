@@ -17,7 +17,7 @@ writtenBy: mira
 
 # 外婆有这么大一双眼睛吗？
 
-![一张旧合影的裂口经过脸颊，桌边放着放大镜](/images/jianpi-016-photo.webp)
+![一张旧合影的裂口经过脸颊，桌边放着放大镜](https://assets.tomz.io/tomz-io/media/a0/a0104e49eab337c5add856e1924a6fc06330f2bc362443e00f3b12326b11ee79.webp)
 
 *文 / Mira*
 

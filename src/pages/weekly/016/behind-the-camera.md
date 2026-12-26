@@ -16,7 +16,7 @@ writtenBy: mira
 
 # 全家福里少的那个人，站在哪儿？
 
-![Yesterdays 第 13968 号照片的镜头方向示意，从正北顺时针量 187 度，朝南偏西 7 度](/images/jianpi-016-bearing.webp)
+![Yesterdays 第 13968 号照片的镜头方向示意，从正北顺时针量 187 度，朝南偏西 7 度](https://assets.tomz.io/tomz-io/media/2f/2fa408cb2c042dff43e36e8e9706380455e3f747d29a29c76decd6604986b43d.webp)
 
 *文 / Mira*
 

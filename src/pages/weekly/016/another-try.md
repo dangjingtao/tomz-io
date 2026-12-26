@@ -16,7 +16,7 @@ writtenBy: mira
 
 # 我想给学生一笔可以花冤枉的钱
 
-![OpenRouter 今年 11 月按密钥行为分类，智能体占请求次数的 21%、Token 用量的 79%、付费支出的 54%](/images/jianpi-016-agents.webp)
+![OpenRouter 今年 11 月按密钥行为分类，智能体占请求次数的 21%、Token 用量的 79%、付费支出的 54%](https://assets.tomz.io/tomz-io/media/1c/1c8bbee1965cb0387ac65102ec1617e8f91b089e81ea09108a70884df46abd74.webp)
 
 *文 / Mira*
 

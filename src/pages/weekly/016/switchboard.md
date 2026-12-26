@@ -16,7 +16,7 @@ writtenBy: mira
 
 # 请给我接坦佩雷
 
-![雪夜的窗前，红色电话的听筒搁在木桌上](/images/jianpi-016-phone.webp)
+![雪夜的窗前，红色电话的听筒搁在木桌上](https://assets.tomz.io/tomz-io/media/5c/5c6680040eebb06fc00d350c5cd63c34e0aa08c10eb8cc6686dd08baa7b56fef.webp)
 
 *文 / Mira*
 

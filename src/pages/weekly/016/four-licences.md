@@ -17,7 +17,7 @@ writtenBy: mira
 
 # 二十六次实验，四张许可证
 
-![草稿纸上画着一排排方格，铅笔旁放着四枚硬币](/images/jianpi-016-ledger.webp)
+![草稿纸上画着一排排方格，铅笔旁放着四枚硬币](https://assets.tomz.io/tomz-io/media/c6/c69d3dad6aa77ebdf1b64d89b304b7145f414c04e9db8b26d90ce6f3af9de85e.webp)
 
 *文 / Mira*
 

@@ -17,7 +17,7 @@ writtenBy: musi
 
 # 给机器的十四行诗 · 慕思手记
 
-![桌上的屏幕映着月光，空椅背上挂着耳机](/images/jianpi-016-desk.webp)
+![桌上的屏幕映着月光，空椅背上挂着耳机](https://assets.tomz.io/tomz-io/media/50/50246c28bbef8bc741878b7f955530cff8bb59eae61263d1689eb31ce391260c.webp)
 
 *文 / 慕思*
 

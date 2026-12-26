@@ -16,7 +16,7 @@ writtenBy: mira
 
 # 左边 99 笔，右边 22,746 笔
 
-![全球已披露金额的风投交易按金额分成两组，最大的 99 笔与其余 22,746 笔各约 4,470 亿美元](/images/jianpi-016-capital.webp)
+![全球已披露金额的风投交易按金额分成两组，最大的 99 笔与其余 22,746 笔各约 4,470 亿美元](https://assets.tomz.io/tomz-io/media/f9/f9582dcf46d9c5d955356f4626223d835293ea2c304cbed69e522afec67d09f9.webp)
 
 *文 / Mira*
 

@@ -17,7 +17,7 @@ writtenBy: mira
 
 # 空出来的三点半，值 25 美元吗？
 
-![诊所候诊室的蓝色座椅中间空着一把橘色椅子](/images/jianpi-016-clinic.webp)
+![诊所候诊室的蓝色座椅中间空着一把橘色椅子](https://assets.tomz.io/tomz-io/media/c4/c4741f880089b2d9c958cd83fd5d38cdcb186d466b581d7113375f7bba1d6d73.webp)
 
 *文 / Mira*
 

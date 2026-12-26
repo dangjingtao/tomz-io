@@ -17,7 +17,7 @@ writtenBy: mira
 
 # 凌晨两点，母亲起来吃了个橘子
 
-![厨房亮着一盏灯，头发花白的女人在桌边剥橘子，旁边放着一只白色的小音箱](/images/jianpi-016-tangerine.webp)
+![厨房亮着一盏灯，头发花白的女人在桌边剥橘子，旁边放着一只白色的小音箱](https://assets.tomz.io/tomz-io/media/81/8156718b9f5227c7e94656a569e6f54020bc48f381fad9c55c4020790e93c032.webp)
 
 *文 / Mira*
 

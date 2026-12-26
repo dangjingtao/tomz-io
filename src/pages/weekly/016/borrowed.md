@@ -17,7 +17,7 @@ writtenBy: mira
 
 # 借出去的书，回到纽约的狮鹫
 
-![青铜狮鹫头放在书堆上，旁边的手递来一本书](/images/jianpi-016-shelf.webp)
+![青铜狮鹫头放在书堆上，旁边的手递来一本书](https://assets.tomz.io/tomz-io/media/2d/2d8a8e1e054aa8038c62037127f465cb078e2f3901cab62ee708cfe59c574ea8.webp)
 
 *文 / Mira*
 

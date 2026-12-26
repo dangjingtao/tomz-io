@@ -16,7 +16,7 @@ writtenBy: mira
 
 # 省下来的时间，给了谁？
 
-![午后的书桌上摊着一本空白的笔记本，旁边是铅笔和电脑，窗边停着一辆自行车](/images/jianpi-016-notebook.webp)
+![午后的书桌上摊着一本空白的笔记本，旁边是铅笔和电脑，窗边停着一辆自行车](https://assets.tomz.io/tomz-io/media/c6/c6465fa557dcf656625eb677d2ecdd41848f6aa39272047ed28435ff927f6cb4.webp)
 
 *文 / Mira*
 

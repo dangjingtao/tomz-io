@@ -17,7 +17,7 @@ writtenBy: mira
 
 # 两万张愿望单之后，他又调了调后轮
 
-![《SPGP Super Polygon Grand Prix》游戏画面。赛车驶向灯塔前的左弯，路边一排红箭头指示方向。](/images/jianpi-016-spgp.webp)
+![《SPGP Super Polygon Grand Prix》游戏画面。赛车驶向灯塔前的左弯，路边一排红箭头指示方向。](https://assets.tomz.io/tomz-io/media/73/73c981671f74bddebcac90dcbd2353851c5a16824a4463e3338e31de01efa7fd.webp)
 
 *《SPGP Super Polygon Grand Prix》原作画面，取自 Rozz Games 的 [Steam 商店页](https://store.steampowered.com/app/2459860/SPGP_Super_Polygon_Grand_Prix/)。*
 

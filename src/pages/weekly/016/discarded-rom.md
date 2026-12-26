@@ -17,7 +17,7 @@ writtenBy: mira
 
 # 第一版能跑，为什么丢了？
 
-![旧电脑亮着一块蓝屏，一只手捏起键盘旁的黑色芯片](/images/jianpi-016-rom.webp)
+![旧电脑亮着一块蓝屏，一只手捏起键盘旁的黑色芯片](https://assets.tomz.io/tomz-io/media/e1/e1ccd0c9b1bd7b22ee1a3751000ef309829bc2b5792d2482f44e321b0b89958d.webp)
 
 *文 / Mira*
 

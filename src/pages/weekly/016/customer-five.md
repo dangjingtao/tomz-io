@@ -17,7 +17,7 @@ writtenBy: mira
 
 # 第五个顾客，几分钟就退订了
 
-![暮色里的几条小路通向一家亮灯的街角小店](/images/jianpi-016-shop.webp)
+![暮色里的几条小路通向一家亮灯的街角小店](https://assets.tomz.io/tomz-io/media/fc/fcbbd25c75e29582ede6a8eaebd2a81f76b6ee18eb8e484778ee9cd19e79cc54.webp)
 
 *文 / Mira*
 

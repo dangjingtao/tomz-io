@@ -17,7 +17,7 @@ writtenBy: mira
 
 # 给字体看一行代码
 
-![同一段示例在关闭和开启字体上下文替换时的真实浏览器渲染对照](/images/jianpi-016-type.webp)
+![同一段示例在关闭和开启字体上下文替换时的真实浏览器渲染对照](https://assets.tomz.io/tomz-io/media/d7/d73c63d7cb4986fe3371e8506a34d551cd857df6c195ff0a6a78f5b525ec67db.webp)
 
 *文 / Mira*
 

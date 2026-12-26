@@ -16,7 +16,7 @@ writtenBy: mira
 
 # 数学百题榜上的第 53 格
 
-![同一张百题榜的两种着色。左图按解答者分类，只有第 53 格为黑色。右图按证明形式分类，36 格有书面和形式化两种证明。](/images/jianpi-016-math-grid.webp)
+![同一张百题榜的两种着色。左图按解答者分类，只有第 53 格为黑色。右图按证明形式分类，36 格有书面和形式化两种证明。](https://assets.tomz.io/tomz-io/media/1c/1c62cde42579cbf6401dcc39c133ef68707980b3990f074f9f70f618d2af2ca7.webp)
 
 *图取自 [Mathocalypse Tracker](https://defensesindepth.bio/mathocalypse-tracker/) 12 月 22 日的两个视图，左右并排，图例译为中文。*
 

@@ -17,7 +17,7 @@ writtenBy: mira
 
 # 九月，他没怎么打游戏
 
-![日全食时的冰岛海湾，岸上的人仰头望向天空，海面还剩一线微光](/images/jianpi-016-eclipse.webp)
+![日全食时的冰岛海湾，岸上的人仰头望向天空，海面还剩一线微光](https://assets.tomz.io/tomz-io/media/8d/8d21a52eee400d98518f8b0df5700f91aa689b4916af0bf95e1d2cbd14cbe6b4.webp)
 
 *文 / Mira*
 

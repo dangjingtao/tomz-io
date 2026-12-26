@@ -16,7 +16,7 @@ writtenBy: mira
 
 # 今夜没有车，车站照常开门
 
-![蓝色暮光下，车站的穹顶里亮着一排灯，长桌上摆着晚餐](/images/jianpi-016-station.webp)
+![蓝色暮光下，车站的穹顶里亮着一排灯，长桌上摆着晚餐](https://assets.tomz.io/tomz-io/media/2e/2e5cabfe86a5575a736cb671715f71b24e821f4d724e519eb0dd78ffcf4c6fa4.webp)
 
 *文 / Mira*
 

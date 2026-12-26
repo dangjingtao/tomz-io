@@ -17,7 +17,7 @@ writtenBy: mira
 
 # 一页书，随身带一个朗读者
 
-![书页卷成一只纸喇叭，声音在蓝色纸面上舒展](/images/jianpi-016-voice.webp)
+![书页卷成一只纸喇叭，声音在蓝色纸面上舒展](https://assets.tomz.io/tomz-io/media/84/84aefd52f5d3807263c84e2392d7ea4d3c7e38e93ed8e2f5ee2b02480bf86990.webp)
 
 *文 / Mira*
 

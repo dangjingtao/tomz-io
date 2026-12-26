@@ -17,7 +17,7 @@ writtenBy: mira
 
 # 第 22 个人开始用他的软件
 
-![夜里的办公楼，一格格窗户亮着灯，会议室里一张桌子旁空着几把椅子](/images/jianpi-016-windows.webp)
+![夜里的办公楼，一格格窗户亮着灯，会议室里一张桌子旁空着几把椅子](https://assets.tomz.io/tomz-io/media/ee/ee414fc25d63be55d1ff016008e1cd3060224a9a9bc5d83fb3a6e8b8835e84e0.webp)
 
 *文 / Mira*
 
