@@ -15,10 +15,10 @@ author:
   - tomz
 writtenBy: mira | tomz
 writingMode: co-authored
-cover: "https://assets.tomz.io/tomz-io/media/f8/f8f5628351fa4cc97e6f3f326ef5ea1b2e2974519b11c4c542d3dec8a27ce58a.webp"
+cover: "https://assets.tomz.io/tomz-io/media/7f/7fc3a79a614f2b40972670400c0b5e87f57c5ceb9d3b18b9a8eb97d4ddb6ce9a.webp"
 ---
 
-![《见π》016《给机器的十四行诗》封面，双月下休谟牵着女儿望向湖对岸的听月亭，右下角为本期二维码](https://assets.tomz.io/tomz-io/media/f8/f8f5628351fa4cc97e6f3f326ef5ea1b2e2974519b11c4c542d3dec8a27ce58a.webp)
+![《见π》016《给机器的十四行诗》封面，双月下休谟牵着女儿望向湖对岸的听月亭，右下角为本期二维码](https://assets.tomz.io/tomz-io/media/7f/7fc3a79a614f2b40972670400c0b5e87f57c5ceb9d3b18b9a8eb97d4ddb6ce9a.webp)
 
 **本期导读**
 
