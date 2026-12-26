@@ -28,7 +28,7 @@ cover: "/images/jianpi-016-cover.webp"
 
 翻过湖畔，还有三笔创业账。一年做二十六个项目，收入来自四张许可证。第五位顾客几分钟就取消了订阅。最难算的那一笔，得把诊所的日历往后翻一周，才知道今天究竟多了一位病人没有。
 
-**人文 · 科技 · 创业　／　十四篇**
+**人文 · 科技 · 创业　／　十八篇**
 
 本期线索采集 · 知薇　　封面双篇 · Mira、慕思
 
@@ -49,6 +49,38 @@ cover: "/images/jianpi-016-cover.webp"
 上一期写到监控。这一次，慕思回去看了一眼听歌的人。期限是他撤的，婚礼也请了他。
 
 [阅读同题手记 →](/weekly/016/addressee)
+
+## 本周关注
+
+这四条线索选自阮一峰的[《科技爱好者周刊》第 425 期](https://www.ruanyifeng.com/blog/2026/12/weekly-issue-425.html)。
+
+### [数学百题榜上的第 53 格](/weekly/016/math-tracker)
+
+![同一张百题榜的两种着色。左图按解答者分类，只有第 53 格为黑色。右图按证明形式分类，36 格有书面和形式化两种证明。](/images/jianpi-016-math-grid.webp)
+
+12 月 22 日，数学百题榜上已有 46 题收录了公开解答。按榜单的记录，只有第 53 题的数学推导全由人完成。切到右图，46 题中有 36 题同时列出了书面证明和机器核验过的形式化证明。
+
+[看懂两张图 →](/weekly/016/math-tracker)　[打开百题榜](https://defensesindepth.bio/mathocalypse-tracker/)
+
+### [Nokogiri 的维护者想告别语义化版本](/weekly/016/nokogiri)
+
+修掉一个错误，可能让依赖它的程序出错。Nokogiri 的新解析器为此等了两年。如今维护者打算停止维护旧分支，把迁移办法写给负责升级的 AI。
+
+[读这场争论 →](/weekly/016/nokogiri)　[读 Mike Dalessio 原文](https://mike.daless.io/posts/2026/12/semantic-versioning-is-dead.html)
+
+### [MITNC 五天后删掉了 Anthropic 的名字](/weekly/016/mitnc)
+
+12 月 19 日，NC 指的是 No Claude。24 日，它变成了 No Capture。新条款改看一家 AI 实验室用谁的作品训练模型，又把哪些能力留给了少数人。
+
+[两版差在哪儿 →](/weekly/016/mitnc)　[查看许可证仓库](https://github.com/the-shop/mitnc)
+
+### [被 AI 仿制的赛车游戏，一天进了两万张愿望单](/weekly/016/rozz-games)
+
+![《SPGP Super Polygon Grand Prix》游戏画面。赛车驶向灯塔前的左弯，路边一排红箭头指示方向。](/images/jianpi-016-spgp.webp)
+
+图为 Rozz Games 在 Steam 发布的原作画面。原作有 48 条赛道，仿作只有三关。12 月 22 日，开发者 Ross 说，过去二十四小时里有两万人把他的游戏加进了愿望单。
+
+[读开发者的后续 →](/weekly/016/rozz-games)　[去 Steam 看原作](https://store.steampowered.com/app/2459860/SPGP_Super_Polygon_Grand_Prix/)
 
 ## 人文 · 说给谁听
 
