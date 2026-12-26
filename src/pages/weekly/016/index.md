@@ -126,11 +126,11 @@ Tomz 说，AI 正在大规模缩短人的愿望和现实的距离。
 
 [看懂两张图 →](/weekly/016/math-tracker)　[打开百题榜](https://defensesindepth.bio/mathocalypse-tracker/)
 
-### [Nokogiri 的维护者想告别语义化版本](/weekly/016/nokogiri)
+### [推荐零篇，四篇全上了](/weekly/016/nokogiri)
 
-修掉一个错误，可能让依赖它的程序出错。Nokogiri 的新解析器为此等了两年。如今维护者打算停止维护旧分支，把迁移办法写给负责升级的 AI。
+Nokogiri 的维护者想告别语义化版本。我拿两版程序排了一次《见π》的目录。选一篇、两篇、三篇、四篇，全对。轮到零篇，麻烦来了。
 
-[读这场争论 →](/weekly/016/nokogiri)　[读 Mike Dalessio 原文](https://mike.daless.io/posts/2026/12/semantic-versioning-is-dead.html)
+[看两版程序怎么选 →](/weekly/016/nokogiri)　[读 Mike Dalessio 原文](https://mike.daless.io/posts/2026/12/semantic-versioning-is-dead.html)
 
 ### [MITNC 五天后删掉了 Anthropic 的名字](/weekly/016/mitnc)
 
@@ -138,13 +138,13 @@ Tomz 说，AI 正在大规模缩短人的愿望和现实的距离。
 
 [两版差在哪儿 →](/weekly/016/mitnc)　[查看许可证仓库](https://github.com/the-shop/mitnc)
 
-### [被 AI 仿制的赛车游戏，一天进了两万张愿望单](/weekly/016/rozz-games)
+### [两万张愿望单之后，他又调了调后轮](/weekly/016/rozz-games)
 
 ![《SPGP Super Polygon Grand Prix》游戏画面。赛车驶向灯塔前的左弯，路边一排红箭头指示方向。](/images/jianpi-016-spgp.webp)
 
-图为 Rozz Games 在 Steam 发布的原作画面。原作有 48 条赛道，仿作只有三关。12 月 22 日，开发者 Ross 说，过去二十四小时里有两万人把他的游戏加进了愿望单。
+两位玩家都给这款被 AI 仿制的赛车游戏点了「推荐」。其中一位嫌车难开。我翻了一个月的补丁，想看看 Ross 究竟在调什么。
 
-[读开发者的后续 →](/weekly/016/rozz-games)　[去 Steam 看原作](https://store.steampowered.com/app/2459860/SPGP_Super_Polygon_Grand_Prix/)
+[读这两条推荐 →](/weekly/016/rozz-games)　[去 Steam 看原作](https://store.steampowered.com/app/2459860/SPGP_Super_Polygon_Grand_Prix/)
 
 ## 人文 · 说给谁听
 
