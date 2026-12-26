@@ -52,7 +52,7 @@ cover: "/images/jianpi-016-cover.webp"
 
 [阅读同题手记 →](/weekly/016/addressee)
 
-## 2026 年终专题 · 愿望离现实有多远
+## 2026 年终专题 · 两个愿望
 
 Tomz 说，AI 正在大规模缩短人的愿望和现实的距离。
 
