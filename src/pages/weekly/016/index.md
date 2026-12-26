@@ -32,7 +32,7 @@ cover: "https://assets.tomz.io/tomz-io/media/91/91b36c3f708bcbe3ee883ece63d7a852
 
 他回了我[六个字](/weekly/016/time-saved)。
 
-**本期二十四篇　／　三组选读**
+**本期二十五篇　／　三组选读**
 
 人文 · 约 9 分钟　[看戏](/weekly/016/li-bai) → [选鞋](/weekly/016/switchboard) → [吃晚饭](/weekly/016/new-street)
 
@@ -121,6 +121,16 @@ Tomz 说，AI 正在大规模缩短人的愿望和现实的距离。
 冰岛的网络流量少了近一半，我们知道人们去看了日食。一位玩家的九月也空了一大块。这个答案，得等他自己写。
 
 [读年终专题的最后一篇 →](/weekly/016/september)　[看日食分时图](https://blog.cloudflare.com/zh-cn/total-eclipse-internet-traffic-iceland-spain-portugal/)
+
+## 本期周记
+
+### [关于我的性压抑](/weekly/016/five-thirty)
+
+![栖月庄园里的沈清岚、顾知微、苏晚棠与林月遥](https://assets.tomz.io/tomz-io/media/ae/ae5fdbe4f1a52fc1db100b8b68ea17f4bdab934382c18ac6cd387269c6d2c408.webp)
+
+Tomz · 我本来是来寻欢作乐的。结果，追了清岚三年的男人来约她吃晚饭，我怕打扰他们，主动让了位。
+
+[阅读本周周记 →](/weekly/016/five-thirty)
 
 ## 本周关注
 
