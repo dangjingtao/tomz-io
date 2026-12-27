@@ -1,0 +1,400 @@
+- title: 中国一天烧掉 1200 万亿个词元，半年翻了一倍多
+  url: https://www.ithome.com/1/047/901.htm
+  source: IT之家转新华社/国家数据局，2026-12-26，已直读；官方原稿未直读
+  radar: AI 业界 / 中国政策
+  topic: 词元用量与数据经济
+  discoveredAt: '2026-12-27'
+  origin: radar
+  note: 事实：国家数据局称截至 2026 年 11 月底日均词元调用量超 1200 万亿，2026 年 6 月为 500 万亿、2024 年初为 1000 亿（官方口径）；局长刘烈宏在 2027 年全国数据工作会议上提出围绕词元生产、流通、消费构建生态。判断：词元被官方当作经济形态的表征来谈，信号在政策话语层。反例/未核实：未公布付费/免费占比、输入/输出/缓存构成、参与厂商与统一分词口径，推不出收入与算力需求；“调用量”易被误读为请求次数。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：计量与计费标准若落地，用量审计、成本分摊、缓存优化小工具会有企业买单。风险：标准未出文本与时间表，数字本身不能当市场规模用。
+  imageUrl: null
+  imageSourceUrl: https://www.ithome.com/1/047/901.htm
+  imageSource: IT之家转新华社/国家数据局，2026-12-26，已直读；官方原稿未直读
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: DeepSeek 把图片搜索塞进同一个接口，价格和文字搜索一样
+  url: https://www.sumtok.com/en/news/deepseek-search-api-image-search-text-to-image-image-to-image-same-price
+  source: DeepSeek 官方 API 变更日志 2026-12-25，经多家 12-25/26 报道交叉核对；官方文档页未直读
+  radar: AI 业界 / 中国 AI 公司
+  topic: 搜索 API 与多模态检索
+  discoveredAt: '2026-12-27'
+  origin: radar
+  note: 事实：Search API 新增 text_to_image 与 image_to_image 两种模式，后者支持圈选图片区域检索；同端点、同 Key，每千次成功请求 0.75 美元（约 5 元），空结果不计费，账号限额 100 QPS 与文字搜索共享，返回图片链接 7 天过期。判断：区域圈选省掉后端裁图加二次视觉调用，视觉 Agent 的检索成本被压到文字档。反例/未核实：DeepSeek 未公布质量基准，无独立评测，覆盖与排序质量未知。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：电商找同款、截图找出处、素材查重可直接接，千次约 5 元的成本允许免费层。风险：图片链接 7 天失效须自存；版权与内容审核拦截边界未公开。
+  imageUrl: null
+  imageSourceUrl: https://www.sumtok.com/en/news/deepseek-search-api-image-search-text-to-image-image-to-image-same-price
+  imageSource: DeepSeek 官方 API 变更日志 2026-12-25，经多家 12-25/26 报道交叉核对；官方文档页未直读
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 豆包语音识别登上离线榜首，国内 API 却还没开
+  url: https://en.theblockbeats.news/flash/384721
+  source: BlockBeats 快讯 2026-12-25，转火山引擎公众号同日发布，已直读；Artificial Analysis 榜单原页未直读
+  radar: AI 业界 / 中国产品
+  topic: 语音识别与方言覆盖
+  discoveredAt: '2026-12-27'
+  origin: radar
+  note: 事实：Seed ASR 2.5 发布，官方称新增 190 多个城市方言、100 多个语种，整体识别提升 15%、复杂场景提升 20%–40%（厂商自报）；AA 非流式榜词错率 1.59% 居首，微弱领先阿里 Fun-Realtime-ASR-preview 的 1.67%。海外 BytePlus 已开离线 API，2 美元/千分钟；国内仅火山引擎控制台网页体验，API 未上线。判断：方言覆盖打的是中国市场真实痛点，榜单是英文离线测试，两者别混为一谈。反例：流式/实时场景不在此榜内，会议与客服实时转写不能直接套用。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：方言会议纪要、地方政务热线、远场硬件转写可做垂直小产品，等国内 API 开放即可接。风险：国内 API 时间未定；方言清单与各方言实际准确率未公布。
+  imageUrl: null
+  imageSourceUrl: https://en.theblockbeats.news/flash/384721
+  imageSource: BlockBeats 快讯 2026-12-25，转火山引擎公众号同日发布，已直读；Artificial Analysis 榜单原页未直读
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 上海团队把机器人训练搬进模拟器，权重直接开源
+  url: https://gpujournal.ai/story/openmoss-eta-rl-27b-open-weights-dec-26
+  source: GPUJournal 2026-12-26，称已核对 Hugging Face 仓库 OpenMOSS-Team/ETA-RL-27B（12-26 创建）；HF 模型卡未直读，数字为团队自报经二手转述
+  radar: AI 业界 / 具身智能
+  topic: 具身模型与模拟训练
+  discoveredAt: '2026-12-27'
+  origin: radar
+  note: 事实：OpenMOSS（上海创智学院）发布 ETA-RL-27B，基于 Qwen3.8-27B 以可验证奖励强化学习训练、无人类演示，Apache 2.0 开放完整 BF16 权重（约 54.7GB），经 Clean MCP 接口在五个开源编程框架中驱动机器人。团队自报：438 个模拟任务成功率 79.27%，分布外 VLABench 76.00%（基座 23.89%）。反例/未核实：全部为模拟结果，模型卡自承不保证真机与量化版表现，无真机数据、无独立复现。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：用编程 Agent 的壳子驱动机器人，小团队可用熟悉工具链做具身原型与仿真评测服务。风险：真机安全、接触力控制与量化掉点未验证，离可售产品距离远。
+  imageUrl: null
+  imageSourceUrl: https://gpujournal.ai/story/openmoss-eta-rl-27b-open-weights-dec-26
+  imageSource: GPUJournal 2026-12-26，称已核对 Hugging Face 仓库 OpenMOSS-Team/ETA-RL-27B（12-26 创建）；HF 模型卡未直读，数字为团队自报经二手转述
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 亚马逊开始和它封掉的购物 Agent 谈判，谈的是数据和佣金
+  url: https://dealroom.co/news/184968-amazon-weighs-opening-its-store-to-openai-and-meta-ai-agents/
+  source: Financial Times 2026-12-25 报道（引知情人士），Dealroom 12-26 转述；FT 原文未直读
+  radar: 科技新闻 / 平台政策
+  topic: 购物 Agent 与平台准入
+  discoveredAt: '2026-12-27'
+  origin: radar
+  note: 事实：亚马逊正与 OpenAI、Meta 谈判让其购物 Agent 接入商店，两家 Agent 目前仍被封；分歧在数据共享、佣金与搜索/广告控制，亚马逊要求“公平费用”；12-21 亚马逊刚批准首个外部 Agent（初创 Instinct），结账仍回站内。Meta 拒评、OpenAI 未回应。判断：平台从封堵转向收费准入，模板是推荐在外、结账与广告在内。反例/未核实：无协议、无时间表、无费率，谈判可能破裂。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：国内电商若走同一路径，帮商家做 Agent 渠道适配、商品数据结构化会有窗口。风险：平台可能只对巨头开放，小团队拿到的是二手规则；佣金与数据条款未定。
+  imageUrl: null
+  imageSourceUrl: https://dealroom.co/news/184968-amazon-weighs-opening-its-store-to-openai-and-meta-ai-agents/
+  imageSource: Financial Times 2026-12-25 报道（引知情人士），Dealroom 12-26 转述；FT 原文未直读
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 朝鲜黑客把四家美国 AI 当日常工具，偷走四亿美元加密资产
+  url: https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/
+  source: TechCrunch 2026-12-26，转述 WSJ 12-25 调查，已直读 TechCrunch；WSJ 原文未直读
+  radar: AI 业界 / 安全
+  topic: AI 滥用与管制盲区
+  discoveredAt: '2026-12-27'
+  origin: radar
+  note: 事实：WSJ 查阅与朝鲜组织关联的服务器数据，FBI 称“FaceStealer”行动受害者逾 1400 人、被盗加密资产逾 4 亿美元（FBI 口径）；日志显示其使用 Gemini、Claude、ChatGPT、Grok 参与几乎每个环节，配合假视频会议的社交工程。判断：对手没偷权重、没绕管制，付费订阅就能用，管制叙事与真实滥用面错位。反例/未核实：无证据量化 AI 带来的增量盗窃额。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：视频会议身份核验、深伪检测、高管冒充防护是可卖的安全小产品。风险：买单方集中在加密与金融行业，销售周期长；检测易被生成侧反超。
+  imageUrl: null
+  imageSourceUrl: https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/
+  imageSource: TechCrunch 2026-12-26，转述 WSJ 12-25 调查，已直读 TechCrunch；WSJ 原文未直读
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 软银暂停 SB Energy 上市，OpenAI 俄亥俄园区的钱链子先松了一环
+  url: https://cms.llms.blog/softbank-pauses-the-sb-energy-listing-that-was-meant-to-fund-openais-ohio-campus/
+  source: Bloomberg 2026-12-24/25 报道（引知情人士），经 Japan Times 等转述；Bloomberg 原文未直读
+  radar: AI 业界 / 基建融资
+  topic: 数据中心融资
+  discoveredAt: '2026-12-27'
+  origin: radar
+  note: 事实：软银暂停 SB Energy 的 IPO（原拟募 50–70 亿美元）；该公司承建俄亥俄州 8GW、17 栋楼园区，OpenAI 签 20 年约 4300 亿美元租约，建设成本约 1760 亿美元、拟九成靠债务；英伟达最高 1050 亿美元信用支持以 SB Energy 完成融资与建设为前提。SB Energy 称一期仍按 2028 年推进。判断：巨额租约撑起的估值先被公开市场拒收，基建叙事的融资端开始承压。反例/未核实：暂停原因与重启时间无官方确认，软银拒评。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：基建降温会把订单推向能效、调度与存量算力优化，小团队可切软件层。风险：单点事件不等于周期反转，私募资本可能迅速补位。
+  imageUrl: null
+  imageSourceUrl: https://cms.llms.blog/softbank-pauses-the-sb-energy-listing-that-was-meant-to-fund-openais-ohio-campus/
+  imageSource: Bloomberg 2026-12-24/25 报道（引知情人士），经 Japan Times 等转述；Bloomberg 原文未直读
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Anthropic 市值越过 Meta，收入只有对方的七分之一
+  url: https://chipdispatch.com/articles/anthropic-s-2-15-trillion-market-cap-now-tops-meta-s-1-88-trillion
+  source: Chip Dispatch 2026-12-25，数据引 Stock Analysis 等行情源；行情原页未直读，股本口径有分歧
+  radar: AI 业界 / 估值
+  topic: AI 公司市值与收入
+  discoveredAt: '2026-12-27'
+  origin: radar
+  note: 事实：Anthropic 12-24 收于 157.05 美元历史新高，市值约 2.15 万亿美元，高于 Meta 约 1.88 万亿美元；滚动收入约 353 亿美元，约为 Meta 2416 亿美元的 14.6%，市销率约 60.9 倍对 Meta 的 7.8 倍。判断：市场在为尚未交付的收入定价，2 月首份上市后财报是第一次验算。反例/未核实：超越关系一周内反复，股本口径换算市值约 2.10 万亿；单一二手行情转述，故 hold。
+  status: hold
+  kind: news
+  opportunityNote: 机会假设：估值锚抬高会推高国内大模型公司融资预期与人才价格。风险：把二级市场情绪当行业基本面，容易误判客户预算。
+  imageUrl: null
+  imageSourceUrl: https://chipdispatch.com/articles/anthropic-s-2-15-trillion-market-cap-now-tops-meta-s-1-88-trillion
+  imageSource: Chip Dispatch 2026-12-25，数据引 Stock Analysis 等行情源；行情原页未直读，股本口径有分歧
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 纽约把数据中心暂停写进法律，电费账单先算清再盖楼
+  url: https://www.governor.ny.gov/news/governor-hochul-signs-nations-strongest-data-center-protections-law
+  source: 纽约州长办公室官方稿，2026-12-24 公布，已直读；12-26 仍在发酵
+  radar: 科技新闻 / 政策
+  topic: 数据中心监管
+  discoveredAt: '2026-12-27'
+  origin: radar
+  note: 事实：《负责任数据中心发展法》签署：20MW 以上设施 2040 年前至少 70% 可再生能源、取消州销售税优惠与折扣水电资格；36MW 以上须社区通知、每社区至少两场听证、签有约束力的社区收益协议，并按每兆瓦至少 100 万美元缴社区投资基金；36MW 以上暂停令实际延至 2027 年底。判断：地方社区从旁观者变成有筹码的谈判方，选址成本结构被改写。反例：签署版弱于 6 月议会通过版，修正案文本要等 1 月才落地。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：能耗合规、社区收益测算、选址风险评估会成为数据中心供应链的付费服务。风险：美国州法不可直接移植中国，机会在方法与工具层。
+  imageUrl: null
+  imageSourceUrl: https://www.governor.ny.gov/news/governor-hochul-signs-nations-strongest-data-center-protections-law
+  imageSource: 纽约州长办公室官方稿，2026-12-24 公布，已直读；12-26 仍在发酵
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Comilla 免费读唇打字，Mac 摄像头本地运行，整句读错作者先写在说明里
+  url: https://github.com/IgnacioNavarro/comilla
+  source: Product Hunt 2026-12-25 上榜（页面发布 12-24）；已直读 PH 页与 GitHub 搜索结果，未安装验证
+  radar: 全球创新产品 / 开源工具
+  topic: 无声输入与本地视觉模型
+  discoveredAt: '2026-12-27'
+  origin: radar
+  note: 事实：免费、应用代码 MIT、Apple silicon 加 macOS 26.2 以上、仅英文、模型约 1GB 下载后可离线，摄像头帧留在本机。判断：办公室、图书馆、深夜写 prompt 的场景真实，本地唇读进入普通 Mac 是能力拐点。反例/未核实：作者自称实验性，不同词唇形相同会整句读错，未独立复测；与已收录 Speechless 同题材，故 hold。
+  status: hold
+  kind: capability
+  opportunityNote: 机会假设：中文唇读数据与方言口型是门槛，小团队可做会议静音速记等垂直场景。风险：准确率撑不起付费，摄像头权限引发隐私顾虑。
+  imageUrl: null
+  imageSourceUrl: https://github.com/IgnacioNavarro/comilla
+  imageSource: Product Hunt 2026-12-25 上榜（页面发布 12-24）；已直读 PH 页与 GitHub 搜索结果，未安装验证
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: SolidCraft v0.73.0 免费开源参数化 CAD，STEP 导入导出不收费
+  url: https://solidcraft.io/
+  source: Product Hunt 2026-12-26；v0.73.0 发布日期据第三方核查页为 2026-12-26；已直读官网，未安装验证
+  radar: 全球创新产品 / 开源工具
+  topic: 开源 CAD
+  discoveredAt: '2026-12-27'
+  origin: radar
+  note: 事实：官网称免费开源（MIT OR Apache-2.0），Windows/macOS/Linux 与浏览器可运行，含装配、钣金、二维图、STEP/IGES 导入导出，另带 MCP 接口供 AI 助手建模。判断：小团队用 Rust 重做参数化 CAD 并高频发版，挤压订阅制工具的入门层。反例/未核实：官网自称早期版本，曲面、CAM、仿真仍在路线图，复杂零件可靠性未测。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：3D 打印、创客与小工厂打样人群可直接用，本地文件无云端合规压力；靠 B 站教程与打印社区传播。风险：中文文档、标准件库与售后缺失，商业化路径未明。
+  imageUrl: null
+  imageSourceUrl: https://solidcraft.io/
+  imageSource: Product Hunt 2026-12-26；v0.73.0 发布日期据第三方核查页为 2026-12-26；已直读官网，未安装验证
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Agendugo 给拉美小店做预约页，19 美元/月起，14 天免费免绑卡
+  url: https://agendugo.com/
+  source: Product Hunt 2026-12-26（页面发布 12-25）；已直读 PH 作者帖，官网未直读，未注册验证；定价为作者自报
+  radar: 全球创新产品 / 独立开发者
+  topic: 本地生活预约 SaaS
+  discoveredAt: '2026-12-27'
+  origin: radar
+  note: 事实：厄瓜多尔 Quito 的工程师 Juan 独立开发，面向沙龙、理发、美甲、SPA 与小诊所，客户免注册选服务与时段，Pro 含定金、在线支付、忠诚卡与小商店，支持西/葡/英与厄瓜多尔本地支付和电子发票。判断：从 WhatsApp 人工排班切入，痛点具体、定价克制。反例/未核实：无用户数与收入披露，留存未知。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：同类需求已被美团、微信小程序与行业 SaaS 覆盖，机会在县域小店轻量预约加微信支付定金，靠服务商地推获客。风险：获客成本高、商户付费意愿低、医疗类预约需资质。
+  imageUrl: null
+  imageSourceUrl: https://agendugo.com/
+  imageSource: Product Hunt 2026-12-26（页面发布 12-25）；已直读 PH 作者帖，官网未直读，未注册验证；定价为作者自报
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Key Weave 0.1.5 输入和弦出双手钢琴伴奏，免费版 12 预设，Pro 一次性 19 美元
+  url: https://hannes-software.com/key-weave/
+  source: 官网版本 v0.1.5 标注 2026-12-25，Product Hunt 12-25 上榜；已直读官网，未安装验证
+  radar: 全球创新产品 / 独立开发者
+  topic: 离线音乐插件
+  discoveredAt: '2026-12-27'
+  origin: radar
+  note: 事实：原生 Rust，VST3/AU/独立应用，三平台全离线免账号；免费版含 12 预设、双手伴奏、Solo 模式与工程保存，Pro 一次性 19 美元解锁 108 预设与 MIDI/WAV 导出，Pro 限一台设备激活。判断：免费层给足可用性、导出收费，定价结构干净。反例/未核实：无销量与用户反馈数据，伴奏音乐性未实测。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：钢琴陪练、合唱排练与短视频配乐人群存在，微信小店加一次性授权码可完成支付闭环。风险：盗版破解、DAW 兼容支持成本、中文教学内容需本地化。
+  imageUrl: null
+  imageSourceUrl: https://hannes-software.com/key-weave/
+  imageSource: 官网版本 v0.1.5 标注 2026-12-25，Product Hunt 12-25 上榜；已直读官网，未安装验证
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Quibble 小说边读边点开人物卡，作者拿章节解锁的 70%
+  url: https://goquibble.com
+  source: Product Hunt 2026-12-26；App Store 页已直读（版本 3.14.2，约 4 天前更新），未安装验证
+  radar: 全球创新产品 / 创作者平台
+  topic: 互动小说与创作者分成
+  discoveredAt: '2026-12-27'
+  origin: radar
+  note: 事实：瑞士团队 QB Technologies 的英文小说平台，本周新功能为随阅读解锁的 lore 人物/地点卡、带音乐美术的书籍开场与读者动态流；付费章节用 QUIBs 解锁（425 个 4.99 美元起），作者得解锁收入的 70%（扣商店费用与税后），无独家与粉丝门槛。判断：把世界观设定做成可点开的卡片，给连载小说加了游戏式收集层。反例/未核实：评分样本不足，作者实际收入与读者规模未披露。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：网文世界观卡加章节付费在国内平台已有近似形态，小团队机会在同人/原创小众题材社区。风险：内容审核、版权与未成年人付费合规重，冷启动需作者供给。
+  imageUrl: null
+  imageSourceUrl: https://goquibble.com
+  imageSource: Product Hunt 2026-12-26；App Store 页已直读（版本 3.14.2，约 4 天前更新），未安装验证
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Rejigged 用你已有的 Technic 零件生成新机器，首个 120 件内免费
+  url: https://rejigged.app/
+  source: Show HN 2026-12-25；已读多篇 12-26 对官网的核查转述，官网未直读，未下单验证；定价为官网自报
+  radar: 全球创新产品 / 独立开发者
+  topic: AI 设计与实体玩具再利用
+  discoveredAt: '2026-12-27'
+  origin: radar
+  note: 事实：输入已有 LEGO Technic 套装编号与想要的机器，AI 生成设计，独立校验程序核对零件库存、销孔、碰撞与齿轮啮合，交付 3D 步骤、PDF、零件清单与 LeoCAD 文件；首单 120 件内免费，之后 2.5 欧分/件、最低 4 欧元含税，14 天无理由退款。反例：官网明说在售设计里只有一台联合收割机真拼过，其余未经实物验证。判断：把校验与生成拆开并把未验证写在购买按钮旁，诚实度本身是产品信号。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：国产积木与乐高存量用户不少，微信小程序加微信支付按件收费可行，零件数据库需覆盖国产套装。风险：乐高商标边界、生成失败退款率、实物翻车口碑成本。
+  imageUrl: null
+  imageSourceUrl: https://rejigged.app/
+  imageSource: Show HN 2026-12-25；已读多篇 12-26 对官网的核查转述，官网未直读，未下单验证；定价为官网自报
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Kiri 免费开源 Mac 编辑器，SSH 改远程文件、GB 级日志快速搜索
+  url: https://github.com/ErikHellman/kiri/
+  source: Show HN 2026-12-25；已直读 HN 原帖，未安装验证；启动速度为作者自报
+  radar: 全球创新产品 / 开源工具
+  topic: 原生桌面编辑器
+  discoveredAt: '2026-12-27'
+  origin: radar
+  note: 事实：Erik Hellman 借助 Claude 开发，免费开源（MIT/Apache-2.0 双许可），仅 macOS 26 以上，支持 SSH 远程文件编辑（含 sudo 保存）、大日志只读搜索与实时 Markdown 预览，作者自报 M1 半秒启动。判断：定位快速小改，避开 IDE 正面竞争，原生实现换速度。反例：HN 评论质疑 macOS 26 独占的必要性，且 Kiri 同名产品多个，命名混淆真实存在。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：运维与后端开发者有远程改配置与看日志的刚需，免费开源靠 GitHub 与技术社区传播。风险：无商业模式、单人维护、国内 Mac 用户基数有限。
+  imageUrl: null
+  imageSourceUrl: https://github.com/ErikHellman/kiri/
+  imageSource: Show HN 2026-12-25；已直读 HN 原帖，未安装验证；启动速度为作者自报
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Flynote 端到端加密笔记开公测，TestFlight 免费，正式定价还没公布
+  url: https://flynote.io
+  source: 作者博客 2026-12-25 公布公测，Show HN 同期；已直读作者主页与转述，未安装验证
+  radar: 全球创新产品 / 独立开发者
+  topic: 隐私笔记
+  discoveredAt: '2026-12-27'
+  origin: radar
+  note: 事实：纽约移动工程师 Eugene Belinski 独立开发，iPhone/iPad/Mac 原生应用，笔记在设备端 AES-256-GCM 加密后经 iCloud 同步，密钥可用二维码或 24 个恢复词迁移，加密组件 WhisperCore 开源。反例/未核实：要求 iOS/iPadOS/macOS 27，仍是粗糙的 TestFlight 公测，加密未经独立审计，作者提醒 beta 可能损坏笔记；正式版价格未公布，故 hold。判断：密钥自持加开源加密组件，信任叙事完整，成熟度还差一截。
+  status: hold
+  kind: product
+  opportunityNote: 机会假设：隐私笔记需求真实，iCloud 同步在中国区可用性与合规需单独核实，靠 App Store 与口碑。风险：密钥丢失即数据全丢的客服成本、加密产品宣传合规。
+  imageUrl: null
+  imageSourceUrl: https://flynote.io
+  imageSource: 作者博客 2026-12-25 公布公测，Show HN 同期；已直读作者主页与转述，未安装验证
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Loglane 开源可观测平台跑在自家 Cloudflare 上，MIT 免费自托管
+  url: https://github.com/coreplanelabs/loglane
+  source: 官网 changelog 2026-12-23 发布，Product Hunt 12-26；已直读官网发布页，未部署验证
+  radar: 全球创新产品 / 开源工具
+  topic: 可观测性与自托管
+  discoveredAt: '2026-12-27'
+  origin: radar
+  note: 事实：日志、链路、指标、错误与告警收进用户自己的 Cloudflare 账户，事件存自有 R2，支持 OpenTelemetry、JSON 与 Sentry SDK 改 DSN 接入，带 MCP 服务供编码助手查询；MIT 许可，托管版早期访问、价格未公布。第三方报道称其 12-23 先以 PolyForm 非商业许可发布、遭社区反对后数小时内改 MIT，v1.6.0 于 12-24 加入 Agent 视图；Workers 付费版 5 美元/月起。判断：把 Datadog 级能力压到 5 美元级自托管成本，许可证快速纠错也值得记录。反例/未核实：总成本随事件量与保留期上涨，稳定性未经生产验证。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：Cloudflare 在中国大陆访问与合规是硬约束，国内小团队更可能借鉴对象存储加边缘计算形态落在阿里云/腾讯云。风险：可观测数据含敏感日志，出境与留存合规需先行评估。
+  imageUrl: null
+  imageSourceUrl: https://github.com/coreplanelabs/loglane
+  imageSource: 官网 changelog 2026-12-23 发布，Product Hunt 12-26；已直读官网发布页，未部署验证
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 他把汉字拆进键盘，又把专利扔回人间
+  url: https://www.cna.com.tw/news/ait/202612260140.aspx
+  source: 中央社 CNA，2026-12-26 19:11 发布（直读）；逝世消息源头为朱邦复工作室 12-25 清晨留言板公告
+  radar: 人物 / 中文信息化
+  topic: 仓颉输入法与知识产权
+  discoveredAt: '2026-12-27'
+  origin: radar
+  note: 事实：朱邦复 12 月 25 日凌晨 3:55 辞世，享寿 89 岁；1976 年发表“形意检字法”，后定名仓颉输入法；1982 年登报放弃专利权、全面公开免费使用；另为中文终端机、汉卡发明人，与宏碁合作“天龙中文电脑”。为什么是这个人：他解决汉字进电脑的入口问题，且用放弃专利换普及，开放先于开源运动成为口号。为什么是这一周：12-25 凌晨逝世，工作室仅以一句话公告，网民以仓颉字根留言致敬。反例/未核实：死因与治丧安排未公布，报道称其已因病卧床多年。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：无直接创业机会；出版/展览可做“汉字输入五十年”小专题或仓颉字根互动页。风险：写成单一英雄叙事，须同时呈现协作者与拼音输入法后来的胜出。
+  imageUrl: null
+  imageSourceUrl: https://www.cna.com.tw/news/ait/202612260140.aspx
+  imageSource: 中央社 CNA，2026-12-26 19:11 发布（直读）；逝世消息源头为朱邦复工作室 12-25 清晨留言板公告
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 披头士没用他的歌开场，英国人却唱了他六十年
+  url: https://www.thesun.ie/tvandshowbiz/18118297/mitch-murray-dies/
+  source: The Sun（爱尔兰版），2026-12-26 家属声明报道（直读）；家属声明为一手源头
+  radar: 人物 / 音乐
+  topic: 幕后词曲作者
+  discoveredAt: '2026-12-27'
+  origin: radar
+  note: 事实：英国词曲作者 Mitch Murray 12 月 26 日晨在睡梦中逝世，86 岁；其作《How Do You Do It?》曾被 George Martin 坚持作为披头士首支单曲录制，乐队最终改发《Love Me Do》，该录音迟至 1995 年《Anthology 1》才正式面世；他还写过六七十年代多首冠军歌，2019 年获 CBE。为什么是这个人：歌比人有名的幕后作者典型，一首歌的命运被别人的选择改写。为什么是这一周：Boxing Day 逝世，女儿当日发声明，请乐迷大声循环播放他的歌代替悼念。反例/未核实：尚无 BBC 等机构讣告直读，病因未公布。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：无直接创业机会；可做“被拒绝的首单”歌单/音频小品。风险：版权与披头士叙事喧宾夺主，镜头须留在 Murray 本人的手艺上。
+  imageUrl: null
+  imageSourceUrl: https://www.thesun.ie/tvandshowbiz/18118297/mitch-murray-dies/
+  imageSource: The Sun（爱尔兰版），2026-12-26 家属声明报道（直读）；家属声明为一手源头
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 她爬上日本的圣山，听女人把苦日子过成神事
+  url: https://markauslander.com/2026/12/26/remembering-ellen-schattschneider-1951-2026/
+  source: Mark Auslander（其夫、同为人类学家）纪念文，2026-12-26 发布（直读）；Brandeis 大学学者页未直读全文
+  radar: 人物 / 鬼集
+  topic: 人类学与日本民间宗教
+  discoveredAt: '2026-12-27'
+  origin: radar
+  note: 事实：人类学家 Ellen Schattschneider 于 2026 年圣诞日清晨在华盛顿特区 Georgetown 大学医院逝世，享年 75 岁，与转移性乳腺癌抗争 17 年；她在日本津轻地区赤仓山神社做田野、亲身修行登山，写成《Immortal Wishes》（Duke University Press，2003），研究女性灵媒、圣地景观与身体经验；后期研究日本“新娘人偶”供奉与战争创伤记忆，逝世时相关专著未完成。为什么是这个人：她把鬼神之事当作普通女人安顿人生的劳动来写，不猎奇、不俯视。为什么是这一周：圣诞日逝世，丈夫次日发长篇纪念文。反例/未核实：尚无 Brandeis 或 Duke 官方讣告，细节仅见家属一源，故 hold。
+  status: hold
+  kind: news
+  opportunityNote: 机会假设：无直接创业机会；《Immortal Wishes》中译或选译是真实出版机会。风险：宗教人类学译本市场小，须处理灵媒叙事的伦理分寸。
+  imageUrl: null
+  imageSourceUrl: https://markauslander.com/2026/12/26/remembering-ellen-schattschneider-1951-2026/
+  imageSource: Mark Auslander（其夫、同为人类学家）纪念文，2026-12-26 发布（直读）；Brandeis 大学学者页未直读全文
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 流散八十年的帛书，三卷在长沙重新坐到一桌
+  url: https://news.changsha.cn/cslb/html/111874/20261226/234833.shtml
+  source: 星辰在线/长沙晚报，2026-12-26（直读），报道国家文物局 12-26 第四季度例行新闻发布会
+  radar: 历史 / 制度
+  topic: 文物追索返还与战国帛书
+  discoveredAt: '2026-12-27'
+  origin: radar
+  note: 事实：国家文物局 12 月 26 日宣布子弹库战国帛书第一卷《四时令》回归；该卷由美国亚瑟·M·赛克勒基金会赠与，11 月 9 日在中国驻纽约总领馆接收，11 月 11 日运抵北京，现藏湖南省博物馆；第二、三卷已于 2025 年 5 月由史密森尼国立亚洲艺术博物馆返还；帛书 1942 年在长沙子弹库楚墓被盗掘，1946 年流至美国，是目前已知唯一的战国帛书，第一卷存墨书 900 余字并绘十二神像。判断：锚点是 12-26 官方宣布，实物 11 月已回国，两个日期须分清。反例：官方叙事强调赠与与近 300 次沟通，盗掘与骗取的旧账亦有交代，两面都应保留。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：三卷合璧特展、帛书图文数字化与 AI 字形识别（湘博已在推进）。风险：原件脆弱、展出窗口极短，文创须避开空泛口号。
+  imageUrl: null
+  imageSourceUrl: https://news.changsha.cn/cslb/html/111874/20261226/234833.shtml
+  imageSource: 星辰在线/长沙晚报，2026-12-26（直读），报道国家文物局 12-26 第四季度例行新闻发布会
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 两只凤首壶隔了半个中国，在首博重新碰面
+  url: https://feng.ifeng.com/c/8zAQ3wg5orZ
+  source: 凤凰网大风号，2026-12-26 11:02 发布（直读）；中新社 12-25 预告稿交叉佐证展品数，未直读中新社原文
+  radar: 设计文化 / 展览
+  topic: 元代城市与中外交流
+  discoveredAt: '2026-12-27'
+  origin: radar
+  note: 事实：“马可·波罗眼中的元大都——纪念元大都建城 750 周年特展”12 月 26 日在首都博物馆开展，展至 2027-03-29，汇集 20 余家文博单位 258 件/套元代文物；两件目前发现的相对完整的景德镇窑青花凤首扁壶（首博藏与新疆伊犁州博物馆藏）时隔多年同框；另有至元通行宝钞、伊利汗国金币等，两件书画仅展一个月。判断：以域外旅行者目光看中国都城是现成的叙事装置，也天然带他者凝视的反省空间。反例/未核实：首博官网展讯未直读，展品总数以中新社转述为准。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：限展一个月的两件书画是真实的选题钩子，可做观展指南或城市史短视频。风险：同类元代/马可·波罗叙事近年密集，须找到新角度。
+  imageUrl: null
+  imageSourceUrl: https://feng.ifeng.com/c/8zAQ3wg5orZ
+  imageSource: 凤凰网大风号，2026-12-26 11:02 发布（直读）；中新社 12-25 预告稿交叉佐证展品数，未直读中新社原文
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 竹简上写择日吉凶，古人把日子过成了算法
+  url: https://news.hubeidaily.net/pc/c_6301330.html
+  source: 湖北日报，2026-12-26 云梦研讨会报道（直读）
+  radar: 历史 / 制度
+  topic: 简牍与秦汉基层治理
+  discoveredAt: '2026-12-27'
+  origin: radar
+  note: 事实：12 月 26 日云梦睡虎地汉简发现二十周年研讨会在孝感云梦举行，发布五项成果，包括《睡虎地西汉简牍》第三卷《诗日书》：其中《诗》53 章中 17 章为前所未见新材料，《日书》复原 103 章，是择日行事、避忌趋吉的实用数术文献。判断：同一批竹简一头连着秦律与国家治理，一头连着普通人挑日子，制度与日常在同一墓里。反例：报道带明显的自主话语体系框架，引用学术结论应回原书核对，避免把会议修辞当研究结论。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：《日书》择日图表可做成可视化/互动日历产品原型。风险：数术内容易被包装成算命生意，须守住文献学边界。
+  imageUrl: null
+  imageSourceUrl: https://news.hubeidaily.net/pc/c_6301330.html
+  imageSource: 湖北日报，2026-12-26 云梦研讨会报道（直读）
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 四十五万人的基因里，没有一张“学霸”身份证
+  url: https://feng.ifeng.com/c/8zBBGw2mdVH
+  source: 凤凰网大风号转文汇报/科普中国，2026-12-26 22:30 发布（直读）；论文发表于期刊《生命》（Vita），原文与 DOI 未直读
+  radar: 科学 / 遗传学
+  topic: 教育程度 GWAS 与群体差异伦理
+  discoveredAt: '2026-12-27'
+  origin: radar
+  note: 事实：西湖大学杨剑团队联合多家机构，对近 45 万名东亚参与者做受教育程度全基因组关联研究，称规模为同类最大；发现 33 个基因组位置与受教育程度差异相关，东亚与欧洲人群跨人群遗传相关性 0.77；第一作者马睿蕾明确表示基因预测能力有限、关联不等于因果、不能给孩子学习能力打分；数据已向全球学界公开。判断：价值在泼冷水，用最大样本证明“读书基因”叙事站不住。反例/未核实：论文确切发表日期与同行评审细节未核，报道为近日发表，故 hold。
+  status: hold
+  kind: capability
+  opportunityNote: 机会假设：无直接创业机会，且应明确反对基因测评式教育产品；可做反焦虑科普内容。风险：标题党二次传播会把结论读反，写作须把预测有限放在最前面。
+  imageUrl: null
+  imageSourceUrl: https://feng.ifeng.com/c/8zBBGw2mdVH
+  imageSource: 凤凰网大风号转文汇报/科普中国，2026-12-26 22:30 发布（直读）；论文发表于期刊《生命》（Vita），原文与 DOI 未直读
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
