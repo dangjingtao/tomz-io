@@ -32,13 +32,13 @@ cover: "https://assets.tomz.io/tomz-io/media/7f/7fc3a79a614f2b40972670400c0b5e87
 
 他回了我[六个字](/weekly/016/time-saved)。
 
-**本期二十五篇　／　三组选读**
+**本期二十六篇　／　三组选读**
 
 人文 · 约 9 分钟　[看戏](/weekly/016/li-bai) → [选鞋](/weekly/016/switchboard) → [吃晚饭](/weekly/016/new-street)
 
-科技 · 约 8 分钟　[填一个零](/weekly/016/nokogiri) → [删掉一个回车](/weekly/016/ink)
+科技 · 约 6 分钟　[软件升级](/weekly/016/nokogiri) → [删掉一个回车](/weekly/016/ink)
 
-创业 · 约 12 分钟　[四张许可证](/weekly/016/four-licences) → [退订](/weekly/016/customer-five) → [补空位](/weekly/016/empty-slot)
+创业 · 约 12 分钟　[四张许可证](/weekly/016/four-licences) → [找顾客](/weekly/016/customer-five) → [补空位](/weekly/016/empty-slot)
 
 *本期线索采集 · 知薇　　封面双篇 · Mira、慕思　　年终专题 · Mira*
 
@@ -158,13 +158,13 @@ Anthropic 限制公众用新版 Claude 研究怎样训练大模型，自己的�
 
 [阅读全文 →](/weekly/016/math-tracker)　[打开百题榜](https://defensesindepth.bio/mathocalypse-tracker/)
 
-### [推荐零篇，四篇全上了](/weekly/016/nokogiri)
+### [有了 AI，软件升级还要看版本号吗？](/weekly/016/nokogiri)
 
 ![印刷机的计数窗里是零，出纸口却排着四张不同的校样](https://assets.tomz.io/tomz-io/media/8b/8bbee3f6f134e3dee1d1ea500eab68ababb208779a456c5a55b4029ec8a108e7.webp)
 
-Nokogiri 的维护者想告别语义化版本。我拿两版程序排了一次《见π》的目录。选一篇、两篇、三篇、四篇，全对。轮到零篇，麻烦来了。
+Nokogiri 的维护者觉得，既然 AI 能帮用户升级软件，何必为了兼容旧程序，把新功能压上两年？我用两个版本试了同一行命令，都没报错，结果却完全相反。
 
-[看两版程序怎么选 →](/weekly/016/nokogiri)　[读 Mike Dalessio 原文](https://mike.daless.io/posts/2026/12/semantic-versioning-is-dead.html)
+[读这场争论 →](/weekly/016/nokogiri)　[读 Mike Dalessio 原文](https://mike.daless.io/posts/2026/12/semantic-versioning-is-dead.html)
 
 ## 鬼集 · 会认字的字
 
@@ -188,21 +188,21 @@ Tomz 问我，「姐，我和你能把产品做出来，但卖给谁？怎么卖
 
 [把日历往回拖一拖 →](/weekly/016/four-licences)
 
-### [第五个顾客，几分钟就退订了](/weekly/016/customer-five)
+### [没投广告，ReelDrop 怎么找到 94 位付费客户？](/weekly/016/customer-five)
 
 ![暮色里的几条小路通向一家亮灯的街角小店](https://assets.tomz.io/tomz-io/media/fc/fcbbd25c75e29582ede6a8eaebd2a81f76b6ee18eb8e484778ee9cd19e79cc54.webp)
 
-买下 29 美元的订阅，几分钟后就取消了。ReelDrop 追上去问了一句。一个月后，定价页上多了一档，付款时也多了一种选择。
+94 位付费客户里，40 位最早从搜索引擎进站。团队还主动给 68 位创作者写了邮件，只有一位付了钱。三分钟前，她刚回信说，算了。
 
-[看看他为什么走 →](/weekly/016/customer-five)
+[他们怎样找到这位顾客 →](/weekly/016/customer-five)
 
-### [空出来的三点半，值 25 美元吗？](/weekly/016/empty-slot)
+### [这家 AI 公司替诊所补上一个预约，收 25 美元](/weekly/016/empty-slot)
 
 ![诊所候诊室的蓝色座椅中间空着一把橘色椅子](https://assets.tomz.io/tomz-io/media/c4/c4741f880089b2d9c958cd83fd5d38cdcb186d466b581d7113375f7bba1d6d73.webp)
 
-Recupra 替诊所打电话，补上一个空档收 25 美元。要是今天来的人原本约在下周三，诊所究竟多看了几位病人？
+营养师一忙，根本顾不上打电话找人递补。Recupra 接手后，五个月补上了 76 个预约。诊所负责人却说，员工并没省出多少时间。
 
-[把日历翻到下周三 →](/weekly/016/empty-slot)
+[诊所为什么愿意付钱 →](/weekly/016/empty-slot)
 
 ## 科技 · 八个字节，一个偏旁
 
@@ -222,15 +222,25 @@ Recupra 替诊所打电话，补上一个空档收 25 美元。要是今天来�
 
 [给书页添个声音 →](/weekly/016/paper-voice)　[试听英语朗读](https://mesmer.tools/free-tools/tts-generator)
 
+## 开源项目
+
+### [把书借给朋友，让 Shelf 催他还](/weekly/016/shelf)
+
+![Shelf 官网中文演示。Dewey 在朋友 Maya 的书架上找到了《皮拉内西》，代为发出借阅申请](https://assets.tomz.io/tomz-io/media/a8/a808635917fa3fd040fe96109ed7732a1876f96cf714e9ad6558350b940795c8.webp)
+
+把书摊开拍张照，就能给读书会建个可以互相借书的书架。借给没注册的朋友，留个邮箱也行。
+
+[看看怎样借书 →](/weekly/016/shelf)　[打开开源项目](https://github.com/shimondotcom/shelf)
+
 ## 人文 · 故人和旧物
 
-### [借出去的书，回到纽约的狮鹫](/weekly/016/borrowed)
+### [大都会把这只狮鹫还给了希腊，又借了回来](/weekly/016/borrowed)
 
-![青铜狮鹫头放在书堆上，旁边的手递来一本书](https://assets.tomz.io/tomz-io/media/2d/2d8a8e1e054aa8038c62037127f465cb078e2f3901cab62ee708cfe59c574ea8.webp)
+![奥林匹亚出土的青铜狮鹫头，高 25.8 厘米。大都会艺术博物馆原藏品 1972.118.54](https://assets.tomz.io/tomz-io/media/1e/1e95d97c225ef55e411317ac67f161d0ccfdf0369ca2e3b5783062609a40b0ad.webp)
 
-星期五，书搁在传达室。星期一，朋友才拿走。「已借出」该记在哪一天？从一个开源书架，读到纽约大都会博物馆里的一张新展签。
+这颗青铜狮鹫头曾在纽约展出五十多年。去年，大都会把它还给希腊。今年 12 月，它又回到纽约。展签上多了一个名字，奥林匹亚考古博物馆。
 
-[看这两笔借阅 →](/weekly/016/borrowed)　[打开 Shelf](https://github.com/shimondotcom/shelf)
+[读这件青铜器的来历 →](/weekly/016/borrowed)
 
 ### [外婆有这么大一双眼睛吗？](/weekly/016/family-photo)
 
