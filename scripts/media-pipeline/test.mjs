@@ -56,6 +56,54 @@ try {
   assert.ok(applied.includes("data:image/svg+xml"));
   assert.ok(!applied.includes(dataWebp));
 
+  // Editorial selection is a public share-image mapping, not the reading
+  // cover. Reuse the content-addressed pipeline for a share-only local image.
+  const publicDir = path.join(root, "public/images");
+  await mkdir(publicDir, { recursive: true });
+  const sharePath = "/images/selected.webp";
+  await writeFile(path.join(publicDir, "selected.webp"), webpBytes);
+  const sharedSource = path.join(root, "src/content/share-images.json");
+  await mkdir(path.dirname(sharedSource), { recursive: true });
+  const editorial = {
+    "/blogs/new-topic": sharePath,
+    "/weekly/new-issue/new-story": sharePath,
+    "/books/new-book/entry": "https://example.com/remote.png",
+    "/images/selected.webp": "https://example.com/other.png",
+    "/blogs/missing-art": "/images/missing.webp",
+    "/blogs/outside-public": "/../src/pages/weekly/diagram.png",
+  };
+  const editorialSource = JSON.stringify(editorial, null, 2) + "\n";
+  await writeFile(sharedSource, editorialSource);
+  const second = await prepareProductionMedia({ repoRoot: root });
+  const selected = second.manifest.rewrites.filter(item => item.kind === "editorial:share");
+  assert.equal(selected.length, 1, "one local share asset can be selected for multiple articles");
+  assert.equal(selected[0].key, cover.key, "share-only WebP preserves content hash");
+  assert.ok(second.manifest.warnings.some(warning => warning.includes("/images/missing.webp")));
+  assert.ok(second.manifest.warnings.some(warning => warning.includes("/../src/pages/weekly/diagram.png")));
+  assert.equal(await readFile(sharedSource, "utf8"), editorialSource, "scan must not change editorial map");
+  const beforeApply = await readFile(page, "utf8");
+  await applyProductionMedia({ repoRoot: root });
+  const actual = JSON.parse(await readFile(sharedSource, "utf8"));
+  assert.deepEqual(actual, {
+    ...editorial,
+    "/blogs/new-topic": selected[0].to,
+    "/weekly/new-issue/new-story": selected[0].to,
+  });
+  assert.equal(await readFile(page, "utf8"), beforeApply, "share-only art does not turn into a reading cover");
+  const third = await prepareProductionMedia({ repoRoot: root });
+  assert.equal(third.manifest.rewrites.filter(item => item.kind === "editorial:share").length, 0);
+
+  // A truncated WebP must never become an immutable "valid" R2 object.
+  const damaged = "/images/truncated.webp";
+  await writeFile(path.join(publicDir, "truncated.webp"), webpBytes.subarray(0, Math.floor(webpBytes.length / 2)));
+  const damagedPage = path.join(pageDir, "damaged.md");
+  await writeFile(damagedPage, `![historical image](${damaged})\n`);
+  const fourth = await prepareProductionMedia({ repoRoot: root });
+  assert.ok(!fourth.manifest.rewrites.some(item => item.from === damaged));
+  assert.ok(fourth.manifest.warnings.some(warning => warning.includes(damaged) && warning.includes("decode")));
+  await applyProductionMedia({ repoRoot: root });
+  assert.equal(await readFile(damagedPage, "utf8"), `![historical image](${damaged})\n`);
+
   console.log("media pipeline tests passed");
 } finally {
   await rm(root, { recursive: true, force: true });

@@ -9,7 +9,7 @@ Tomz.io 的正文与媒体保持两种职责：
 - Cloudflare Pages 负责生产页面；
 - GitHub Pages 预览永远使用仓库里的本地图片 / base64，不依赖 R2。
 
-这套通用媒体链只处理 `src/pages/**/*.md` 中的正文媒体。`scripts/comic-pipeline/` 仍是《余光》等作品的专用发行链，不在这里抽象或替换。
+这套通用媒体链处理 `src/pages/**/*.md` 中的正文媒体，以及 `src/content/share-images.json` 中明确选择的分享配图。`scripts/comic-pipeline/` 仍是《余光》等作品的专用发行链，不在这里抽象或替换。
 
 ## 生产流程
 
@@ -30,11 +30,12 @@ PR / GitHub Pages 只运行离线测试与扫描，不运行 `media:publish`、�
 
 ## 可自动迁移的资源
 
-当前只识别 Markdown/frontmatter 中：
+当前识别以下发布引用：
 
 - `cover:` / `image:`；
 - Markdown `![alt](...)`；
-- HTML `<img src="...">`。
+- HTML `<img src="...">`；
+- 编辑指定的分享图 URL（`share-images.json` 的站内根路径值）。分享图与阅读封面独立；生产替换只修改 JSON 的图片值，不改变文章路由或正文。
 
 可处理：
 
@@ -54,7 +55,7 @@ PR / GitHub Pages 只运行离线测试与扫描，不运行 `media:publish`、�
 
 ## 图片质量策略
 
-- 已有 WebP：保持原始字节，尤其 base64 WebP 不做二次有损编码；
+- 已有 WebP：先验证像素可解码，再保持原始字节，尤其 base64 WebP 不做二次有损编码；已损坏文件保留原引用并明确警告，不上传损坏副本。
 - 封面 JPG / PNG：WebP 目标质量 92；
 - 普通 JPG：WebP 目标质量 90；
 - 非透明 PNG：优先 near-lossless WebP 95；

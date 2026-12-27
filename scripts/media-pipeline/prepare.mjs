@@ -82,6 +82,33 @@ function collectReferences(file, source) {
   return references;
 }
 
+// Editorial image choices are public URL values, independent of Markdown
+// covers. Run them through the same staging and addressing as other media.
+async function* mediaSources(pagesRoot, repoRoot) {
+  for (const file of await walkMarkdown(pagesRoot)) {
+    yield [file, collectReferences(file, await readFile(file, "utf8"))];
+  }
+  const file = path.join(repoRoot, "src/content/share-images.json");
+  let source;
+  try {
+    source = await readFile(file, "utf8");
+  } catch (error) {
+    if (error.code === "ENOENT") return;
+    throw error;
+  }
+  const references = [];
+  const seen = new Set();
+  for (const value of Object.values(JSON.parse(source))) {
+    if (typeof value !== "string") throw new Error("Invalid editorial share image URL");
+    // Only site-root local assets belong to this map; remote URLs are
+    // deliberately left alone. Do not resolve arbitrary repository paths.
+    if (value.startsWith("/") && !value.startsWith("//")) {
+      addReference(references, seen, file, value, "cover", "editorial:share");
+    }
+  }
+  yield [file, references];
+}
+
 function parseDataImage(value) {
   const match = value.match(/^data:image\/(png|jpe?g|webp);base64,([A-Za-z0-9+/=\s]+)$/i);
   if (!match) return null;
@@ -100,12 +127,13 @@ function isIgnoredRemote(value) {
   return /^https?:\/\//i.test(value) || /^blob:/i.test(value) || /^data:image\/svg\+xml/i.test(value);
 }
 
-async function resolveLocalImage(value, sourceFile, repoRoot) {
+async function resolveLocalImage(value, sourceFile, repoRoot, { publicOnly = false } = {}) {
   const withoutQuery = value.split(/[?#]/, 1)[0];
   const extension = path.extname(withoutQuery).toLowerCase();
   if (!SUPPORTED_LOCAL_EXTENSIONS.has(extension)) return null;
 
   const candidates = [];
+  const publicRoot = path.join(repoRoot, "public");
   if (withoutQuery.startsWith("/")) {
     candidates.push(path.join(repoRoot, "public", withoutQuery.replace(/^\/+/, "")));
   } else if (/^(src|public)\//.test(withoutQuery)) {
@@ -116,7 +144,7 @@ async function resolveLocalImage(value, sourceFile, repoRoot) {
   }
 
   for (const candidate of candidates) {
-    const relative = path.relative(repoRoot, candidate);
+    const relative = path.relative(publicOnly ? publicRoot : repoRoot, candidate);
     if (relative.startsWith("..") || path.isAbsolute(relative)) continue;
     try {
       const info = await stat(candidate);
@@ -130,7 +158,14 @@ async function resolveLocalImage(value, sourceFile, repoRoot) {
 }
 
 async function optimizeImage(input, reference, maxLongEdge) {
+  const { default: sharp } = await import("sharp");
   if (input.extension === ".webp") {
+    // Passthrough must preserve bytes, not blindly bless a truncated source.
+    try {
+      await sharp(input.bytes, { failOn: "error" }).raw().toBuffer();
+    } catch {
+      return null;
+    }
     return {
       bytes: input.bytes,
       extension: ".webp",
@@ -138,7 +173,6 @@ async function optimizeImage(input, reference, maxLongEdge) {
     };
   }
 
-  const { default: sharp } = await import("sharp");
   const image = sharp(input.bytes, { failOn: "error" }).rotate();
   const metadata = await image.metadata();
   const width = metadata.width || 0;
@@ -203,16 +237,12 @@ export async function prepareProductionMedia(options = {}) {
   if (!Number.isFinite(maxLongEdge) || maxLongEdge < 1024) throw new Error("MEDIA_MAX_LONG_EDGE must be at least 1024.");
 
   await mkdir(filesRoot, { recursive: true });
-  const markdownFiles = await walkMarkdown(pagesRoot);
   const warnings = [];
   const rewrites = [];
   const objects = [];
   const objectByKey = new Map();
 
-  for (const sourceFile of markdownFiles) {
-    const source = await readFile(sourceFile, "utf8");
-    const references = collectReferences(sourceFile, source);
-
+  for await (const [sourceFile, references] of mediaSources(pagesRoot, repoRoot)) {
     for (const reference of references) {
       if (isIgnoredRemote(reference.value)) continue;
       let input = parseDataImage(reference.value);
@@ -220,7 +250,9 @@ export async function prepareProductionMedia(options = {}) {
         warnings.push(`${slash(path.relative(repoRoot, sourceFile))}: unsupported or invalid data image (${reference.kind})`);
         continue;
       }
-      if (!input) input = await resolveLocalImage(reference.value, sourceFile, repoRoot);
+      if (!input) input = await resolveLocalImage(reference.value, sourceFile, repoRoot, {
+        publicOnly: reference.kind === "editorial:share",
+      });
       if (!input) continue;
       if (input.unresolved) {
         warnings.push(`${slash(path.relative(repoRoot, sourceFile))}: local image not found: ${reference.value}`);
@@ -228,6 +260,11 @@ export async function prepareProductionMedia(options = {}) {
       }
 
       const optimized = await optimizeImage(input, reference, maxLongEdge);
+      if (!optimized) {
+        const name = input.sourceKind === "base64" ? "embedded WebP" : reference.value;
+        warnings.push(`${slash(path.relative(repoRoot, sourceFile))}: cannot decode WebP: ${name}`);
+        continue;
+      }
       const digest = sha256(optimized.bytes);
       const objectKey = contentAddressedKey(digest, optimized.extension);
 

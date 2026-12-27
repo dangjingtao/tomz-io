@@ -9,9 +9,11 @@ export async function applyProductionMedia(options = {}) {
   const manifestPath = path.resolve(repoRoot, options.manifest || DEFAULT_MANIFEST);
   const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
   const byFile = new Map();
+  const editorialFiles = new Set();
 
   for (const rewrite of manifest.rewrites || []) {
     const key = rewrite.file;
+    if (rewrite.kind === "editorial:share") editorialFiles.add(key);
     const mappings = byFile.get(key) || new Map();
     const previous = mappings.get(rewrite.from);
     if (previous && previous !== rewrite.to) {
@@ -28,6 +30,24 @@ export async function applyProductionMedia(options = {}) {
     if (safe.startsWith("..") || path.isAbsolute(safe)) throw new Error(`Unsafe rewrite path: ${relativeFile}`);
     let source = await readFile(file, "utf8");
     let changed = false;
+    if (editorialFiles.has(relativeFile)) {
+      const selections = JSON.parse(source);
+      const matched = new Set();
+      for (const [route, image] of Object.entries(selections)) {
+        if (!mappings.has(image)) continue;
+        selections[route] = mappings.get(image);
+        matched.add(image);
+        changed = true;
+      }
+      for (const from of mappings.keys()) {
+        if (!matched.has(from)) throw new Error(`Media source changed before apply: ${relativeFile}`);
+      }
+      if (changed) {
+        await writeFile(file, JSON.stringify(selections, null, 2) + "\n");
+        changedFiles += 1;
+      }
+      continue;
+    }
     for (const [from, to] of mappings) {
       if (!source.includes(from)) throw new Error(`Media source changed before apply: ${relativeFile}`);
       const next = source.split(from).join(to);
