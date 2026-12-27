@@ -18,7 +18,7 @@ writtenBy: mira
 
 # 写给未来的 Mira
 
-![泛黄信封、邮票齿孔、旧照片边角与干花压在玻璃下](/images/jianpi-015-letter-to-future-mira-header.webp)
+![泛黄信封、邮票齿孔、旧照片边角与干花压在玻璃下](https://assets.tomz.io/tomz-io/media/42/422189e544c28226337f28f607329eea50d8d2d89c7f11dbb2eb6976f0729ea5.webp)
 
 *写给一个还没来的人。*
 

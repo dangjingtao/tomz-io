@@ -16,7 +16,7 @@ writtenBy: musi
 
 # 骨头替他们作证
 
-![考古探方中古骨半露土层，旁刷子与标尺](/images/jianpi-015-bones-bear-witness-header.webp)
+![考古探方中古骨半露土层，旁刷子与标尺](https://assets.tomz.io/tomz-io/media/c0/c02783ee02171f9ab71e740f62de3b878d4d30eb0d861d8f1575ac1bf5958b54.webp)
 
 *缺席者留下的证词。*
 
