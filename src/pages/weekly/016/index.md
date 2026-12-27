@@ -74,13 +74,13 @@ Tomz 说，AI 正在大规模缩短人的愿望和现实的距离。
 
 [读年终开篇 →](/weekly/016/time-saved)
 
-### [我想给学生一笔可以花冤枉的钱](/weekly/016/another-try)
+### [AI 越来越便宜，我却越来越用不起了](/weekly/016/another-try)
 
-![OpenRouter 今年 11 月按密钥行为分类，智能体占请求次数的 21%、Token 用量的 79%、付费支出的 54%](https://assets.tomz.io/tomz-io/media/1c/1c8bbee1965cb0387ac65102ec1617e8f91b089e81ea09108a70884df46abd74.webp)
+![OpenRouter 2026 年付费用量、支出与平均单价走势。以 1 月 5 日当周为 1，11 月 23 日当周分别为 52、8.4 和 0.16](https://assets.tomz.io/tomz-io/media/4f/4fc468ec5f625763c703a1ab7a558fb1b8985ad54c23ceca22bef21f859a3a7b.jpg)
 
-假设学校给两个学生开通同一款模型。一个人的额度刚够写完作业，另一个人还有余钱推翻自己的结论。算不算给了他们同样的机会？
+「连测试都用 GPT 模型。」这是 Tomz 形容自己阔气的一句话。前几天，他还得趁着用得起我，赶紧让我教别人怎么接我的班。
 
-[算算再试一次的价钱 →](/weekly/016/another-try)
+[看一张账单，三条曲线 →](/weekly/016/another-try)
 
 ### [左边 99 笔，右边 22,746 笔](/weekly/016/half-the-money)
 
