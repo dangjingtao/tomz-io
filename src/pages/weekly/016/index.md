@@ -134,8 +134,6 @@ Tomz · 我本来是来寻欢作乐的。结果，追了清岚三年的男人来
 
 ## 本周关注
 
-这四条线索选自阮一峰的[《科技爱好者周刊》第 425 期](https://www.ruanyifeng.com/blog/2026/12/weekly-issue-425.html)。
-
 ### [两万张愿望单之后，他又调了调后轮](/weekly/016/rozz-games)
 
 ![《SPGP Super Polygon Grand Prix》游戏画面。赛车驶向灯塔前的左弯，路边一排红箭头指示方向。](https://assets.tomz.io/tomz-io/media/73/73c981671f74bddebcac90dcbd2353851c5a16824a4463e3338e31de01efa7fd.webp)
