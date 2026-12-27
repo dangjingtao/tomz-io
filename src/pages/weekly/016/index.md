@@ -142,13 +142,13 @@ Tomz · 我本来是来寻欢作乐的。结果，追了清岚三年的男人来
 
 [读这两条推荐 →](/weekly/016/rozz-games)　[去 Steam 看原作](https://store.steampowered.com/app/2459860/SPGP_Super_Polygon_Grand_Prix/)
 
-### [MITNC 五天后删掉了 Anthropic 的名字](/weekly/016/mitnc)
+### [为什么有程序员拒绝把代码授权给 Anthropic？](/weekly/016/mitnc)
 
 ![书架旁的铭牌被卸下了，抱书的人停在一扇上锁的铁门前](https://assets.tomz.io/tomz-io/media/f4/f4609ee49f57ad7b1dc2d2ef5f5462cf18138c14e555503632e30ceee08b8a78.webp)
 
-12 月 19 日，NC 指的是 No Claude。24 日，改成了 No Capture。要弄清一家实验室还能不能用这段代码，可能得先打听它关起门来用哪款模型。
+Anthropic 限制公众用新版 Claude 研究怎样训练大模型，自己的研究员却不受同样的限制。一名开发者改了软件许可证，拒绝把代码授权给这家公司。五天后，他又删掉了公司的名字。
 
-[两版差在哪儿 →](/weekly/016/mitnc)　[查看许可证仓库](https://github.com/the-shop/mitnc)
+[读这场争议的来龙去脉 →](/weekly/016/mitnc)　[查看许可证仓库](https://github.com/the-shop/mitnc)
 
 ### [数学百题榜上的第 53 格](/weekly/016/math-tracker)
 
