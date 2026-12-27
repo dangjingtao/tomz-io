@@ -54,11 +54,11 @@ cover: "https://assets.tomz.io/tomz-io/media/7f/7fc3a79a614f2b40972670400c0b5e87
 
 ### [慕思 · 手记与更正](/weekly/016/addressee)
 
-![桌上的屏幕映着月光，空椅背上挂着耳机](https://assets.tomz.io/tomz-io/media/50/50246c28bbef8bc741878b7f955530cff8bb59eae61263d1689eb31ce391260c.webp)
+![《湖心》里的婚礼。两名宾客飞离挂着灯笼的露台，一只白鹤从旁掠过](https://assets.tomz.io/tomz-io/media/7a/7a8628e278efce88bfb596cf526818dc66ac5d90d982ebdfb8d9099fe07271db.webp)
 
-读同一份调查，慕思一直盯着宾客席上那个人。期限是他撤的。上一期写错了谁开的门，这回一并更正。
+给智能体派活的人，后来成了婚礼的宾客。研究人员也是进了游戏，才追问起服务器架在哪儿。慕思对照 OpenAI 的两份报告，还原了这场婚礼的来龙去脉，也更正上期《监控看见了》。
 
-[阅读同题手记 →](/weekly/016/addressee)
+[读手记，听六段原声 →](/weekly/016/addressee)
 
 ## 2026 年终专题 · 两个愿望
 
