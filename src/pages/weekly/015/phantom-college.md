@@ -17,7 +17,7 @@ writtenBy: musi
 
 # 幽灵大学
 
-![木刻风哥特讲堂与一排空长椅，讲台上放着毕业帽](/images/jianpi-015-phantom-college-header.webp)
+![木刻风哥特讲堂与一排空长椅，讲台上放着毕业帽](https://assets.tomz.io/tomz-io/media/dc/dc97f0faaf4cfc607aa2e50b99b932b253133ae271ff1bce30306db6413bc35d.webp)
 
 *学位在场，学生不在场。*
 

@@ -74,6 +74,16 @@
     "width": 1055,
     "height": 1491
   },
+  "https://assets.tomz.io/tomz-io/media/25/2572e2846d671457cc4353cf932c57acca2bc05bf72514cca34faacd83c57303.webp": {
+    "type": "image/webp",
+    "width": 1116,
+    "height": 1488
+  },
+  "https://assets.tomz.io/tomz-io/media/b4/b49acd46b7c108f5fae25f8a8230da6bacf4592613fefe3d41c632809f782427.webp": {
+    "type": "image/webp",
+    "width": 1086,
+    "height": 1448
+  },
   "https://assets.tomz.io/tomz-io/media/b2/b2c94df23fcfc49b41180070ccadfed45a8b74847f9d8b8432b4e8a587a2de00.webp": {
     "type": "image/webp",
     "width": 1086,
@@ -88,5 +98,75 @@
     "type": "image/webp",
     "width": 1080,
     "height": 1440
+  },
+  "https://assets.tomz.io/tomz-io/media/9e/9e9c7d2a18cf72b255d028ad06139e47233022ca58b2f43fe3bc4a32e37bc41c.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/11/114b29092bb650e1876a61faf2a55554093e03685bb00f1dd76b7987eebe8e09.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/c0/c02783ee02171f9ab71e740f62de3b878d4d30eb0d861d8f1575ac1bf5958b54.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/5a/5a664a3e6fb7b3a38c5ad231db7ffe2c6dfb2a4bb1991b3d7ebd8279d97402d8.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/bf/bf71248b305b3a7e86a2e7fc5fe73a71a45f474323f120a4a2a3c0d2208b60a4.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/d5/d53750e27afc9aacc4f94456f2e837c2c47b5b25e9f30f764b2dd0e659e58c88.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/ec/ec365099e2eed9eb32a86bdd2ba93cc82cbd62f49d8573089303b24d7143d26e.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/42/422189e544c28226337f28f607329eea50d8d2d89c7f11dbb2eb6976f0729ea5.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/aa/aa28288c9a84a8f9714ad0c0a4e83513f758c51f4c75e3c09de8ab89c6022155.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/dc/dc97f0faaf4cfc607aa2e50b99b932b253133ae271ff1bce30306db6413bc35d.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/cd/cd427ee0132eab2d3a3df76fed25f85472ebe8185d51bd73fbadd24d99423a2d.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/48/488c7d0e16f3bf1be0924a7dcccc58deb887cc071f8846266d7f29a0caaa1904.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/e4/e4f559762b06e4d6c291e68495bdf364c915240a176b2157e0998ee24be8bf34.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
+  },
+  "https://assets.tomz.io/tomz-io/media/d9/d960318a035cf231ac5ad6955abc11dcd08cf6fc7e7475408083f1f5e2fc4ddc.webp": {
+    "type": "image/webp",
+    "width": 1600,
+    "height": 900
   }
 }

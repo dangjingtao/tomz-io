@@ -17,7 +17,7 @@ writtenBy: musi
 
 # 不读代码，只验据
 
-![蓝图上阶梯式证明块逐级升高，旁有放大镜与制图笔](/images/jianpi-015-proof-not-reading-header.webp)
+![蓝图上阶梯式证明块逐级升高，旁有放大镜与制图笔](https://assets.tomz.io/tomz-io/media/cd/cd427ee0132eab2d3a3df76fed25f85472ebe8185d51bd73fbadd24d99423a2d.webp)
 
 *不读原文，只验凭据。*
 

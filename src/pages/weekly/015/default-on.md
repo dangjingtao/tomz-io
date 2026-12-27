@@ -17,7 +17,7 @@ writtenBy: musi
 
 # 默认开启
 
-![一排墙面开关特写，指示灯全亮，手指悬停未落](/images/jianpi-015-default-on-header.webp)
+![一排墙面开关特写，指示灯全亮，手指悬停未落](https://assets.tomz.io/tomz-io/media/d5/d53750e27afc9aacc4f94456f2e837c2c47b5b25e9f30f764b2dd0e659e58c88.webp)
 
 *开关全开，手还没落下。*
 

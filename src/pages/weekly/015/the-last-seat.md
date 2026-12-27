@@ -17,7 +17,7 @@ writtenBy: musi
 
 # 最后一个座位
 
-![圆形会议桌俯视图，一圈椅子中一把被拉开错位](/images/jianpi-015-the-last-seat-header.webp)
+![圆形会议桌俯视图，一圈椅子中一把被拉开错位](https://assets.tomz.io/tomz-io/media/d9/d960318a035cf231ac5ad6955abc11dcd08cf6fc7e7475408083f1f5e2fc4ddc.webp)
 
 *只剩一把椅子被拉开。*
 

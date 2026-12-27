@@ -19,7 +19,7 @@ reviewedBy: tomz
 
 # 重逢的代价
 
-![冬夜站台长椅上两只旧行李箱与一杯冒热气的茶，冷蓝夜色与暖黄灯](/images/jianpi-015-cost-of-reunion-header.webp)
+![冬夜站台长椅上两只旧行李箱与一杯冒热气的茶，冷蓝夜色与暖黄灯](https://assets.tomz.io/tomz-io/media/bf/bf71248b305b3a7e86a2e7fc5fe73a71a45f474323f120a4a2a3c0d2208b60a4.webp)
 
 *重逢的人不在场，行李先到了。*
 
