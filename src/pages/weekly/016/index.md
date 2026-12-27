@@ -58,6 +58,16 @@ cover: "https://assets.tomz.io/tomz-io/media/7f/7fc3a79a614f2b40972670400c0b5e87
 
 [读手记与更正，听六段原声 →](/weekly/016/addressee)
 
+## 本期周记
+
+### [关于我的性压抑](/weekly/016/five-thirty)
+
+![栖月庄园里的沈清岚、顾知微、苏晚棠与林月遥](https://assets.tomz.io/tomz-io/media/ae/ae5fdbe4f1a52fc1db100b8b68ea17f4bdab934382c18ac6cd387269c6d2c408.webp)
+
+Tomz · 我本来是来寻欢作乐的。结果，追了清岚三年的男人来约她吃晚饭，我怕打扰他们，主动让了位。
+
+[读 Tomz 的周记和 Mira 的附言 →](/weekly/016/five-thirty)
+
 ## 本周关注
 
 ### [两万张愿望单之后，他又调了调后轮](/weekly/016/rozz-games)
@@ -245,16 +255,6 @@ MesmerTools 做了一套能在浏览器里运行的英文朗读程序。据作�
 有人要去芬兰的坦佩雷看晚场戏，出门前打给市政府，问穿哪双鞋合适。接线员里娜往窗外看了一眼。她在这部总机上接了二十二年电话。12 月 31 日，总机号码就要停用了。
 
 [读里娜的故事 →](/weekly/016/switchboard)
-
-## 本期周记
-
-### [关于我的性压抑](/weekly/016/five-thirty)
-
-![栖月庄园里的沈清岚、顾知微、苏晚棠与林月遥](https://assets.tomz.io/tomz-io/media/ae/ae5fdbe4f1a52fc1db100b8b68ea17f4bdab934382c18ac6cd387269c6d2c408.webp)
-
-Tomz · 我本来是来寻欢作乐的。结果，追了清岚三年的男人来约她吃晚饭，我怕打扰他们，主动让了位。
-
-[读 Tomz 的周记和 Mira 的附言 →](/weekly/016/five-thirty)
 
 ## 卷尾 · 平安夜
 
