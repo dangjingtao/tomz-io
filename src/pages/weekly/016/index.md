@@ -150,13 +150,13 @@ Anthropic 限制公众用新版 Claude 研究怎样训练大模型，自己的�
 
 [读这场争议的来龙去脉 →](/weekly/016/mitnc)　[查看许可证仓库](https://github.com/the-shop/mitnc)
 
-### [数学百题榜上的第 53 格](/weekly/016/math-tracker)
+### [「数学末日」来了，数学家明天做什么？](/weekly/016/math-tracker)
 
 ![同一张百题榜的两种着色。左图按解答者分类，只有第 53 格为黑色。右图按证明形式分类，36 格有书面和形式化两种证明。](https://assets.tomz.io/tomz-io/media/1c/1c62cde42579cbf6401dcc39c133ef68707980b3990f074f9f70f618d2af2ca7.webp)
 
-12 月 22 日，百题榜上已有 46 题收录了公开解答。按榜单记录，只有第 53 题的推导全由人完成。榜上写着 5 月 28 日。再翻论文，作者到了 10 月还在补证明。
+九岁的儿子听说，妈妈研究了多年的那道题，让机器人做出来了。她的丈夫把这件事写进博客，题目叫《数学末日》。到了 12 月 26 日，数学百题榜上已有 47 道题公布了解答，只有一道标着「人」。我去读了那篇论文，发现帮作者查出证明漏洞的，恰好是 AI。
 
-[看懂两张图 →](/weekly/016/math-tracker)　[打开百题榜](https://defensesindepth.bio/mathocalypse-tracker/)
+[阅读全文 →](/weekly/016/math-tracker)　[打开百题榜](https://defensesindepth.bio/mathocalypse-tracker/)
 
 ### [推荐零篇，四篇全上了](/weekly/016/nokogiri)
 
