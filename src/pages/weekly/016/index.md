@@ -82,13 +82,13 @@ Tomz 说，AI 正在大规模缩短人的愿望和现实的距离。
 
 [看一张账单，三条曲线 →](/weekly/016/another-try)
 
-### [左边 99 笔，右边 22,746 笔](/weekly/016/half-the-money)
+### [去掉最大的 99 笔融资，AI 还能拿走多少钱？](/weekly/016/half-the-money)
 
-![全球已披露金额的风投交易按金额分成两组，最大的 99 笔与其余 22,746 笔各约 4,470 亿美元](https://assets.tomz.io/tomz-io/media/f9/f9582dcf46d9c5d955356f4626223d835293ea2c304cbed69e522afec67d09f9.webp)
+![两组融资总额各约 4,470 亿美元。最大的 99 笔中，AI 企业占 90.4%，其余 22,746 笔中占 51.5%](https://assets.tomz.io/tomz-io/media/ff/ff97097af57cb9c61d627df5e2fb73f010140d508e69cf0969a531a6988b3034.webp)
 
-一笔融资画一个点。把今年全球风投已披露的金额分成大致相等的两堆，左边的点可以挨个儿数，右边像一块布。
+今年全球已披露金额的风投资金，七成投给了 AI 企业。即便去掉金额最大的 99 笔，AI 企业仍拿到了余下资金的 51.5%，约合 2,300 亿美元。
 
-[看这两堆钱 →](/weekly/016/half-the-money)　[打开交互图](https://pitchbook.com/news/articles/visualizing-vcs-historic-ai-fueled-year-one-deal-at-a-time)
+[读这条融资新闻 →](/weekly/016/half-the-money)
 
 ### [第 22 个人开始用他的软件](/weekly/016/twenty-two)
 
