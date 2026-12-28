@@ -1,0 +1,416 @@
+- title: 特朗普拒签芯片法案，却放它自己变成法律
+  url: https://www.channelnewsasia.com/world/us-trump-chip-export-control-bill-law-6738721
+  source: CNA、USA Today、TechCrunch 2026-12-27 报道，援引特朗普 Truth Social 原帖与 Axios 独家；搜索摘要交叉核对，未直读原帖。续报：12-21/23/24/25 已收录该法案进程
+  radar: 科技新闻 / 平台政策
+  topic: AI 芯片出口管制立法
+  discoveredAt: '2026-12-28'
+  origin: radar
+  note: 事实：特朗普 12-27 发帖称不签《2026年出口管制现代化法案》，称其损害对华关系，但不否决，任其无签名成法，推翻他 12-24“会签”的说法；Axios 称白宫假期私信警告该法案会让中国攻台“不可避免”。判断：国会近乎一致通过，总统只能选择姿态，管制立法化已成定局，后续变量在执行强度。反例/未核实：正式生效日各家说法不一（1月1日/2日），以 Congress.gov 为准；私信内容为媒体转述，白宫未回应。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：国产算力、设备维保替代、合规咨询需求继续升温。风险：执行细则与盟友对齐结果未定，小团队不宜按全面断供单边下注。
+  imageUrl: null
+  imageSourceUrl: https://www.channelnewsasia.com/world/us-trump-chip-export-control-bill-law-6738721
+  imageSource: CNA、USA Today、TechCrunch 2026-12-27 报道，援引特朗普 Truth Social 原帖与 Axios 独家；搜索摘要交叉核对，未直读原帖。续报：12-21/23/24/25 已收录该法案进程
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 谷歌给 Gemini 上了密码学护栏，破译的忙不帮、防御的忙照帮
+  url: https://www.reuters.com/legal/litigation/google-rolls-out-gemini-safeguards-curb-cryptography-risks-2026-12-27/
+  source: Reuters 2026-12-27 报道 Google DeepMind 博客公告，TalkAndroid 等同日转述；未直读 DeepMind 博客全文
+  radar: AI 业界 / 安全
+  topic: 前沿模型密码分析防护
+  discoveredAt: '2026-12-28'
+  origin: radar
+  note: 事实：DeepMind 12-27 起在 Gemini Carbon、Neon 上部署专用密码分析防护，拦截破解广泛使用的密码方案、削弱硬度假设等三类请求，并更新禁用政策明文禁止用模型降低主流加密安全性；后量子迁移、安全审查、教材学习等防御用途明确保留。判断：继 Anthropic 同类限制后，密码学成为前沿实验室共同划的红线，模型破译能力被当作真实威胁定价。反例/未核实：官方承认可能误拒，误拒率、申诉渠道、旧模型覆盖未公布，防护强度无公开测试。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：后量子迁移、安全审计工具是可落地的服务方向。风险：做密码学研究的团队要预备多模型/本地模型备份，单一 API 依赖有被拒风险。
+  imageUrl: null
+  imageSourceUrl: https://www.reuters.com/legal/litigation/google-rolls-out-gemini-safeguards-curb-cryptography-risks-2026-12-27/
+  imageSource: Reuters 2026-12-27 报道 Google DeepMind 博客公告，TalkAndroid 等同日转述；未直读 DeepMind 博客全文
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: SK海力士提前量产 HBM4E，先把样品塞满客户的验证台
+  url: https://en.yna.co.kr/view/AEN20261227000500320
+  source: 韩联社、Korea Times、PR Newswire（SK海力士官方稿）2026-12-27；搜索摘要交叉核对，未直读官方稿全文
+  radar: 科技新闻 / 硬件
+  topic: HBM 存储与 AI 加速器供应链
+  discoveredAt: '2026-12-28'
+  origin: radar
+  note: 事实：SK海力士 12-27 宣布完成第七代 HBM4E 开发并提前量产 8 层 32GB 版本，官方口径每引脚速率超 16Gbps、能效较 HBM4 提升超 20%（厂商自报，未经独立验证）。判断：需求从 12 层转向 8 层，客户在为单卡多颗 HBM 的配置改单；先量产的价值在抢验证周期，不在当下出货量。反例：Omdia 分析师称真大规模量产要等 Rubin Ultra 后期版本（2027 下半年）；产量、价格、客户名单未披露。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：HBM 规格切换传导到国产加速器显存选型与封装订单。风险：中国团队拿到该代 HBM 概率低，机会在替代封装与存算优化。
+  imageUrl: null
+  imageSourceUrl: https://en.yna.co.kr/view/AEN20261227000500320
+  imageSource: 韩联社、Korea Times、PR Newswire（SK海力士官方稿）2026-12-27；搜索摘要交叉核对，未直读官方稿全文
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: DeepSeek Harness 0.4 首个候选版，会话能全文搜了，插件接口先碎一地
+  url: https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1
+  source: GitHub 官方 release 2026-12-26T16:14Z（北京时间 12-27 00:14），IT之家 12-27 转载更新日志；未直读 release 全文，未安装实测
+  radar: AI 业界 / 中国 AI 公司
+  topic: 开源智能体运行框架
+  discoveredAt: '2026-12-28'
+  origin: radar
+  note: 事实：0.4.0-rc.1 为 prerelease：会话全文搜索（标题、正文、思考、工具调用同一索引）、辅助任务按任务配轻量模型省 token、多目录工作区、导入 Kimi Code/ZCode/Antigravity 的 MCP 服务器；同时移除 workflow 与 Ralph 工具，插件接口有破坏性变更。判断：DeepSeek 在模型之外认真经营智能体运行层，成本意识做进了框架。反例：RC 阶段破坏性变更频繁，生产环境应等正式版；网上“rc.2 后发新旗舰”的规律属猜测。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：国内团队做智能体产品可站在国产开源 harness 上，MCP 导入降低迁移成本。风险：接口未冻结，深度耦合插件要预留适配工时。
+  imageUrl: null
+  imageSourceUrl: https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1
+  imageSource: GitHub 官方 release 2026-12-26T16:14Z（北京时间 12-27 00:14），IT之家 12-27 转载更新日志；未直读 release 全文，未安装实测
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 蚂蚁把十个 Qwen4 专家模型缝成一个，不重训、Apache 2.0
+  url: https://github.com/inclusionAI/Uni-merge
+  source: inclusionAI 官方 GitHub 仓库与 Hugging Face 模型卡 2026-12-27 发布，多家同日转述；未直读模型卡全文
+  radar: AI 业界 / 中国 AI 公司
+  topic: 免重训模型合并
+  discoveredAt: '2026-12-28'
+  origin: radar
+  note: 事实：Uni-Merge-Qwen4-35B-A3B-General-10in1 将 3 个完整 BF16 检查点加 7 个 LoRA/适配器（数学、代码、GUI、安全、工具调用、多模态）以 CalibFlow 方法合并为单一 57B 稀疏 MoE，零重训、官方称零推理额外开销，Apache 2.0，附官方 GGUF 量化。团队自报 19 项基准均分 75.13→77.64。反例写在自家表里：AIME 2025 从 77.5 跌到 67.5，均分掩盖单项退步；全部基准为自测，无第三方复现。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：小团队把多个垂直微调模型合并成一个部署单元，省显存与运维。风险：合并会悄悄吃掉某些能力，上线前须用自有任务集回归，不能只看均分。
+  imageUrl: null
+  imageSourceUrl: https://github.com/inclusionAI/Uni-merge
+  imageSource: inclusionAI 官方 GitHub 仓库与 Hugging Face 模型卡 2026-12-27 发布，多家同日转述；未直读模型卡全文
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: OpenAI 一周后又交 2478 页，声称 BSD 猜想全证了
+  url: https://agentwire.news/a/2026-12-27-openai-says-its-ai-has-proved-the-full-birch-and-swinnerton-dyer-conjecture
+  source: 多家 2026-12-27 报道 OpenAI 官方 openai/math 仓库更新（手稿标注 12-25，12-27 公开）；未直读手稿与 Lean 代码。续报：12-21 已收弱 BSD 证明
+  radar: AI 业界 / 模型能力
+  topic: AI 数学证明与形式化验证
+  discoveredAt: '2026-12-28'
+  origin: radar
+  note: 事实：OpenAI 公开八篇共 2478 页手稿，声称证明完整 BSD 公式（含首项系数）并推广到任意数域上的阿贝尔簇，附 11 条 Lean 形式化陈述，作者为未具名内部模型；官方自述手稿是原始研究数据而非定稿论文。判断：若成立是千年难题级里程碑；但 Lean 只保证形式陈述被证明，陈述是否等价于猜想本身仍需数学界审。反例/未核实：未经同行评审，MIT 的 Sutherland 独立检查进行中且报道口径冲突；全局亚纯延拓与函数方程官方承认仍开放；Clay 研究所仍称其为猜想。故 hold，等验证结果再定级。
+  status: hold
+  kind: capability
+  opportunityNote: 机会假设：形式化验证人才与工具链需求上升，AI 生成加机器核查流水线可迁移到芯片、合约等高可靠领域。风险：验证落地前，任何“已解决千年难题”的商业叙事都可能翻车。
+  imageUrl: null
+  imageSourceUrl: https://agentwire.news/a/2026-12-27-openai-says-its-ai-has-proved-the-full-birch-and-swinnerton-dyer-conjecture
+  imageSource: 多家 2026-12-27 报道 OpenAI 官方 openai/math 仓库更新（手稿标注 12-25，12-27 公开）；未直读手稿与 Lean 代码。续报：12-21 已收弱 BSD 证明
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 北京移动千卡国产 GPU 集群首月满载，数字全是厂商自己报的
+  url: https://news.ifeng.com/c/8zCpja9pmFK
+  source: 每经/证券时报 2026-12-27 晚间援引摩尔线程披露，IT之家 12-28 跟进；未直读公司公告原文
+  radar: AI 业界 / 中国 AI 公司
+  topic: 国产算力集群商业化
+  discoveredAt: '2026-12-28'
+  origin: radar
+  note: 事实：摩尔线程 12-27 披露北京移动“京芯”智算中心一期 2026 年 11 月点亮，千卡级 MTT S5000 训推一体 GPU，一期 1500P 算力，上线首月满载，已适配上万个主流模型，强化训练负载占 65%，客户含教育、能源、电力（均为厂商/运营方口径）。判断：国产 GPU 叙事从“能跑”转向“满载接训练活”，RL 负载占比是较硬的信号。反例/未核实：无第三方基准，1500P 精度口径未注明，词元日产数字各家不一；满载可能含内部/政策性需求，无利用率与续约数据。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：国产算力云可用性改善，小团队可把 RL 训练/推理放上国产卡降本。风险：生态兼容深度与真实吞吐须自测，适配数不等于跑得快。
+  imageUrl: null
+  imageSourceUrl: https://news.ifeng.com/c/8zCpja9pmFK
+  imageSource: 每经/证券时报 2026-12-27 晚间援引摩尔线程披露，IT之家 12-28 跟进；未直读公司公告原文
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 比亚迪给地平线再塞 7.8 亿港元，合作从智驾伸到具身智能
+  url: https://news.sina.com.cn/o/2026-12-27/doc-inkfquex5058218.shtml
+  source: 新京报贝壳财经、凤凰网汽车、联合报 2026-12-27 晚间报道地平线公告（协议 12-25 签署）；未直读港交所公告原文
+  radar: AI 业界 / 中国 AI 公司
+  topic: 车规芯片与具身智能资本绑定
+  discoveredAt: '2026-12-28'
+  origin: radar
+  note: 事实：比亚迪与地平线签五年全方位战略合作框架（智驾、座舱、车规半导体、具身智能、全球供应链），以 3.439 港元/股认购约 1.134 亿股 B 类股（约 3.9 亿港元），另获约 9286 万份三年期认股权证，全行使后潜在投资总额约 7.8 亿港元，认购股份锁一年。判断：车企用股权把芯片供应商绑进下一代平台，具身智能被正式写进合作清单。反例/未核实：框架无采购承诺，全行使持股也仅约 1.30%，象征大于控制；具体采购量未披露，发行待股东特别大会批准。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：车规级芯片与机器人零部件国产供应链窗口继续打开。风险：大客户绑定订单向小团队溢出的份额有限，落地节奏不可按公告日推算。
+  imageUrl: null
+  imageSourceUrl: https://news.sina.com.cn/o/2026-12-27/doc-inkfquex5058218.shtml
+  imageSource: 新京报贝壳财经、凤凰网汽车、联合报 2026-12-27 晚间报道地平线公告（协议 12-25 签署）；未直读港交所公告原文
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: “不给 Claude 用”的许可证涨到一万七千个仓库，蚂蚁也签了字
+  url: https://www.llms.blog/posts/ant-group-puts-a-no-claude-clause-on-an-open-model-17-132-repos-now-use-it
+  source: LLMs Blog、SCMP 2026-12-27，数据来自 MITNC.fyi 追踪站 12-27 快照；未直读追踪站与许可证全文。续报：12-21 已收 MITNC 走红
+  radar: 科技新闻 / 平台政策
+  topic: 开源许可证与模型训练权
+  discoveredAt: '2026-12-28'
+  origin: radar
+  note: 事实：追踪站称采用 MITNC-1.0 的公开仓库达 17,132–17,205 个、逾 4,100 名所有者，约 8,600 个由 MIT/Apache/GPL 迁移而来，另约 1,100 个已回退；蚂蚁 inclusionAI 12-22 将表格模型 RefineICL-2 以 MITNC-1.0 发布，是首个大厂级采用者，其 Ling-3.3-flash 仍为纯 MIT。判断：抗议从口号变成可计量的迁移，大厂下场给了它产业含义。反例/未核实：另一追踪站同日仅计 6,536 个，口径差异大；点名排除一家公司不符合 OSI 开源定义，属 source-available，法律效力未经法院检验。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：“训练权”成为开源选型新维度，做数据/模型资产的小团队可借此表达立场。风险：非标准许可证会吓退企业法务与包管理器收录，商业化项目慎用。
+  imageUrl: null
+  imageSourceUrl: https://www.llms.blog/posts/ant-group-puts-a-no-claude-clause-on-an-open-model-17-132-repos-now-use-it
+  imageSource: LLMs Blog、SCMP 2026-12-27，数据来自 MITNC.fyi 追踪站 12-27 快照；未直读追踪站与许可证全文。续报：12-21 已收 MITNC 走红
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Second Brain 4.2 把几个 AI 的记忆放进你自己的 Cloudflare，软件免费、MIT 开源
+  url: https://www.thesecondbrain.dev/guides/costs
+  source: 2026-12-26 Product Hunt 重新发布；官网 costs 页与 PH 页核实定价、许可证；未部署验证
+  radar: 全球创新产品 / 开源工具
+  topic: 跨 AI 工具共享记忆与自托管
+  discoveredAt: '2026-12-28'
+  origin: radar
+  note: 事实：Claude、ChatGPT、Cursor、Copilot 等 MCP 客户端共用一份语义记忆，跑在用户自己的 Cloudflare 上；4.2 新增聊天内浏览记忆、每次变更可撤销；软件 0 美元、无付费档，个人用量设计为落在免费层。作者自报 5,000+ 下载、约 1,000 GitHub stars，未独立核实。判断：卖点从又一个记忆 SaaS 变成记忆归你、账单也归你。反例：没有托管版，部署、密码、更新全由用户承担；乱存对话反而污染记忆。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：给同时用多个 AI 工具的独立开发者做中文部署向导和只读查看，可能比再做一个记忆库更轻。风险：Cloudflare 国内访问与支付、MCP 客户端覆盖、个人数据合规；微信适合教程提醒，不适合承载核心记忆。
+  imageUrl: null
+  imageSourceUrl: https://www.thesecondbrain.dev/guides/costs
+  imageSource: 2026-12-26 Product Hunt 重新发布；官网 costs 页与 PH 页核实定价、许可证；未部署验证
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Microsprite 浏览器里免费画像素动画，10 美元一次性买 1,000 张云端存档
+  url: https://microsprite.com/
+  source: 2026-12-25 Show HN 公开、12-26 更新 v0.17.0；官网 FAQ 核实；未实际作画导出验证
+  radar: 全球创新产品 / 独立开发者
+  topic: 像素游戏素材与 Agent 协作
+  discoveredAt: '2026-12-28'
+  origin: radar
+  note: 事实：无需账号即可绘制、逐帧动画、导入导出 GIF/MP4/PNG 精灵表，含 Phaser JSON 与 Godot SpriteFrames；免费账号云端存 20 张，10 美元一次性 sprite pack 增加 1,000 张和 500MB，可叠加、无订阅；MCP 接入后 Agent 可在用户账号内分层起草。判断：收费点卡在存储而非编辑器本体，对独立游戏开发者很克制。未核实：用户数、收入、Agent 绘图质量。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：面向 Godot/微信小游戏开发者的中文像素素材工具，免费编辑、按存储包收费。风险：小游戏导出格式不同、支付与版权审核、免费竞品多；先验证国内开发者是否愿意为云存档付费。
+  imageUrl: null
+  imageSourceUrl: https://microsprite.com/
+  imageSource: 2026-12-25 Show HN 公开、12-26 更新 v0.17.0；官网 FAQ 核实；未实际作画导出验证
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Traversal 用 iPhone 控 Mac，49.99 美元买断、没有免费试用
+  url: https://usetraversal.app/remote-desktop-for-mac/
+  source: 2026-12-27 Product Hunt 日榜靠前；官网核实价格与限制；未安装验证
+  radar: 全球创新产品 / 独立开发者
+  topic: Mac 远程桌面与一次性定价
+  discoveredAt: '2026-12-28'
+  origin: radar
+  note: 事实：iPhone/iPad 控制 macOS 14+ 的 Mac，Mac 端 Host 免费；客户端 7.99 美元/月、29.99 美元/年或 49.99 美元一次性，无免费档、无试用；家庭网络最高 120fps，外出靠 Tailscale 时最高约 60fps；无厂商账号和中继。反例：不能唤醒睡眠中的 Mac，只支持 Mac 主机，买前无法试真实手感。判断：无中继无账号省下的基础设施成本换成买断价，叙事和定价对得上。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：Mac+iPhone 双持的独立开发者有真实场景，App Store 内购解决支付。风险：Tailscale 国内可用性与合规表述、远程控制类审核、向日葵等本土竞品；无试用压低转化。
+  imageUrl: null
+  imageSourceUrl: https://usetraversal.app/remote-desktop-for-mac/
+  imageSource: 2026-12-27 Product Hunt 日榜靠前；官网核实价格与限制；未安装验证
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Blood Browser 把无头浏览器压进 26MB 单文件，MIT 免费、暂无安全审计
+  url: https://github.com/context-dot-dev/blood-browser
+  source: 仓库 2026-12-25 创建、12-27 Product Hunt 上榜；直读仓库 README 索引核实许可证与自报基准；未下载运行
+  radar: 全球创新产品 / 开源工具
+  topic: 无头浏览器与抓取成本
+  discoveredAt: '2026-12-28'
+  origin: radar
+  note: 事实：Context.dev 用自研 Blood 语言从零写的无头浏览器，单文件约 26MB，输出 HTML/Markdown/截图，兼容 Playwright、Puppeteer、Selenium 与 MCP，MIT。作者自报 933 页抓取用 29MB 内存，对比无头 Chromium 约 1,011MB，未经独立复现。反例：项目明说未经安全审计、TLS 未审计，不应在存有密钥的机器上打开不可信页面；部分协议命令可能假报成功。判断：给 Agent 一双眼睛的边际成本是能力拐点，成熟度还配不上生产密钥环境。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：小团队做公开网页监测、价格采集、Agent 浏览可显著省机器成本。风险：抓取合规、目标站条款、个人信息与反爬对抗不能靠换浏览器绕过。
+  imageUrl: null
+  imageSourceUrl: https://github.com/context-dot-dev/blood-browser
+  imageSource: 仓库 2026-12-25 创建、12-27 Product Hunt 上榜；直读仓库 README 索引核实许可证与自报基准；未下载运行
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Halvr 按客户和功能拆 AI 账单，19 美元/月起、超预算先拦再调用
+  url: https://halvr.io/what-is-halvr
+  source: 2026-12-27 Product Hunt 上线；官网核实功能和价格；未注册验证
+  radar: 全球创新产品 / 独立开发者
+  topic: LLM 成本归因与预算拦截
+  discoveredAt: '2026-12-28'
+  origin: radar
+  note: 事实：请求带 customer ID 和功能名后可算出单个客户在某功能上的模型成本；预算检查发生在调用模型厂商之前，80% 警告、100% 可硬拦截；免费试用 14 天或 10,000 次请求，Starter 19 美元/月、Growth 49 美元/月、Scale 149 美元/月，模型费用另算。判断：它卖给 AI 产品定价时最缺的那张“哪个客户在亏钱”的表。未核实：付费客户数、拦截准确率、缓存命中率。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：国内 AI 应用按次/按月卖，单个重度用户吃掉毛利常见，按客户限额有真实需求；可接国产模型并做微信支付。风险：请求经代理涉及数据与提示词留存合规，客户担心多一跳延迟和单点故障；需只存元数据或自托管选项。
+  imageUrl: null
+  imageSourceUrl: https://halvr.io/what-is-halvr
+  imageSource: 2026-12-27 Product Hunt 上线；官网核实功能和价格；未注册验证
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: aidrop.it 给 AI 写的应用找个住处，7 天免费后 5 美元/月起
+  url: https://www.aidrop.it/pricing
+  source: 2026-12-27 Uneed 上榜；官网定价页核实，文档页 12-27 更新；未部署验证
+  radar: 全球创新产品 / 独立开发者
+  topic: Agent 生成应用的托管
+  discoveredAt: '2026-12-28'
+  origin: radar
+  note: 事实：7 天免费试用、无需绑卡，含 1 个应用和 1 个 PostgreSQL；Sandbox 5 美元/月（无托管数据库）、Launch 20 美元/月（托管 PostgreSQL、自定义域名）、Scale 99 美元/月，编码 Agent 订阅费另算。判断：它赌 AI 能写应用但普通人不会部署这段落差。反例：试用结束不付费就不托管，5 美元档没有数据库，真实应用多半要上 20 美元档。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：给用 AI 做小工具的非技术用户一键上线，微信内打开链接就是分发优势。风险：国内托管涉及备案、内容审核、支付与滥用治理，成本结构完全不同；小团队更适合垂直场景托管。
+  imageUrl: null
+  imageSourceUrl: https://www.aidrop.it/pricing
+  imageSource: 2026-12-27 Uneed 上榜；官网定价页核实，文档页 12-27 更新；未部署验证
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Tower of HN 把 Hacker News 评论读出声，免费免注册、声音跑在普通 CPU 上
+  url: https://www.producthunt.com/products/tower-of-hn
+  source: 2026-12-27 Product Hunt 发布，作者自述核实形态与免费；未打开产品站实测，官网直链未在检索结果中给出，故用 PH 页
+  radar: 全球创新产品 / 独立开发者
+  topic: 社区内容的空间化与语音化
+  discoveredAt: '2026-12-28'
+  origin: radar
+  note: 事实：HN 首页 30 篇帖子变成一栋楼的 30 层，每张桌子是一个讨论串，评论者以固定音色逐字朗读，可回拖时间线；免费、无需注册、手机可用；语音来自可在普通 CPU 上跑的开源 Kokoro 模型；粉丝项目，与 HN/YC 无关。判断：小模型把全天候多音色朗读从云 TTS 账单里解放出来，一个人就能做这种玩具。未核实：运行成本、并发、退出机制实际效果。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：把中文社区热帖做成可听的茶馆/楼层，微信分享和通勤收听场景成立。风险：抓取与朗读他人内容涉及平台条款、著作权和声音误认；先拿到授权或只做用户自带链接版本。
+  imageUrl: null
+  imageSourceUrl: https://www.producthunt.com/products/tower-of-hn
+  imageSource: 2026-12-27 Product Hunt 发布，作者自述核实形态与免费；未打开产品站实测，官网直链未在检索结果中给出，故用 PH 页
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Skillry 卖给编码 Agent 的审美技能包，Pro 19.90 美元/月、终身版 249 美元
+  url: https://github.com/yihui-dev/skillry-skills
+  source: 收入数据为 2026-12-27 TrustMRR 支付核实口径二手汇总；定价见作者官方仓库 README 促销表；未购买验证
+  radar: 全球创新产品 / 独立开发者
+  topic: Agent 技能市场与一人公司收入
+  discoveredAt: '2026-12-28'
+  origin: radar
+  note: 事实：北京独立开发者 Yihui 2026 年 8 月上线，卖 SKILL.md 技能包让 Claude Code、Codex、Cursor 做出有设计感的网页、PPT、视频；官方仓库免费放 87 个 MIT 技能，完整库 920+；Pro+AI 19.90 美元/月、终身版 249 美元、单技能 4.99 美元起。收入证据：TrustMRR 口径 12-27 MRR 4,989 美元、384 个活跃订阅，此前 11 月曾报 6,085 美元，收入有回落且大头来自终身/年付。判断：模型算力由买家自己的 Agent 承担，卖家只卖判断和模板，毛利干净；技能包易被复制，护城河靠持续上新和分发。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：这本身就是中国独立开发者向全球收费的样本，微信/X/即刻分发、Stripe 收款。风险：海外支付通道与税务、技能被盗版、平台方把技能市场收归自有。
+  imageUrl: null
+  imageSourceUrl: https://github.com/yihui-dev/skillry-skills
+  imageSource: 收入数据为 2026-12-27 TrustMRR 支付核实口径二手汇总；定价见作者官方仓库 README 促销表；未购买验证
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: TailRemote 远程桌面主机只有约 0.5MB，AGPL 免费、浏览器打开链接就连
+  url: https://github.com/lewisorton/tailremote
+  source: 2026-12-28《HelloGitHub》第 129 期收录；仓库 README 核实许可证、体积与连接方式，仓库创建于 2026-12-02；未安装验证
+  radar: 全球创新产品 / 开源工具
+  topic: 极小体积远程桌面
+  discoveredAt: '2026-12-28'
+  origin: radar
+  note: 事实：被控端装约 0.5MB 原生主机（macOS/Windows/Linux），控制端不用装应用，浏览器打开链接或扫码即可，最高 120fps，流量经 Tailscale 或局域网点对点，无厂商账号和中继，AGPL-3.0。作者自报延迟基准优于同类，未独立复现。反例：macOS 仅 Apple Silicon，需开 HTTPS 证书或切局域网模式，自研 WebRTC 栈安全审计未见说明。判断：和 Traversal 同一周出现，一个卖买断、一个开源免费，远程桌面老赛道被 Agent 远程值守重新点燃。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：给家里常开的 Mac mini/小主机做远程值守，配合微信发链接很顺。风险：Tailscale 国内可用性、AGPL 对闭源商用的传染性、远程控制软件安全与合规审查。
+  imageUrl: null
+  imageSourceUrl: https://github.com/lewisorton/tailremote
+  imageSource: 2026-12-28《HelloGitHub》第 129 期收录；仓库 README 核实许可证、体积与连接方式，仓库创建于 2026-12-02；未安装验证
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 塔拉索娃走了，冰面上的戏剧留了下来
+  url: https://www.reuters.com/jp/life/sports/YNXWTWYTGVNZBEOIIBHBQJS6VA-2026-12-28/
+  source: Reuters 日文版 2026-12-28 刊（报道 12-27 逝世），已直读；俄花滑联合会声明、塔斯社、共同社交叉。W53 人物扫描
+  radar: 人物 / 体育
+  topic: 花样滑冰教练与编舞
+  discoveredAt: '2026-12-28'
+  origin: radar
+  note: 事实：塔季扬娜·塔拉索娃 12 月 27 日逝世，79 岁；19 岁因伤退役转教练，执教约 60 年，弟子包括荒川静香、浅田真央、库里克、亚古丁等奥运冠军；俄花滑联合会称她把竞技节目升华为真正的戏剧表演。为什么是这个人：她把花滑从跳跃比赛改造成带叙事的舞台艺术，教练席上的人改写了项目审美。为什么是这一周：W53 人物扫描，12-27 当日逝世，80 岁生日将至未至。反例/未核实：死因未公布；俄体育界悼念带官方色彩，评价须与苏联/俄罗斯花滑体制分开看。
+  status: candidate
+  kind: news
+  opportunityNote: 无创业机会。内容机会：中文读者对浅田真央、荒川静香有记忆锚点，可写教练如何成为作者。风险：俄方信源单一叙事，图片版权需另核。
+  imageUrl: null
+  imageSourceUrl: https://www.reuters.com/jp/life/sports/YNXWTWYTGVNZBEOIIBHBQJS6VA-2026-12-28/
+  imageSource: Reuters 日文版 2026-12-28 刊（报道 12-27 逝世），已直读；俄花滑联合会声明、塔斯社、共同社交叉。W53 人物扫描
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 他管着朝圣的人流，自己倒在了下山的路上
+  url: https://organiser.org/2026/12/28/434967/bharat/keralam/sabarimala-tragedy-travancore-devaswom-board-president-k-jayakumar-passes-away-after-collapsing-following-mandala-puja/
+  source: Organiser 2026-12-28 刊（事件 12-27 夜），已直读，内含 PTI、ANI 引文。W53 人物扫描
+  radar: 人物 / 鬼集
+  topic: 印度公务员诗人与神庙治理
+  discoveredAt: '2026-12-28'
+  origin: radar
+  note: 事实：K. Jayakumar，退休 IAS 官员、马拉雅拉姆语诗人兼歌词作者、特拉凡哥尔神庙管理委员会主席，12 月 27 日在萨巴里马拉曼陀罗祭后下山途中倒地，心脏骤停送医不治；曾任喀拉拉邦首席秘书、马拉雅拉姆大学首任校长。为什么是这个人：写诗的人晚年管着印度最庞大的朝圣人流之一，行政与诗在同一具身体里。为什么是这一周：死在自己主持的朝圣季里，倒在朝圣者走的同一条山路上。反例/未核实：年龄 74 岁未独立核实；Organiser 立场偏印度教民族主义，须补喀拉拉本地媒体视角。
+  status: candidate
+  kind: news
+  opportunityNote: 无创业机会。内容机会：神庙治理作为一种制度——数百万朝圣者的调度、医疗与死亡。风险：宗教敏感，萨巴里马拉性别准入争议背景不可回避也不可猎奇。
+  imageUrl: null
+  imageSourceUrl: https://organiser.org/2026/12/28/434967/bharat/keralam/sabarimala-tragedy-travancore-devaswom-board-president-k-jayakumar-passes-away-after-collapsing-following-mandala-puja/
+  imageSource: Organiser 2026-12-28 刊（事件 12-27 夜），已直读，内含 PTI、ANI 引文。W53 人物扫描
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 他躲了一辈子聚光灯，专挑难听的真话说
+  url: https://www.thehindu.com/news/national/karnataka/critic-and-scholar-kg-nagarajappa-dies-in-bengaluru/article71861788.ece
+  source: The Hindu 2026-12-27 刊，已直读；单源，暂未见第二家英文媒体跟进。W53 人物扫描
+  radar: 人物 / 文学批评
+  topic: 卡纳达文学与种姓叙事
+  discoveredAt: '2026-12-28'
+  origin: radar
+  note: 事实：K.G. Nagarajappa 92 岁，12 月 27 日晨在班加罗尔病逝；1934 年生于 Tumakuru 乡村，卡纳达语教师、校长、班加罗尔大学客座教授；1985 年《Maruchintane》被视为开创性著作，2018 年获印度文学院奖；写作长期质疑卡纳达文学与历史既定叙事，指出达利特、部落、首陀罗与女性所受的支配与排斥。为什么是这个人：批评可以是一种伦理姿态，自甘隐没、逆流而写。为什么是这一周：W53 人物扫描，12-27 当日逝世。反例：中文世界几乎无译介，写他先要为读者搭桥，成本高。故 hold，待第二家媒体或文学院讣告。
+  status: hold
+  kind: history
+  opportunityNote: 无创业机会。出版机会：印度地方语言批评中文引介近乎空白。风险：无译本、无中文二手资料，核实成本高，易写成空泛悼念。
+  imageUrl: null
+  imageSourceUrl: https://www.thehindu.com/news/national/karnataka/critic-and-scholar-kg-nagarajappa-dies-in-bengaluru/article71861788.ece
+  imageSource: The Hindu 2026-12-27 刊，已直读；单源，暂未见第二家英文媒体跟进。W53 人物扫描
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 十七岁的格雷茨基，合同先递到了他手里
+  url: https://www.tsn.ca/nhl/article/vancouvers-skalbania-hockey-owner-who-signed-gretzky-to-first-pro-contract-dies-at-88/
+  source: TSN 转美联社 2026-12-27 刊，已直读；Sportsnet 等多家同报。W53 人物扫描
+  radar: 人物 / 体育商业
+  topic: 冰球老板与天才的定价
+  discoveredAt: '2026-12-28'
+  origin: radar
+  note: 事实：Nelson Skalbania 88 岁，平安夜（12-24）家中逝世，家属 12-26/27 公布；1978 年签下 17 岁的 Wayne Gretzky（七年合同），同年转卖埃德蒙顿油人；1980 年买下亚特兰大火焰队迁往卡尔加里；土木工程师出身，地产起家。为什么是这个人：他是天才被定价那一刻的买家，体育史上最著名的少年合同出自他手。为什么是这一周：死讯 12-27 集中公布，格雷茨基平安夜前发合影致意。反例/未核实：死因未公布；地产与球队买卖的争议面悼念报道多略过，写时需补。
+  status: candidate
+  kind: news
+  opportunityNote: 无创业机会。内容机会：第一份合同作为商业史切口。风险：中文冰球读者基数小，需靠人物故事驱动。
+  imageUrl: null
+  imageSourceUrl: https://www.tsn.ca/nhl/article/vancouvers-skalbania-hockey-owner-who-signed-gretzky-to-first-pro-contract-dies-at-88/
+  imageSource: TSN 转美联社 2026-12-27 刊，已直读；Sportsnet 等多家同报。W53 人物扫描
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 施工队铲出一座庙，门楣上黑天在蛇头上跳舞
+  url: https://www.thearchaeologist.org/blog/krishna-kaliya-khmer-lintel-ku-prasat-hin-sai-thailand
+  source: The Archaeologist 2026-12-27 刊，已直读；源头为泰国艺术厅公告及 Khaosod English、Thai PBS 12-25 报道，未直读泰文一手公告
+  radar: 历史 / 考古
+  topic: 高棉神庙与印度教神话图像
+  discoveredAt: '2026-12-28'
+  origin: radar
+  note: 事实：泰国呵叻府 Ku Prasat Hin Sai 遗址出土砂岩门楣，刻黑天立于蛇王 Kaliya 身上起舞；遗址 2026 年 4 月因住宅施工铲到地基才被注意，12 月扩大发掘，门楣 12 月 24 日移入 Maha Viravong 国家博物馆；艺术厅按风格定为巴芳晚期，约公元 1057 年；确认原为三座并排东向神殿。判断：毒河被驯服、败者被饶恕的故事刻在进门处，进庙先低头过一遍胜而不杀。反例/未核实：年代为风格断代，使用期可能跨 10–13 世纪；主神身份、施主未知，门楣不能证明主殿供奉毗湿奴。
+  status: candidate
+  kind: history
+  opportunityNote: 无创业机会。内容机会：东南亚高棉遗址中文叙事稀缺，图像极具画面感。风险：照片版权属泰国艺术厅，需授权或用公共领域平行件。
+  imageUrl: null
+  imageSourceUrl: https://www.thearchaeologist.org/blog/krishna-kaliya-khmer-lintel-ku-prasat-hin-sai-thailand
+  imageSource: The Archaeologist 2026-12-27 刊，已直读；源头为泰国艺术厅公告及 Khaosod English、Thai PBS 12-25 报道，未直读泰文一手公告
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 三口陶炉里，还留着两千七百年前的晚饭
+  url: https://popular-archaeology.com/article/who-fed-the-ancient-city/
+  source: Popular Archaeology 2026-12-27 刊，已直读；源头为华沙大学地中海考古中心，未直读波兰机构原文
+  radar: 历史 / 考古
+  topic: 乌拉尔图城市与食物生产
+  discoveredAt: '2026-12-28'
+  origin: radar
+  note: 事实：亚美尼亚 Argishtikhinili（约公元前 774 年建城）出土三口约 2700 年前陶炉，内有烧焦的小麦、大麦、小米与扁豆；同出磨石、火山石臼与大型储藏罐碎片，规模超出单户所需，考古队正核查是否为供应全城或驻军的面包房；陶炉形制与今日亚美尼亚烤 lavash 的 tondir 相似。判断：国王建城，喂饱城市的人一直没名字，这条把镜头从王座挪到灶台。反例/未核实：形似不等于传承未断，原文亦明说不能断言连续性；面包房仍是待证假设。
+  status: candidate
+  kind: history
+  opportunityNote: 无创业机会。内容机会：食物考古与活态非遗对照，适合做一顿饭的制度史。风险：细节待一手报告复核。
+  imageUrl: null
+  imageSourceUrl: https://popular-archaeology.com/article/who-fed-the-ancient-city/
+  imageSource: Popular Archaeology 2026-12-27 刊，已直读；源头为华沙大学地中海考古中心，未直读波兰机构原文
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 畲乡的年味，先从一杯敬客茶开始
+  url: http://www.ndwww.cn/xw/ndxw/2026/1227/334997.shtml
+  source: 宁德网转《闽东日报·宁德发布》2026-12-27 活动当日报道，已直读；官方口径单源
+  radar: 人的现场 / 民俗
+  topic: 畲族村晚与非遗展演
+  discoveredAt: '2026-12-28'
+  origin: radar
+  note: 事实：12 月 27 日 2026 全国冬季村晚柘荣湾里示范展示在福建柘荣楮坪乡湾里村（畲族村）举办，畲歌畲舞、柘荣剪纸、提线木偶轮番上演；台下有以茶敬客礼俗、畲家米酒、药香包、扎染，村民与游客一起打糍粑、对畲歌，夜里畲家宴开席。判断：村晚看点不在舞台，在台下待客的次序——茶、酒、歌、宴，一步不乱。反例/未核实：文旅宣传口径，无村民自述、无客流收入数据，成效未经验证。故 hold，缺现场第三方视角。
+  status: hold
+  kind: other
+  opportunityNote: 文旅内容机会：畲族礼俗细节密度高，适合慢写。风险：照搬宣传稿沦为软文，需独立采访补人声。
+  imageUrl: null
+  imageSourceUrl: http://www.ndwww.cn/xw/ndxw/2026/1227/334997.shtml
+  imageSource: 宁德网转《闽东日报·宁德发布》2026-12-27 活动当日报道，已直读；官方口径单源
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 祭湖醒网之后，冰湖才肯交出鱼来
+  url: https://www.shanghaisun.com/news/279527686/china-heilongjiang-dorbod-winter-fishing-event-cn
+  source: 新华社图片说明经 Shanghai Sun 转载 2026-12-27，未直读全文；旁证黑龙江省政府网 12-24 预告
+  radar: 人的现场 / 鬼集
+  topic: 冬捕仪式与渔猎那达慕
+  discoveredAt: '2026-12-28'
+  origin: radar
+  note: 事实：12 月 27 日黑龙江冷水鱼·冬捕季在杜尔伯特蒙古族自治县连环湖启幕，第十届大庆连环湖冰雪渔猎那达慕同日开场，活动持续至 2027 年 2 月 24 日；省级预告称各地复原肃慎凿冰、渤海冬捕、赫哲叉鱼等形态，连环湖含祭湖醒网、冰湖起网、头鱼拍卖。判断：先祭湖、再醒网、后起鱼，向湖讨食之前先打招呼，这套次序是渔猎社会的礼法。反例/未核实：千年渔猎为活动叙事，复原形态史实依据未逐项核实；当日渔获人流未见报道。故 hold。
+  status: hold
+  kind: other
+  opportunityNote: 文旅/内容机会：冬捕仪式感强、画面现成。风险：易写成景区通稿，需渔民个体故事与冰面安全、渔业资源等反面材料平衡。
+  imageUrl: null
+  imageSourceUrl: https://www.shanghaisun.com/news/279527686/china-heilongjiang-dorbod-winter-fishing-event-cn
+  imageSource: 新华社图片说明经 Shanghai Sun 转载 2026-12-27，未直读全文；旁证黑龙江省政府网 12-24 预告
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
