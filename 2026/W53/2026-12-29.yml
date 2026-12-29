@@ -1,0 +1,416 @@
+- title: 中国 AI 立法进门了，条文还锁在门里
+  url: https://signal.tokenta.space/articles/china-draft-ai-law-81-articles-first-review-december-28/
+  source: 新华社 2026-12-28 报道经 Reuters 转述，Tokenta Signal 二次整理；未直读新华社原文，草案全文未公布
+  radar: AI 业界 / 平台政策
+  topic: 中国《人工智能法》草案初审
+  discoveredAt: '2026-12-29'
+  origin: radar
+  note: 事实：12-28，6 章 81 条的《人工智能法》草案提交十四届全国人大常委会第 26 次会议初审，含分级分类治理、「重要 AI」特别规定与安全义务的法律责任，会期至 12-31。判断：这是中国 AI 治理从生成式 AI 等单点规章走向基础性综合立法的信号，分级口径将决定企业合规成本落在哪一层。反例/未核实：全文、罚则、「重要 AI」定义、施行时间均未公布，现阶段只有方向，没有可执行的义务清单。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：分级治理若落地，模型备案、风险评估、审计留痕会变成刚需服务，小团队可做合规工具与评测。风险：条文未出前一切是猜，过度投入可能押错分级线；先做现有规章下的通用能力更稳。
+  imageUrl: null
+  imageSourceUrl: https://signal.tokenta.space/articles/china-draft-ai-law-81-articles-first-review-december-28/
+  imageSource: 新华社 2026-12-28 报道经 Reuters 转述，Tokenta Signal 二次整理；未直读新华社原文，草案全文未公布
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: AWS 把 OpenAI 的 Codex 循环搬进 Bedrock，企业不用再自建 Agent 骨架
+  url: https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/
+  source: AWS 官方博客 2026-12-28 发布，已直读原文
+  radar: AI 业界 / 平台
+  topic: Amazon Bedrock Managed Agents for OpenAI 预览
+  discoveredAt: '2026-12-29'
+  origin: radar
+  note: 事实：AWS 12-28 发布 Bedrock Managed Agents for OpenAI 预览版，托管运行 OpenAI 的 Codex harness：Agent 循环、会话状态、上下文压缩、子 Agent 编排在 Bedrock，工具执行留在客户自有计算环境，鉴权用 IAM+SigV4 取代 OpenAI API Key，预览期托管本身不另收费，推理与 AWS 资源照付。判断：云厂商开始卖「Agent 运行时」本身，竞争点从模型清单转向身份、审计与执行边界。反例/未核实：仅预览、区域有限，AWS 未公布延迟与单任务成本数字，无 OpenAI 侧表态。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：企业 Agent 交付可借托管循环省掉自建编排与会话存储，把人力投到工具与权限设计。风险：预览定价与 GA 条款未定，深度绑定单一云的 IAM 体系后迁移成本高；中国市场可用性未核实。
+  imageUrl: null
+  imageSourceUrl: https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/
+  imageSource: AWS 官方博客 2026-12-28 发布，已直读原文
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 腾讯让编程 Agent 直接开机器人，仿真成功率翻了近一倍
+  url: https://tech.ifeng.com/c/8zEVbgVvwYy
+  source: IT之家 2026-12-28 报道经凤凰网转载，数字为腾讯自报；未直读腾讯官方原文
+  radar: 中国 AI 公司 / 具身智能
+  topic: 腾讯混元 Hypa 物理世界智能体
+  discoveredAt: '2026-12-29'
+  origin: radar
+  note: 事实：腾讯混元 12-28 公布 Hypa，复用 Claude Code、Codex 等编程 Agent 框架，经 /spec、/status、/observe、/act、/finish 五个接口操控机器人，并以 30 万条通用轨迹加 10 万条机器人轨迹训练 Hy4-Hypa。腾讯自报双臂桌面仿真平均成功率从 34.0% 升至 64.7%，Token 消耗降约 66%，未训练过的移动单臂厨房仿真从 23% 升至 46%。判断：把数字 Agent 的工具调用能力平移到物理世界，是一条省掉专用控制器的路线。反例/未核实：全部为仿真结果，无真机数据，开源时间与许可证未公布。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：若框架开源，机器人集成商可用现成 Agent 栈做任务编排，硬件厂商拼接口开放度。风险：仿真到真机的鸿沟未跨，成功率与成本均为厂商自测口径，真实产线节拍与安全认证另算。
+  imageUrl: null
+  imageSourceUrl: https://tech.ifeng.com/c/8zEVbgVvwYy
+  imageSource: IT之家 2026-12-28 报道经凤凰网转载，数字为腾讯自报；未直读腾讯官方原文
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 原力灵机把 5B 机器人模型全开源，单张 4090 就能跑
+  url: https://feng.ifeng.com/c/8zE8uvQ3ybO
+  source: 凤凰网大风号 2026-12-28 通稿，内含官方 GitHub/Hugging Face 链接；成功率为厂商自测，未直读模型卡全文
+  radar: 中国 AI 公司 / 开源
+  topic: 原力灵机 DM1-Flash 开源
+  discoveredAt: '2026-12-29'
+  origin: radar
+  note: 事实：原力灵机 12-28 发布并以 Apache 2.0 开源 50 亿参数机器人基础模型 DM1-Flash，权重与推理代码同步上 GitHub、Hugging Face、ModelScope，单张 RTX 4090 可推理。厂商自建 178 项真机任务、534 次试验零样本成功率 62.92%，为自报数字。判断：具身模型出现「可下载、可复现、许可证干净」的选手，实验室与小团队第一次能用消费级显卡评测真机策略。反例/未核实：评测任务由厂商自建，无第三方复现；训练代码尚未开源，部分硬件明确不支持。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：开源权重加低硬件门槛，催生机器人数据采集、仿真评测与垂直场景微调服务。风险：62.92% 离产线可用仍远，客户买单看的是整机可靠性与售后，模型开源不等于生意成立。
+  imageUrl: null
+  imageSourceUrl: https://feng.ifeng.com/c/8zE8uvQ3ybO
+  imageSource: 凤凰网大风号 2026-12-28 通稿，内含官方 GitHub/Hugging Face 链接；成功率为厂商自测，未直读模型卡全文
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 宇树机器人进西班牙汽配厂，示范 11 分钟就上岗装箱
+  url: https://dgcity.com/5955.html
+  source: 新华社 2026-12-28 现场报道经 DG City 转载；99.5% 装箱率为合作方 Bleu Robotics 自报
+  radar: 中国 AI 公司 / 机器人落地
+  topic: 宇树 G1-D 欧洲工厂试点
+  discoveredAt: '2026-12-29'
+  origin: radar
+  note: 事实：两台宇树 G1-D 轮式双臂机器人在西班牙塞塞尼亚的法国汽配商 Novares 车间试点，一台抓取注塑件装箱、一台搬运满箱，连续自主运行 60 分钟；法国集成商 Innov8 牵头，Bleu Robotics 的快速学习软件让操作员示范 11 分钟后机器人学会抓取，其自报 65 分钟试产装箱 206/207 件。判断：中国硬件加欧洲算法加本地集成的组合，正在把人形机器人从演示推向可量化节拍的工位。反例/未核实：仍是试点，前期准备达四个月，长期稳定性、成本与扩线计划未披露。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：开放接口的国产机器人本体加本地集成商，是出海落地的可行分工，重复低价值工位先算得过账。风险：试点成功不等于批量订单，欧洲用工、安全与责任法规会抬高交付成本。
+  imageUrl: null
+  imageSourceUrl: https://dgcity.com/5955.html
+  imageSource: 新华社 2026-12-28 现场报道经 DG City 转载；99.5% 装箱率为合作方 Bleu Robotics 自报
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: MOBIUS-1 Flash 只做判断不写字，70 毫秒给一个带概率的答案
+  url: https://supercrzy.com/news/mobius-1-flash-decides-in-70ms-on-a-server-gpu
+  source: SUPERCRZY 2026-12-28 报道，基于 vLLM Semantic Router 团队发布材料；数字均为团队自报，未直读模型卡
+  radar: AI 业界 / 开源模型
+  topic: MOBIUS-1 Flash 决策模型
+  discoveredAt: '2026-12-29'
+  origin: radar
+  note: 事实：vLLM Semantic Router 团队 12-28 以 Apache 2.0 开源 9B 决策模型 MOBIUS-1 Flash，输入文本、图像、视频或 PDF 后直接返回结构化答案与置信概率，不生成文本；32 层中 12 层循环复用。团队自报 Decision Bench 93.1%、单问题中位延迟 70 毫秒、64 问 222 毫秒，测于 AMD MI325X 数据中心 GPU 的 FP8 版本。判断：「决策层」独立成模，路由、审核、放行这类窄判断不必再烧大模型生成。反例/未核实：基准为自测无独立复现，INT4 版在 12GB 消费卡上的延迟未公布，主流推理框架原生支持未完成。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：Agent 前置一个廉价决策层做分流与拦截，可压低整体 Token 账单，适合客服质检、内容审核等高频窄任务。风险：校准质量决定成败，误判放行的代价可能盖过省下的推理费，需自有数据验证。
+  imageUrl: null
+  imageSourceUrl: https://supercrzy.com/news/mobius-1-flash-decides-in-70ms-on-a-server-gpu
+  imageSource: SUPERCRZY 2026-12-28 报道，基于 vLLM Semantic Router 团队发布材料；数字均为团队自报，未直读模型卡
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 【续报】摩尔线程把 S6000 写进公告，十万卡集群先有了发布日期
+  url: https://www.ithome.com/1/048/773.htm
+  source: IT之家 2026-12-28 晚间报道摩尔线程自愿性披露公告；未直读公告 PDF 原文。续报：12-24 已收录 S6000/庐山预告
+  radar: 中国 AI 公司 / 硬件
+  topic: 摩尔线程 MTT S6000 / T1000 拟发布
+  discoveredAt: '2026-12-29'
+  origin: radar
+  note: 事实：摩尔线程 12-28 晚公告，拟在 12-29 至 30 日 MUSA 开发者大会发布旗舰 GPU MTT S6000、数据中心推理 GPU MTT T1000 及 S180、X500，S6000 配套智算卡到十万卡级集群方案，宣称技术上支撑十万亿参数训练。判断：国产 GPU 厂商把产品线一次铺满训练、推理、个人与专业四格，姿态从单卡转向系统方案。反例/未核实：公告明示新品尚在客户技术对接与订单沟通、未形成销售收入，制程、显存、算力、价格、量产时间一概未披露。
+  status: hold
+  kind: news
+  opportunityNote: 机会假设：国产算力供给若放量，国内推理成本与交付周期有望改善，生态适配服务有活干。风险：无规格无订单前，十万卡只是方案名词；软件生态与集群稳定性才是采购方真正下单的理由。
+  imageUrl: null
+  imageSourceUrl: https://www.ithome.com/1/048/773.htm
+  imageSource: IT之家 2026-12-28 晚间报道摩尔线程自愿性披露公告；未直读公告 PDF 原文。续报：12-24 已收录 S6000/庐山预告
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 小鹏把图灵芯片摆上货架，先卖给重载物流
+  url: https://www.xiaopeng.com/news/company_news/5635.html
+  source: 小鹏集团官网 2026-12-28 官方稿，已直读；750 TOPS 等参数为小鹏自报
+  radar: 中国 AI 公司 / 芯片
+  topic: 极睿智芯对外商业化与三方合作
+  discoveredAt: '2026-12-29'
+  origin: radar
+  note: 事实：小鹏 12-28 官宣芯片对外商业化主体极睿智芯，与斯年智驾、均联智行签三方框架协议，联合开发高算力域控制器与 L4 级重载物理 AI 方案，先攻干线物流与封闭作业场景；图灵 AI 芯片单颗有效算力 750 TOPS、端侧可跑最高 300 亿参数模型，均为小鹏自报，此前已量产上车并供大众。判断：车企自研芯片从成本中心转成对外生意，端侧大模型推理是它选的货架。反例/未核实：框架协议未披露量产时间、采购规模与首批项目，重载工况可靠性待运营数据检验。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：港口、干线等封闭重载场景算力国产化需求明确，芯片加域控加场景方的三方分工可复制到其他装备。风险：框架协议离收入尚远，车规可靠性、散热与全生命周期成本决定能否批量交付。
+  imageUrl: null
+  imageSourceUrl: https://www.xiaopeng.com/news/company_news/5635.html
+  imageSource: 小鹏集团官网 2026-12-28 官方稿，已直读；750 TOPS 等参数为小鹏自报
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 新加坡正式起诉 Megaspeed，576 台英伟达服务器成刑案
+  url: https://www.thehindu.com/sci-tech/technology/megaspeed-charged-by-singapore-prosecutors-in-case-linked-to-nvidia/article71864125.ece
+  source: Reuters 2026-12-28 报道经 The Hindu 转载，含检方指控书与新加坡警方声明；未直读指控书原文
+  radar: AI 业界 / 芯片管制执法
+  topic: Megaspeed 被新加坡刑事起诉
+  discoveredAt: '2026-12-29'
+  origin: radar
+  note: 事实：新加坡检方 12-28 以两项处理严重犯罪收益罪名起诉云计算公司 Megaspeed，指其 2024 年 1 至 5 月与 Aperia International 合谋转移 512 台 Dell 与 64 台华硕 H800 服务器至 Superphi，总值约 1.618 亿美元；警方称本案已起诉 5 人 7 公司，案件押后至 2027 年 2 月 22 日。判断：芯片转运执法从美国出口管制扩散到中转地本土刑法，灰色通道的法律成本陡增。反例/未核实：指控属犯罪收益处理而非直接违反出口管制，尚未定罪，最终流向与各方责任待审。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：算力采购的尽调、溯源与合规审计会成为云服务商与买家的刚需。风险：执法趋严可能误伤正常二手与租赁市场，合规成本最终转嫁到算力价格。
+  imageUrl: null
+  imageSourceUrl: https://www.thehindu.com/sci-tech/technology/megaspeed-charged-by-singapore-prosecutors-in-case-linked-to-nvidia/article71864125.ece
+  imageSource: Reuters 2026-12-28 报道经 The Hindu 转载，含检方指控书与新加坡警方声明；未直读指控书原文
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: AgentiSH 把 4B 模型塞进 iPhone，本地跑出约 24 tokens/s 还能开 Linux 终端
+  url: https://ai.info/news/agentish-local-model-linux-shell-iphone
+  source: Show HN 发现入口，2026-12-28 发布；已追溯 GitHub 仓库 alex0com/AgentiSH 的 README 核实，未安装实测
+  radar: 开源
+  topic: 端侧 Agent / iOS 本地模型
+  discoveredAt: '2026-12-29'
+  origin: radar
+  note: 事实：Alex Birkovsky 的 AgentiSH 用 MLX 在 iPhone/iPad 本地跑 Qwen3.5、Gemma 4 等开放权重模型，内置 iSH 模拟的 Alpine Linux，Agent 可装包、写代码、跑命令，执行前需用户批准；作者自报 iPhone 17 Pro Max 上 Qwen3.5 4B 约 24 tokens/s，GPLv3，TestFlight 阶段，要求 iOS/iPadOS 27、至少 8GB 内存。判断：手机从聊天终端变成可离线干活的小电脑，能力拐点在「模型+shell」同机。反例/未核实：iSH 是 32 位 x86 模拟、无 JIT，速度与兼容性未实测，小模型可靠性存疑。
+  status: candidate
+  kind: capability
+  opportunityNote: 中国落地假设：离线、隐私敏感的移动巡检/野外作业助手可借此形态，微信只做通知入口。风险：iOS 27 与 TestFlight 分发、国内模型下载与上架审核、GPLv3 传染性。
+  imageUrl: null
+  imageSourceUrl: https://ai.info/news/agentish-local-model-linux-shell-iphone
+  imageSource: Show HN 发现入口，2026-12-28 发布；已追溯 GitHub 仓库 alex0com/AgentiSH 的 README 核实，未安装实测
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Agent WeChat 一天涨 1,183 星，Rust 直连微信协议给 Agent 开 CLI 和 API
+  url: https://github.com/thisnick/agent-wechat
+  source: GitHub Trending 2026-12-28（当日 +1,183 星、总计 3,068 星）；已核 GitHub 仓库 README 与许可证，未登录实测
+  radar: 开源
+  topic: 微信客户端 / Agent 基础设施
+  discoveredAt: '2026-12-29'
+  origin: radar
+  note: 事实：thisnick 的 Agent WeChat 以纯 Rust 实现官方 Linux 微信协议，不跑官方客户端、不用 RPA 点击或内存钩子，同一守护进程供桌面端、wx CLI、HTTP/WebSocket API 与 OpenClaw 插件使用，MIT 许可证，wechat-protocol crate 可编译到 wasm32 嵌入 Node。判断：微信第一次有了可编程的开源入口，群机器人与个人 Agent 的成本陡降。反例/未核实：协议为逆向实现、无腾讯背书，贴纸发送等功能有限，封号风险未量化。
+  status: candidate
+  kind: capability
+  opportunityNote: 中国落地假设：这本身就是中国场景，小团队可做合规的客服/社群运营助手，支付走微信生态。风险：违反微信服务条款的账号限制、协议随时被改、个人信息保护合规，商用前须用小号隔离。
+  imageUrl: null
+  imageSourceUrl: https://github.com/thisnick/agent-wechat
+  imageSource: GitHub Trending 2026-12-28（当日 +1,183 星、总计 3,068 星）；已核 GitHub 仓库 README 与许可证，未登录实测
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: CAE Pocket 0.8.0 让安卓手机离线跑有限元，本机上限 1,750 个节点
+  url: https://www.v2ex.com/t/1268280
+  source: V2EX 作者 AmanoTooko 原帖 2026-12-28 18:47（Asia/Shanghai）；已核原帖与版本说明，GitHub 源码 https://github.com/Amano-Tooko/cae-lanes，未安装实测
+  radar: 独立开发
+  topic: 工程仿真 / 移动 CAE
+  discoveredAt: '2026-12-29'
+  origin: radar
+  note: 事实：开源工具 CAE Pocket 可在 Android 上建模、划网格、做静力分析看应力云图，本机用 WebAssembly 离线求解二维平面应力与小型三维线弹性，三维上限 1,750 节点；大模型提交自配工作站用 CalculiX 求解，支持几何非线性，网页版可试算。作者自报与 Abaqus 对照反力差 0.52%、峰值应力差 39.49%。判断：专业仿真被拆成「手机入口+自有算力」，小厂工程师现场估算有了新形态。反例/未核实：峰值应力未验收敛、无实物拉伸试验，Beta 版真机兼容性未证。
+  status: candidate
+  kind: product
+  opportunityNote: 中国落地假设：面向中小制造厂的现场估算工具，微信小程序做试算入口、按次付费云求解。风险：工程结论的责任边界、求解精度背书、STEP 等格式与工作站运维成本。
+  imageUrl: null
+  imageSourceUrl: https://www.v2ex.com/t/1268280
+  imageSource: V2EX 作者 AmanoTooko 原帖 2026-12-28 18:47（Asia/Shanghai）；已核原帖与版本说明，GitHub 源码 https://github.com/Amano-Tooko/cae-lanes，未安装实测
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: ZigZag 免费开源做刺绣打版，顶掉每月 12.99 美元订阅和 1,199 美元软件
+  url: https://github.com/simpsoka/zigzag
+  source: Product Hunt 2026-12-28 上榜；已核 GitHub 仓库（Apache-2.0、Rust）与官网对比页，未连接刺绣机实测
+  radar: 全球产品
+  topic: 消费硬件软件 / MCP 创作工具
+  discoveredAt: '2026-12-29'
+  origin: radar
+  note: 事实：ZigZag 是免费开源的机绣编辑器，桌面/平板/Web 可用，SVG 导入、11 种针法、导出 PES/DST，内置 AI 助手与 MCP 让 Agent 直接在画布上打版，还有把 13 美元 ESP32 板变成 Wi-Fi U 盘的硬件方案。官网对比：厂商订阅 12.99 美元/月，Hatch Digitizer 1,199 美元；已有商业绣花店用 Claude+MCP 打版。判断：硬件厂商靠订阅锁工具的模式，被一个开源项目加 Agent 撬开。反例/未核实：版本仍在 0.1.x，Wi-Fi 发送未在真机验证，成熟度不及 Hatch。
+  status: candidate
+  kind: product
+  opportunityNote: 中国落地假设：国内家用绣花机与小作坊可做中文打版服务+耗材电商，微信群分发。风险：机型协议适配长尾、打版质量口碑、免费开源如何收费未明。
+  imageUrl: null
+  imageSourceUrl: https://github.com/simpsoka/zigzag
+  imageSource: Product Hunt 2026-12-28 上榜；已核 GitHub 仓库（Apache-2.0、Rust）与官网对比页，未连接刺绣机实测
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: visiongrep 用约 375MB 本地 CLIP 按一句话搜图，免费 MIT 给 Agent 当 grep 用
+  url: https://github.com/udayj/visiongrep
+  source: Product Hunt 2026-12-28 榜单；已核 GitHub 仓库 README，未安装实测
+  radar: 开源
+  topic: 开发工具 / 本地多模态检索
+  discoveredAt: '2026-12-29'
+  origin: radar
+  note: 事实：Uday 开发的 Rust 命令行工具，用文字描述、参考图或两者在本地文件夹里找图，CLIP 模型约 375MB 下载一次后离线运行，无上传、无 API key，输出排序路径、JSON 或最多 36 张编号联系表供多模态 Agent 一次看完，MIT 许可证，预编译支持 Apple Silicon 与 Linux。判断：给编码 Agent 补上「搜图」这块短板，省掉逐张开图烧上下文。反例/未核实：暂无 Windows 与 Intel Mac 预编译，检索精度无公开基准，仓库星数尚小。
+  status: candidate
+  kind: capability
+  opportunityNote: 中国落地假设：电商素材库、设计资产管理的本地检索可直接套用，数据不出境是卖点。风险：中文描述检索效果未验、模型下载在国内的可用性。
+  imageUrl: null
+  imageSourceUrl: https://github.com/udayj/visiongrep
+  imageSource: Product Hunt 2026-12-28 榜单；已核 GitHub 仓库 README，未安装实测
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Perklings 0.8.2 给每个编码 Agent 配一只桌面宠物，去广告一次性 4.99 美元
+  url: https://shop.yevgeniyneverov.com/perklings/
+  source: Product Hunt 2026-12-28；已核作者官网商店页的版本与定价，未安装实测
+  radar: 独立开发
+  topic: Agent 状态监控 / 桌面宠物
+  discoveredAt: '2026-12-29'
+  origin: radar
+  note: 事实：Perklings 为 Claude Code、Codex、Cursor 等每个 Agent 在桌面放一只像素宠物，显示思考/干活/等批准/完成/报错，点击跳回对应应用，额度不足时宠物变瘦；支持 Windows、macOS、Linux，含中文界面。免费版约每 30 分钟在休息的宠物上出一条标注广告，去广告 4.99 美元一次性、全套皮肤 9.99 美元。判断：多 Agent 并行后「谁在等我」成了真问题，宠物是低打扰的状态层。反例/未核实：Windows 安装包未签名、Mac 版未过 Apple 签名且只在云 Mac 测过，无用户量数据。
+  status: candidate
+  kind: product
+  opportunityNote: 中国落地假设：国内多 Agent 开发者可做同类状态层，微信/飞书推送等批准提醒，按皮肤与去广告收费。风险：各 Agent 接口变动、未签名分发信任、付费意愿未验证。
+  imageUrl: null
+  imageSourceUrl: https://shop.yevgeniyneverov.com/perklings/
+  imageSource: Product Hunt 2026-12-28；已核作者官网商店页的版本与定价，未安装实测
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Conjuro 按项目收费每 4 周 15 美元，把客户电话里的承诺一路追到发票
+  url: https://www.producthunt.com/products/conjuro
+  source: Product Hunt 2026-12-28 更新上榜（产品 12-05 首发）；已核 PH 页与发布稿定价，未注册实测
+  radar: 全球产品
+  topic: 服务业工作台 / 会议到开票
+  discoveredAt: '2026-12-29'
+  origin: radar
+  note: 事实：父子团队 Ratio.dev 的 Conjuro 录制转写客户通话，把批准的承诺变任务、跟踪工时、生成 Stripe 发票，Project Wizard 主动巡查延期与漏开票，Claude/Codex 可经 MCP 进入且每步需批准。定价按活跃项目：首个免费，之后每项目每 4 周 15 美元起、量大降至 9 美元，团队与客户不限人数，AI/转写另走预付额度。判断：AI 会议工具从「写纪要」走到「收钱」，按项目计价避开席位税。反例/未核实：CRM 邮件、电子签、预约等仍是 Coming Soon，无收入与留存数据。
+  status: candidate
+  kind: product
+  opportunityNote: 中国落地假设：面向设计/咨询小工作室，通话纪要接微信通知、发票接国内开票与收款。风险：通话录音合规、Stripe 不适用国内、发票税务规则差异大。
+  imageUrl: null
+  imageSourceUrl: https://www.producthunt.com/products/conjuro
+  imageSource: Product Hunt 2026-12-28 更新上榜（产品 12-05 首发）；已核 PH 页与发布稿定价，未注册实测
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: NotClass 白板家教每月收 150 美元，卖点是 AI 憋着不给答案
+  url: https://icreat.ai/ai-news/items/ihbbkbsjtctdi8enna83tspoj
+  source: Product Hunt / Hacker News 2026-12-28；已追溯官网 notclass.com 的定价文本核实，未付费实测
+  radar: 独立开发
+  topic: AI 教育 / 苏格拉底式辅导
+  discoveredAt: '2026-12-29'
+  origin: radar
+  note: 事实：教育者 Marius Manolachi 的 NotClass 是共享白板上的 AI 家教，边讲边画、一次给一步、学生没想通前不揭晓答案；自报教过 10 万人、参与 OECD Education 2040。定价 150 美元/月、预付 6 个月为 100 美元/月，免费试用免绑卡，7 天退款，真人教练档 400 美元/月即将推出；官网以真人家教 80–150 美元/小时对标。判断：定价锚点从聊天订阅挪到私教课时，是教育 AI 的一次大胆实验。反例/未核实：付费用户与学习效果均无数据，150 美元可能只筛出极少数自学者。
+  status: hold
+  kind: product
+  opportunityNote: 中国落地假设：考研/竞赛自学人群愿为「不给答案的陪练」付费，微信社群+小程序白板分发。风险：国内价格敏感、教育内容合规、前沿模型与实时语音成本压毛利。hold 理由：定价与教学主张已核，但无任何付费/效果证据，等首批用户数据。
+  imageUrl: null
+  imageSourceUrl: https://icreat.ai/ai-news/items/ihbbkbsjtctdi8enna83tspoj
+  imageSource: Product Hunt / Hacker News 2026-12-28；已追溯官网 notclass.com 的定价文本核实，未付费实测
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Grind 免费管 200 条 beat，每月发 10 次，Pro 付满 12 个月就归你
+  url: https://grindapp.io/pricing/
+  source: Product Hunt 2026-12-28 上榜；已核官网定价页，未安装实测
+  radar: 独立开发
+  topic: 音乐制作人工具 / macOS
+  discoveredAt: '2026-12-29'
+  origin: radar
+  note: 事实：Lucas 与 Atake 的 Grind 是 macOS 上的 beat/loop 管理应用，按标签、BPM、调性搜库，用自己的 Gmail 或 iMessage 发包并看谁打开了邮件，文件留在本地文件夹。免费版管最新 200 条、每月发 10 次、200 个联系人；Pro 不限量并加 Kit Builder，一次付清或月付满 12 个月后永久拥有，30 天退款，附赠 Discord Club（之后 4.99 美元/月）。判断：「租满一年变买断」对订阅疲劳的创作者很有杀伤力。反例/未核实：官网未在抓取文本中露出 Pro 具体金额，用户量仅有「格莱美提名制作人在用」的自报。
+  status: candidate
+  kind: product
+  opportunityNote: 中国落地假设：国内 beat 制作人同样缺发包与跟进工具，可接微信发送与打开回执，买断制收费。风险：iMessage/Gmail 链路在国内失效、音乐版权与合同功能本地化、Mac 用户基数小。
+  imageUrl: null
+  imageSourceUrl: https://grindapp.io/pricing/
+  imageSource: Product Hunt 2026-12-28 上榜；已核官网定价页，未安装实测
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 相模原的绞索落下，19 个名字仍没有公开
+  url: https://english.kyodonews.net/articles/-/95747
+  source: 共同社 2026-12-28 20:19 JST；NHK、日本法务省记者会同日互证，核实程度高
+  radar: 人的现场 / 鬼集
+  topic: 日本死刑、残障照护、优生暴力
+  discoveredAt: '2026-12-29'
+  origin: radar
+  note: 事实：日本 12 月 28 日在东京拘留所绞死植松圣（36 岁），他 2016 年在相模原津久井山百合园刺死 19 名智力残障住户、伤 26 人，2020 年死刑定谳；同日广岛另执行一人，日本死刑犯余 97 人。判断：为什么是这周——十年后行刑落地，但受害者姓名依家属意愿至今只公开一人，凶手的名字反而人人记得，这个不对称正是可写的现场。反例/未核实：日本律师联合会同日强烈抗议，死刑存废争议未随执行结束。
+  status: candidate
+  kind: news
+  opportunityNote: 编辑价值在「谁被记住、谁被隐去」，慎用凶手自述。
+  imageUrl: null
+  imageSourceUrl: https://english.kyodonews.net/articles/-/95747
+  imageSource: 共同社 2026-12-28 20:19 JST；NHK、日本法务省记者会同日互证，核实程度高
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 首尔金牌摔跤手在家中猝逝，亚美尼亚摔跤失去它的教练
+  url: https://armenpress.am/en/article/1269482/amp
+  source: 亚美尼亚国家通讯社 Armenpress 2026-12-28 19:31（埃里温时间），引亚美尼亚摔跤联合会公告；公共广播电台同日互证
+  radar: 人物
+  topic: Levon Julfalakyan、奥运冠军、苏联—亚美尼亚体育传承
+  discoveredAt: '2026-12-29'
+  origin: radar
+  note: 事实：Levon Julfalakyan 12 月 28 日在埃里温家中突然逝世，62 岁；他 1986 年同夺欧锦赛、世锦赛 68 公斤级金牌，1988 年首尔奥运代表苏联夺冠，决赛 9 比 3 胜韩国金成文，后任独立后亚美尼亚国家队主教练约二十年，带队拿下 6 枚奥运奖牌。判断：为什么是这个人、为什么是这一周——他一人串起苏联体育机器与小国独立后靠一个项目立身的两种命运，本周猝逝使这条线突然断在教练席上。反例/未核实：死因未公布，葬礼安排未定。
+  status: candidate
+  kind: news
+  opportunityNote: 人物扫描 W53：奥运冠军猝逝，本周开局最重的人物事件之一。
+  imageUrl: null
+  imageSourceUrl: https://armenpress.am/en/article/1269482/amp
+  imageSource: 亚美尼亚国家通讯社 Armenpress 2026-12-28 19:31（埃里温时间），引亚美尼亚摔跤联合会公告；公共广播电台同日互证
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 旧金山地下影院的周六夜，散场了
+  url: https://gizmodo.com/underground-filmmaking-pioneer-craig-baldwin-has-died-2000857481
+  source: Gizmodo 2026-12-28 报道；Variety、Hollywood Reporter 同日讣告互证，引其 Facebook 页 12 月 27 日声明
+  radar: 人物
+  topic: Craig Baldwin、拼贴电影、Other Cinema
+  discoveredAt: '2026-12-29'
+  origin: radar
+  note: 事实：实验电影人 Craig Baldwin 12 月 27 日在旧金山因喉癌逝世，74 岁；他用捡来的废弃影像拼贴成《Tribulation 99》等「恶作剧纪录片」，1987 年起在 Mission 区 ATA 画廊主持 Other Cinema 周六放映近四十年，2026 年 2 月刚进入第 40 季，2003 年创办发行机构 Other Cinema Digital。判断：为什么是这一周——死讯 28 日才传开，正值其放映季四十周年，地下文化的「守夜人」式人物离场，问题随之而来：谁来继续放那些别处看不到的片子。反例/未核实：纪念活动细节未公布。
+  status: candidate
+  kind: news
+  opportunityNote: 与 AI 生成影像时代对照——拼贴、挪用、版权，恰是今天的议题。
+  imageUrl: null
+  imageSourceUrl: https://gizmodo.com/underground-filmmaking-pioneer-craig-baldwin-has-died-2000857481
+  imageSource: Gizmodo 2026-12-28 报道；Variety、Hollywood Reporter 同日讣告互证，引其 Facebook 页 12 月 27 日声明
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 把混音台的秘密免费讲给全世界的人，走了
+  url: https://happymag.tv/dave-pensado-passed-away/
+  source: Happy Mag 2026-12-28 22:41 UTC，称家属当日确认；Gearspace 等同行社区同日悼念，但未见家属或官方讣告原文
+  radar: 人物
+  topic: Dave Pensado、混音工程、Pensado's Place
+  discoveredAt: '2026-12-29'
+  origin: radar
+  note: 事实：格莱美奖混音工程师 Dave Pensado 死讯 12 月 28 日传开，享年约 79 岁；他为 Mary J. Blige《Growing Pains》混音获最佳当代 R&B 专辑奖，与 Herb Trawick 创办网络节目 Pensado's Place，把录音棚行话免费教给一代年轻工程师；2025 年 10 月家属披露他患阿尔茨海默病并为照护费用求助，Trawick 已于 2026 年 2 月先逝。判断：为什么是这一周——师徒二人同年相继离世，一个靠分享吃饭的行业纪念的恰是「不藏私」。反例/未核实：确切逝世日期、地点、死因均未见官方确认，须等家属讣告。
+  status: hold
+  kind: news
+  opportunityNote: 知识开放传播的人物样本，核实后再用。hold 理由：单源确认口径不一，官方讣告未出。
+  imageUrl: null
+  imageSourceUrl: https://happymag.tv/dave-pensado-passed-away/
+  imageSource: Happy Mag 2026-12-28 22:41 UTC，称家属当日确认；Gearspace 等同行社区同日悼念，但未见家属或官方讣告原文
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 四百年前卖去日本的茶碗，回到烧它的窑边
+  url: https://dailyhreum.com/en/article/c209753da9
+  source: dailyHREUM 2026-12-28 报道庆尚南道当日发布；Seoul Next Door 引韩联社同日开幕消息互证
+  radar: 历史制度 / 设计文化
+  topic: 梁山法基里窑、朝鲜茶碗、韩日陶瓷交流
+  discoveredAt: '2026-12-29'
+  origin: radar
+  note: 事实：梁山市立博物馆「2026 法基里窑名品展」12 月 28 日开幕，展至 2027 年 1 月 6 日，共 34 件：12 件法基里窑烧制、现藏日本的朝鲜后期白瓷，7 件韩国陶艺家作品，15 件日本陶艺家作品，包括沈寿官十五代、中里太郎右卫门十四代等朝鲜陶工后裔世家，约 200 人出席开幕。判断：为什么是这周——法基里窑 1963 年即列韩国第 100 号史迹，当年为对日贸易烧碗，碗在日本被当茶道名器、在故乡却无存，如今借展回到窑址附近，殖民与贸易的账在一只碗上相遇。反例/未核实：闭展日有 1 月 5 日、6 日两说，须以博物馆为准。
+  status: candidate
+  kind: news
+  opportunityNote: 器物回乡叙事的好样本，胜过空谈文化交流。
+  imageUrl: null
+  imageSourceUrl: https://dailyhreum.com/en/article/c209753da9
+  imageSource: dailyHREUM 2026-12-28 报道庆尚南道当日发布；Seoul Next Door 引韩联社同日开幕消息互证
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 韦伯在垂死恒星的烟里，闻到一类碳分子的气味
+  url: https://phys.org/news/2026-12-infrared-class-carbon-based-molecules.html
+  source: Phys.org 转 Chapman 大学 2026-12-28 发布；论文分载《Nature Communications》与《Astronomy & Astrophysics Letters》，DOI 已给出
+  radar: 科学
+  topic: JWST、CN-PAH、星际化学
+  discoveredAt: '2026-12-29'
+  origin: radar
+  note: 事实：Chapman 大学 Vincent Esposito 团队 12 月 28 日宣布，借韦伯望远镜在行星状星云 NGC 7027（甲虫星云）中得到氰基取代多环芳烃 CN-PAH 的首个「可信」红外探测信号；此前这类分子只在寒冷分子云中靠射电手段找到，团队先在荷兰实验室测准其红外指纹、与近亲氘代 PAH 区分，再与韦伯光谱比对。判断：为什么是这周——两篇姊妹论文与发布同日落地，恒星死亡抛出的碳烟里若真有含氮复杂分子，行星原料的清单要改一行。反例/未核实：作者自称 plausible，属光谱匹配推断，未直接分离分子，确认尚待后续观测。
+  status: candidate
+  kind: news
+  opportunityNote: 写时保留「可信」二字，科学的克制本身好看。
+  imageUrl: null
+  imageSourceUrl: https://phys.org/news/2026-12-infrared-class-carbon-based-molecules.html
+  imageSource: Phys.org 转 Chapman 大学 2026-12-28 发布；论文分载《Nature Communications》与《Astronomy & Astrophysics Letters》，DOI 已给出
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 学生还在发上课视频，县里先发了通报
+  url: https://www.jiemian.com/article/15497391.html
+  source: 界面新闻快讯 2026-12-28 引吴堡县联合调查组通报；红星新闻、中国新闻周刊同日采访互证
+  radar: 人的现场
+  topic: 吴堡中学教师坠亡、家校纠纷、基层教育
+  discoveredAt: '2026-12-29'
+  origin: radar
+  note: 事实：陕西榆林吴堡县 12 月 28 日通报，吴堡某中学 34 岁教师宋某某 12 月 24 日 9 时 50 分在自家九楼坠楼，送医不治，已排除刑事案件，县里成立联合调查组；他 2015 年入职教高中物理兼班主任，多次获评先进教育工作者，学生连日发视频悼念。判断：为什么是这周——通报在 28 日把事件推入公共视野，家属称事前有插班生缺课引发的家长追责与教育局谈话，真相未明之前，一位口碑很好的班主任何以走到这一步，是县城教育的现场切片。反例/未核实：家属说法未经调查证实，死因与责任认定须等调查结果，严禁用推测补白。
+  status: hold
+  kind: news
+  opportunityNote: 只可作线索跟踪，结论出来前不写定性文字。hold 理由：调查未结，关键情节单方说法。
+  imageUrl: null
+  imageSourceUrl: https://www.jiemian.com/article/15497391.html
+  imageSource: 界面新闻快讯 2026-12-28 引吴堡县联合调查组通报；红星新闻、中国新闻周刊同日采访互证
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 「悟空」在天上守了十年，没等到那颗三分之二电荷的粒子
+  url: https://www.cas.cn/cm/202612/t20261228_5127487.shtml
+  source: 中国科学院网站转载《科技日报》2026-12-28 报道；中国科大 12 月 25 日已发布、论文载《Physical Review Letters》，原始公布早于 28 日
+  radar: 科学 / 鬼集
+  topic: DAMPE 悟空号、分数电荷粒子、暗物质
+  discoveredAt: '2026-12-29'
+  origin: radar
+  note: 事实：常进院士领衔的「悟空」号团队用十年在轨、近 200 亿个高能粒子事例，首次在原初宇宙线中系统搜寻质量 0.2–1 MeV/c²、电荷 2/3e 的轻质量分数电荷粒子，信号区内候选事例为零，给出 90% 置信水平下该质量段迄今最严的通量上限。判断：为什么值得多看一眼——自然界已测到的自由粒子电荷全是整数倍，若分数电荷粒子存在，物质清单要重写；「没找到」在这里是硬结果，它把藏身范围又切掉一块。反例/未核实：只约束 2/3e 且类电子假设的粒子，其他电荷与相互作用形式不在此列；且公布在 25 日，28 日为报纸跟进。
+  status: hold
+  kind: news
+  opportunityNote: 鬼集气质足——寻找一种可能不存在的东西，并认真报告它的缺席。hold 理由：原始发布 12 月 25 日，非 28 日首发，防与往日条目重复。
+  imageUrl: null
+  imageSourceUrl: https://www.cas.cn/cm/202612/t20261228_5127487.shtml
+  imageSource: 中国科学院网站转载《科技日报》2026-12-28 报道；中国科大 12 月 25 日已发布、论文载《Physical Review Letters》，原始公布早于 28 日
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
