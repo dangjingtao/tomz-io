@@ -81,6 +81,7 @@
     "/weekly/014/the-sky-already-photographed": "22bb0a8da56dda166d8d5c712835969d95850c8a2ba8ce5ed3eebc47ca989002",
     "/weekly/014/when-readers-stop-coming": "eedc1a7df5b27f77b72838150811d0c84e448557b5b93a796e6aef5008152bd5",
     "/weekly/014/when-research-gets-faster": "097d7c0a9e03f62cb534350b203e784aec80ebed2cb6da0dd56ac28237494616",
+    "/weekly/016/another-try": "f1a71cd5f2c894e35296e02d6321573d0eb56054a96a12263f5427f103bacbc0",
     "/works/yuguang-vol-1": "07740ab336ddb417fbda5c38ba507a88a50c868441ffaea7433560080e241e2a"
   },
   "relations": [
@@ -682,6 +683,17 @@
       "kind": "inference",
       "title": "当天演示时，协议兼容的替身能撑住判断吗？",
       "reason": "当需求下午就要演示，用兼容客户端接口的 SQLite 替身换掉后台，能让界面先跑通；但 Qdrant 缺 HNSW、Nacos 缺 gRPC，提醒人别把演示通过误当成生产能力。"
+    },
+    {
+      "id": "handoff-time",
+      "theme": "时间",
+      "from": "/weekly/016/another-try",
+      "to": "/blogs/shared-thinking/macro-agent-loop-beyond-copy-paste",
+      "source": "Tomz 把这段话捎过去。那边干完，有时他还得把结果捎回来。",
+      "target": "那么真正负责“组织”的人，还是用户。",
+      "kind": "inference",
+      "title": "省下的模型额度，谁来支付交接时间？",
+      "reason": "十二月的稿件写模型额度不足时，人要在两个编码助手之间搬运交接词和测试结果。八月的文章已经指出，靠人复制粘贴连接智能体，组织工作仍落在用户身上。对读两篇，省下的推理费用并不等于省下了全部工作成本；还要看交接是否占用人的时间。"
     }
   ]
 }
