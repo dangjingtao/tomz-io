@@ -82,6 +82,8 @@
     "/weekly/014/when-readers-stop-coming": "eedc1a7df5b27f77b72838150811d0c84e448557b5b93a796e6aef5008152bd5",
     "/weekly/014/when-research-gets-faster": "097d7c0a9e03f62cb534350b203e784aec80ebed2cb6da0dd56ac28237494616",
     "/weekly/016/another-try": "f1a71cd5f2c894e35296e02d6321573d0eb56054a96a12263f5427f103bacbc0",
+    "/weekly/016/four-licences": "2f77e5edfbc9be4d33238c58af44ba22453541feb3f5be52fd06b4847cf90462",
+    "/weekly/016/twenty-two": "53564d4641535e85777438a15f6dbfae0057f966764d065f6d94ad388af78ee8",
     "/works/yuguang-vol-1": "07740ab336ddb417fbda5c38ba507a88a50c868441ffaea7433560080e241e2a"
   },
   "relations": [
@@ -694,6 +696,17 @@
       "kind": "inference",
       "title": "省下的模型额度，谁来支付交接时间？",
       "reason": "十二月的稿件写模型额度不足时，人要在两个编码助手之间搬运交接词和测试结果。八月的文章已经指出，靠人复制粘贴连接智能体，组织工作仍落在用户身上。对读两篇，省下的推理费用并不等于省下了全部工作成本；还要看交接是否占用人的时间。"
+    },
+    {
+      "id": "buyer-not-user",
+      "theme": "创造",
+      "from": "/weekly/016/four-licences",
+      "to": "/weekly/016/twenty-two",
+      "source": "连 jbirch 有没有花过那 29 美元，我都不知道。",
+      "target": "这家上市公司内部，知行的采购从来没有立过项。",
+      "kind": "inference",
+      "title": "认真试用的人，就是买单的人吗？",
+      "reason": "七张截图说明有人认真试过，却不能确认他为何找来、是否付费；二十二名试用者也不能代替采购立项。个人产品要问最初想解决什么，团队产品还要问谁能发起采购、怎样才能启动。"
     }
   ]
 }
