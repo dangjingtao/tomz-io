@@ -1,0 +1,384 @@
+- title: Google 承认 Gemini 代码被偷，圣诞假期成了攻击窗口
+  url: https://www.reuters.com/technology/google-says-attacker-stole-code-two-gemini-ai-models-testing-environment-breach-2026-12-29/
+  source: Reuters 2026-12-29 报道，已核实标题、日期与导语，付费墙后全文未直读，细节以导语及 NPDev 12-29 汇总交叉核对
+  radar: AI 业界
+  topic: 模型安全 / 工业间谍
+  discoveredAt: '2026-12-30'
+  origin: radar
+  note: 事实：Google 12-29 表示，攻击者在圣诞假期侵入托管 Gemini 模型的独立云测试环境，复制了两款已广泛可用模型 Gemini 4 Hydrogen 与 Gemini 4 Carbon 的代码；NPDev 汇总称入侵在 12-24 至 12-25、使用了员工凭据，此细节未在 Reuters 导语中直读核实。判断：被偷的是已发布模型的代码，杀伤力小于未发布权重外泄；真正刺眼的是测试环境与生产同等敏感、假期值守薄弱。反例/未核实：攻击者身份、代码完整程度、是否含权重或训练数据均未披露；「独立环境」为 Google 自述，未经第三方审计。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：中国团队做模型资产分级、测试环境隔离与假期值守审计有真实需求。风险：客户预算仍优先投向能力而非内控，销售周期长。
+  imageUrl: null
+  imageSourceUrl: https://www.reuters.com/technology/google-says-attacker-stole-code-two-gemini-ai-models-testing-environment-breach-2026-12-29/
+  imageSource: Reuters 2026-12-29 报道，已核实标题、日期与导语，付费墙后全文未直读，细节以导语及 NPDev 12-29 汇总交叉核对
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Anthropic 承认手机端也埋了设备检查，桌面端只是先被发现的那个
+  url: https://www.notebookcheck.net/Claude-for-iOS-and-Android-also-contained-device-check-code-Anthropic-admits.1490877.0.html
+  source: Notebookcheck 2026-12-29 报道，已直读全文；Anthropic 官方支持页未直读原文，官方说法经 Notebookcheck、MacRumors、Morningstar 三家转述一致
+  radar: AI 业界 / 平台政策
+  topic: 隐私 / 账号风控
+  discoveredAt: '2026-12-30'
+  origin: radar
+  note: 事实：Anthropic 12-29 承认 Claude iOS/Android 应用也含类似设备检查代码，现已关闭、数据删除中，代码待后续版本移除。桌面端 Umber Finch 测试 12-15 至 12-27 运行，覆盖不到 10% 的 Free/Pro/Max/Ultra 账号（厂商自报），收集哈希后的机器 ID、硬件序列号、TPM 公钥及硬件、VPN、时区等信息；公司称未读聊天与文档，并承认代码「比测试所需更宽」。判断：打假账号、堵转售是真问题，加密模块静默上线是真失误；以安全为招牌的公司，透明度翻车比功能翻车更伤。反例/未核实：手机端测试运行时间、覆盖人数、采集字段、是否导致封号，官方均未说明。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：国内 AI 应用做设备指纹风控时，合规告知与最小采集可成为差异化卖点。风险：转售灰产同样会利用公开的检测逻辑绕行。
+  imageUrl: null
+  imageSourceUrl: https://www.notebookcheck.net/Claude-for-iOS-and-Android-also-contained-device-check-code-Anthropic-admits.1490877.0.html
+  imageSource: Notebookcheck 2026-12-29 报道，已直读全文；Anthropic 官方支持页未直读原文，官方说法经 Notebookcheck、MacRumors、Morningstar 三家转述一致
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 【续报】摩尔线程把 S6000 规格摆上桌，算力三倍，十万卡集群写进方案
+  url: https://cj.sina.com.cn/articles/view/1227999877/4931ca8500101xyut
+  source: 新浪财经 2026-12-29 刊载摩尔线程 MDC 2026 大会稿，已直读全文；公司发布稿转述，性能数字为厂商自报，未见第三方复测。续报：12-24 与 12-29 已收录拟发布
+  radar: 中国 AI 公司 / 硬件
+  topic: 国产 GPU / 智算集群
+  discoveredAt: '2026-12-30'
+  origin: radar
+  note: 事实：12-29 MDC 2026 正式发布 MTT S6000（原生 FP4 至 FP64，AI 算力为 S5000 的 3 倍、显存带宽 2.7 倍、容量 1.8 倍，厂商自报）、16 卡服务器 SGX6000H（2.3TB 显存，整机训练性能自报为上代 5 倍）、256 卡超节点 C256、夸娥十万卡集群方案（自报 240 EFLOPS、稳定性预计 95%+）、推理卡 T1000 与 C32、96GB 显存个人显卡 S180（920 TFLOPS 稠密 AI 算力，自报），并宣布全国产化「庐山工程」与 MUSA 开发者破 100 万（自报）。判断：拟发布条目的实际规格落地，看点从单卡参数转向全链条国产化加十万卡叙事，与出口管制收紧的时间点严丝合缝。反例/未核实：制程、代工厂、显存供应商未披露；对比数字均为厂商口径，对照型号隐去无法复核；量产与交付时间未给出。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：国产算力生态的迁移工具、推理优化与个人智算整机有小团队切口。风险：交付节奏与真实集群稳定性未经公开验证，押注需等客户侧证据。
+  imageUrl: null
+  imageSourceUrl: https://cj.sina.com.cn/articles/view/1227999877/4931ca8500101xyut
+  imageSource: 新浪财经 2026-12-29 刊载摩尔线程 MDC 2026 大会稿，已直读全文；公司发布稿转述，性能数字为厂商自报，未见第三方复测。续报：12-24 与 12-29 已收录拟发布
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 五位 AI 巨头被排进国会听证，2 月 9 日先过一堂政治课
+  url: https://www.businesstimes.com.sg/international/musk-altman-among-ai-bosses-face-us-congress-democrats-seek-regulation
+  source: Business Times 2026-12-30 刊载 Reuters 稿，已直读全文；听证安排为众议院能源与商务委员会候任主席 Pallone 12-29 宣布
+  radar: AI 业界 / 平台政策
+  topic: 美国 AI 监管
+  discoveredAt: '2026-12-30'
+  origin: radar
+  note: 事实：Musk、Altman、Amodei、Pichai、Zuckerberg 将于 2027-02-09 在众议院能源与商务委员会作证；参议院卫生教育劳工委员会候任主席 Sanders 另行邀请五人加 Nadella 就就业与公共健康风险作证。背景是民主党在 11 月中期选举后以收紧 AI 监管为纲领，华盛顿邮报-Ipsos 民调称七成美国人认为 AI 十年内可能触发末日级事件。判断：听证本身不立法，但给 2027 年联邦监管定调；Altman 的联邦机构主张与 Amodei 的强制测试主张将在同一张桌子上被逐条对账。反例/未核实：各公司多未回应；听证议程与是否传唤作证未公布，2 月前政治变量仍多。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：面向出海中国 AI 公司的美国合规咨询、模型评测与事故报告服务需求将随听证升温。风险：联邦立法节奏不确定，提前重投入易踏空。
+  imageUrl: null
+  imageSourceUrl: https://www.businesstimes.com.sg/international/musk-altman-among-ai-bosses-face-us-congress-democrats-seek-regulation
+  imageSource: Business Times 2026-12-30 刊载 Reuters 稿，已直读全文；听证安排为众议院能源与商务委员会候任主席 Pallone 12-29 宣布
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 【续报】MiniMax 让 AI 打自己，打穿了才重建防线
+  url: https://www.scmp.com/tech/tech-trends/article/3379695/minimax-overhauls-cybersecurity-after-ai-systems-repeatedly-breach-its-defences
+  source: SCMP 报道 MiniMax 12-28 微信公众号发文，已直读 SCMP 全文；MiniMax 微信原文未直读，关键引语经 SCMP 与多家转述一致
+  radar: 中国 AI 公司
+  topic: AI 攻防 / 网络安全
+  discoveredAt: '2026-12-30'
+  origin: radar
+  note: 事实：MiniMax 12-28 表示，内部自动化 AI 攻击模拟中渗透速度远超预期，安全团队每天要处理大量深入内网的模拟入侵；公司花两周多重建安全架构、上线 24/7 AI 自检，称入侵概率大幅下降（厂商自报，无具体数字），并把方案做成对外安全服务，主张以自动化对抗自动化、用含俄罗斯方块等复杂交互程序的蜜罐消耗攻击 Agent 算力。判断：一家模型公司公开承认自家防线被 AI 打穿，既是真诚也是产品发布会；攻防不对称被说透了，攻击方全天候自动化，防守方还靠人轮班。反例/未核实：攻击所用模型、模拟次数、成功率、重建前后对比均未公布，改善幅度无法核验。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：金融、支付等高价值目标的 AI 红队与持续自检服务在中国有真实预算。风险：攻防效果难量化，采购易流于合规表演。
+  imageUrl: null
+  imageSourceUrl: https://www.scmp.com/tech/tech-trends/article/3379695/minimax-overhauls-cybersecurity-after-ai-systems-repeatedly-breach-its-defences
+  imageSource: SCMP 报道 MiniMax 12-28 微信公众号发文，已直读 SCMP 全文；MiniMax 微信原文未直读，关键引语经 SCMP 与多家转述一致
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 蚂蚁系 Robbyant 一轮拿 60 亿，具身智能的钱还没冷
+  url: https://technologyembryo.com/ant-group-founded-ai-firm-robbyant-raises-840-million-in-funding-round/
+  source: Reuters 2026-12-29 稿的转载页，已直读全文；金额与投资方为 Robbyant 公司声明口径，Reuters 原站未直读
+  radar: 中国 AI 公司
+  topic: 具身智能 / 融资
+  discoveredAt: '2026-12-30'
+  origin: radar
+  note: 事实：蚂蚁集团创立的 Robbyant（灵波科技）12-29 宣布完成 60 亿元人民币 A 轮融资（Reuters 折合约 8.4 亿美元），20 多家战略与财务投资方参与，未披露估值；资金用于具身原生基础模型与商业化部署。公司 2024 年 12 月成立，自述已建成空间感知、环境交互与灵巧操作全栈能力（厂商自报）。判断：单轮 60 亿放在 A 轮，买的是模型加落地场景的组合拳；蚂蚁的支付与服务场景是它区别于纯机器人创业公司的真筹码。反例/未核实：估值、领投方、收入与订单均未披露；全栈能力无第三方评测或客户证据支撑。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：机器人数据采集、仿真与场景集成服务商将随大额融资扩产。风险：具身模型商业化周期长，融资热度与真实付费之间落差大。
+  imageUrl: null
+  imageSourceUrl: https://technologyembryo.com/ant-group-founded-ai-firm-robbyant-raises-840-million-in-funding-round/
+  imageSource: Reuters 2026-12-29 稿的转载页，已直读全文；金额与投资方为 Robbyant 公司声明口径，Reuters 原站未直读
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: MiniCPM-o 5.5 开源，边听边看边说话，还能顺手调用工具
+  url: https://github.com/OpenBMB/MiniCPM-o
+  source: OpenBMB 官方 GitHub 仓库，已直读 README 全文；2026-12-29 开源，评测数字为厂商自报。续报：12-24 已记权重未放
+  radar: AI 业界 / 开源模型
+  topic: 全双工多模态
+  discoveredAt: '2026-12-30'
+  origin: radar
+  note: 事实：OpenBMB 12-29 开源 MiniCPM-o 5.5，35B-A3B MoE，代码与权重 Apache-2.0；持续处理实时音视频的同时说话、推理、调用工具，支持 vLLM、SGLang-Omni、llama.cpp-omni 及华为昇腾等国产芯片 Day-0 适配。官方自报 Omni-StreamingEval 76.6、FDB v1.5 86.4，并称 LES 2.0 使其可在 M4 iPad 本地实时运行、内存占用降 82% 至 7.58GiB（厂商自报）。判断：全双工加工具调用加宽松许可证，这个组合此前只有闭源 API；小团队能自托管实时语音视频 Agent，能力拐点成立。反例/未核实：SOTA 与端侧实时均为官方口径，无独立复现；BF16 权重约 71.9GB，全精度部署门槛并不低。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：中文实时客服、陪练、导览等场景可用开源权重做私有化部署，避开云端延迟与数据出境。风险：实时音视频工程复杂度高，模型之外的流媒体与打断处理才是交付难点。
+  imageUrl: null
+  imageSourceUrl: https://github.com/OpenBMB/MiniCPM-o
+  imageSource: OpenBMB 官方 GitHub 仓库，已直读 README 全文；2026-12-29 开源，评测数字为厂商自报。续报：12-24 已记权重未放
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 【续报】Kimi Flash API 开闸，输入 2 元一百万，默认档位却最烧钱
+  url: https://technode.com/2026/12/29/moonshot-ai-opens-kimi-k3-2-flash-api-with-output-pricing-of-1-20-per-million-tokens/
+  source: TechNode 2026-12-29 报道，已直读全文；价格引自月之暗面官方定价页，官方文档未直读，价格经多家 12-29 报道交叉一致。续报：12-23 已收录 Kimi K3.2 Flash
+  radar: 中国 AI 公司 / 产品
+  topic: 模型 API / 定价竞争
+  discoveredAt: '2026-12-30'
+  origin: radar
+  note: 事实：月之暗面 12-28 开放 Kimi K3.2 Flash API（模型 12-22 首发），1,048,576 token 上下文，输入 2 元/百万 token、输出 8 元/百万、缓存命中输入 0.04 元/百万，五档 reasoning_effort、默认最高档 max，官方提醒 max 易过度思考、日常任务建议 medium/high。开源权重尚未发布。判断：缓存价打到 4 分钱，抢的是 Agent 高频重复前缀的账单；默认 max 档把省下的钱从输出端赚回去，定价表与默认配置在互相拆台，开发者得自己调档。反例/未核实：性能基准为厂商自测口径，未独立复测；缓存写入收费与 TTL 细节接入前须以官方页为准。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：长文档、代码库探索等固定前缀场景的成本可被缓存价重塑，适合做批量子代理。风险：默认推理档位失控会吞掉价差，且权重未开源意味着锁定单一供应商。
+  imageUrl: null
+  imageSourceUrl: https://technode.com/2026/12/29/moonshot-ai-opens-kimi-k3-2-flash-api-with-output-pricing-of-1-20-per-million-tokens/
+  imageSource: TechNode 2026-12-29 报道，已直读全文；价格引自月之暗面官方定价页，官方文档未直读，价格经多家 12-29 报道交叉一致。续报：12-23 已收录 Kimi K3.2 Flash
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Flywheel 把 Agent 团队按 KPI 承包出去，开源先行
+  url: https://www.globenewswire.com/news-release/2026/12/29/3428160/0/en/hindsight-ai-launches-flywheel-an-open-source-platform-for-outcome-driven-agent-teams.html
+  source: Hindsight AI 经 GlobeNewswire 2026-12-29 发布的公司新闻稿，已直读全文；GitHub 仓库未直读，MIT 许可经第三方转述
+  radar: AI 业界 / 开源
+  topic: 长时运行 Agent 团队
+  discoveredAt: '2026-12-30'
+  origin: radar
+  note: 事实：Hindsight AI 12-29 发布开源项目 Flywheel，以业务 KPI 定义目标、组建带持久记忆的 Agent 团队长期负责整块职能，构建于其开源记忆层 Hindsight 之上（公司自报下载量超 700 万）。第三方核查称其为 MIT 许可、本地运行，但每次运行仍依赖 Claude Code 或 Codex 会话，模型费用由用户自付。判断：按结果承包比按任务派活更接近真实组织需求，成败取决于 KPI 定义与纠偏机制。反例/未核实：无公开客户案例与长期运行数据，下载量为厂商自报；长时自治的失控、成本漂移与责任归属均未验证。
+  status: hold
+  kind: product
+  opportunityNote: 机会假设：中国小团队可借开源编排层做垂直职能 Agent，记忆与 KPI 框架可复用。风险：底层模型订阅成本与合规审计在中国场景另有门槛。
+  imageUrl: null
+  imageSourceUrl: https://www.globenewswire.com/news-release/2026/12/29/3428160/0/en/hindsight-ai-launches-flywheel-an-open-source-platform-for-outcome-driven-agent-teams.html
+  imageSource: Hindsight AI 经 GlobeNewswire 2026-12-29 发布的公司新闻稿，已直读全文；GitHub 仓库未直读，MIT 许可经第三方转述
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Kanti Tiny 把 254 KB 英文神经语音塞进单片机，Apache-2.0 可商用
+  url: https://github.com/kantiai/kanti-tts
+  source: GitHub 仓库 kantiai/kanti-tts，2026-12-29 Show HN 发现，未安装实测
+  radar: 全球产品 / 开源
+  topic: 端侧语音 / 嵌入式 AI
+  discoveredAt: '2026-12-30'
+  origin: radar
+  note: 事实：仓库创建于 2026-12-27，代码、权重、词典和规则合计 259,878 字节，纯 C99、零动态内存分配，输出 24 kHz 单声道音频，许可证 Apache-2.0，商用需附带 NOTICE 与 CMUDICT-LICENSE。项目方称已在真实 ESP32-C3 和 ESP32-P4 上运行，ESP32-C3 生成 1 秒语音约需 6 秒计算，ESP32-P4 约 0.5 秒，ESP32-S3 速度为模拟器估算。判断：语音合成第一次小到能进最便宜的联网芯片，预录音频和云端 TTS 都可以省掉。反例/未核实：目前只有英文，罕见词错误率较高；5.4 MB 的 Kanti Small 权重尚未正式开放，未安装实测。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：珠三角硬件小团队可把英文提示语直接放进出口型家电、仪器、玩具，省去预录音频与联网模块。风险：中文语音缺失，国内消费硬件暂时用不上；合规重点是训练数据来源与许可证文件随产品分发。
+  imageUrl: null
+  imageSourceUrl: https://github.com/kantiai/kanti-tts
+  imageSource: GitHub 仓库 kantiai/kanti-tts，2026-12-29 Show HN 发现，未安装实测
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Telegram TinyASR 每种语言约 35 MiB，离线识别 75 种语言
+  url: https://huggingface.co/TelegramMessenger/TinyASR
+  source: Hugging Face 模型卡 TelegramMessenger/TinyASR，Product Hunt 2026-12-29 榜单发现，未安装实测
+  radar: 开源 / 能力拐点
+  topic: 端侧语音识别 / 多语言
+  discoveredAt: '2026-12-30'
+  origin: radar
+  note: 事实：TinyASR 提供 38 个 INT4 量化语言包，覆盖 75 种语言及文字变体，单个语言包约 30-38 MiB，可在手机、桌面和浏览器 WebAssembly 中离线运行；简体中文包 35.5 MiB，模型卡自报 FLEURS 错误率 10.0%、Common Voice 17 错误率 13.1%。另有约 4 MiB 的 tinylid 识别 78 种口头语言。判断：离线多语言识别的包体积降到一个 App 更新的大小，音频不出设备成为默认选项。反例/未核实：许可证存在时间差，二手报道称 GPL-3.0，官方模型卡现标 Apache-2.0，采用前应保存快照复核；速度与准确率均为项目方自报。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：中国小团队可做完全离线的会议记录、客服质检、跨境语音工具，省掉云端识别费用。风险：中文准确率仍落后头部云服务，方言与专业词需实测；微信小程序包体积受限，更适合桌面与企业内网。
+  imageUrl: null
+  imageSourceUrl: https://huggingface.co/TelegramMessenger/TinyASR
+  imageSource: Hugging Face 模型卡 TelegramMessenger/TinyASR，Product Hunt 2026-12-29 榜单发现，未安装实测
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Aperture 不用大模型审 AI 写的 PR，MIT 开源，托管版每月 12 美元起
+  url: https://github.com/Hankaws/aperture
+  source: GitHub 仓库 Hankaws/aperture，2026-12-29/30 Show HN 发现，定价经产品站核对，未安装实测
+  radar: 独立开发者 / 开发工具
+  topic: AI 编程 / 代码审查
+  discoveredAt: '2026-12-30'
+  origin: radar
+  note: 事实：Aperture 对 AI Agent 提交的改动运行解析、导入解析、TypeScript 类型检查、预览渲染、项目测试和安全检查，特别标记削弱测试、关闭检查、写入密钥等行为；可粘贴公开 PR、接入 GitHub Action、通过 MCP 调用。代码 MIT 许可证，Hobby 版免费需自带模型密钥，Pro 12 美元/月，Team 29 美元/席位/月。判断：审 AI 代码靠确定性检查而非另一个模型，这个定位把账算清楚了。反例/未核实：仓库创建于 2026-10-03，核实时仅 11 stars，尚处早期；检查效果为项目方自报，用户与收入证据不足。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：国内团队缺的可能是便宜可审计的合并前闸门，可围绕私有部署与中文代码规范做本地化。风险：平台方很容易内置同类检查；企业源码保密限制托管版，私有部署比低价更重要。
+  imageUrl: null
+  imageSourceUrl: https://github.com/Hankaws/aperture
+  imageSource: GitHub 仓库 Hankaws/aperture，2026-12-29/30 Show HN 发现，定价经产品站核对，未安装实测
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Ixway 用 AGPL 自托管 AI 网关，把 Agent 花掉的每个 token 摊开看
+  url: https://github.com/Ixway-Labs/ixway
+  source: GitHub 仓库 Ixway-Labs/ixway，2026-12-29 Show HN 发现，未安装实测
+  radar: 开源 / 开发工具
+  topic: AI 网关 / 成本治理
+  discoveredAt: '2026-12-30'
+  origin: radar
+  note: 事实：Ixway 仓库创建于 2026-12-23，采用 Elixir/OTP，网关 AGPL-3.0，客户端 SDK Apache-2.0，可 Docker Compose 自托管。提供会话回放、工具调用追踪、重复上下文识别、模型路由、预算与成本估算，可连接云端模型及 Ollama、vLLM 等本地引擎。判断：治理思路对路，订阅池化的合规边界是它自己的提醒里最诚实的一句。反例/未核实：核实时仅 8 stars；AWS Bedrock、Vertex、Azure OpenAI 尚未用真实账号测试，延迟与节省效果均为自报；支持订阅账号接入不等于服务商条款允许。
+  status: hold
+  kind: product
+  opportunityNote: 机会假设：中国团队同时使用国内外模型时，统一路由、预算、审计有真实需求，可做企业私有网关。风险：LiteLLM 等成熟项目竞争强，AGPL 影响闭源商业化；个人订阅转团队 API 可能触发封号。
+  imageUrl: null
+  imageSourceUrl: https://github.com/Ixway-Labs/ixway
+  imageSource: GitHub 仓库 Ixway-Labs/ixway，2026-12-29 Show HN 发现，未安装实测
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: wasmdroid v12 在浏览器标签页里跑完整 Android，MIT 开源
+  url: https://github.com/Aditya1404Sal/wasmdroid
+  source: GitHub 仓库 Aditya1404Sal/wasmdroid，HelloGitHub 第 129 期发现，未实际启动实测
+  radar: 开源 / 能力拐点
+  topic: WebAssembly / Android 测试
+  discoveredAt: '2026-12-30'
+  origin: radar
+  note: 事实：wasmdroid 仓库创建于 2026-12-06，v12 于 2026-12-25 发布，MIT 许可证。它把真实 Linux 内核编译为 WebAssembly，在浏览器标签页中运行 Android 15、16、17 对应的 LineageOS 版本；可拖入 APK、连接 adb 和 Android Studio，并通过 MCP 向 AI Agent 提供 21 个手机操作工具。判断：打开链接测 APK 从云手机生意变成浏览器能力，Agent 操作环境也顺带有了。反例/未核实：首次启动需下载约 400 MB 快照与系统镜像，完整镜像约 750-850 MB；Android 17 Lite 仍需 1.5 GB 内存，未实测。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：独立开发者可把免安装测 APK 做成客户验收、应用演示与兼容性测试服务，减少云手机成本。风险：首次下载体积大，国内网络体验决定成败；第三方 APK 与自动化操作涉及版权与平台条款。
+  imageUrl: null
+  imageSourceUrl: https://github.com/Aditya1404Sal/wasmdroid
+  imageSource: GitHub 仓库 Aditya1404Sal/wasmdroid，HelloGitHub 第 129 期发现，未实际启动实测
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: pcbx.tools 免费在浏览器打开 105 种 PCB 格式，上传文件 7 天后删除
+  url: https://pcbx.tools/guides/altium-viewer-online
+  source: pcbx.tools 官方指南，2026-12-29 Show HN 发现，未上传真实 PCB 实测
+  radar: 全球产品 / 小团队工具
+  topic: PCB / CAD 格式转换
+  discoveredAt: '2026-12-30'
+  origin: radar
+  note: 事实：pcbx.tools 可在浏览器中预览 Altium、KiCad、Allegro、OrCAD、EAGLE、PADS、Gerber 等设计文件，并转换为 KiCad、Gerber、ODB++、IPC-2581、PDF、BOM 和贴片坐标 CSV。官方称免费、无需账号，上传文件 7 天后自动删除；站内资料称输入格式 105 种，Show HN 标题称已用 20 万块电路板测试。判断：异构格式的查看与转换是硬件团队的日常税，浏览器即开即转把这笔税免了。反例/未核实：20 万块板及转换保真度为项目方自报；它解决查看与转换，编辑仍需回到原 CAD 软件。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：中国硬件团队常收到异构 PCB 文件，可与打样、BOM 配单和工厂报价连接。风险：PCB 是企业核心资产，上传境外服务器难被大客户接受，国内版本必须先做本地转换与删除证明。
+  imageUrl: null
+  imageSourceUrl: https://pcbx.tools/guides/altium-viewer-online
+  imageSource: pcbx.tools 官方指南，2026-12-29 Show HN 发现，未上传真实 PCB 实测
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Delivrie 每月 4 美元发 8,000 封邮件，给 AI Agent 的钥匙带限额和审批
+  url: https://delivrie.io/docs/limits
+  source: Delivrie 官方文档，2026-12-29 Show HN 发现，未注册实测
+  radar: 全球产品 / 独立开发者
+  topic: 邮件 API / Agent 基础设施
+  discoveredAt: '2026-12-30'
+  origin: radar
+  note: 事实：Delivrie 官方限额页显示，免费沙盒每月可测试发送 4,000 封，Basic 4 美元/月、8,000 封，Starter 10 美元/月、20,000 封，Pro 20 美元/月、60,000 封，Scale 80 美元/月、100,000 封。产品提供收件箱、广播、自动化、SMTP、Webhook 和 MCP；API 钥匙可设置限额、允许收件人和大批发送审批，账户可设置超额消费上限。判断：便宜之外，它卖的是能发信但不能乱发的权限层，这正是 Agent 产品缺的那一格。反例/未核实：送达率、用户数和收入均无公开证据；定价页资料更新于 2026-12-28。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：出海独立开发者需要便宜的事务邮件，低价套餐加审批限额适合做平价替代。风险：邮件业务核心资产是 IP 信誉，低价易吸引垃圾邮件用户；面向中国用户还要处理跨境支付与反垃圾合规。
+  imageUrl: null
+  imageSourceUrl: https://delivrie.io/docs/limits
+  imageSource: Delivrie 官方文档，2026-12-29 Show HN 发现，未注册实测
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: Google GNM 参数化人体模型 Apache-2.0 开源，12 月新增全身预览与照片拟合
+  url: https://github.com/google/GNM
+  source: GitHub 仓库 google/GNM，HelloGitHub 第 129 期发现，未实测
+  radar: 开源 / 能力拐点
+  topic: 3D 人体模型 / 数字人
+  discoveredAt: '2026-12-30'
+  origin: radar
+  note: 事实：GNM 是 Google 开源的参数化 3D 人体模型生态，代码与模型资产 Apache-2.0，可用于商业应用。仓库新闻显示 2026-12-17 发布 GNM Head Prediction，可把普通 RGB 图片和单目视频拟合成带表情的 3D 头部；2026-12-21 发布 GNM Body 预览版，统一建模全身、头部和双手，支持骨骼、软组织、表情与姿态控制。核实时仓库约 11,390 stars。判断：人体参数化建模从扫描棚资产变成可下载的开源件，数字人小团队的起点变了。反例/未核实：全身模型仍是预览版，安装需要 Python 3.12+ 及 LLVM、ffmpeg 等依赖；模型质量与不同人群适配度未实测。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：中国小团队可基于 Apache-2.0 模型做虚拟试衣、健身姿态、游戏角色与数字人生成。风险：照片拟合涉及生物特征，必须取得明确同意；模型对中国用户体型与服装的适配需要本地数据验证。
+  imageUrl: null
+  imageSourceUrl: https://github.com/google/GNM
+  imageSource: GitHub 仓库 google/GNM，HelloGitHub 第 129 期发现，未实测
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 她找了儿子五十年，法律以她的名字生效两个月后，她走了
+  url: https://thepress.ie/story/philomena-lee-dies-93-adoption-rights-roscrea-redress
+  source: The Press 转述 RTÉ 家属声明；The Guardian 12-30 同题报道经搜索摘要核对，未直读原文
+  radar: 历史制度 / 人物
+  topic: 爱尔兰母婴之家 / 强制收养
+  discoveredAt: '2026-12-30'
+  origin: radar
+  note: 事实：Philomena Lee 93 岁，2026-12-29 凌晨在英格兰 St Albans 短病后去世，家属声明；1955 年三岁儿子 Anthony 被修女送走卖给美国夫妇，寻子故事成奥斯卡提名电影《Philomena》；以她命名的 Philomena's Law 2026 年 10 月生效，保护在英幸存者领取爱尔兰赔偿后不失福利。为什么是这周：逝世就在本周，且法律生效仅约两个月，她亲眼等到制度松口才走，时间点本身构成叙事闭环。判断：写制度如何把一个母亲的私人寻亲逼成公共立法，胜过写电影原型。反例/未核实：死因仅称短病，勿写具体病名。
+  status: candidate
+  kind: news
+  opportunityNote: 编辑价值：档案权、赔偿与福利抵扣这类国家认错之后的小 print，可对照各国历史伤害赔偿设计。
+  imageUrl: null
+  imageSourceUrl: https://thepress.ie/story/philomena-lee-dies-93-adoption-rights-roscrea-redress
+  imageSource: The Press 转述 RTÉ 家属声明；The Guardian 12-30 同题报道经搜索摘要核对，未直读原文
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 谭秦东没熬过这个冬天，留下 13 岁的女儿和一间直播间
+  url: https://china.caixin.com/2026-12-30/102520331.html
+  source: 财新网 2026-12-30 07:09；妻刘璇 12-29 讣告，凤凰网、腾讯新闻同载
+  radar: 历史制度 / 人物
+  topic: 鸿茅药酒跨省抓捕 / 公权力边界
+  discoveredAt: '2026-12-30'
+  origin: radar
+  note: 事实：谭秦东 47 岁，2026-12-28 09:00 因心衰多器官衰竭去世，ICU 半个多月，与尿毒症、冠心病抗争近三年；不举行追悼会，12-29 火化葬湖南益阳；13 岁女儿由妻与婆婆抚养，自媒体账号由助播接替直播，直播收入仍是家庭重要来源。2017-12 发帖质疑鸿茅药酒，2018-01 被内蒙古凉城警方跨省抓捕关押 97 天，后道歉、对方撤案。为什么是这周：九年前的事件当事人本周离世，财新 12-30 发稿点明当年追问的是公权力边界。反例/克制：勿把他的病与当年抓捕作因果断言，现有证据只支持时间先后；港媒称鸿茅线上店铺下架商品为单源，未经财新证实。
+  status: candidate
+  kind: news
+  opportunityNote: 编辑价值：一个普通医生发一篇帖子的九年账单，97 天、失业、透析、直播养家；制度成本最终落在家庭现金流上。
+  imageUrl: null
+  imageSourceUrl: https://china.caixin.com/2026-12-30/102520331.html
+  imageSource: 财新网 2026-12-30 07:09；妻刘璇 12-29 讣告，凤凰网、腾讯新闻同载
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 舞厅关了 45 年，放第一首歌的人本周走了
+  url: https://northernsoul.foundation/people/russ-winstanley/
+  source: Northern Soul Foundation 纪念页；BBC News 12-29 同题报道经搜索摘要核对，未直读原文
+  radar: 历史制度 / 人物
+  topic: Northern Soul / Wigan Casino
+  discoveredAt: '2026-12-30'
+  origin: radar
+  note: 事实：Russ Winstanley 74 岁，家人 12-29 在其 Facebook 公布突然去世，死因未公布；1973-09-23 创办 Wigan Casino 通宵舞会，首尾两场都由他打碟，1981-12-06 最后一场以 Frank Wilson《Do I Love You》收尾；后在 BBC 地方电台与 XFM 主持。为什么是这周：公布日 12-29，建筑已消失 45 年，亚文化靠这个人逐个房间搬运存活，他走后谁来守夜成真问题。反例/未核实：确切逝世日期未公布，只知 12 月内、12-29 宣布，勿写 12-29 逝世。
+  status: candidate
+  kind: news
+  opportunityNote: 编辑价值：没有建筑、没有机构的文化如何靠一个人续命；与中国舞厅一代的守夜人可对照。
+  imageUrl: null
+  imageSourceUrl: https://northernsoul.foundation/people/russ-winstanley/
+  imageSource: Northern Soul Foundation 纪念页；BBC News 12-29 同题报道经搜索摘要核对，未直读原文
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 亚历山大港的税务局地皮下，希腊人、埃及人和罗马人各埋各的
+  url: https://english.news.cn/africa/20261230/206d46730d8149148db592f509e7d129/c.html
+  source: 新华社英文稿（开罗 12-29 电），转述埃及旅游与文物部声明，已直读
+  radar: 历史制度 / 人物
+  topic: 托勒密与罗马时期墓葬
+  discoveredAt: '2026-12-30'
+  origin: radar
+  note: 事实：埃及文物部 12-29 宣布，亚历山大古城西部墓地（税务局地块）出土集体与单人墓：独立石棺、岩凿棺、希腊家具式躺椅墓、壁龛葬、地面浅葬并存；一墓含四件保存完好的 hydriae 骨灰罐；另有白大理石头像、石膏头像、埃及釉陶 Bes 神像、狮身女像、Harpocrates 陶俑。最高文物委员会秘书长称价值在同一地点葬式极多样。判断：一座移民城市如何让三种来世观在同一块地里共处，葬式即制度。反例/未核实：墓葬总数与各自年代官方尚未公布，发掘仍在继续，勿写具体数量与年份。
+  status: candidate
+  kind: news
+  opportunityNote: 编辑价值：死者比生者更诚实，同一块地里的葬式多样性就是古代多元城市的制度样本。
+  imageUrl: null
+  imageSourceUrl: https://english.news.cn/africa/20261230/206d46730d8149148db592f509e7d129/c.html
+  imageSource: 新华社英文稿（开罗 12-29 电），转述埃及旅游与文物部声明，已直读
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 2700 年前的七弦琴修好了，第一次摆到观众面前
+  url: http://news.cjn.cn/whpd/yw_19947/202612/t5373623.htm
+  source: 长江网（武汉）12-29 现场报道；央视新闻同日稿经转载核对
+  radar: 科学设计
+  topic: 周代古琴 / 礼乐器物
+  discoveredAt: '2026-12-30'
+  origin: radar
+  note: 事实：12-29 上午湖北省博物馆「大音希声——湖北出土周代曾、楚古琴」开展，全国仅存四张考古出土周代古琴首次集中亮相，全部出自湖北；旁晨琴 2016 年出土于枣阳郭家庙墓地，春秋早期、距今约 2700 年、七弦，为迄今发现年代最早的古琴实物，修复后首次对公众展出，同墓出土的瑟构成目前最早琴瑟组合实例。判断：看点在琴瑟友之从诗句变成可指认的实物组合，以及四张琴弦数装饰各异、形制未定型。反例/未核实：是修复后首展，2016 年已出土，勿写新发现。
+  status: candidate
+  kind: news
+  opportunityNote: 编辑价值：乐器定型前的设计分叉；博物馆同日发布 2026—2035 全球音乐文物征集计划，可写收藏制度。
+  imageUrl: null
+  imageSourceUrl: http://news.cjn.cn/whpd/yw_19947/202612/t5373623.htm
+  imageSource: 长江网（武汉）12-29 现场报道；央视新闻同日稿经转载核对
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 清屋的人没把历史学家的一屋子纸当垃圾扔掉
+  url: https://www.everywherenews.net/news/articles/cqy80l3er9gro
+  source: BBC News 12-29 报道的转载页，未直读 BBC 原文；UEA Journalism 11-30 已有同题本地报道
+  radar: 鬼集
+  topic: 地方史档案 / 遗物清理
+  discoveredAt: '2026-12-30'
+  origin: radar
+  note: 事实：诺里奇历史学家、导游 Michael Chandler 今年早些时候去世，租住公寓留下一屋书、账单、册子；邻居请 Jen Ballard 清理，她今年创办 Really Rubbish Company 撮合闲置物与慈善机构，起初不知其价值；最重要物件已捐诺里奇博物馆与 Norfolk Heritage Centre，包括 1839 年关于 Norwich Improvement Bill 的手写信、1950 年代百货册子、面包房与酒商账本。判断：鬼集气质在差一点被当垃圾清掉的一座城。反例/未核实：BBC 12-29 报道，但本地学生媒体 11-30 已报，事件本身更早，属本周被大媒体看见。
+  status: hold
+  kind: news
+  opportunityNote: 编辑价值：城市记忆的最后一公里常是一个清屋人；对照中国旧物回收中地方史料的流失。
+  imageUrl: null
+  imageSourceUrl: https://www.everywherenews.net/news/articles/cqy80l3er9gro
+  imageSource: BBC News 12-29 报道的转载页，未直读 BBC 原文；UEA Journalism 11-30 已有同题本地报道
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 拖网捞上来的三条银鱼，是科学还没见过的物种
+  url: https://researchmatters.in/news/new-metallic-deep-sea-fish-species-discovered-among-bycatch-caught-off-keralams-coast
+  source: Research Matters 12-28 报道；论文载 Records of the Zoological Survey of India，经搜索摘要核对，未直读论文
+  radar: 科学设计
+  topic: 深海新物种 / 兼捕
+  discoveredAt: '2026-12-30'
+  origin: radar
+  note: 事实：印度动物调查局与 ICAR 中央海洋渔业研究所 12-28 公布新种 Indian mirror dory（Zenopsis prokofievi），标本仅三尾，为喀拉拉 Kollam 外海 200-400 米深海拖网兼捕，2024-12 与 2026-03 在渔港上岸；体长约 22-27 厘米，银蓝金属光泽、无鳞、眼大；此前印度洋标本被误认大西洋近缘种，DNA 条码差异 3.5%-6.7%。判断：兼捕作为深海采样网络的意外功能，是可写的方法论角度。反例/未核实：仅三尾标本，分布、种群与保护状态均无法判断；新物种指科学新命名，鱼一直在那里。
+  status: candidate
+  kind: news
+  opportunityNote: 编辑价值：渔港卸货口即深海观测站；兼捕数据若系统回收，成本远低于科考船。
+  imageUrl: null
+  imageSourceUrl: https://researchmatters.in/news/new-metallic-deep-sea-fish-species-discovered-among-bycatch-caught-off-keralams-coast
+  imageSource: Research Matters 12-28 报道；论文载 Records of the Zoological Survey of India，经搜索摘要核对，未直读论文
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
