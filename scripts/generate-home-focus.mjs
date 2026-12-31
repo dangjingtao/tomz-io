@@ -1,5 +1,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { contentTimeSortValue } from "../src/content/content-time.ts";
 
 import {
   homepageAiRoute,
@@ -11,11 +13,7 @@ const root = process.cwd();
 const outputPath = path.join(root, "src/content/home-focus.generated.ts");
 const publicSnapshotPath = path.join(root, "public/home-focus.json");
 const publishedSnapshotUrl = "https://tomz.io/home-focus.json";
-const contentRoots = [
-  { root: "blogs", dir: path.join(root, "src/pages/blogs") },
-  { root: "projects", dir: path.join(root, "src/pages/projects") },
-  { root: "books", dir: path.join(root, "src/pages/books") },
-];
+const contentRoots = new Set(["blogs", "projects", "books"]);
 
 const refreshIntervalDays = 7;
 const aiMaxAttempts = 2;
@@ -30,33 +28,8 @@ const fallbackQuestions = [
   "工作、创造和生活，怎样才能长期共存。",
 ];
 
-async function walk(dir) {
-  const files = [];
-  let entries = [];
-  try {
-    entries = await fs.readdir(dir, { withFileTypes: true });
-  } catch {
-    return files;
-  }
-  for (const entry of entries) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) files.push(...await walk(full));
-    else if (entry.isFile() && (entry.name.endsWith(".md") || entry.name === "_book.yml")) files.push(full);
-  }
-  return files;
-}
-
-function frontmatterValue(source, key) {
-  const match = source.match(new RegExp(`^${key}:\\s*["']?(.+?)["']?\\s*$`, "mi"));
-  return match?.[1]?.trim() || "";
-}
-
-function stripFrontmatter(source) {
-  return source.replace(/^---\s*[\s\S]*?\s*---\s*/m, "");
-}
-
 function compactExcerpt(source) {
-  return stripFrontmatter(source)
+  return source
     .replace(/```[\s\S]*?```/g, " ")
     .replace(/[#>*_`\[\]()|-]+/g, " ")
     .replace(/\s+/g, " ")
@@ -65,45 +38,51 @@ function compactExcerpt(source) {
 }
 
 async function collectEvidence() {
+  // The same publication boundary as Folio, feeds and the idea map.
+  // One merged article is one work, not several independent sources.
+  const { publications, books } = await import("./public-sources.mjs");
+  const timesPath = path.join(root, "src/content/content-times.generated.ts");
+  let times = {};
+  try {
+    await fs.access(timesPath);
+    ({ contentTimes: times } = await import(pathToFileURL(timesPath).href));
+  } catch (error) {
+    // Standalone generation may run before content-times; preserve declared
+    // dates rather than creating a second Git history resolver.
+    if (error?.code !== "ENOENT") throw error;
+  }
   const evidence = [];
-  for (const sourceRoot of contentRoots) {
-    const files = await walk(sourceRoot.dir);
-    for (const file of files) {
-      const source = await fs.readFile(file, "utf8");
-      const relative = path.relative(sourceRoot.dir, file).replaceAll(path.sep, "/");
-
-      if (file.endsWith("_book.yml")) {
-        evidence.push({
-          source: `${sourceRoot.root}:${relative}`,
-          type: "collection",
-          title: frontmatterValue(source, "title"),
-          description: frontmatterValue(source, "description"),
-          category: frontmatterValue(source, "category"),
-          status: frontmatterValue(source, "status"),
-        });
-        continue;
-      }
-
-      const title = frontmatterValue(source, "title") || path.basename(file, ".md");
-      const description = frontmatterValue(source, "description");
-      const group = frontmatterValue(source, "group");
-      const tags = frontmatterValue(source, "tags");
-      const date = frontmatterValue(source, "date");
-      evidence.push({
-        source: `${sourceRoot.root}:${relative}`,
-        type: "document",
-        title,
-        description,
-        group,
-        tags,
-        date,
-        excerpt: compactExcerpt(source),
-      });
-    }
+  for (const { index, sources } of publications) {
+    const [rootName, ...relative] = index.sourcePath.split("/");
+    if (!contentRoots.has(rootName)) continue;
+    const date = times[index.sourcePath]?.publishedAt || String(index.data.publishedAt || index.date || "");
+    const body = sources.slice()
+      .sort((a, b) => a.order - b.order || a.path.localeCompare(b.path))
+      .map((doc) => doc.body).join("\n\n");
+    evidence.push({
+      source: `${rootName}:${relative.join("/")}`,
+      type: "document",
+      title: index.title,
+      description: index.description || "",
+      group: index.group || "",
+      tags: index.data.tags || "",
+      date,
+      excerpt: compactExcerpt(body),
+    });
+  }
+  for (const book of books) {
+    evidence.push({
+      source: `books:${book.id}/_book.yml`,
+      type: "collection",
+      title: book.title,
+      description: book.description,
+      category: book.category || "",
+      status: book.status,
+    });
   }
 
   return evidence
-    .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")))
+    .sort((a, b) => contentTimeSortValue(b.date) - contentTimeSortValue(a.date) || a.source.localeCompare(b.source))
     .slice(0, 80);
 }
 
