@@ -1,0 +1,416 @@
+- title: 马斯克骂完报纸，蒸馏这件事还没洗清
+  url: https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/
+  source: Reuters 2026-12-30 转述《纽约时报》同日报道，已直读全文；NYT 原文未直读，Musk 回应经搜索摘要交叉核对
+  radar: AI 业界
+  topic: 模型蒸馏 / 平台竞争
+  discoveredAt: '2026-12-31'
+  origin: radar
+  note: 事实：NYT 援引现任与前任员工称 SpaceX 工程师曾秘密用 Anthropic 模型蒸馏训练 Grok；Anthropic 高层投诉后，SpaceX 与 Tesla 员工的 Claude 访问上月被立即停用，涉及数百名工人的项目叫停；1 月首次切断后部分工程师改用个人账号和 Blackbox AI 等第三方服务。Musk 同日在 X 抨击 NYT，称进入 Grok 的 Anthropic 编程样本数量「微乎其微」，未明确否认使用过。判断：前沿实验室一边互相封堵蒸馏、一边在算力和分发上深度绑定，条款执行正在变成竞争武器；Anthropic 同时又是 SpaceX 数据中心大客户，关系很难切割。反例/未核实：Anthropic、SpaceX 未立即回应 Reuters；蒸馏规模、是否违约、审计权安排未获当事方公开确认；NYT 本身在起诉 SpaceX 的 AI 业务，有利益相关背景。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：中国模型厂商可把蒸馏检测、输出水印、客户审计做成企业级模型服务的标准卖点。风险：过度封堵误伤正常评测与迁移，客户可能转投开源权重。
+  imageUrl: null
+  imageSourceUrl: https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/
+  imageSource: Reuters 2026-12-30 转述《纽约时报》同日报道，已直读全文；NYT 原文未直读，Musk 回应经搜索摘要交叉核对
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 韩国掏出 4.645 万亿韩元，要亲手养一家前沿 AI 公司
+  url: https://biz.chosun.com/en/en-it/2026/12/30/7KXNAUGPIRC65DA6FH7OARJLAQ/
+  source: CHOSUNBIZ 2026-12-30，已直读全文；韩国科学技术信息通信部原始新闻稿未直读，细节与多家韩媒搜索摘要一致
+  radar: 平台政策
+  topic: 国家 AI 战略
+  discoveredAt: '2026-12-31'
+  origin: radar
+  note: 事实：韩国 12-30 科技部长会议通过 Frontier AI 项目，政府 2027 年投入 4.645 万亿韩元组建公私合营前沿 AI 公司，公共持股不超过 30%、民间至少 70%，公开竞争选民间财团；目标 2027 年做出全球顶级开放模型，中长期与全球最强开放及闭源模型竞争，成果优先用于国防安全、尖端科技与关键产业；2027 年还计划分配相当于 3.3 万张 GPU 的算力。判断：韩国把主权 AI 从补贴项目升级为股权投资，国家出钱、民间控股，同时拿战略控制与市场激励。反例/未核实：财团未选定、公司未成立；万亿韩元能否换来人才、数据与持续迭代，要等 2027 年招标与首个模型交付。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：中国小团队可关注韩国开放模型、GPU 分配与公共部门 AI 改造的跨境合作和工具需求。风险：国防与关键产业优先，外资参与空间可能受限，政策随政局变化。
+  imageUrl: null
+  imageSourceUrl: https://biz.chosun.com/en/en-it/2026/12/30/7KXNAUGPIRC65DA6FH7OARJLAQ/
+  imageSource: CHOSUNBIZ 2026-12-30，已直读全文；韩国科学技术信息通信部原始新闻稿未直读，细节与多家韩媒搜索摘要一致
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 小米机器人叠了 3294 个料箱，具身模型开始拼耐力
+  url: https://www.ithome.com/1/049/685.htm
+  source: IT之家 2026-12-30 报道小米官方发布，已直读全文；小米项目主页未单独直读
+  radar: AI 业界
+  topic: 具身智能基座模型
+  discoveredAt: '2026-12-31'
+  origin: radar
+  note: 事实：小米 12-30 发布 Xiaomi-Robotics-2，称同一模型同一套权重无需额外微调即可在未见环境按自然语言指令完成 200 余项开放任务；48 项定量任务平均进度 78.1%、成功率 54.2%（小米自报）。两台机器人在小米汽车超级工厂连续自主作业 20 小时，累计折叠 3294 个料箱；家庭场景完成超过 25 分钟衣物收洗、折叠与收纳；RoboCasa365 仿真榜 Non-agentic 组平均成功率 69.2%（自报）。计划开源并提供 API。判断：具身竞争看点从演示视频转向长时稳定、低数据适配和真实产线耐力，汽车工厂是最有说服力的考场。反例/未核实：200 余项任务、20 小时作业主要为厂商自报，无独立复现；开源时间、权重规模与 API 价格未公布；54.2% 成功率离无人值守部署仍有距离。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：权重与 API 如期开放后，仓储、零售、养老、家政小团队可先做任务编排、远程接管与安全监控层。风险：硬件本体、现场数据和故障责任才是落地成本大头，模型开源不等于系统可交付。
+  imageUrl: null
+  imageSourceUrl: https://www.ithome.com/1/049/685.htm
+  imageSource: IT之家 2026-12-30 报道小米官方发布，已直读全文；小米项目主页未单独直读
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 阿里一天端出声音和图像两桌菜，价格先杀到一毛八
+  url: https://www.orcarouter.ai/blog/daily-ai-brief-dec-30-qwen-audio-4
+  source: OrcaRouter Daily AI Brief 2026-12-30，已直读全文并与多家同日报道搜索摘要交叉核对；阿里官方发布页未直读
+  radar: AI 业界
+  topic: 多模态模型 / API 定价
+  discoveredAt: '2026-12-31'
+  origin: radar
+  note: 事实：阿里 12-30 发布 Qwen-Audio-4 三款语音模型：Live 全双工实时交互起价 0.18 元/分钟，TTS 支持 138 种语言与 24 种方言，ASR 支持 153 种语言及多人说话人分离；同日发布 Qwen-Image-3.5 图像生成编辑模型，支持最多 10 张参考图、原生透明背景，报道价格约 0.08 元/张起。TTS 在 Artificial Analysis 语音榜居前、Image-3.5 在 Arena 图像编辑榜约 1481 Elo，为第三方榜单读数；Live 六项全双工指标胜五项、ASR 错误率下降 42.2% 为阿里自报。部分后训练在平头哥真武 810 芯片完成，占比未披露。判断：阿里年末把多模态能力打包成低价 API 并把自研芯片写进模型叙事，竞争点从单项榜单转向整套生产工具价格。反例/未核实：Live 缺独立延迟与任务成功率数据，TTS/ASR 完整价目未公布；0.18 元/分钟之外后台推理模型 token 另行计费，真实会话成本高于标价。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：低价全双工语音适合客服、车载、会议与陪练类中文应用快速试错，透明背景图像可切电商与游戏素材生产。风险：声音克隆授权、诈骗防控与平台审核抬高合规成本，低价可能随促销期结束上调。
+  imageUrl: null
+  imageSourceUrl: https://www.orcarouter.ai/blog/daily-ai-brief-dec-30-qwen-audio-4
+  imageSource: OrcaRouter Daily AI Brief 2026-12-30，已直读全文并与多家同日报道搜索摘要交叉核对；阿里官方发布页未直读
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 【续报】中国电信把 285B 模型塞进 8192 张昇腾，权重直接开源
+  url: https://poixeai.github.io/blog/posts/en/xing4-1-flash-open-weights/
+  source: Poixe AI Blog 2026-12-31，依据 Hugging Face 模型卡与仓库元数据，已直读全文；HF 原始仓库未单独直读。续报：12-11 已收录 Xing4.1-Preview
+  radar: 中国 AI 公司
+  topic: 开源模型 / 国产算力
+  discoveredAt: '2026-12-31'
+  origin: radar
+  note: 事实：中国电信人工智能科技 12-30 在 Hugging Face 发布 Xing4.1-Flash，285B 总参数、17B 激活的稀疏 MoE，原生 1M 上下文，Apache 2.0 权重；模型卡称在 8192 张华为昇腾 910C 上用 MindSpore 训练，针对昇腾矩阵算力强、向量算力受限做宽而浅的架构协同。仓库约 572GB，BF16 权重需约 8×80GB 显存。判断：信号在训练栈本身——国产芯片加国产框架跑完大模型预训练再以开源权重交付，模型与芯片开始互相证明。反例/未核实：多数基准为厂商内部评测，SWE-Bench ProMax 65.6 等数字自报；无官方 API 价格与一手量化版本，独立复现待验证。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：政企与运营商场景可围绕昇腾适配、推理优化和私有化部署做服务，Apache 2.0 降低商用授权摩擦。风险：572GB 权重部署门槛极高，工具链成熟度与英伟达栈仍有差距。
+  imageUrl: null
+  imageSourceUrl: https://poixeai.github.io/blog/posts/en/xing4-1-flash-open-weights/
+  imageSource: Poixe AI Blog 2026-12-31，依据 Hugging Face 模型卡与仓库元数据，已直读全文；HF 原始仓库未单独直读。续报：12-11 已收录 Xing4.1-Preview
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 华为昇腾发货破百万，徐直军先喊的却是供应不够
+  url: https://finance.sina.com.cn/jjxw/2026-12-30/doc-inkfxvxy0647411.shtml
+  source: 新华财经 2026-12-30 年度观察，新浪财经转载，已直读全文
+  radar: 芯片算力
+  topic: 国产 AI 芯片出货
+  discoveredAt: '2026-12-31'
+  origin: radar
+  note: 事实：新华财经称 2026 年国产 AI 芯片出货首次占中国市场过半；IDC 数据显示上半年中国数据中心 AI 加速器出货 200.8 万颗，国产阵营份额超过 50%，华为昇腾约 28%、英伟达约 34%。华为轮值董事长徐直军 12 月披露 2026 年昇腾芯片发货量突破百万颗，超出年初预期，未来五年有望十倍增长，但供应不足仍是主要短板。判断：国产算力瓶颈从有没有人用翻到产能跟不跟得上，需求侧国产替代已经真实发生。反例/未核实：百万颗为华为自报，口径是芯片、卡还是系统未说明；份额为上半年口径，全年格局待 IDC 更新；十倍增长属公司预期。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：供应紧张期，模型压缩、推理调度、异构集群管理等省卡工具价值上升。风险：上游产能与 HBM 供给跟不上时，云厂商国产算力采购节奏会被迫放缓，相关订单有延期风险。
+  imageUrl: null
+  imageSourceUrl: https://finance.sina.com.cn/jjxw/2026-12-30/doc-inkfxvxy0647411.shtml
+  imageSource: 新华财经 2026-12-30 年度观察，新浪财经转载，已直读全文
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 甲骨文借博通的钱买 OpenAI 的芯片，三方绑成一根绳
+  url: https://www.channelnewsasia.com/business/oracle-borrowing-up-16-billion-buy-openais-jalapeno-chips-information-reports-6742331
+  source: Channel News Asia 转 Reuters 2026-12-30，已直读全文；原始报道为 The Information 12-29，Reuters 明示未能立即核实
+  radar: 科技新闻
+  topic: AI 基础设施融资
+  discoveredAt: '2026-12-31'
+  origin: radar
+  note: 事实：The Information 援引知情人士称 Oracle 安排从 Broadcom 借入最高 157 亿美元，购买 OpenAI 与 Broadcom 共同设计的 Jalapeño 推理芯片，Oracle 可能持有芯片并回租给 OpenAI，采购总额可能超过贷款额。Oracle 此前披露最高 157 亿美元供应商贷款但未点名，Broadcom 也披露同等规模、未点名客户的 AI 设备贷款。判断：AI 基建的钱开始绕圈——芯片商借钱给云厂商买自己的芯片再租给模型公司，需求、供给与信贷绑在同一张资产负债表上。反例/未核实：贷款方身份来自媒体信源，Oracle 拒绝置评，Broadcom 与 OpenAI 未立即回应；贷款是否已提取、回租条款未公开确认，故 hold。
+  status: hold
+  kind: news
+  opportunityNote: 机会假设：中国云与芯片厂商可能复制供应商融资加回租结构，缓解客户一次性采购压力。风险：循环融资放大需求信号失真，模型收入不及预期时芯片残值与贷款回收同时承压。
+  imageUrl: null
+  imageSourceUrl: https://www.channelnewsasia.com/business/oracle-borrowing-up-16-billion-buy-openais-jalapeno-chips-information-reports-6742331
+  imageSource: Channel News Asia 转 Reuters 2026-12-30，已直读全文；原始报道为 The Information 12-29，Reuters 明示未能立即核实
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 假指令拿到真签名，AI 黑客盯上了银企直联的钱
+  url: https://finance.sina.cn/2026-12-30/detail-inkfwqes1422013.d.html
+  source: 界面新闻 2026-12-30，新浪财经转载，已直读全文；360 为事件披露方之一，官方调查结论未出
+  radar: 科技新闻
+  topic: AI 安全事件
+  discoveredAt: '2026-12-31'
+  origin: radar
+  note: 事实：360 创始人周鸿祎 12-29 在媒体沟通会上谈及多起企业银企直联支付账户遭 AI 攻击事件；公开信息显示攻击者未攻破银行核心系统，而是入侵企业内网，经 ERP、OA 篡改付款信息再借银企直联通道出款。360 称捕获的攻击平台部署 22 万套攻击知识库、1 万多套攻击代码，目标约 150 多个，60% 任务命名为「出金」（360 自报）。专家还原链路：改动发生在数字签名之前，U 盾常插且自动签名时，假指令拿到了真签名。判断：AI 把高级攻击成本压到几百元 token、几小时批量发起，防守短板在企业侧流程——签名只证明钥匙被用过，证明不了这笔钱该付。反例/未核实：具体攻击工具、入侵入口与损失规模待官方调查；360 同时在推自家 AI 防御产品，披露有商业立场，受害企业名单与金额未公开核实。
+  status: candidate
+  kind: news
+  opportunityNote: 机会假设：企业支付风控、签名机前置校验、AI 异常付款拦截是中国落地刚需，财务系统厂商可打包出售。风险：安全产品只卖概念不接真实支付流程，误拦正常付款会迅速失去财务部门信任。
+  imageUrl: null
+  imageSourceUrl: https://finance.sina.cn/2026-12-30/detail-inkfwqes1422013.d.html
+  imageSource: 界面新闻 2026-12-30，新浪财经转载，已直读全文；360 为事件披露方之一，官方调查结论未出
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 字节把世界做成可编程的，门却只开给受邀企业
+  url: https://www.ithome.com/1/049/429.htm
+  source: IT之家 2026-12-29 报道字节跳动 Seed 官方发布，已直读全文；字节官方项目页未单独直读
+  radar: 中国 AI 公司
+  topic: 世界模型
+  discoveredAt: '2026-12-31'
+  origin: radar
+  note: 事实：字节跳动 12-29 推出 SeedWorld 世界模型，主打 Programmable World Model，称可精准控制空间布局、物体运动、相机视角与事件逻辑，支持文本、图片、视频、草图和三维几何体建世界，能做新视角生成、时间定格与长时场景记忆；团队还用它预测环境变化优化机器人 VLA 策略。官方称多项公开世界模型基准取得最佳成绩，分数为厂商自报。判断：世界模型从生成一段像真的视频往可设定规则、可交互推演的环境走，游戏、设计与机器人仿真共用一个底座的图景更清楚。反例/未核实：仅向受邀企业开放，无公开 API、无开源权重、无价格，参数量与延迟未披露；基准成绩无独立复现，普通开发者无法验证。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：若开放 API，游戏关卡原型、影视预演、机器人仿真数据生成都是中国团队可切入的应用层。风险：邀请制阶段无法评估成本与稳定性，物理推演真实可靠性决定它能否走出演示。
+  imageUrl: null
+  imageSourceUrl: https://www.ithome.com/1/049/429.htm
+  imageSource: IT之家 2026-12-29 报道字节跳动 Seed 官方发布，已直读全文；字节官方项目页未单独直读
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 一家假货运公司有 48,384 台主机，专耗攻击 Agent 的 token
+  url: https://github.com/colombo-77/trapman.git
+  source: GitHub 仓库 colombo-77/trapman，12-29 Show HN 发现；回仓库名与多家引用 README 的报道核实，未安装实测
+  radar: 全球创新产品
+  topic: 安全蜜罐 / AI 攻击防御
+  discoveredAt: '2026-12-31'
+  origin: radar
+  note: 事实：12-28 建仓、12-29 Show HN，Node 20+、零依赖、无外连，确定性生成虚构货运公司网络，默认地图 48,384 台主机/24 个站点，每个假服务漏一点线索引向下一个；v1.0.3 于 12-30 发布，报道星数在 120–522 之间随时间变化。判断：防御思路从挡住变成让攻击者烧钱走不完，小团队一台闲置服务器就能部署。反例/未核实：许可证报道互相矛盾，有称 MIT、有称 Apache-2.0，须以仓库 LICENSE 原文为准，故 hold；仪表盘为明文 HTTP 须绑 loopback，日志含 IP，作者自测效果无独立复现。
+  status: hold
+  kind: capability
+  opportunityNote: 机会假设：中国小团队可给自有云服务旁挂中文假公司迷宫，顺带收集攻击样本做安全内容。风险：须用独立域名与隔离服务器，日志涉及个人信息合规，误引真实用户或被当钓鱼站的风险先排除。
+  imageUrl: null
+  imageSourceUrl: https://github.com/colombo-77/trapman.git
+  imageSource: GitHub 仓库 colombo-77/trapman，12-29 Show HN 发现；回仓库名与多家引用 README 的报道核实，未安装实测
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 29M 参数小模型在浏览器里擦掉《蒙娜丽莎》的裂纹网
+  url: https://omalled.com/projects/apps/uncraq/
+  source: 作者项目页 omalled.com，12-29 Show HN 发现；回项目页转述核实，未上传图片实测
+  radar: 开源 / 能力拐点
+  topic: 端侧图像修复 / 文物数字化
+  discoveredAt: '2026-12-31'
+  origin: radar
+  note: 事实：作者 Daniel O'Malley 微调 29M 参数 NAFNet，在旧 MacBook Air 上训了几天；浏览器下载 16-bit 权重，经 ONNX Runtime Web 以 WebGPU 或 WebAssembly 在本机运行，接受 JPEG/PNG/WebP，免费无账号。训练数据为从老画提取裂纹图案叠到较新画作上合成。判断：窄任务小模型打赢通用生图模型的一招是只擦裂纹、保住笔触与刺绣细节，且零服务器成本。反例/未核实：作者自承重度开裂画作仍失败，效果对比为自选样本；权重许可证未核实到。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：中国小团队可做书画、老照片、碑拓的浏览器端修复小工具，微信发链接即用、图片不出设备是卖点。风险：模型约 58MB 下载在微信内置浏览器与弱网下体验差，WebGPU 覆盖不均；文物修复结果须标注为数字重构，避免被当鉴定依据。
+  imageUrl: null
+  imageSourceUrl: https://omalled.com/projects/apps/uncraq/
+  imageSource: 作者项目页 omalled.com，12-29 Show HN 发现；回项目页转述核实，未上传图片实测
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 567KB 塞进 Mac 菜单栏，盯住 Cloudflare Workers 的额度与报错
+  url: https://github.com/rezaularif/Cloudy
+  source: GitHub 仓库 rezaularif/Cloudy，12-29 Product Hunt 发现；已打开仓库核实，未安装实测
+  radar: 全球创新产品
+  topic: 开发工具 / 可观测性
+  discoveredAt: '2026-12-31'
+  origin: radar
+  note: 事实：仓库 12-28 创建，MIT，44 stars、10 个 release；v0.0.9 签名 DMG 为 567KB，仅 Apple silicon + macOS 15+，只读 API token 存 Keychain，显示请求余量、错误率、P99、构建与部署状态，支持多账号。判断：独立开发者把打开控制台压缩成瞥一眼菜单栏，体积本身就是传播点。反例/未核实：只支持 Workers 一家，成本为本地估算，采样延迟下与账单可能不一致。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：中国小团队可仿此做微信云开发、阿里云函数计算的菜单栏/桌面小窗，只读 token 是信任前提。风险：国内云厂商 API 与账单口径不一，macOS 用户盘子小，免费开源无收入模型，靠口碑引流到付费服务才成立。
+  imageUrl: null
+  imageSourceUrl: https://github.com/rezaularif/Cloudy
+  imageSource: GitHub 仓库 rezaularif/Cloudy，12-29 Product Hunt 发现；已打开仓库核实，未安装实测
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 在自己 Mac 上微调开源模型，付费环节先停下来等你点头
+  url: https://github.com/sjanney/Anvil
+  source: GitHub 仓库 sjanney/Anvil，12-30 Product Hunt 榜单发现；回仓库与官网博客核实，未安装实测
+  radar: 开源 / 能力拐点
+  topic: 本地微调 / 桌面应用
+  discoveredAt: '2026-12-31'
+  origin: radar
+  note: 事实：MIT，免费桌面应用，12-22 建仓、12-24 首个 release，fork 自 Paradev；支持 Mac 与 Linux，检查点留在本地，选模型与数据（JSONL/CSV/Parquet 或 HF 公开数据集）后可与原模型对比，产生费用的运行须人工批准并显示上限。判断：微调门槛从写训练脚本降到桌面流程，预算闸门设计对个人用户很关键。反例/未核实：Mac 版未公证，真实微调要再下最多约 5–6GB 训练包，NVIDIA/SSH/租用 GPU 仅模拟测试过，Windows 未支持。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：中国小团队可做面向中文垂类数据的本地微调桌面壳，卖数据清洗与评测服务。风险：模型与数据集下载受网络环境制约，助手本身付费且可用性不稳，微信分发桌面应用弱，须靠开发者渠道。
+  imageUrl: null
+  imageSourceUrl: https://github.com/sjanney/Anvil
+  imageSource: GitHub 仓库 sjanney/Anvil，12-30 Product Hunt 榜单发现；回仓库与官网博客核实，未安装实测
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 830KB 的 HTML 文件自带编辑器，发给同事双击就能改 PPT
+  url: https://github.com/nyblnet/bento
+  source: GitHub 仓库 nyblnet/bento，HelloGitHub 第 129 期（12-28）发现；已打开仓库核实，未下载实测
+  radar: 全球创新产品
+  topic: 单文件办公软件 / 本地优先
+  discoveredAt: '2026-12-31'
+  origin: radar
+  note: 事实：MIT（bento/id 目录服务为 AGPL-3.0-only），5,950 stars、409 forks；单个 Bento_Slides.bento.html 约 830KB，内含查看、演示、编辑器，数据为文件顶部明文 JSON，支持 Morph 动画、图表、E2EE 协作、PDF 导出、9 种界面语言；有报道称 v1.4.0 于 12-28 发布、12-29 因 HelloGitHub 单日增 77 stars。判断：AI 生成的网页幻灯片终于有了同事能改的落点，文件即软件。反例/未核实：免费无收入路径，企业邮箱可能拦截 HTML 附件，手机端以查看演示为主。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：中国小团队可做中文模板与行业版单文件演示工具，微信传文件、离线打开是天然场景。风险：微信对 HTML 文件打开方式不稳定，常被当附件下载；字体嵌入与中文排版包体积会涨，MIT 下易被复制，须靠模板与服务收费。
+  imageUrl: null
+  imageSourceUrl: https://github.com/nyblnet/bento
+  imageSource: GitHub 仓库 nyblnet/bento，HelloGitHub 第 129 期（12-28）发现；已打开仓库核实，未下载实测
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 一个免费客户端连 9 种数据库，写操作先把 SQL 摆给你看
+  url: https://sqlmate.io/
+  source: sqlmate.io 产品站，12-30 Show HN 发现；已打开产品站核实，未安装实测
+  radar: 全球创新产品
+  topic: 开发工具 / 数据库客户端
+  discoveredAt: '2026-12-31'
+  origin: radar
+  note: 事实：MIT、免费、无账号，作者 Nitish；v0.24.1 于 12-30 发布，macOS 通用包 78.1MB，另有 Windows 版；PostgreSQL/MySQL/MariaDB/SQLite/DuckDB/Redis/MongoDB 完整支持，SQL Server 与 ClickHouse 为只读预览；行编辑与改表先暂存并展示将执行的 SQL，连接有只读/确认/直通三档安全设置，AI 助手用自备 API key。判断：TablePlus 类付费工具的免费替代，且把先看 SQL 再执行做成核心卖点。反例/未核实：仓库 stars 仅个位数（12-26 快照 7），Redis Cluster/Sentinel 不支持，成熟度待时间验证。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：中国小团队可补国产数据库（达梦、人大金仓、OceanBase 等）支持做差异化，面向政企开发者。风险：数据库客户端信任门槛高，签名与更新渠道、生产库误操作责任都要交代；免费开源变现靠支持服务。
+  imageUrl: null
+  imageSourceUrl: https://sqlmate.io/
+  imageSource: sqlmate.io 产品站，12-30 Show HN 发现；已打开产品站核实，未安装实测
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 一句话生成 180×90cm 橡木餐桌，14 个尺寸全变成滑杆
+  url: https://tellcad.com/
+  source: tellcad.com 产品站，12-30 Show HN 发现；已打开产品站核实，未注册实测
+  radar: 全球创新产品
+  topic: 参数化 CAD / 制造工具
+  discoveredAt: '2026-12-31'
+  origin: radar
+  note: 事实：浏览器内参数化 B-rep CAD，基于 OpenCascade 内核，beta 期免费，需邮箱或 Google 账号；一句话、尺寸或草图照片生成模型，关键尺寸变滑杆，拖动同步更新模型、图纸与下料单，导出 STEP/STL/3MF/DXF/PDF 等，支持团队草稿、评审与锁定发布。判断：AI 建模的交付物从一张渲染图变成能下料的图纸与文件，滑杆保住了可修改性。反例/未核实：官方明示助手会犯错、大模型在浏览器重建慢、图纸无剖视图、IGES 不导入；免费 beta 后的定价未知。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：中国小团队可切家具定制、钣金与 3D 打印小作坊，做中文提示加本地板材规格与报价。风险：工程尺寸错误直接造成材料损失，责任与校验流程须前置；Google 登录在国内不可用，须换微信/手机号登录与支付，CAD 内核授权也要核清。
+  imageUrl: null
+  imageSourceUrl: https://tellcad.com/
+  imageSource: tellcad.com 产品站，12-30 Show HN 发现；已打开产品站核实，未注册实测
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 1,073 张图表模板装进本地，JSON 填进去就出出版级 SVG
+  url: https://github.com/tonyzedginidze/svgdiagram.git
+  source: GitHub 仓库 tonyzedginidze/svgdiagram，HelloGitHub 投稿 issue（12-28）发现；回仓库与官网转述核实，未安装实测
+  radar: 开源 / 能力拐点
+  topic: 图表生成 / 本地渲染
+  discoveredAt: '2026-12-31'
+  origin: radar
+  note: 事实：12-14 建仓，v0.4.0，1,073 个模板、27 类、含简繁中文，本地 CLI/MCP/JS SDK 零 API key、零网络渲染，真实字体度量加子集化 WOFF2 内嵌；AGPL-3.0，但 Section 7 输出授权允许生成图无水印商用；有实测称安装包约 190MB、12-26 约 331 stars。判断：把排版交给确定性代码、把选模板与填内容交给模型，绕开手写 SVG 标签重叠的老问题。反例/未核实：模板结构限定表达自由度，190MB 体积对分发不友好，AGPL 对嵌入托管产品有传染性。
+  status: candidate
+  kind: capability
+  opportunityNote: 机会假设：中国小团队可做公众号长图、报告配图的中文模板库，生成图可商用是明确卖点。风险：AGPL 下做 SaaS 须开源或另谈授权，模板审美本地化工作量大，微信内只能交付图片成品、无法跑本地渲染。
+  imageUrl: null
+  imageSourceUrl: https://github.com/tonyzedginidze/svgdiagram.git
+  imageSource: GitHub 仓库 tonyzedginidze/svgdiagram，HelloGitHub 投稿 issue（12-28）发现；回仓库与官网转述核实，未安装实测
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 上传旧化验单 30 秒出复查清单，会员价 9 美元一个月
+  url: https://www.producthunt.com/products/mito-health/launches/mito-upload-your-existing-labs
+  source: Product Hunt 12-29 第 2 名发现；回 Product Hunt 页面核实定价，未上传报告实测
+  radar: 全球创新产品
+  topic: 预防健康 / 检验服务
+  discoveredAt: '2026-12-31'
+  origin: radar
+  note: 事实：上传 Quest、Labcorp 或医院门户的旧报告，约 30 秒读出异常项并生成带理由的复查计划，无需账号预览；会员 9 美元/月（另有 99 美元/年说法），单项会员价低至几美元，采血费另计，结果有临床医生审核，仅美国可用，12-29 榜单约 98–196 票（快照口径不一）。判断：获客入口从卖全套体检换成先帮你少查几项，旧报告成了免费的意向筛选器。反例/未核实：总价含采血费后未必便宜，自动解读不能替代医生，收入与复购数据未披露。
+  status: candidate
+  kind: product
+  opportunityNote: 机会假设：中国小团队可做体检报告解读加复查提醒，微信小程序上传报告、订阅收费路径顺。风险：医疗合规红线最硬，解读结论与推荐检查须有资质主体背书，健康数据属敏感个人信息，支付与检验机构合作缺一不可，不能照搬美国自费检验模式。
+  imageUrl: null
+  imageSourceUrl: https://www.producthunt.com/products/mito-health/launches/mito-upload-your-existing-labs
+  imageSource: Product Hunt 12-29 第 2 名发现；回 Product Hunt 页面核实定价，未上传报告实测
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 离出生地八百米，波拉·乔西奇走完南斯拉夫的一生
+  url: https://vreme.com/en/kultura/preminuo-bora-cosic-jedan-od-najznacajnijih-knjizevnika-bivse-jugoslavije/
+  source: Vreme 转 Nova.rs 2026-12-30 发布，已打开核实；家属消息由作家 Miljenko Jergović 转述
+  radar: 历史制度 / 人物
+  topic: Bora Ćosić 逝世 / 前南斯拉夫文学
+  discoveredAt: '2026-12-31'
+  origin: radar
+  note: 事实：乔西奇 12-30 在萨格勒布医院逝世，医院距其出生地约八百米；1932 年生于萨格勒布，五岁迁贝尔格莱德，写约五十本书，《我的家人在世界革命中的角色》获 1970 年 NIN 奖，1992 年因厌恶米洛舍维奇政权离开贝尔格莱德，辗转罗维尼、柏林。为什么是这周：12-30 逝世消息当周公布，跨年前夜回望一位跨越南斯拉夫解体、流亡与归乡的作家，时间点本身完成闭环。判断：他自述的地理三段论——生于萨格勒布、死于贝尔格莱德、活在柏林——如今被现实改写，值得做人物栏。反例/未核实：Vreme 称 95 岁，按 1932 年 4 月 5 日出生计应为 94 岁；死因未公布。
+  status: candidate
+  kind: news
+  opportunityNote: 编辑价值：八百米这个细节自带画面，一座城市首尾相接，装下整个前南斯拉夫的世纪。
+  imageUrl: null
+  imageSourceUrl: https://vreme.com/en/kultura/preminuo-bora-cosic-jedan-od-najznacajnijih-knjizevnika-bivse-jugoslavije/
+  imageSource: Vreme 转 Nova.rs 2026-12-30 发布，已打开核实；家属消息由作家 Miljenko Jergović 转述
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 四百张病床的指挥官，斯塔拉·贝古姆在华盛顿合眼
+  url: https://www.thedailystar.net/news/news/liberation-war-hero-dr-sitara-begum-bir-protik-no-more-4373001
+  source: The Daily Star 2026-12-29 发布、12-30 更新，已打开核实；Prothom Alo、TBS 同日报道互证
+  radar: 历史制度 / 人物
+  topic: Sitara Begum 逝世 / 孟加拉解放战争医疗史
+  discoveredAt: '2026-12-31'
+  origin: radar
+  note: 事实：退役上尉、军医斯塔拉·贝古姆 12-29 在华盛顿医院逝世，享年 80 岁；1971 年解放战争期间她任第 2 战区「孟加拉医院」指挥官，该院约 400 张床（部分报道称 480 张），手术室地面铺塑料布，她定期去阿加尔塔拉取药；她是获 Bir Protik 勇敢勋章的仅有两名女性之一，1975 年兄长遇害后移居美国。为什么是这周：逝世与公布都在 12-29 至 12-30，孟加拉 12-16 胜利日刚过两周，战争记忆的当事人又少一位。判断：女性军医指挥整座战地医院的史实长期被战场叙事遮住，值得单独拎出。反例/未核实：出生年份各报不一（1945/1946），死因未公布，遗体不回孟加拉、葬于美国。
+  status: candidate
+  kind: news
+  opportunityNote: 编辑价值：塑料布手术室、四百张病床、无线电里听见独立——细节密度足够撑一篇人物小传。
+  imageUrl: null
+  imageSourceUrl: https://www.thedailystar.net/news/news/liberation-war-hero-dr-sitara-begum-bir-protik-no-more-4373001
+  imageSource: The Daily Star 2026-12-29 发布、12-30 更新，已打开核实；Prothom Alo、TBS 同日报道互证
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 从韩国子公司经理到买下 Fila 全球商标，尹润洙谢幕
+  url: https://www.koreatimes.co.kr/business/others/20261230/yoon-yoon-soo-entrepreneur-who-bought-fila-dies-at-82
+  source: The Korea Times 2026-12-30，已打开核实，公司声明为据
+  radar: 历史制度 / 人物
+  topic: 尹润洙（Gene Yoon）逝世 / 韩国品牌并购史
+  discoveredAt: '2026-12-31'
+  origin: radar
+  note: 事实：Misto Holdings 创始人、名誉会长尹润洙 12-30 逝世，公司同日发布声明；1991 年出任 Fila 韩国子公司负责人，2007 年收购 Fila 全球商标权，2011 年以 12 亿美元收购拥有 Titleist、FootJoy 的 Acushnet。为什么是这周：12-30 逝世公布，2026 年 2 月他刚卸任会长转名誉会长、交棒长子，交接年内离场，跨国品牌所有权反转的故事在此收尾。判断：上班族神话背后是韩国资本买下意大利老牌商标的全球化路径，人物与制度可双写。反例/未核实：韩媒称 82 岁（韩式计龄），1945 年生按足岁为 81 岁；死因未公布。
+  status: candidate
+  kind: news
+  opportunityNote: 编辑价值：一个打工者买下自己供职品牌全球商标权，东亚消费品牌史里罕见的完整弧线。
+  imageUrl: null
+  imageSourceUrl: https://www.koreatimes.co.kr/business/others/20261230/yoon-yoon-soo-entrepreneur-who-bought-fila-dies-at-82
+  imageSource: The Korea Times 2026-12-30，已打开核实，公司声明为据
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 墙里几根秸秆，把藏经洞封存年份钉进二十年窗口
+  url: https://phys.org/news/2026-12-bits-straw-reveal-china-library.html?deviceType=mobile
+  source: Phys.org 2026-12-28，已打开核实；原论文 PNAS 2026-12-21 在线发表、2027-01-05 期刊
+  radar: 科学设计
+  topic: 莫高窟藏经洞封存定年
+  discoveredAt: '2026-12-31'
+  origin: radar
+  note: 事实：敦煌研究院郭青林团队取第 17 窟入口与第 16 窟灰泥层中 18 段草秸做放射性碳定年，结合灰泥层序与洞内最晚写本 1002 年建模，封存最外层灰泥落在公元 1002–1022 年（95.4% 概率），比伯希和推测的 1035 年西夏进逼说早至少 13 年；洞内藏六万余件写本与艺术品。为什么是这周：论文 12-21 在线、本周 12-28 至 12-30 集中传播，属当周新公布研究。判断：封存动机从躲兵灾转向仪式性供养/机构性封存的讨论空间打开。反例/未核实：定年回答何时封，未回答为何封；于阗陷落（1006）关联仍属推测。
+  status: candidate
+  kind: news
+  opportunityNote: 编辑价值：千年悬案被防裂灰泥里的草根推进一大步，科学方法与信仰行为同框。
+  imageUrl: null
+  imageSourceUrl: https://phys.org/news/2026-12-bits-straw-reveal-china-library.html?deviceType=mobile
+  imageSource: Phys.org 2026-12-28，已打开核实；原论文 PNAS 2026-12-21 在线发表、2027-01-05 期刊
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 背上长满矩形甲片，犹他铠甲龙有了名字
+  url: https://gephardtdaily.com/local/142-million-year-old-utah-dino-get-new-name/
+  source: Gephardt Daily 2026-12-30，已打开核实；论文 12-25 刊于 Geology of the Intermountain West
+  radar: 科学设计
+  topic: Crosspelta deblieuxi 新属种
+  discoveredAt: '2026-12-31'
+  origin: radar
+  note: 事实：犹他东部出土的约 1.42 亿年前甲龙被命名为 Crosspelta deblieuxi，属名纪念长期支持犹他古生物学的 Cross 家族，种名纪念助理州古生物学家 Don DeBlieux；背部有成排宽于长的矩形骨板、带直立棘突，兼具更古老的 Mymoorapelta 与更年轻的 Gastonia 特征。为什么是这周：论文 12-25 发表，本周 12-29 至 12-30 多家报道跟进，属当周新命名。判断：填补北美白垩纪早期甲龙演化缺口，且命名本身致敬野外工作者。反例/未核实：化石为多个体混杂骨床，全长未知，系统发育分析尚待补强。
+  status: candidate
+  kind: news
+  opportunityNote: 编辑价值：72 岁古生物学家躺在复原图旁当比例尺，人与一亿四千万年前的甲片同框。
+  imageUrl: null
+  imageSourceUrl: https://gephardtdaily.com/local/142-million-year-old-utah-dino-get-new-name/
+  imageSource: Gephardt Daily 2026-12-30，已打开核实；论文 12-25 刊于 Geology of the Intermountain West
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 家猫大小的鳄亲戚，在爱达荷陆地上猎食
+  url: https://www.earth.com/animals/a-cat-sized-crocodile-relative-is-the-first-of-its-family-found-in-north-america/
+  source: Earth.com 2026-12-30，已打开核实；研究刊于 Journal of Vertebrate Paleontology，具体上线日期报道未注明
+  radar: 科学设计
+  topic: Florencechampsa bobsimoni / 戈壁鳄类北美首现
+  discoveredAt: '2026-12-31'
+  origin: radar
+  note: 事实：约一亿年前爱达荷东南部一种鳄类远亲全长约一米、家猫大小，推测在陆地猎食，命名 Florencechampsa bobsimoni，属名致敬乐队 Florence + the Machine；其所属戈壁鳄类此前仅见于中国、蒙古、西班牙，这是北美首例、全球第五个已知种。为什么是这周：12-30 集中报道，命名与发现均为新公布。判断：小体型陆生鳄亲戚打破活化石刻板印象，分布图改写为北半球广布。反例/未核实：仅存部分头骨，407 个特征只能核对 66 个，与中国种关系未定；论文确切发表日期需再核。
+  status: candidate
+  kind: news
+  opportunityNote: 编辑价值：乐队名进拉丁学名，科学命名的人味与大陆漂移的证据在一块头骨上相遇。
+  imageUrl: null
+  imageSourceUrl: https://www.earth.com/animals/a-cat-sized-crocodile-relative-is-the-first-of-its-family-found-in-north-america/
+  imageSource: Earth.com 2026-12-30，已打开核实；研究刊于 Journal of Vertebrate Paleontology，具体上线日期报道未注明
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 今晚午夜少一秒的悬念，十年整没有闰秒
+  url: https://maia.usno.navy.mil/products/leap-second
+  source: 美国海军天文台（USNO）闰秒公告页，已打开核实；IERS Bulletin C 为正式依据
+  radar: 历史制度
+  topic: 2026 年末无闰秒 / 时间制度
+  discoveredAt: '2026-12-31'
+  origin: radar
+  note: 事实：USNO 公告明确 2026 年 12 月底不引入闰秒，上一次闰秒在 2016 年 12 月底，今晚跨年恰满十年无闰秒；UTC 与原子时 TAI 差维持 37 秒。为什么是这周：锚点就是今晚 12-31 午夜，全球时钟直行跨年，无 23:59:60。判断：地球自转与原子钟的长期拉锯进入新阶段，历法制度值得在跨年夜讲清。反例/未核实：公告本身 7 月已发布，本周无新决定，故 hold；网上关于 2027 年起 UTC 连续化投票的说法需另找 CGPM 一手文件核实，未核前勿写死。
+  status: hold
+  kind: news
+  opportunityNote: 编辑价值：跨年夜最安静的新闻——什么都没发生，恰好满十年；适合做守夜栏的制度注脚。
+  imageUrl: null
+  imageSourceUrl: https://maia.usno.navy.mil/products/leap-second
+  imageSource: 美国海军天文台（USNO）闰秒公告页，已打开核实；IERS Bulletin C 为正式依据
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
+- title: 十三只老虎关在民宅笼里，越南警方跨年前收网
+  url: https://www.reuters.com/business/environment/vietnam-police-find-13-caged-tigers-wildlife-raids-2026-12-30/
+  source: Reuters 2026-12-30，已打开核实
+  radar: 鬼集
+  topic: 越南义安省非法圈养老虎查获
+  discoveredAt: '2026-12-31'
+  origin: radar
+  note: 事实：12-30 越南义安省警方在东城公社突击搜查，一户笼养 11 只老虎、另一户 2 只，第三处查获约 1.5 吨疑似穿山甲鳞片，三人被捕，老虎移送生态旅游设施临时照护。为什么是这周：12-30 当周执法行动。判断：民宅笼养十三只老虎的画面本身异常，折射野生动物制品地下链条的日常化。反例/未核实：鳞片为疑似，嫌疑人律师未回应，老虎来源与去向调查仍在扩大。
+  status: candidate
+  kind: news
+  opportunityNote: 编辑价值：鬼集向——数字十三与民宅笼子并置，一眼记住，背后是整条贸易链。
+  imageUrl: null
+  imageSourceUrl: https://www.reuters.com/business/environment/vietnam-police-find-13-caged-tigers-wildlife-raids-2026-12-30/
+  imageSource: Reuters 2026-12-30，已打开核实
+  imageNote: 未核实配图复用授权，仅保存原始来源；未下载或上传 R2。
+  imageStatus: none
