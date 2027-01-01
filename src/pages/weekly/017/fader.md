@@ -2,7 +2,7 @@
 title: "歌手收声的时候，他把房间也关了"
 description: "混音师戴夫·彭萨多讲过一个处理人声的小办法。歌手一停，连留在屋里的回声也跟着停。"
 group: 见π
-order: 10
+order: 15
 issue: 17
 readTime: 2 分钟阅读
 tags:

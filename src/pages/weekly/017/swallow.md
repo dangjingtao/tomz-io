@@ -2,7 +2,7 @@
 title: "从一只燕子的左翅，到它的右翅"
 description: "电脑里没有颜色的地方，绣花机也得把线带过去。开源的 ZigZag 还想省掉人来回拔插 U 盘的那段路。"
 group: 见π
-order: 6
+order: 8
 issue: 17
 readTime: 2 分钟阅读
 tags:

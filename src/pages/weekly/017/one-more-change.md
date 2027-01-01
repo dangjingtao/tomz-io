@@ -2,7 +2,7 @@
 title: "客户说，再改一处就好"
 description: "设计稿已经交了，电话里多答应的那一张图，月底还有谁记得？做 Conjuro 的父子俩把会议记录和账单放在了一起。"
 group: 见π
-order: 4
+order: 5
 issue: 17
 readTime: 2 分钟阅读
 tags:

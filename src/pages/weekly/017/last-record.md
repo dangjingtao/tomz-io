@@ -2,7 +2,7 @@
 title: "早上八点，没人肯散场"
 description: "英国维根的一间舞厅，每到早上八点前都放三首歌。最后一夜，拉斯把每一首都放了三遍。"
 group: 见π
-order: 11
+order: 16
 issue: 17
 readTime: 3 分钟阅读
 tags:

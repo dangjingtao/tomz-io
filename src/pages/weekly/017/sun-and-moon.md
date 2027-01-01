@@ -2,7 +2,7 @@
 title: "按下日，再按下月"
 description: "纪念仓颉输入法发明人朱邦复。只知道一个字长什么样，能不能把它打出来？"
 group: 见π
-order: 9
+order: 13
 issue: 17
 readTime: 2 分钟阅读
 tags:

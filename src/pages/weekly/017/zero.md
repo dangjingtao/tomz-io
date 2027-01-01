@@ -2,7 +2,7 @@
 title: "近两百亿次记录，最后一栏填了个零"
 description: "「悟空」号在天上待了十年。要读懂那个零，得先知道什么样的粒子才有资格填进这一栏。"
 group: 见π
-order: 8
+order: 11
 issue: 17
 readTime: 2 分钟阅读
 tags:
