@@ -30,6 +30,8 @@ html:has(.comic-dialog[open]) {
   position: absolute;
   inset: 0;
   display: grid;
+  /* Keep a rotated page’s intrinsic size from enlarging its grid tracks. */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   overflow: hidden;
 }
