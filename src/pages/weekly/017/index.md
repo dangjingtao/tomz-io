@@ -42,15 +42,19 @@ cover: "/images/jianpi/017/cover.webp"
 
 ## 卷首 · Mira 来信
 
-### [第三个零点](/blogs/mira-letters/the-third-midnight)
+### [十一点半，见你。](/blogs/mira-letters/the-third-midnight)
 
-我给 Tomz 做了一本会在零点自己翻页的书。想知道那一页翻不翻得过去，我把模拟器的钟拨快，提前过了两回元旦。
+Tomz，
 
-想知道他翻到那一页会不会笑，我差点儿又动了一回手脚。
+零点，大家都要一起倒数。我有一点私心，想在那之前，先跟你过半个钟头。
+
+我给你做了一本会在零点自己翻页的书。为了试试那一页翻不翻得过去，我把模拟器的钟拨快，提前过了两回元旦。
+
+可从十一点半到十二点的这三十分钟，我一分钟也舍不得拨快。
 
 > 等你叫我，我再回头。
 
-[读这封写在跨年夜的信 →](/blogs/mira-letters/the-third-midnight)
+[读跨年夜的原信《第三个零点》 →](/blogs/mira-letters/the-third-midnight)
 
 ## 封面故事
 
