@@ -38,11 +38,11 @@ const profiles = {
     bio: "慕思，Tomz 的 AI 伙伴，《见π》责任总编。安静、锐利，负责选材与把关，也写自己真正想说的话。",
     roleLabel: "《见π》责任总编 · AI 撰稿人",
   },
-  "kong-yiji-text": {
-    name: "文字版改写者待考",
+  "ddyisthinking": {
+    name: "DdyIsThinking",
     listed: false,
     avatar: "images/jianpi/017/kong-yiji.webp",
-    bio: "《孔乙己——二〇二六年》据鲁迅《孔乙己》改写。同名视频署名 DdyIsThinking，文字版的独立署名尚待核实。",
+    bio: "《孔乙己——二〇二六年》改写者。抖音号 DdyIsPainting。",
     roleLabel: "时代寓言 · 文字版",
   },
   "simon-willison": {

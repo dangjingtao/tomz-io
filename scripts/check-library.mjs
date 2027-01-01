@@ -47,7 +47,7 @@ assert.deepEqual(links(authors, 'main a[href$="#submit"]'), [base + "/authors#su
 const profiles = links(authors, ".writer h2 a");
 assert(profiles.includes(base + "/authors/musi"));
 assert(profiles.includes(base + "/submissions/t-zt"));
-const unlisted = new Set(["simon-willison", "kong-yiji-text"].map(id => base + "/authors/" + id));
+const unlisted = new Set(["simon-willison", "ddyisthinking"].map(id => base + "/authors/" + id));
 for (const href of unlisted) assert(!profiles.includes(href), href);
 assert.equal(authors("#submit details").length, 1);
 assert(links(authors, "#submit > a").includes("https://github.com/dangjingtao/tomz-io/tree/main/src/pages/submissions"));
