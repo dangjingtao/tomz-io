@@ -205,13 +205,13 @@ Hacker News 被盖成了一栋楼。程序觉得有人动了气，椅子就往�
 
 ## 时代寓言
 
-### [孔乙己——二〇二六年](/weekly/017/kong-yiji)
+### [新时代的孔乙己](/weekly/017/kong-yiji)
 
-![冬日的咸亨咖啡店里，孔乙己把电脑推向柜台后拿着洗杯布的学生](/images/jianpi/017/kong-yiji.webp)
+![夏日午后，孔乙己胸前挂着工牌，背着双肩包走进咸亨咖啡店](/images/jianpi/017/kong-yiji.webp)
 
 他教过店里那个大学生，单例模式有八样写法。隔了一个秋天，他把电脑推过去，很小声地请学生帮他看一看。
 
-DdyIsThinking 改写　·　[读小说全文 →](/weekly/017/kong-yiji)
+DdyIsThinking 改写　·　[读小说插图本 →](/weekly/017/kong-yiji)
 
 ## 人间声场
 

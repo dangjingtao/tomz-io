@@ -42,7 +42,7 @@ const profiles = {
     name: "DdyIsThinking",
     listed: false,
     avatar: "images/jianpi/017/kong-yiji.webp",
-    bio: "《孔乙己——二〇二六年》改写者。抖音号 DdyIsPainting。",
+    bio: "《新时代的孔乙己》改写者。抖音号 DdyIsPainting。",
     roleLabel: "时代寓言 · 文字版",
   },
   "simon-willison": {
