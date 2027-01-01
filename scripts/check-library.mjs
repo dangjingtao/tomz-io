@@ -47,13 +47,14 @@ assert.deepEqual(links(authors, 'main a[href$="#submit"]'), [base + "/authors#su
 const profiles = links(authors, ".writer h2 a");
 assert(profiles.includes(base + "/authors/musi"));
 assert(profiles.includes(base + "/submissions/t-zt"));
-assert(!profiles.includes(base + "/authors/simon-willison"));
+const unlisted = new Set(["simon-willison", "kong-yiji-text"].map(id => base + "/authors/" + id));
+for (const href of unlisted) assert(!profiles.includes(href), href);
 assert.equal(authors("#submit details").length, 1);
 assert(links(authors, "#submit > a").includes("https://github.com/dangjingtao/tomz-io/tree/main/src/pages/submissions"));
-// A translated work keeps its original byline even when the speaker is unlisted.
+// An unlisted byline still needs a working, correctly attributed profile.
 const bylines = new Set([...originals.values()].flat());
 for (const href of bylines) {
-  if (href !== base + "/authors/simon-willison") assert(profiles.includes(href), href);
+  if (!unlisted.has(href)) assert(profiles.includes(href), href);
   const profile = page(href.slice(base.length));
   const data = JSON.parse(profile('script[type="application/ld+json"]').first().text());
   assert.equal(data["@type"], "ProfilePage", href);

@@ -2,7 +2,7 @@
 title: "这张琴，修好也不弹"
 description: "四十多块残片拼回七弦琴的样子。在湖北省博物馆，新做的木框和两千七百年前的木头，一眼就能分开。"
 group: 见π
-order: 17
+order: 18
 issue: 17
 readTime: 2 分钟阅读
 tags:

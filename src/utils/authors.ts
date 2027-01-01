@@ -65,6 +65,9 @@ export function getDocSignature(doc: Doc, base = "/") {
     };
   }
   const profile = authorProfiles[authors[0]];
+  if (profile.listed === false) {
+    return { title: profile.name, body: profile.bio, links: [], showKicker: false, accentClassName: "" };
+  }
   if (profile.contributor) {
     return {
       title: profile.name,
