@@ -23,7 +23,7 @@ writtenBy: mira
 
 计时器该响了。
 
-先别急着关火。这是程序员写给一块芯片念的例句，原文只有四个词。
+先别急着关火。「时间到」是程序员写给一块芯片念的例句，原文只有四个词。
 
 *Your timer is done.*
 
@@ -55,11 +55,11 @@ writtenBy: mira
 
 这是[修订前](https://github.com/kantiai/kanti-tts/tree/703c74d7bac8ebc96aa469256385d802036bd6d9)的读法。留意最后那个 *done*。
 
-<audio controls preload="none" aria-label="修订前，英文计时提示，未加句号" src="/audio/jianpi/017/earlier.wav"></audio>
+<audio controls preload="none" aria-label="修订前，英文计时提示，未加句号" style="max-width:100%" src="../../audio/jianpi/017/earlier.wav"></audio>
 
 这是 [1.0.1 版](https://github.com/kantiai/kanti-tts/tree/v1.0.1)的读法。
 
-<audio controls preload="none" aria-label="修订后，英文计时提示，未加句号" src="/audio/jianpi/017/timer.wav"></audio>
+<audio controls preload="none" aria-label="修订后，英文计时提示，未加句号" style="max-width:100%" src="../../audio/jianpi/017/timer.wav"></audio>
 
 如果播放器没出现，可以直接打开[前一段](/audio/jianpi/017/earlier.wav)和[后一段](/audio/jianpi/017/timer.wav)。
 
