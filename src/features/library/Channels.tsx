@@ -8,7 +8,7 @@ import { resolveAuthorAvatar } from "../../content/author-profiles";
 import { publishedDay } from "../blog/writing";
 import { Byline } from "../blog/Reading";
 import { ComicCover } from "../works/ComicLaunch";
-import { workRoute, work } from "../works/work";
+import { comicFor } from "../works/work";
 
 type Props = { index: Library; path: string; base: string };
 export const channels: Record<string, string> = {
@@ -156,11 +156,12 @@ export function Channels({ index, path, base }: Props) {
       <CoverPage title="画廊" label="Gallery">
         {index.works
           .filter((d) => d.root === "works")
-          .map((doc) => (
+          .map((doc) => ({ doc, comic: comicFor(doc, base) }))
+          .map(({ doc, comic }) => (
             <article className="gallery-print" key={doc.path}>
               <Link to={doc.path}>
-                {doc.path === workRoute ? (
-                  <ComicCover fallback={folioStaticHref(base, doc.cover!, "asset")} />
+                {comic ? (
+                  <ComicCover work={comic} fallback={folioStaticHref(base, doc.cover!, "asset")} />
                 ) : (
                   doc.cover && <img src={folioStaticHref(base, doc.cover, "asset")} alt={doc.title} />
                 )}
@@ -168,13 +169,13 @@ export function Channels({ index, path, base }: Props) {
               <div>
                 <small>
                   {doc.group}
-                  {doc.path === workRoute && "　/　" + work.pageCount + " 页"}
+                  {comic && "　/　" + comic.availablePages + " 页"}
                 </small>
                 <h2>
                   <Link to={doc.path}>{doc.title}</Link>
                 </h2>
                 <Byline doc={doc} />
-                <p>{doc.path === workRoute ? work.description : doc.description}</p>
+                <p>{comic?.description ?? doc.description}</p>
                 <Link className="begin" to={doc.path}>
                   进入作品 →
                 </Link>

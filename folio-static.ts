@@ -86,8 +86,11 @@ function documentJsonLd(doc: StaticDoc, context: FolioStaticBuildContext, docs: 
   const url = folioAbsoluteRouteUrl(context.config.siteUrl || "", context.base, doc.path);
   return {
     "@context": "https://schema.org",
-    "@type":
-      doc.root === "blogs" || doc.root === "submissions" || doc.root === "weekly" || doc.root === "books" ? "Article" : "TechArticle",
+    "@type": doc.root === "works" && doc.data.type === "comic"
+      ? "ComicStory"
+      : doc.root === "blogs" || doc.root === "submissions" || doc.root === "weekly" || doc.root === "books"
+        ? "Article"
+        : "TechArticle",
     headline: doc.title,
     ...(isWeeklyIssueIndexDoc(doc) ? {
       hasPart: issueContents(doc, docs).stories.map((story, index) => ({

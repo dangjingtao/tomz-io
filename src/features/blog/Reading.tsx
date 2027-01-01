@@ -22,7 +22,7 @@ import { authorLink, readingLinks } from "./writing";
 import { Trails } from "../library/Trails";
 import type { Library } from "../../content/library";
 import { ComicLaunch } from "../works/ComicLaunch";
-import { workRoute } from "../works/work";
+import { comicFor } from "../works/work";
 type ReadingProps = {
   index?: Library;
   doc: Doc;
@@ -164,7 +164,7 @@ export function readingParts({
 }: ReadingProps) {
   const weekly = doc.root === "weekly" ? weeklyContext(doc, docs) : undefined;
   const issue = weekly?.isIssue ? weekly.issue : undefined;
-  const comic = doc.path === workRoute;
+  const comic = comicFor(doc, base);
   const readingDoc = comic
     ? { ...doc, description: "" }
     : weekly?.isIssue
@@ -241,7 +241,7 @@ export function readingParts({
           </div>
         )
       ) : comic ? (
-        <ComicLaunch fallback={cover!} />
+        <ComicLaunch key={comic.id} work={comic} fallback={cover} hasNotes={doc.data.status === "experiment"} />
       ) : showCover ? (
         <figure className="reading-cover">
           <img src={cover} alt="" fetchPriority="high" />

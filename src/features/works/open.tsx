@@ -1,8 +1,8 @@
 import { createRoot } from "react-dom/client";
 import ComicReader from "./ComicReader";
-import { readSavedPage, work } from "./work";
+import { readSavedPage, type Comic } from "./work";
 
-export function openReader(trigger: HTMLElement, onClose: () => void) {
+export function openReader(trigger: HTMLElement, work: Comic, onClose: () => void) {
   if (document.querySelector(".comic-dialog")) return;
   const dialog = document.createElement("dialog");
   dialog.className = "comic-dialog";
@@ -20,5 +20,5 @@ export function openReader(trigger: HTMLElement, onClose: () => void) {
     { once: true },
   );
   dialog.showModal();
-  root.render(<ComicReader initialPage={readSavedPage()} onClose={() => dialog.close()} />);
+  root.render(<ComicReader work={work} initialPage={readSavedPage(work)} onClose={() => dialog.close()} />);
 }

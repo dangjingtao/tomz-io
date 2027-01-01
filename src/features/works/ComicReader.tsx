@@ -7,19 +7,10 @@ import {
   type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import {
-  comicAssetUrl,
-  comicSrcSet,
-  pageNumbers,
-  pickComicSource,
-  progressKey,
-  type ComicManifest,
-  type PageNumber,
-  work,
-} from "./work";
-import manifest from "./published-manifest.json";
+import { comicSrcSet, pickComicSource, type Comic } from "./work";
 
 type Props = {
+  work: Comic;
   initialPage: number;
   onClose: () => void;
 };
@@ -34,7 +25,7 @@ type DragState = {
 
 type PageImageProps = {
   number: number;
-  manifest: ComicManifest;
+  work: Comic;
   className?: string;
   style?: CSSProperties;
   thumbnail?: boolean;
@@ -43,14 +34,14 @@ type PageImageProps = {
 
 function PageImage({
   number,
-  manifest,
+  work,
   className = "",
   style,
   thumbnail = false,
   zoomed = false,
 }: PageImageProps) {
   const [failed, setFailed] = useState(false);
-  const page = manifest.pages.find((candidate) => candidate.number === number);
+  const page = work.pages.find((candidate) => candidate.number === number);
   if (!page) return null;
   const source = pickComicSource(page.sources, thumbnail ? 320 : 960);
   if (!source) return null;
@@ -61,7 +52,7 @@ function PageImage({
         <button type="button" onClick={() => setFailed(false)}>
           重新加载
         </button>
-        <a href={comicAssetUrl(page.sources.at(-1)!.src)}>查看原图</a>
+        <a href={page.sources.at(-1)!.src}>查看原图</a>
       </div>
     );
   return (
@@ -69,7 +60,7 @@ function PageImage({
       onError={() => setFailed(true)}
       aria-label={`第 ${number} 页`}
       className={`comic-page-sprite ${className}`.trim()}
-      src={comicAssetUrl(source.src)}
+      src={source.src}
       srcSet={thumbnail ? undefined : comicSrcSet(page.sources)}
       sizes={thumbnail ? undefined : zoomed ? "1500px" : "(max-width: 900px) 100vw, 960px"}
       width={source.width}
@@ -85,13 +76,14 @@ function PageImage({
   );
 }
 
-export default function ComicReader({ initialPage, onClose }: Props) {
+export default function ComicReader({ work, initialPage, onClose }: Props) {
+  const { pageNumbers, progressKey } = work;
   const rootRef = useRef<HTMLDivElement>(null);
   const hideTimerRef = useRef<number | null>(null);
   const dragRef = useRef<DragState | null>(null);
   const swipeRef = useRef<{ x: number; y: number } | null>(null);
   const suppressClickRef = useRef(false);
-  const initialIndex = Math.max(0, pageNumbers.indexOf(initialPage as PageNumber));
+  const initialIndex = Math.max(0, pageNumbers.indexOf(initialPage));
   const [index, setIndex] = useState(initialIndex);
   const [directoryOpen, setDirectoryOpen] = useState(false);
   const [controlsVisible, setControlsVisible] = useState(true);
@@ -104,12 +96,12 @@ export default function ComicReader({ initialPage, onClose }: Props) {
 
   const directoryEntries = useMemo(
     () =>
-      Array.from({ length: work.pageCount }, (_, offset) => {
+      Array.from({ length: work.expectedPages }, (_, offset) => {
         const number = offset + 1;
         const pageIndex = pageNumbers.indexOf(number);
         return { number, index: pageIndex, missing: pageIndex < 0 };
       }),
-    [],
+    [pageNumbers, work.expectedPages],
   );
 
   useEffect(() => {
@@ -118,7 +110,7 @@ export default function ComicReader({ initialPage, onClose }: Props) {
     } catch {
       /* private mode */
     }
-  }, [page]);
+  }, [page, progressKey]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -320,7 +312,7 @@ export default function ComicReader({ initialPage, onClose }: Props) {
           key={page}
           zoomed={zoom > 1}
           number={page}
-          manifest={manifest}
+          work={work}
           style={{ transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})` }}
         />
       </div>
@@ -403,7 +395,7 @@ export default function ComicReader({ initialPage, onClose }: Props) {
                   {entry.missing ? (
                     <span>缺页</span>
                   ) : (
-                    <PageImage number={entry.number} manifest={manifest} thumbnail />
+                    <PageImage number={entry.number} work={work} thumbnail />
                   )}
                   <small>{String(entry.number).padStart(2, "0")}</small>
                 </button>

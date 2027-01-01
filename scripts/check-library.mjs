@@ -7,7 +7,8 @@ import { publications } from "./public-sources.mjs";
 import policy from "../site-policy.json" with { type: "json" };
 import catalog from "../dist/books/catalog.json" with { type: "json" };
 import edition from "../src/content/sky.generated.json" with { type: "json" };
-import comic from "../src/features/works/published-manifest.json" with { type: "json" };
+import upper from "../src/features/works/published-manifest.json" with { type: "json" };
+import lower from "../src/features/works/yuguang-vol-2.json" with { type: "json" };
 
 const prefix = (process.env.EXPECTED_BASE || "").replace(/^\/+|\/+$/g, "");
 const base = prefix ? "/" + prefix : "";
@@ -126,9 +127,26 @@ for (const path of ["/archive", "/ideas"]) {
     }
   }
 }
-const art = links(page("/works/yuguang-vol-1"), ".comic-launch nav a");
-assert.equal(art.length, comic.expectedPages);
-assert.equal(new Set(art).size, art.length);
+const gallery = page("/works");
+const art = new Set();
+for (const comic of [upper, lower]) {
+  const route = "/works/" + comic.id;
+  const $ = page(route);
+  const cover = gallery(`a[href="${base + route}"] [data-comic-cover]`);
+  assert.equal(cover.length, 1, route);
+  assert.equal(cover.attr("srcset"), $(".comic-launch img").attr("srcset"), route);
+  const prefix = comic === upper
+    ? `https://assets.tomz.io/mira/comics/${comic.id}/current/`
+    : `${base}/works-data/${comic.id}/`;
+  assert(cover.attr("srcset").includes(prefix + comic.cover.sources[0].src));
+  const urls = links($, ".comic-launch nav a");
+  assert.equal(urls.length, comic.expectedPages);
+  assert.deepEqual(urls, comic.pages.map((item) => prefix + item.sources.at(-1).src));
+  for (const url of urls) {
+    assert(!art.has(url), url);
+    art.add(url);
+  }
+}
 console.log(
   "Library links verified",
   originals.size,
@@ -137,6 +155,6 @@ console.log(
   "books,",
   edition.current.length,
   "connections,",
-  art.length,
+  art.size,
   "comic pages.",
 );
