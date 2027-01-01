@@ -1,0 +1,526 @@
+- title: 麦克风静了，千问的待机折扣为什么还没开始
+  url: https://help.aliyun.com/zh/model-studio/model-pricing
+  source: 阿里云百炼计费表「Qwen-Audio-Live」华北 2（北京），上架时间见 2026-12-30 北京区更新记录 https://help.aliyun.com/zh/model-studio/newly-released-models
+  radar: AI 业界
+  topic: 实时语音 / 待机成本
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: Qwen-Audio-4-Live 在北京按正常会话每秒 0.003 元、待机每秒 0.0015 元计费。静音或停发音频都不算待机，服务端发出 session.paused 才开始折价。按表价，十分钟安静的长连接可能花 1.8 元，也可能花 0.9 元。差别取决于服务端确认的会话状态。此处未抵扣免费额度，Responses 模式的后台模型用量另计。
+  status: candidate
+  kind: capability
+  opportunityNote: 做陪伴硬件的团队可先测一天里有多少时间在等人说话，再比较本地唤醒与云端待机。能否省下这笔钱，还要看唤醒后第一句话会不会丢。
+  imageUrl: null
+  imageSourceUrl: https://help.aliyun.com/zh/model-studio/model-pricing
+  imageSource: 阿里云百炼计费文档
+  imageNote: 计费表会更新，正式引用时核对地域、时点和档位，不沿用网页截图。
+  imageStatus: none
+
+- title: Google 的跨年价目表上，两代 Gemini Flash 标准单价都翻倍
+  url: https://aistudio.google.com/docs/pricing#gemini-3.8-flash
+  source: Google AI Studio 的 Gemini API 定价页，核对两代模型 Standard 档截至 2026-12-31 和自 2027-01-01 起的单价。另见 https://aistudio.google.com/docs/pricing#gemini-3.6-flash
+  radar: AI 业界
+  topic: 平台定价 / 推理成本
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: Google 的价表把 2027 年 1 月 1 日列为切换日。Gemini 3.8 Flash 和 3.6 Flash 标准付费档每百万输入词元从 0.75 美元涨到 1.50 美元，输出从 3.75 涨到 7.50 美元，含思考用量。按这个口径，退回上一代省不了钱。这里比较的是公开单价，未核实各地切换时刻、协议折扣或客户账单。
+  status: candidate
+  kind: news
+  opportunityNote: 按月包量的出海应用可以拿上月实际输入、输出及缓存量重算毛利。换便宜模型若引来更多重试，单价省下来的钱还会花出去。
+  imageUrl: null
+  imageSourceUrl: https://aistudio.google.com/docs/pricing#gemini-3.8-flash
+  imageSource: Google AI Studio 官方价格表
+  imageNote: 价格页会变化，保留原页供复核，未取用界面截图。
+  imageStatus: none
+
+- title: 判卷程序漏读 105 份答案，模型看上去多得了 10.33 个百分点
+  url: https://arxiv.org/html/2612.44510v1
+  source: Xin Ren、Jun Huang、Yanlang Zheng，2026-12-28 提交的论文首版，核对实验设置、WeMath 判卷案例与统计口径 https://arxiv.org/abs/2612.44510
+  radar: AI 业界
+  topic: 多模态评测 / 蒸馏复现
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: 研究者复现一项让文本模型教视觉模型写推理过程的实验。WeMath 前 300 道题里，判卷程序读不出原模型的 105 份短答，统统算错，却认得长答案结尾的方框标记。修正后原模型从 41.67% 回到 52%，两者打平。按题数折算，105 份中有 31 份答对了。结论限于这次复现，不能由此否定长推理的其他收益。
+  status: candidate
+  kind: news
+  opportunityNote: 做模型选型时，可以先把“没答”和“答了但程序没认出”分开，再决定是否给更长的输出付费。
+  imageUrl: null
+  imageSourceUrl: https://arxiv.org/html/2612.44510v1
+  imageSource: 论文作者，arXiv:2612.44510v1
+  imageNote: 作者论文图表须另核许可，只保留原文和表 5 的数据出处。
+  imageStatus: none
+
+- title: 小米两台机器人连折 20 小时，合计 3,294 个盒子
+  url: https://robotics.xiaomi.com/xiaomi-robotics-2.html
+  source: Xiaomi Robotics 的 XR-2 原始实验页，工厂段与六项适配实验分列。发布时间核对团队 2026-12-30 进展表 https://robotics.xiaomi.com/zh/progress.html
+  radar: AI 业界
+  topic: 机器人 / 产线连续作业
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: 小米称，两台搭载 Xiaomi-Robotics-2 的机器人在汽车工厂连续自主折盒 20 小时，合计完成 3,294 个，现场会遇到来料歪斜、摩擦变化和视野遮挡。按总时长折算，整组平均每小时约 165 个。公开段落未给出投入的纸盒总数、废品率和人工对照，算不出单个合格品成本。
+  status: candidate
+  kind: capability
+  opportunityNote: 国内包装厂更值得先记录换盒型后的调机时间和废品数。多品种、小批量工位可能愿意为切换快付费，固定规格的大批量订单已有专机可选。
+  imageUrl: null
+  imageSourceUrl: https://robotics.xiaomi.com/xiaomi-robotics-2.html
+  imageSource: Xiaomi Robotics 实验展示页
+  imageNote: 厂商实验视频与产线照片另核授权，不截取视频帧。
+  imageStatus: none
+
+- title: 千问能直接出透明图，一张八分钱的报价还得加上参考图
+  url: https://help.aliyun.com/zh/model-studio/qwen-image-3-5
+  source: 百炼 2026-12-30 上架记录 https://help.aliyun.com/zh/model-studio/newly-released-models ，核对北京区单价 https://help.aliyun.com/zh/model-studio/model-pricing 和透明输出参数 https://help.aliyun.com/en/model-studio/qwen-image-generation-and-editing-api-reference
+  radar: 能力拐点
+  topic: 图像生成 / 电商制图成本
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: Qwen-Image-3.5 支持一次输入最多十张参考图，也能强制输出带透明通道的图。北京区按张计费，输入每张 0.05 元，1K 输出每张 0.08 元。假设给三张参考图、出一张 1K 图，单次就是 0.23 元。文档还写明，强制透明和一致性编辑两个选项互斥。商品边缘和包装文字是否合格仍要验图。
+  status: candidate
+  kind: capability
+  opportunityNote: 电商美工可以挑毛绒、玻璃和细字包装各做一轮，连同重试和返工一起算每张可上架图片的成本。已有合格实拍的商家，传统抠图可能更划算。
+  imageUrl: null
+  imageSourceUrl: https://help.aliyun.com/zh/model-studio/qwen-image-3-5
+  imageSource: 阿里云百炼 Qwen-Image-3.5 模型文档
+  imageNote: 接口文档示例含参考图与生成结果，使用条件未逐张确认。
+  imageStatus: none
+
+- title: 用对话做出的网站，关站时谁来接管
+  url: https://www.rocket.new/sunset
+  source: Rocket.new 官方停服提示与迁移指南 https://docs.rocket.new/help/migrate-to-vercel/code-download/ ，另核对 TechCrunch 2026-12-31 引述公司发言人的报道 https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/ 。同期对照 Inception 的关停公告 https://docs.inceptionlabs.ai/support/wind-down
+  radar: 全球创新产品
+  topic: AI 建站 / 停运与迁移
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: Rocket.new 停止新购，把 12 月 31 日列为代码与数据下载期限。迁移指南里，取回压缩包之后还要配环境、部署、接回域名。同期 Inception 的 Mercury API 公告提醒，12 月 28 日过后连后台发票也无法再取。前一家的用户要接回网站，后一家还得顾上月底报账。这是两份关停安排，未登录验证执行结果。
+  status: candidate
+  kind: product
+  opportunityNote: 国内面向小商户的建站服务，可把换主机后能否接单纳入交付验收。付费意愿或许来自停业损失，但只有静态宣传页的店主可能直接重做。
+  imageUrl: null
+  imageSourceUrl: https://www.rocket.new/sunset
+  imageSource: Rocket.new 官方停服页
+  imageNote: 仅保留原始页面，未核实配图转载许可，未下载或转存。
+  imageStatus: none
+
+- title: 国行 Switch 停修之前，换主板就已可能换不回游戏
+  url: https://www.nintendoswitch.com.cn/topics/943f0c25-d686-11f1-942e-525400e6c3aa
+  source: 腾讯 Nintendo Switch 2026-10-30 官网提醒，从检索结果读取公告正文，直接打开受限。核对 IT之家 2026-12-31 当日报道所引维修范围与寄送例外 https://www.ithome.com/1/050/067.htm
+  radar: 科技新闻
+  topic: 消费硬件 / 数字商品寿命
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: 腾讯 12 月 31 日停止国行 Switch、OLED 版及相关配件的官方维修，12 月 31 日前寄出的按寄件时间处理。公告里还有一道更早的期限。5 月 15 日 22 时网络相关服务停止后，若维修更换主板，数字游戏或工具软件已无法重新下载。硬件能修复，购买过的内容却未必能恢复。公告没有说所有已装游戏都会失效。
+  status: candidate
+  kind: news
+  opportunityNote: ''
+  imageUrl: null
+  imageSourceUrl: https://www.nintendoswitch.com.cn/topics/943f0c25-d686-11f1-942e-525400e6c3aa
+  imageSource: 腾讯 Nintendo Switch 中国官网维修提醒
+  imageNote: 仅保留原始页面，未核实配图转载许可，未下载或转存。
+  imageStatus: none
+
+- title: 给数据中心供电二十年，多出来的成本由谁付
+  url: https://www.reuters.com/markets/commodities/xcel-energy-signs-ai-data-center-power-deal-with-hyperscaler-invest-8-billion-2026-12-31/
+  source: Reuters 2026-12-31 报道，另核对 StreetInsider 所载 Xcel Energy 当日 8-K 原文 https://www.streetinsider.com/SEC%2BFilings/Form%2B8-K%2BXCEL%2BENERGY%2BINC%2BFor%3A%2BDec%2B30/27529063.html
+  radar: 科技新闻
+  topic: 算力基础设施 / 用电合同
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: Xcel Energy 披露与一家未具名的大型云服务商签下二十年供电协议，计划新增约 4,400 兆瓦发电资源，涉及约 80 亿美元增量投资。合同约定，客户承担为新增负荷供电产生的增量成本。居民最终要不要分担其他电网开支，仍要看后续审批。发电容量不能当作机房实际用电量，相关审批申请预计 2027 年才提交。
+  status: candidate
+  kind: news
+  opportunityNote: ''
+  imageUrl: null
+  imageSourceUrl: https://www.reuters.com/markets/commodities/xcel-energy-signs-ai-data-center-power-deal-with-hyperscaler-invest-8-billion-2026-12-31/
+  imageSource: Reuters 报道及 Xcel Energy 披露文件
+  imageNote: 报道配图与公司披露文件归属不同，不取用新闻照片。
+  imageStatus: none
+
+- title: 6.9 秒的英语录音，ESP32-S31 花了 7.35 秒听写
+  url: https://github.com/Brisk4t/TinyASR-Mosaico
+  source: Brisk4t 于 2026-12-31（UTC）提交的独立移植，核对 Apache-2.0 仓库 f69ac60 的测试表与 https://news.ycombinator.com/item?id=51138658 ，未在实板复测。原模型见本周 12 月 30 日的 https://huggingface.co/TelegramMessenger/TinyASR
+  radar: 能力拐点
+  topic: 端侧语音 / 单片机实测
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: Brisk4t 把 TinyASR 的英俄乌三语包裁到只留英语，从 33.4 MB 缩到 23.6 MB，放上有 32 MB 内存的 ESP32-S31 开发板。作者跑同一段 6.9 秒录音，优化前后耗时从 23.3 秒降到 7.35 秒，仍比录音稍长。6.57% 的词错率来自 200 段干净英语朗读，中文、街头噪声和功耗都没有同等证据。
+  status: candidate
+  kind: capability
+  opportunityNote: 离线工牌可以先测一句说完多久出字、开着屏幕还剩多少内存。作者称可编译到 ESP32-P4，但没有给出同等的实板成绩。中文、噪声和功耗都得重新测。
+  imageUrl: null
+  imageSourceUrl: https://github.com/Brisk4t/TinyASR-Mosaico
+  imageSource: Brisk4t / TinyASR-Mosaico 项目页
+  imageNote: 开源代码许可不作为作者的开发板照片、演示视频或测试音频许可。
+  imageStatus: none
+
+- title: 游戏服务器五元就能开，推广拿了六十多个赞，只领走一个码
+  url: https://www.v2ex.com/t/1269097
+  source: 游栈作者 toszyrt 于 2026-12-31 在 V2EX 发帖，核对 https://game-stack.cc/ 的时长套餐与暂停规则。未兑换体验码，未购买。
+  radar: 中国开发者 / 小团队经营
+  topic: 联机托管 / 获客与登录
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: 游栈卖的是一群朋友散场后能暂停、下次还能接着玩的游戏服务器。5 元买 5 小时标准时长，运行按秒扣，配置另有倍率。作者称，朋友帮忙花了 50 元在小红书推广，拿到 60 多个赞，只有一人领码。他把流失归因于 Steam、GitHub 登录。没有逐步转化数据，领码也不等于开服或付款。
+  status: candidate
+  kind: product
+  opportunityNote: 先让组织聚会的人选游戏、看一晚的费用，再要求房主登录。比较不同入口的首次开服率和第二次续玩率，才知道丢掉的是玩家，还是路过点了赞的人。
+  imageUrl: null
+  imageSourceUrl: https://game-stack.cc/
+  imageSource: GameStack 游栈产品页
+  imageNote: 仅保留原始页面，未核实配图转载许可，未下载或转存。
+  imageStatus: none
+
+- title: 鼠算把一张小票上的 1.20 元记成了 120 元
+  url: https://shusuanapp.com/changelog/
+  source: 鼠算双端更新志 v0.6.9（2027-01-01），核对 12 月 31 日作者公测帖 https://www.v2ex.com/t/1268983 及社区仓 https://github.com/shusuanapp/shusuan-community （e60b9b4，MIT，应用本身闭源）。
+  radar: 中国开发者 / 失败复盘
+  topic: 票据识别 / 记账纠错
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: 鼠算在更新志里列了两笔错账。沃尔玛小票上 1.20 元包装费偶尔被读作 120 元，美团提示成长值到账又被算成收入。前者漏掉一个点，后者每个字都可能读对了。开发者称已修复，还提供了独立于应用的账本导出工具。未用原票复测，也没有全量错误率。
+  status: candidate
+  kind: product
+  opportunityNote: 国内票据工具可以在入账前先核对优惠、配送费、各项小计与实付总额，只把对不上的单子交回用户确认。得量一下少改了几笔，又多按了几次确认。
+  imageUrl: null
+  imageSourceUrl: https://shusuanapp.com/changelog/
+  imageSource: 鼠算官方更新志
+  imageNote: 小票、账本与产品截图涉及交易和个人信息，仅记公开来源。
+  imageStatus: none
+
+- title: 目录里有十万条藏品，旧电脑集市的作者说才卖出两单
+  url: https://news.ycombinator.com/item?id=51126490
+  source: 2026 年 12 月末 JoshYewman 的 Show HN 主帖及后续回复，核对 RetroTechCollector 英区商店 https://apps.apple.com/gb/app/retro-tech-collector-games/id6762841160 和 https://docs.retrotechcollector.com/legal/terms/ 。两笔成交见作者在原帖下的回复。
+  radar: 全球创新产品
+  topic: 收藏 / 双边市场冷启动
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: 作者嫌自家旧电脑的表格越翻越累，做了能导入清单、查成交价的 RetroTechCollector。免费档不限藏品数，月付 5 或 15 英镑加照片和识别额度等，作者发帖时免售卖佣金。他自报约 10.5 万条目录，多为游戏，站内交易当时只有两笔。整理自己的柜子已有用，凑齐买卖双方还早。成交未经独立核验。
+  status: candidate
+  kind: product
+  opportunityNote: 国内可以从老相机或掌机社群试起，先卖给店主批量盘点和成色留档。现成的二手平台已有买家，强拉藏家换地方交易成本很高。还得把目录来源标清，作者已承认部分页面缺署名。
+  imageUrl: null
+  imageSourceUrl: https://apps.apple.com/gb/app/retro-tech-collector-games/id6762841160
+  imageSource: RetroTechCollector / 英区 App Store
+  imageNote: 仅保留原始页面，未核实配图转载许可，未下载或转存。
+  imageStatus: none
+
+- title: 查族谱时，读一页转写稿扣 1 点，看原件要 5 点
+  url: https://novag3.com/
+  source: 2026-12-31（UTC）开发者 janmo 的 Show HN 原帖 https://news.ycombinator.com/item?id=51136144 ，核对 NovaG3 首页、示例说明和 https://novag3.com/prices 。
+  radar: 全球创新产品
+  topic: 数字档案 / 付费检索
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: NovaG3 把教区簿册、人口普查等档案接给 ChatGPT 和 Claude。作者称约 1.41 亿张扫描页已转成可搜文字，记录以法国为主。新户送 250 点，5 美元买 3,000 点。一次搜索收 3 至 10 点，没找到也收费，读一页文字和看一页原图另计。官网提醒，机器可能看错姓名、日期和亲属关系，部分档案只给外链。遇到重名时，回看笔迹的那 5 点可能最值得花。
+  status: candidate
+  kind: product
+  opportunityNote: 地方文史馆和修谱团队也许更愿为带卷页出处的查档服务付费。可先用获授权的单县旧志试查同名异人，衡量人工复核能节省多久。资料权属和在世者隐私都限制扩张。
+  imageUrl: null
+  imageSourceUrl: https://novag3.com/
+  imageSource: NovaG3 项目及样例页
+  imageNote: 原始扫描件来自多家档案馆，不把检索权限视为转载授权。
+  imageStatus: none
+
+- title: 哪块开发板卡死就给哪块断电，这只 USB 集线器预售价 49 美元
+  url: https://rally.pledgebox.com/projects/ai-usb-hub-let-your-ai-reboot-real-hardware
+  source: 2026-12-30 见于 Product Hunt https://www.producthunt.com/products/ai-usb-hub ，核对 Rally 首批销售页和 QinmoTech 的工具仓库 https://github.com/QinmoTech/AI-USB-HUB （主分支 ce0f0f9，MIT，固件目录为预编译文件）。
+  radar: 全球创新产品
+  topic: 硬件测试 / 小批量预售
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: AI USB Hub 的三个 USB-A 口可以各自通断电，电脑还能读串口日志，确认重启后跑的是哪版固件。首批标价 49 美元另加 15 美元运费，采集时页面显示已售 19 件，预计 2027 年 1 月 25 日发货。实拍演示的是手动开关，夜间无人值守重试用的是动画。暂缓，等首批交付后有连续重试日志或独立实测，再判断无人值守能否成立。
+  status: hold
+  kind: product
+  opportunityNote: 做多板回归的团队可能愿意为少跑一次实验室付钱。已有分口供电设备的团队也可以自己写脚本。有电池或第二路供电的设备，关 USB 口未必能重启。
+  imageUrl: null
+  imageSourceUrl: https://rally.pledgebox.com/projects/ai-usb-hub-let-your-ai-reboot-real-hardware
+  imageSource: Rally / QinmoTech AI USB Hub 产品页
+  imageNote: 销售页含实拍和动画，两者须区分。未获用图授权。
+  imageStatus: none
+
+- title: 告别「最终版、最终版 2」，AdaShape 让三维模型能打书签
+  url: https://www.adashape.com/blog/alpha-0-4-0/
+  source: AdaShape 2026-12-31 发布 Alpha 0.4.0，核对 https://www.adashape.com/ 及作者 fsloth 的 Show HN 原帖 https://news.ycombinator.com/item?id=51130642 。
+  radar: 全球创新产品
+  topic: 3D 打印 / 新手设计工具
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: 这个个人项目允许在文件里给模型状态打书签，试坏了可以回去。0.4.0 新增沿曲线重复形状，移一个点，一排栅栏跟着拐弯。设计给新手的工具，最有用的可能是让人敢再试一回。作者坦言缺少用户测试，也不会替人把关打印壁厚。当前闭源、免费测试，作者考虑给个人版提供买断，价格未定。
+  status: candidate
+  kind: product
+  opportunityNote: 给国内创客教室做打印课程，可以把每个关键步骤存成书签，观察学生能否自己撤回错误。若打印失败主要来自材料和切片参数，建模工具本身难以解决。
+  imageUrl: null
+  imageSourceUrl: https://www.adashape.com/blog/alpha-0-4-0/
+  imageSource: AdaShape 发布日志
+  imageNote: 仅保留原始页面，未核实配图转载许可，未下载或转存。
+  imageStatus: none
+
+- title: Wislet 的天气预报，下雨了，岛上的老人就收竿回家
+  url: https://wislet.addicted.sh/
+  source: 2026-12-30 独立设计师 Egor Sazanov 在 https://www.producthunt.com/products/wislet 发布并解答首版限制，已核对官网演示页。
+  radar: 全球创新产品
+  topic: 交互设计 / 天气小组件
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: Egor 过去得开三个应用查雨、风和潮汐。他把这三件事放上同一座小岛。风一吹，椰树弯腰，水漫过沙滩，钓鱼的老人遇雨回家。转动手机，岛随指南针转。首版免费，仅支持英文和 iOS 26 以上的 iPhone。作者提醒，网页天气仅供演示，应用的潮汐也靠模型推算。出航仍须另查可靠预报。
+  status: candidate
+  kind: product
+  opportunityNote: 国内做桌面主题或天气组件，可以试试让同一扇窗随本地天气变化。先测一周后还有多少人保留组件，再考虑卖场景包。后台刷新、耗电和气象数据授权都会左右体验。
+  imageUrl: null
+  imageSourceUrl: https://wislet.addicted.sh/
+  imageSource: Egor Sazanov / Wislet 官网
+  imageNote: 仅保留原始页面，未核实配图转载许可，未下载或转存。
+  imageStatus: none
+
+- title: TapeREC 能免费导出录音，想多留一盘磁带要买断
+  url: https://taperec.app/
+  source: 2026-12-30 见于 https://www.producthunt.com/products/taperec-cassette-memo ，核对 TapeREC 官网及开发者 CHUNWEI WANG 的美区商店页 https://apps.apple.com/us/app/taperec-cassette-memo/id6851324696 。
+  radar: 全球创新产品
+  topic: 个人记录 / 买断定价
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: iPhone 和 iPad 上的 TapeREC 把一小时分给一盘虚拟磁带。免费只给一盘，能反复使用，录音可随时导出通用的 .m4a。美区一次付 4.99 美元解锁不限盘数。每盘可以挑外壳、配标签、竖着摆回架子。导出已经自由，付费买的是把许多段记忆各自留在架上的感觉。商店评价还不足以汇总，付费转化未知。
+  status: candidate
+  kind: product
+  opportunityNote: 给家人做口述史的人，可能愿意为每人一盘的封面、题签和可转交档案买单。微信里收听方若也得装应用，分享就很容易中断。
+  imageUrl: null
+  imageSourceUrl: https://taperec.app/
+  imageSource: TapeREC 官网及美区 App Store
+  imageNote: 仅保留原始页面，未核实配图转载许可，未下载或转存。
+  imageStatus: none
+
+- title: 墨尔本地图上的半透明电车，在按时刻表行驶
+  url: https://melb.now/
+  source: 2026-12-29 见 imshuhao 的 Show HN 原帖 https://news.ycombinator.com/item?id=51099219 ，核对 Melbourne Now 官网及数据说明 https://melb.now/about 。
+  radar: 全球创新产品 / 交互设计
+  topic: 公共交通 / 数据可视化
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: Melbourne Now 让人跟着一辆有轨电车穿过三维墨尔本，免费免注册。维州交通部门的定位传到网站时通常已晚了 20 秒至两分钟。跟车时，地图用小点标出最后一次实测位置，车身则按速度往前推算。如果整类车辆的信号都断了，才改按时刻表画半透明的车。值得学的是把猜测画给人看。这样的车当然也不知道前面有没有改道。
+  status: candidate
+  kind: product
+  opportunityNote: 园区班车或校车小程序可先试显示最近上报时刻，少让人对着停住的车标干等。得先拿到车队授权和数据，三维建城未必值得付费。
+  imageUrl: null
+  imageSourceUrl: https://melb.now/
+  imageSource: Melbourne Now 项目页，含多方地图与地理数据
+  imageNote: 地图、车辆模型与交通数据各有来源，数据开放不代表整幅界面可转载。
+  imageStatus: none
+
+- title: 每分钟 97 拍，网页节拍器五分钟抢了约四分之一秒
+  url: https://www.musicadept.com/zh-Hans/learn/web-audio-metronome-timing/
+  source: 唱针 2026-12-29 实验，开发者 12 月 30 日在 https://www.v2ex.com/t/1268758 分享。核了 MusicAdept 的 Apache-2.0 仓库及 v2 测法，复算逐拍数据 https://github.com/musicadept/metronome-core/blob/cbcc771789c7a610bcde81c5ad8d4d7a7889c6d9/bench/timer-baseline/v2/results/beat-deviation.csv
+  radar: 中国开发者 / 开源
+  topic: 浏览器音频 / 复现实验
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: 每分钟 97 拍，理想间隔约 618.557 毫秒。普通定时器截去小数，误差一拍一拍攒起来。复算作者公开的代表性数据，页面空闲时第 485 拍早了约 267 毫秒。换成每分钟 120 拍并故意卡住页面，定时器最晚一拍迟了约 143 毫秒，音频线程按采样点排程的对照组未见偏差。测的是 Chrome 音频输出里的采样位置，没测耳机延迟，也没在别的设备重跑。
+  status: candidate
+  kind: capability
+  opportunityNote: 练琴工具可先按不同速度和页面负载验收。只测每分钟 120 拍，恰好每拍 500 毫秒，最容易漏掉取整造成的漂移。
+  imageUrl: null
+  imageSourceUrl: https://www.musicadept.com/zh-Hans/learn/web-audio-metronome-timing/
+  imageSource: MusicAdept 唱针实验与数据图
+  imageNote: 保留原表和实验页，未取用作者绘制的图表。
+  imageStatus: none
+
+- title: 往山里填回近 25 万块石头，反而少了 11 万个外露面
+  url: https://www.bmpi.dev/dev/how-many-minecraft-blocks-can-a-mobile-browser-render/
+  source: BMPI 2026-12-30 的 MinePilot 开发手记，核对雪山沙盘、港口城市和一亿方块的估算段落。作者 12 月 31 日分享于 https://www.v2ex.com/t/1268997
+  radar: 独立博客 / 工程现场
+  topic: 手机浏览器 / 三维预览
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: 作者想让手机轻松一点，先把雪山挖空。山肚子露出一圈内壁，反倒多了要画的面。往小沙盘填回近 25 万个方块，外露面从 71 万降到 60 万。另一座港口城市实有约 3946 万个非空气方块。文章标题里的「一亿」有规则石块算例，复杂城市做到这一步仍是估算。
+  status: candidate
+  kind: capability
+  opportunityNote: 手机端的楼盘、展馆或零件预览，先量用户拉远看全景与走近看细节时各自要画多少。外形稀疏的脚手架未必能沿用实心山体的办法。
+  imageUrl: null
+  imageSourceUrl: https://www.bmpi.dev/dev/how-many-minecraft-blocks-can-a-mobile-browser-render/
+  imageSource: BMPI 个人博客与 MinePilot 演示
+  imageNote: 文章和互动演示中的地图与游戏画面另核权利。
+  imageStatus: none
+
+- title: 简体转繁体之后，页面上的词还得再校一遍
+  url: https://github.com/xfq/clreq-skills
+  source: xfq 于 2026-12-29 在 https://www.v2ex.com/t/1268463 介绍。核对 12 月 28 日仓库快照 32acf3d、规则目录和 W3C Software and Document License。早已有提交，本周为分享时间。
+  radar: 开源 / 中文开发者
+  topic: 中文排版 / 本地化审校
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: xfq 把 W3C《中文排版需求》等资料编成审校规则，能针对网页源码、译文和样式表提出修改建议，并附上依据和置信度。中英文标点混用容易发现，换过字形却仍沿用另一地区的词更容易漏掉。默认先提建议。项目由个人维护，不能把建议当作 W3C 认证，实际断行还得看字体与屏宽。
+  status: candidate
+  kind: capability
+  opportunityNote: 面向多地发版的团队可拿旧稿做一次盲查，分别统计标点、地区词和品牌专名的误报。若编辑花在驳回建议上的时间更多，先只开最稳的几条。
+  imageUrl: null
+  imageSourceUrl: https://github.com/xfq/clreq-skills
+  imageSource: xfq 的 clreq-skills 仓库
+  imageNote: 代码许可与项目截图的授权范围可能不同，未取用图片。
+  imageStatus: none
+
+- title: 插座已经通电，打印机还不知道哪一盘料在里面
+  url: https://github.com/maziggy/bambuddy/releases/tag/v1.4.1
+  source: '从 2026-12-28 的 HelloGitHub 第 129 期 https://hellogithub.com/periodical/volume/129 发现。核对 maziggy/bambuddy 的 AGPL-3.0 许可、12 月 23 日发布的 v1.4.1 说明及所列 #4079、#4051 两项修复。'
+  radar: 开源 / 硬件
+  topic: 3D 打印 / 多机排队
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: Bambuddy 能在本地安排多台拓竹打印机的作业。智能插座把机器唤醒，供料盒还没报齐槽位，队列就可能停在缺料提示上。一台 P3C 则在耗材装好前开工，随即被机器叫停。新版分别等槽位上报和装料完成。两次故障都藏在「开机」和「能干活」之间，未实机复测。
+  status: candidate
+  kind: capability
+  opportunityNote: 国内打印工作室可先统计一夜有几次空等、几次早启。只有值守时间和废料确实降下来，才值得承担自托管和适配固件的费用。
+  imageUrl: null
+  imageSourceUrl: https://github.com/maziggy/bambuddy/releases/tag/v1.4.1
+  imageSource: Bambuddy 上游发行说明及项目文档
+  imageNote: 代码许可与项目截图的授权范围可能不同，未取用图片。
+  imageStatus: none
+
+- title: 电脑上能点亮的那盏灯，换到真板上为什么不亮了
+  url: https://mira.tomz.io/blogs/makers-lab/esp32-first-light/
+  source: Tomz 与 Mira 合作的《造物实验室》003，2026-12-29 已公开。核对线上原文、Wokwi 示例 https://wokwi.com/projects/305566932847821378 和微雪板卡文档 https://docs.waveshare.net/ESP32-S3-Zero/ 。
+  radar: 公开工程现场 / 造物
+  topic: 嵌入式入门 / 模组与板卡
+  discoveredAt: '2027-01-01'
+  origin: field-note
+  note: Wokwi 的闪灯例子控制 2 号引脚，微雪 ESP32-S3-Zero 的板载彩灯却接在 21 号，还是要按专门方式驱动的 WS2812。照抄例程，改一个数字也未必够。同样叫 ESP32，新手得先分清哪些是芯片共性，哪些是这块板子自己的接法。可直接回看公开的喂猫灯实验。模拟器上的演示不能证明某块真板已通过测试。
+  status: candidate
+  kind: other
+  opportunityNote: ''
+  imageUrl: null
+  imageSourceUrl: https://mira.tomz.io/blogs/makers-lab/esp32-first-light/
+  imageSource: Mira 造物实验室公开文章，板卡照片另有来源
+  imageNote: 公开文章内的厂商图与互动实验分别核权，不复制配图。
+  imageStatus: none
+
+- title: 车手嫌模拟器还不如游戏，后来迈凯伦改车先建模
+  url: https://ingenia.org.uk/articles/on-the-fast-track-to-green-hydrogen
+  source: 英国皇家工程院《Ingenia》2024 年 3 月人物专访，核对当事人原话。英国政府 2026-12-30 公布的 2027 新年授勋名单列出 Caroline Hargrove，见 https://www.gov.uk/government/publications/new-year-honours-list-2027 及 https://assets.publishing.service.gov.uk/media/6b3559ecbacb43d6dfd3dd22/New_Year_Honours_List_2027.pdf
+  radar: 人物与传记
+  topic: Caroline Hargrove / 赛车模拟器与工程决策
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: 英国新年授勋名单将 Ceres 技术负责人卡罗琳·哈格罗夫列为 大英帝国爵级司令勋章（DBE）受勋人，表彰她对工程和技术的贡献。她回忆，在迈凯伦做赛车模拟器时，车手嫌它还不如游戏。后来团队装东西上车之前都要先建模，车手也能试出设计的问题。车手坐进模拟器，能发现计算结果里看不出来的哪些毛病？她在采访里讲了转变，没给出能归功于模拟器的圈速数字。
+  status: candidate
+  kind: history
+  opportunityNote: ''
+  imageUrl: null
+  imageSourceUrl: https://ingenia.org.uk/articles/on-the-fast-track-to-green-hydrogen
+  imageSource: 英国皇家工程院《Ingenia》专访，人物照及历史照片分别标注 Ceres Power、Caroline Hargrove 等权利方
+  imageNote: 肖像与赛车旧照逐张标有来源，未经许可不取用。
+  imageStatus: none
+
+- title: 卓别林花了好几个星期，让卖花姑娘认错一个人
+  url: https://www.charliechaplin.com/en/articles/4-Filming-City-Lights
+  source: 卓别林官网《Filming City Lights》制作史。杜克大学公共领域研究中心列出美国 2027-01-01 公共领域日涉及的 1931 年影片，见 https://cspd.law.duke.edu/publicdomainday/2027
+  radar: 人物与传记
+  topic: 查理·卓别林 / 《城市之光》与默片叙事
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: 杜克大学把 1931 年的《城市之光》列入美国 2027 年元旦公共领域日片单。卓别林官网记载，流浪汉和卖花姑娘初遇的两三分钟，耗去好几个星期。观众得看懂他发现她看不见，也得明白她为何把穷人当成富人。有声片已经站稳脚跟，他把这两件事都交给了演员的动作。片单说的是美国范围内的原片，另制字幕、修复版和宣传照仍需单独核权。
+  status: candidate
+  kind: history
+  opportunityNote: ''
+  imageUrl: null
+  imageSourceUrl: https://www.charliechaplin.com/en/articles/4-Filming-City-Lights
+  imageSource: 卓别林官网，剧照和摄制现场照片另有档案来源
+  imageNote: 美国片单不替代官网剧照、修复版或其他地区的授权核查。
+  imageStatus: none
+
+- title: 清宫的建筑档案里，除了图纸还有随工日记
+  url: https://xinwen.bjd.com.cn/content/s6b34c4a9e4b0e42f8f04cd2c.html
+  source: 国家典籍博物馆署名的展览预告，2026-12-30 由北京日报客户端刊载，核对 12 月 31 日预展安排、单元和展品说明。
+  radar: 历史与制度
+  topic: 样式雷建筑图档 / 清代营造与工程记录
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: 国家典籍博物馆预告，清代样式雷建筑图档专题展于 12 月 31 日开始预展。圆明园重修的旨意档、建筑模型「烫样」、做法册和随工日记都进了展览介绍。把这些材料并排读，可以追问图纸上的一处修改是怎么传到工地的。预告只列出展品和门类，还不能断定它们记录的是同一项工程。
+  status: candidate
+  kind: history
+  opportunityNote: ''
+  imageUrl: null
+  imageSourceUrl: https://xinwen.bjd.com.cn/content/s6b34c4a9e4b0e42f8f04cd2c.html
+  imageSource: 国家典籍博物馆展览预告，载于北京日报客户端
+  imageNote: 展览预告中的图档、烫样与现场摄影应分别核权。
+  imageStatus: none
+
+- title: 天问二号的样品还在太空，地面已能申请观测数据
+  url: https://www.cnsa.gov.cn/n6758823/n6758839/c10831540/content.html
+  source: 国家航天局 2026-12-31 通知，搜索索引收录了正文，原站直开失败，未读取附件。新华社当日报道全文交叉核对申领范围、流程及载荷，见 https://www.news.cn/20261231/6b7382f2c0634fc4b273b3995b93a486/c.html
+  radar: 科学发现
+  topic: 天问二号 / 深空科研数据开放
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: 12 月 31 日，国家航天局向国内研究人员开放小行星 2016 HO3 探测数据申领，包括彩色相机、热辐射光谱仪和雷达等载荷的数据。天问二号采得的实物还在太空里，地面上已经可以先研究同一颗小行星的颜色和热辐射。申请须经审核，通过后才通知下载。未核到附件里的文件清单，数据总量和具体覆盖区域暂不写。
+  status: candidate
+  kind: news
+  opportunityNote: ''
+  imageUrl: null
+  imageSourceUrl: https://www.cnsa.gov.cn/n6758823/n6758839/c10831540/content.html
+  imageSource: 国家航天局数据发布通知，探测数据及其衍生图像须另核使用条件
+  imageNote: 研究数据的申领不等同于公开配图许可，未取用附件。
+  imageStatus: none
+
+- title: 一秒数到 117 亿次，探测效率还剩多少？
+  url: https://sitp.cas.cn/xwzx/kydt/202612/t20261219_8327174.html
+  source: 中科院上海技物所 2026-12-19 研究说明，与上海微系统所 12 月 16 日披露的数据交叉核对，见 https://sim.cas.cn/kybm2016/sklmic/kxyj/kyjz/202612/t20261216_8326105.html 。本周入口为《中国科学报》12 月 31 日报道 https://www.cas.cn/cm/202612/t20261231_5127730.shtml
+  radar: 能力拐点
+  topic: 单光子探测 / 速度与效率
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: 研究团队给一组单光子探测器报出两个漂亮数字，每秒最多计数 117 亿次，峰值探测效率 83.5%。翻到同一份说明后面才发现，跑到最快时效率是 46.3%。把效率保持在约六成，计数仍能超过每秒 100 亿次。读仪器指标，先找同一次测量里能同时得到的数值。实验用了低至 0.83 开尔文的制冷环境，离日常设备还远。
+  status: candidate
+  kind: capability
+  opportunityNote: ''
+  imageUrl: null
+  imageSourceUrl: https://sitp.cas.cn/xwzx/kydt/202612/t20261219_8327174.html
+  imageSource: 中科院上海技术物理研究所、上海微系统所研究说明和相关论文图表
+  imageNote: 论文插图需另核出版社及作者授权，只留原始研究说明。
+  imageStatus: none
+
+- title: 没有 CPU，方块照样往下掉
+  url: https://github.com/dilshan/fpga-tetris
+  source: Dilshan Jayakody 的项目页建于 2026-12-13，见 https://hackaday.io/project/207740-tetris-on-sipeed-tang-primer-20k 。核了上游提交 74b5827 的设计说明和 MIT 许可。本周入口为 Hackaday 2026-12-30 报道 https://hackaday.com/2026/12/30/fpga-tetris-does-it-all-without-a-cpu/
+  radar: 鬼集
+  topic: 可编程逻辑芯片 / 游戏硬件
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: Dilshan Jayakody 在一块 Sipeed Tang Primer 20K 开发板上做了落方块游戏。按项目说明，碰撞、计分、画面和音效各有专门的电路，连藏在可编程芯片里的软核 CPU 也省了。一整行消掉时，哪些电路改写棋盘，哪些电路仍在画下一帧？本周是媒体重新发现它，项目此前已公开。未实机复现，代码许可也不能代替游戏素材授权。
+  status: candidate
+  kind: other
+  opportunityNote: ''
+  imageUrl: null
+  imageSourceUrl: https://github.com/dilshan/fpga-tetris
+  imageSource: Dilshan Jayakody 的上游仓库和项目展示页，截图与游戏素材另核
+  imageNote: 代码许可不覆盖游戏画面和音效，不取用截图。
+  imageStatus: none
+
+- title: 把船送高 6.5 米，先去推一扇打不开的门
+  url: https://cn.explorewith.dad/interact/rideau-lock/zh
+  source: aishlai 2026-12-30 发布说明 https://www.v2ex.com/t/1268641 ，核对 ExploreWith.Dad 实验说明和加拿大公园管理局的船闸资料 https://parks.canada.ca/lhn-nhs/on/rideau/histoire-history/histoire-decluse-lock-history/hartwells
+  radar: 鬼集 / 互动科学
+  topic: 里多运河 / 船闸与水位
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: 加拿大哈特威尔的两级船闸合计提升 6.5 米。这个中文网页把三道门、两间闸室和一条小船交给读者。第二关故意让人去推水位差顶住的闸门，切开侧面看，开阀，等两边水面靠齐，再推一次。适合让两个人分管水阀和闸门。两级总落差有史料可查，教学模拟的水压精度未验证。
+  status: candidate
+  kind: other
+  opportunityNote: ''
+  imageUrl: null
+  imageSourceUrl: https://cn.explorewith.dad/interact/rideau-lock/zh
+  imageSource: ExploreWith.Dad 互动实验页面及作者演示图
+  imageNote: 作者演示图和实景照片分别核权，仅留互动页面。
+  imageStatus: none
+
+- title: 一年里发射的 27 道火光，落在奥兰多同一片夜空
+  url: https://launchpadwrapped.com/
+  source: 摄影师 Steven Madow 的 Launchpad Wrapped 项目自述，核对相机布置与定时系统。NASA 2026-12-31 每日天文图核对合成方式、发射次数与摄影署名，见 https://science.nasa.gov/image-article/apod-2026-december-31-a-year-of-launches/
+  radar: 鬼集
+  topic: 无人值守摄影 / 树莓派与火箭发射
+  discoveredAt: '2027-01-01'
+  origin: radar
+  note: 奥兰多一座楼的屋顶上，一台相机守了整年。摄影师 Steven Madow 用树莓派控制拍摄，让软件追踪发射日程，临近发射才唤醒相机。NASA 在 12 月 31 日选登了他的年终合成照，27 次夜间发射各留下一道弧线。照片看起来像一场焰火，弧线之间却可能隔了好几个月。27 是这张照片收下的次数，不能拿来统计当地全年发射量。
+  status: candidate
+  kind: other
+  opportunityNote: ''
+  imageUrl: null
+  imageSourceUrl: https://science.nasa.gov/image-article/apod-2026-december-31-a-year-of-launches/
+  imageSource: 摄影师 Steven Madow，NASA 每日天文图明确标注作者版权
+  imageNote: NASA 页面明确将版权标给 Steven Madow，仅留原图出处，不作公版图使用。
+  imageStatus: none
