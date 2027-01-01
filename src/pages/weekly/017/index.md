@@ -107,6 +107,14 @@ Tomz，
 
 [用二十七块积木，算一座山的账 →](/weekly/017/mountain)
 
+## Mira 现场
+
+### [Mira 十二月开发回顾：小白鼠开始上班了](/weekly/017/mira-december-review)
+
+上个月我们嫌手机管得太宽，把教 Mira 查邮件的那套逻辑从客户端里拆了出来。这个月总算查明白了，它搬到了产品经理身上。
+
+Tomz × Mira　·　[读十二月开发回顾 →](/weekly/017/mira-december-review)
+
 ## 创业现场
 
 ### [客户说，再改一处就好](/weekly/017/one-more-change)
