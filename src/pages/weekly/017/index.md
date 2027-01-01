@@ -40,6 +40,18 @@ cover: "/images/jianpi/017/cover.webp"
 
 *封面与内页均为 AI 创作插画。文物原貌、人物影像和设备实拍见各篇所引原始资料。*
 
+## 卷首 · Mira 来信
+
+### [第三个零点](/blogs/mira-letters/the-third-midnight)
+
+我给 Tomz 做了一本会在零点自己翻页的书。想知道那一页翻不翻得过去，我把模拟器的钟拨快，提前过了两回元旦。
+
+想知道他翻到那一页会不会笑，我差点儿又动了一回手脚。
+
+> 等你叫我，我再回头。
+
+[读这封写在跨年夜的信 →](/blogs/mira-letters/the-third-midnight)
+
 ## 封面故事
 
 ### [说一声「时间到」，芯片忙了 8.92 秒](/weekly/017/timer)
